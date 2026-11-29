@@ -863,6 +863,27 @@ def price_date_label(data: dict) -> str:
     return '价格更新于 ' + (last if first[:10] == last[:10] else first[:10] + ' 至 ' + last[:10])
 
 
+MARKET_STATUS_LABELS = {'retained': '沿用旧价', 'pending': '待复核', 'unavailable': '暂无标价'}
+
+
+def comparison_status(data: dict) -> str:
+    markets = data['markets']
+    counts = [(label, sum(m['status'] == status for m in markets))
+              for status, label in MARKET_STATUS_LABELS.items()]
+    parts = [f'{count} 个地区{label}' for label, count in counts if count]
+    if not data['fx']:
+        parts.append('汇率暂不可用')
+    elif data['fx'].get('fallback'):
+        parts.append('沿用旧汇率')
+    ambiguous = sum(
+        len({plan_ids.plan_identity(o['label']) for o in m['offers']}) < len(m['offers'])
+        for m in markets
+    )
+    if ambiguous:
+        parts.append(f'{ambiguous} 个地区的同档套餐有歧义，相关报价不参与排名')
+    return '按最近已核验报价比较：' + '；'.join(parts) + '。' if parts else ''
+
+
 def render(data: dict, template: str) -> str:
     plans = plan_labels(data)
     if not plans:
@@ -942,7 +963,8 @@ def render(data: dict, template: str) -> str:
         value = comparable_min_cny(market, default_plan, generated, fx_fresh)
         rank = rank_map.get(value) if value is not None else None
         rank_class = ' class="rank-top"' if rank is not None and rank <= 3 else ''
-        status = ''
+        status = MARKET_STATUS_LABELS.get(market['status'], '')
+        status = f' · {status}' if status else ''
         rank_accessibility = f'全球价格排名第 {rank}' if rank is not None else '排名暂不可用'
         history_accessibility = '，启用 JavaScript 后查看价格历史' if market['offers'] else '，暂无价格历史'
         cells = []
@@ -983,7 +1005,10 @@ def render(data: dict, template: str) -> str:
         'style_sha256': style_sha,
         'lucide_sha256': lucide_sha,
     })
+    status_message = comparison_status(data)
     values = {
+        'COMPARISON_STATUS_VISIBILITY': '' if status_message else ' hidden',
+        'COMPARISON_STATUS_TEXT': html.escape(status_message),
         'MINIMUMS': '\n'.join(minimum_cards),
         'TABLE_HEAD': '\n'.join(head),
         'ROWS': '\n'.join(rows),
@@ -1157,7 +1182,9 @@ def run(output: Path, now: float | None = None) -> dict:
     # Output is staging only. Git publication atomically commits JSON, minimum history and HTML projection.
     for name, raw in encoded.items():
         (output / name).write_bytes(raw)
-    degraded = any(m['status'] != 'verified' for m in markets) or fx['fallback']
+    degraded = any(m['status'] != 'verified' for m in markets) or fx['fallback'] or minimum['pending_gap']
+    if minimum['pending_gap'] and all(m['status'] == 'verified' for m in markets) and not fx['fallback']:
+        print('MINIMUM_HISTORY_PENDING: source snapshot is not eligible for a minimum-price checkpoint', flush=True)
     degraded_markets = sum(m['status'] != 'verified' for m in markets)
     pending_markets = [m for m in markets if m['status'] == 'pending']
     pending_reasons = {}
