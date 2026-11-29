@@ -696,7 +696,8 @@ test('keeps accepted static FX and minimums without any main-data request', { ti
     await waitForSnapshot(page);
     assert.equal(await page.locator('.minimum-card').count(), payload.tiers.length);
     assert.ok(await page.locator('.minimum-badge, .is-minimum, .rank-top').count() > 0);
-    assert.match(await page.locator('#fxStatus').innerText(), /汇率更新/);
+    assert.match(await page.locator('#fxStatus').innerText(), /汇率沿用/);
+    assert.match(await page.locator('#updatedAt').innerText(), /沿用上次汇率/);
     assert.ok(await page.locator('.price-local').count() > 0);
     assert.ok(await page.locator('.price-cny').count() > 0);
   } finally {
@@ -1707,7 +1708,9 @@ test('keeps old and retained-FX snapshots usable and falls back from an invalid 
       try {
         await page.goto(`http://127.0.0.1:${port}/?tier=not-a-real-tier`, { waitUntil: 'domcontentloaded' });
         await page.waitForFunction((count) => document.querySelectorAll('#priceRows tr[data-market-id]').length === count, validData.countries.length);
+        await page.waitForFunction(() => !document.querySelector('#minimumHistoryButton').disabled);
         assert.match(await page.locator('#updatedAt').textContent(), expected, label);
+        assert.equal((await page.locator('#updatedAt').textContent()).includes('沿用上次汇率'), payload.fx.stale, label);
         if (expectedPublishedDate) {
           assert.equal(await page.locator('#applePublishedDate').textContent(), expectedPublishedDate, label);
         }

@@ -4935,3 +4935,35 @@ test('retries an incomplete rollback before accepting any new network observatio
     await rm(root, { recursive: true, force: true });
   }
 });
+
+test('rejects older provider data, tries the next source, and permits the same FX observation', async (t) => {
+  const baseline = '2026-11-29T00:00:01.000Z';
+  const older = '2026-11-28T01:00:00.000Z';
+  const current = '2026-11-29T00:05:00.000Z';
+  const previousData = { schemaVersion: 4, fx: {
+    fetchedAt: baseline, derivedCurrency: 'CNY'
+  } };
+  let openDate = baseline;
+  const seen = [];
+  t.mock.method(globalThis, 'fetch', async (url) => {
+    const auth = String(url).includes('v6.exchangerate-api.com');
+    seen.push(auth ? 'auth' : 'open');
+    return Response.json({ result: 'success', base_code: 'USD',
+      time_last_update_unix: Date.parse(auth ? older : openDate) / 1000,
+      [auth ? 'conversion_rates' : 'rates']: { USD: 1, CNY: 7.1 } });
+  });
+  const options = { apiKey: 'fixture', requiredCurrencies: ['USD'], now: new Date('2026-11-29T00:10:00.000Z') };
+  for (const time of [baseline, current]) {
+    openDate = time;
+    const fx = await getExchangeRates(previousData, options);
+    assert.equal(fx.fetchedAt, time);
+    assert.equal(fx.sourceMode, 'open-access');
+    assert.equal(fx.stale, false);
+  }
+  openDate = older;
+  const retained = await getExchangeRates(previousData, options);
+  assert.equal(retained.fetchedAt, baseline);
+  assert.equal(retained.stale, true);
+  assert.equal(retained.reusePreviousCny, true);
+  assert.deepEqual(seen, ['auth', 'open', 'auth', 'open', 'auth', 'open']);
+});

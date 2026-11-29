@@ -635,6 +635,7 @@ jobs:
     outputs:
       severe_failure: ${{ steps.classify_verification.outputs.severe_failure }}
       verification_status: ${{ steps.classify_verification.outputs.verification_status }}
+      recovery: ${{ steps.verify_production.outputs.recovery }}
     steps:
       - name: 检出已验证 main 快照
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -670,11 +671,25 @@ jobs:
         continue-on-error: true
         shell: bash
         run: |
-          node tools/icloud_price_comparison/scripts/verify-production-deployment.mjs \
+          set -euo pipefail
+          evidence="$RUNNER_TEMP/icloud-pages-recovery-evidence"
+          if node tools/icloud_price_comparison/scripts/verify-production-deployment.mjs \
             --expected-data-dir tools/icloud_price_comparison/data \
             --current-main-data-dir "$RUNNER_TEMP/current-main-artifact/tools/icloud_price_comparison/data" \
-            --run-id "${{ github.run_id }}-existing" \
-            --summary-file "$GITHUB_STEP_SUMMARY"
+            --run-id "$GITHUB_RUN_ID-existing" \
+            --summary-file "$GITHUB_STEP_SUMMARY" \
+            --recovery-evidence-file "$evidence"; then
+            exit 0
+          fi
+          if [[ "$GITHUB_RUN_ATTEMPT" == "1" && -f "$evidence" ]]; then
+            case "$(cat "$evidence")" in
+              canonical-stale|canonical-static-mismatch)
+                echo "recovery=true" >> "$GITHUB_OUTPUT"
+                exit 1
+                ;;
+            esac
+          fi
+          exit 1
 
       - name: 分类幂等生产验证结果
         id: classify_verification
@@ -686,6 +701,8 @@ jobs:
           if [[ "${{ steps.validate_expected_data.outcome }}" == "failure" ]]; then
             severe_failure=true
             verification_status=artifact_invalid
+          elif [[ "${{ steps.verify_production.outputs.recovery }}" == "true" ]]; then
+            verification_status=recovery_required
           elif [[ "${{ steps.verify_production.outcome }}" == "failure" ]]; then
             severe_failure=true
             verification_status=production_not_updated
@@ -701,6 +718,66 @@ jobs:
             exit 1
           fi
 
+  recover-existing-production:
+    name: 单次恢复已验收的 iCloud Pages 快照
+    needs: [prepare, verify-existing-production]
+    if: github.ref == 'refs/heads/main' && github.run_attempt == 1 && needs.verify-existing-production.outputs.recovery == 'true'
+    permissions:
+      contents: read
+      pages: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 29
+    env:
+      TARGET_SHA: ${{ needs.prepare.outputs.validated_main_sha }}
+    steps:
+      - name: 检出已验收的精确提交
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ needs.prepare.outputs.validated_main_sha }}
+          persist-credentials: false
+      - name: 配置 Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+      - name: 重验工件、资源与精确 main 后请求一次 Pages 构建
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$TARGET_SHA"
+          node tools/icloud_price_comparison/scripts/validate-data-artifact.mjs --data-dir tools/icloud_price_comparison/data > /dev/null
+          node tools/icloud_price_comparison/scripts/render-static-page.mjs --check
+          node tools/icloud_price_comparison/scripts/update-asset-versions.mjs --check
+          git fetch origin main --depth=1
+          test "$(git rev-parse origin/main)" = "$TARGET_SHA" || {
+            echo "::error title=RECOVERY_MAIN_ADVANCED::Refusing Pages recovery for a different main commit."
+            exit 1
+          }
+          gh api --method POST \
+            -H 'Accept: application/vnd.github+json' \
+            -H 'X-GitHub-Api-Version: 2026-03-10' \
+            "repos/$GITHUB_REPOSITORY/pages/builds"
+          git fetch origin main --depth=1
+          test "$(git rev-parse origin/main)" = "$TARGET_SHA"
+      - name: 等待 Pages 构建完成
+        timeout-minutes: 20
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node .github/scripts/wait-pages-build.mjs
+      - name: 只接受精确快照的线上验证
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch origin main --depth=1
+          test "$(git rev-parse origin/main)" = "$TARGET_SHA"
+          node tools/icloud_price_comparison/scripts/verify-production-deployment.mjs \
+            --expected-data-dir tools/icloud_price_comparison/data \
+            --run-id "$GITHUB_RUN_ID-recovery" \
+            --summary-file "$GITHUB_STEP_SUMMARY"
+          git fetch origin main --depth=1
+          test "$(git rev-parse origin/main)" = "$TARGET_SHA"
+
   notify:
     name: 外部心跳告警
     needs:
@@ -709,6 +786,7 @@ jobs:
       - publish
       - verify-production
       - verify-existing-production
+      - recover-existing-production
     if: always() && needs.prepare.result != 'skipped'
     permissions: {}
     runs-on: ubuntu-latest
@@ -731,6 +809,8 @@ jobs:
           PUBLISH_SEVERE_FAILURE: ${{ needs.publish.outputs.severe_failure }}
           VERIFY_SEVERE_FAILURE: ${{ needs.verify-production.outputs.severe_failure }}
           EXISTING_VERIFY_RESULT: ${{ needs.verify-existing-production.result }}
+          EXISTING_VERIFY_STATUS: ${{ needs.verify-existing-production.outputs.verification_status }}
+          RECOVERY_RESULT: ${{ needs.recover-existing-production.result }}
           EXISTING_VERIFY_SEVERE_FAILURE: ${{ needs.verify-existing-production.outputs.severe_failure }}
         shell: bash
         run: |
@@ -742,7 +822,8 @@ jobs:
             || [[ "$UPDATE_SEVERE_FAILURE" == true ]] \
             || [[ "$PUBLISH_SEVERE_FAILURE" == true ]] \
             || [[ "$VERIFY_SEVERE_FAILURE" == true ]] \
-            || [[ "$EXISTING_VERIFY_SEVERE_FAILURE" == true ]]; then
+            || [[ "$EXISTING_VERIFY_SEVERE_FAILURE" == true ]] \
+            || [[ "$EXISTING_VERIFY_STATUS" == recovery_required && "$RECOVERY_RESULT" != success ]]; then
             status=1
           elif [[ "$UPDATE_RETAINED_FX" == true ]]; then
             echo "汇率沿用旧结果，保留价格展示；不发送成功心跳，由既有宽限期检测持续故障。"
@@ -750,7 +831,8 @@ jobs:
           elif [[ "$PREPARE_RESULT" == success ]] \
             && { { [[ "$SHOULD_RUN" != true ]] \
                 && [[ "$TRIGGER_SOURCE" != manual ]] \
-                && [[ "$EXISTING_VERIFY_RESULT" == success ]]; } \
+                && [[ "$EXISTING_VERIFY_RESULT" == success ]] \
+                && { [[ "$EXISTING_VERIFY_STATUS" != recovery_required ]] || [[ "$RECOVERY_RESULT" == success ]]; }; } \
               || { [[ "$SHOULD_RUN" == true ]] \
                 && [[ "$UPDATE_RESULT" == success ]] \
                 && [[ "$PUBLISH_RESULT" == success ]] \

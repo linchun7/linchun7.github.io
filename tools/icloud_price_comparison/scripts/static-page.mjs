@@ -148,7 +148,7 @@ export function renderStaticFragments(payload, history = null) {
     // Escaping '<' prevents JSON text from closing its inert script element.
     META: `  <meta name="icloud-price-snapshot" content="${escapeHtml(payload.generatedAt)}" data-fingerprint="${fingerprint}" data-fx-stale="${fxStale}">`,
     DATA: `  <script id="icloud-price-data" type="application/json">${embeddedJson}</script>`,
-    STATUS: `        <span id="updatedAt" title="北京时间">更新于 ${beijingDateTime(payload.generatedAt)}</span>`,
+    STATUS: `        <span id="updatedAt" title="北京时间">更新于 ${beijingDateTime(payload.generatedAt)}${fxStale ? " · 沿用上次汇率" : ""}</span>`,
     WORKSPACE_META: [
       `          <p id="resultSummary" aria-live="polite">${payload.countries.length} 个地区 · ${escapeHtml(defaultTier.label)} 从低到高</p>`,
       `          <p id="rankingScopeNote" class="ranking-scope-note" hidden>排名仍为全部地区中的全球参考排名</p>`
@@ -171,7 +171,7 @@ export function renderStaticFragments(payload, history = null) {
       minimumCuesEnabled: true
     })).join('\n'),
     APPLE_META: `            <span>页面发布日期：<strong id="applePublishedDate">${appleDate(publicPublishedDate)}</strong></span>`,
-    FX_META: `            <span id="fxStatus">汇率更新：${beijingDateTime(payload.fx.fetchedAt)}</span>`
+    FX_META: `            <span id="fxStatus">${fxStale ? "汇率沿用：" : "汇率更新："}${beijingDateTime(payload.fx.fetchedAt)}</span>`
   };
 }
 

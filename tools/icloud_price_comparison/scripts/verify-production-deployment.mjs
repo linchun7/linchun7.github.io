@@ -1,6 +1,6 @@
 import { execFile as execFileCallback } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { appendFile, readFile } from 'node:fs/promises';
+import { appendFile, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { promisify } from 'node:util';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -486,6 +486,47 @@ async function verifyCanonicalAcceptance(targetArtifact, targetStaticAssets, {
   return { observed, productionHtml };
 }
 
+// Recovery is narrower than deployment verification. Never turn a lone
+// timeout, incomplete/malformed artifact, or an unexplained newer deployment
+// into a request to build whatever happens to be at main.
+export async function confirmCanonicalRecoveryEvidence(expected, expectedStaticAssets, lastReason, {
+  fetchImpl = globalThis.fetch, requestTimeoutMs = DEFAULT_REQUEST_TIMEOUT_MS,
+  productionPricesUrl = PRODUCTION_PRICES_URL,
+  productionHistoryUrl = PRODUCTION_HISTORY_URL,
+  productionRunLogUrl = PRODUCTION_RUN_LOG_URL,
+  productionMinimumHistoryUrl = PRODUCTION_MINIMUM_HISTORY_URL,
+  productionIndexUrl = PRODUCTION_INDEX_URL,
+  productionAssetBaseUrl = PRODUCTION_ASSET_BASE_URL
+} = {}) {
+  if (lastReason !== 'prices-not-deployed'
+    && !/^canonical:asset-(?:index-version|not-deployed):/.test(lastReason ?? '')) return null;
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), requestTimeoutMs);
+  try {
+    const options = { fetchImpl, productionPricesUrl, productionHistoryUrl, productionRunLogUrl,
+      productionMinimumHistoryUrl, productionIndexUrl, productionAssetBaseUrl,
+      signal: controller.signal, diagnostic: false };
+    const { observed, productionHtml } = await readProductionSnapshot(options);
+    if (lastReason === 'prices-not-deployed'
+      && Date.parse(observed.prices.generatedAt) < Date.parse(expected.prices.generatedAt)) {
+      return 'canonical-stale';
+    }
+    if (expectedStaticAssets && artifactExactlyMatches(observed, expected)) {
+      try {
+        await verifyStaticAssets(expectedStaticAssets, productionHtml, options);
+      } catch (error) {
+        if (`canonical:${error.reason}` === lastReason) return 'canonical-static-mismatch';
+      }
+    }
+    return null;
+  } catch {
+    return null;
+  } finally {
+    controller.abort();
+    clearTimeout(timeout);
+  }
+}
+
 export async function verifyProductionDeployment(expectedArtifact, {
   productionPricesUrl = PRODUCTION_PRICES_URL,
   productionHistoryUrl = PRODUCTION_HISTORY_URL,
@@ -665,6 +706,7 @@ function parseCliArguments(argv) {
   const options = {
     expectedDataDir: values.get('--expected-data-dir'), currentMainDataDir: values.get('--current-main-data-dir') ?? null,
     runId: values.get('--run-id') ?? 'local', summaryFile: values.get('--summary-file') ?? null,
+    recoveryEvidenceFile: values.get('--recovery-evidence-file') ?? null,
     maxWaitMs: values.has('--max-wait-ms') ? Number(values.get('--max-wait-ms')) : DEFAULT_MAX_WAIT_MS,
     intervalMs: values.has('--interval-ms') ? Number(values.get('--interval-ms')) : DEFAULT_INTERVAL_MS
   };
@@ -716,6 +758,10 @@ export async function runCli(argv = process.argv.slice(2), { runGit = execFileAs
     if (options.summaryFile) await appendFile(options.summaryFile, summaryLines(result).join('\n'), 'utf8');
     return result;
   } catch (error) {
+    if (options.recoveryEvidenceFile && error.code === 'PUBLISH_PRODUCTION_NOT_UPDATED') {
+      const evidence = await confirmCanonicalRecoveryEvidence(expected, expectedStaticAssets, error.details?.lastReason);
+      if (evidence) await writeFile(options.recoveryEvidenceFile, evidence, { encoding: 'utf8', flag: 'wx' });
+    }
     if (options.summaryFile) {
       const details = error.details ?? {};
       await appendFile(options.summaryFile, [

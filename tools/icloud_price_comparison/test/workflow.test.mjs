@@ -598,3 +598,17 @@ test('publication main comparison fails closed before checkout/staging when git 
     });
   }
 });
+
+test('Pages recovery is scoped to exact verified main, once, and cannot recollect or push data', async () => {
+  const workflow = await readFile(workflowUrl, 'utf8');
+  const job = workflow.slice(workflow.indexOf('\n  recover-existing-production:'), workflow.indexOf('\n  notify:'));
+  assert.match(job, /github\.ref == 'refs\/heads\/main' && github\.run_attempt == 1/);
+  assert.match(job, /permissions:\s+contents: read\s+pages: write/);
+  assert.equal((job.match(/gh api --method POST/g) ?? []).length, 1);
+  assert.doesNotMatch(job, /git push|update:data|contents: write/);
+  const request = job.indexOf('gh api --method POST');
+  const guard = 'test "$(git rev-parse origin/main)" = "$TARGET_SHA"';
+  assert.ok(job.indexOf(guard) < request && job.lastIndexOf(guard) > request);
+  assert.match(job, /validate-data-artifact\.mjs[\s\S]*render-static-page\.mjs --check[\s\S]*update-asset-versions\.mjs --check[\s\S]*gh api --method POST/);
+  assert.match(job, /wait-pages-build\.mjs[\s\S]*verify-production-deployment\.mjs/);
+});

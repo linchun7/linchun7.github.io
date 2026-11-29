@@ -1421,9 +1421,10 @@ function normalizeCurrentPriceFreshnessUi() {
   }
   const dataUpdatedAt = formatBeijingDateTime(state.data.generatedAt);
   const fxUpdatedAt = formatBeijingDateTime(state.data.fx.fetchedAt);
-  elements.updatedAt.textContent = `更新于 ${dataUpdatedAt}`;
+  const fxStale = state.data.fx.stale === true;
+  elements.updatedAt.textContent = `更新于 ${dataUpdatedAt}${fxStale ? ' · 沿用上次汇率' : ''}`;
   elements.updatedAt.title = '北京时间';
-  elements.fxStatus.textContent = `汇率更新：${fxUpdatedAt}`;
+  elements.fxStatus.textContent = `${fxStale ? '汇率沿用：' : '汇率更新：'}${fxUpdatedAt}`;
   elements.dataStatus.classList.remove('is-error', 'is-stale');
   updateRankingPresentation();
 }
