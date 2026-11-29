@@ -60,6 +60,23 @@ class DailyRunGuardTests(unittest.TestCase):
         result = guard.decide("schedule", None, data, NOW, True, True)
         self.assertFalse(result["should_run"])
 
+    def test_synchronized_but_ambiguous_history_keeps_backup_active(self):
+        data = data_fixture()
+        data['markets'][0]['offers'].append({
+            'label': 'ChatGPT Pro 200', 'amounts': copy.deepcopy(
+                next(o['amounts'] for o in data['markets'][0]['offers'] if o['label'] == 'ChatGPT Pro 20x')),
+        })
+        data['markets'][0]['offers'].sort(key=lambda o: o['label'])
+        market = data['markets'][0]
+        market['fingerprint'] = p.digest(p.semantic(market))
+        market.pop('history_baseline', None)
+        revise(data)
+        history = self.history_for(data)
+        self.assertTrue(mh.assert_matches(history, data))
+        self.assertTrue(history['pending_gap'])
+        self.assertFalse(guard.history_ready(history, data))
+        self.assertTrue(guard.decide('schedule', None, data, NOW, True, guard.history_ready(history, data))['should_run'])
+
     def test_history_mismatch_keeps_backup_active(self):
         data = data_fixture()
         result = guard.decide("schedule", None, data, NOW, True, False)
