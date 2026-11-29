@@ -72,6 +72,27 @@ def refresh_scoped_fixture(data):
 
 
 class MinimumHistoryTests(unittest.TestCase):
+    def test_missed_beijing_day_records_gap_without_inventing_winner_timing(self):
+        first = scoped_fx_fixture()
+        history = h.advance_history(None, first)
+        current = scoped_fx_fixture(3 * 86400, us_price='22')
+        updated = h.advance_history(history, current)
+        self.assertEqual(updated['gaps'], [{'from': first['generated_at'], 'to': current['generated_at']}])
+        self.assertEqual(updated['excluded_versions'], history['excluded_versions'])
+        change, = [e for e in updated['events'] if e['plan'] == 'ChatGPT FutureTier' and e['kind'] == 'change']
+        self.assertEqual(change['cause'], 'unknown')
+        self.assertTrue(change['evidence']['gap'])
+        self.assertEqual(h.winner_ids(change['to']), ['lk'])
+        self.assertEqual(change['previous_at'], first['generated_at'])
+        self.assertEqual(h.advance_history(updated, current), updated)
+
+    def test_beijing_calendar_not_elapsed_hours_defines_gap(self):
+        # Nov 27 00:00 -> Nov 28 23:59: adjacent Beijing days despite nearly 48h elapsed.
+        self.assertFalse(h.skips_beijing_day('2026-11-26T16:00:00Z', '2026-11-28T15:59:59Z'))
+        # Nov 26 23:59 -> Nov 28 00:00: missing a calendar day despite only 24h elapsed.
+        self.assertTrue(h.skips_beijing_day('2026-11-26T15:59:59Z', '2026-11-27T16:00:00Z'))
+        self.assertFalse(h.skips_beijing_day('2026-11-26T16:00:00Z', '2026-11-27T15:59:59Z'))
+
     def test_plan_local_fx_ignores_other_plans_currency_changes(self):
         first = scoped_fx_fixture()
         self.assertEqual(len(first['markets']), 59)
