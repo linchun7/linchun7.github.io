@@ -523,7 +523,29 @@ try {
   await command('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});
   await delay(150);
   assert.ok(await evaluate('document.documentElement.scrollWidth <= innerWidth + 1'),'no body overflow on narrow screens');
-  assert.equal(await evaluate(`getComputedStyle(document.querySelector('.data-status')).justifyContent`),'flex-end','mobile update status is right-aligned');
+  // Check the rendered edge, not the browser's serialization of CSS alignment keywords.
+  const statusEdges = await evaluate(`(() => {
+    const status = document.querySelector('.data-status');
+    const rightGap = () => {
+      const style = getComputedStyle(status);
+      const rightEdge = status.getBoundingClientRect().right
+        - parseFloat(style.borderRightWidth) - parseFloat(style.paddingRight);
+      const visible = [...status.children].filter(child => !child.hidden && child.getClientRects().length);
+      if (!visible.length) throw new Error('No visible mobile update status');
+      return rightEdge - Math.max(...visible.map(child => child.getBoundingClientRect().right));
+    };
+    const actual = rightGap();
+    // Confirm this fixture leaves enough room to distinguish a left-aligned regression.
+    const previous = status.getAttribute('style');
+    status.style.setProperty('justify-content', 'flex-start', 'important');
+    try { return {actual, leftAligned: rightGap()}; }
+    finally {
+      if (previous === null) status.removeAttribute('style');
+      else status.setAttribute('style', previous);
+    }
+  })()`);
+  assert.ok(Math.abs(statusEdges.actual) <= 1,`mobile update status is right-aligned (right gap: ${statusEdges.actual}px)`);
+  assert.ok(statusEdges.leftAligned > 1,'mobile alignment check distinguishes a left-aligned status');
   assert.equal(await evaluate(`getComputedStyle(document.querySelector('.data-status')).textAlign`),'right','mobile update status text is right-aligned');
   assert.equal(await evaluate(`getComputedStyle(document.querySelector('.brand-copy h1')).fontSize`),'17px','mobile title matches the iCloud scale');
   assert.equal(await evaluate(`getComputedStyle(document.querySelector('.page-main')).rowGap`),'12px','mobile vertical rhythm matches the iCloud spacing');
