@@ -192,22 +192,58 @@ jobs:
         run: |
           set -euo pipefail
           echo "pushed=false" >> "$GITHUB_OUTPUT"
-          git fetch origin "$TARGET" --depth=1
-          test "$(git rev-parse FETCH_HEAD)" = "$BASE" || { echo '::error::Branch advanced; discard old candidate. Next automatic run retries.'; exit 1; }
-          mkdir -p tools/chatgpt_price_comparison/data
-          cp "$RUNNER_TEMP/chatgpt-candidate/prices.json" tools/chatgpt_price_comparison/data/prices.json
-          cp "$RUNNER_TEMP/chatgpt-candidate/minimum-history.json" tools/chatgpt_price_comparison/data/minimum-history.json
-          cp "$RUNNER_TEMP/chatgpt-candidate/index.html" tools/chatgpt_price_comparison/index.html
-          git add tools/chatgpt_price_comparison/data/prices.json tools/chatgpt_price_comparison/data/minimum-history.json tools/chatgpt_price_comparison/index.html
+          # Allow one replay only over descendant commits containing exclusively
+          # iCloud's four generated outputs. All other advances fail closed.
+          fetch_head() {
+            git fetch origin "$TARGET" --depth=32
+          }
+          check_replay() {
+            python3 tools/chatgpt_price_comparison/scripts/deployment_scope.py \
+              --base "$BASE" --head "$1" --allow-icloud-generated-advance
+          }
+          install_candidate() {
+            mkdir -p tools/chatgpt_price_comparison/data
+            cp "$RUNNER_TEMP/chatgpt-candidate/prices.json" tools/chatgpt_price_comparison/data/prices.json
+            cp "$RUNNER_TEMP/chatgpt-candidate/minimum-history.json" tools/chatgpt_price_comparison/data/minimum-history.json
+            cp "$RUNNER_TEMP/chatgpt-candidate/index.html" tools/chatgpt_price_comparison/index.html
+            git add tools/chatgpt_price_comparison/data/prices.json tools/chatgpt_price_comparison/data/minimum-history.json tools/chatgpt_price_comparison/index.html
+          }
+          refused_advance() {
+            echo '::error::Main changed outside permitted iCloud-generated output or could not be verified. Start a fresh run.'
+            exit 1
+          }
+          fetch_head
+          publish_base=$(git rev-parse FETCH_HEAD)
+          replayed=false
+          if [[ "$publish_base" != "$BASE" ]]; then
+            check_replay "$publish_base" || refused_advance
+            git checkout --detach "$publish_base"
+            replayed=true
+          fi
+          install_candidate
           if git diff --cached --quiet; then
-            echo "pushed_sha=$BASE" >> "$GITHUB_OUTPUT"
+            echo "pushed_sha=$publish_base" >> "$GITHUB_OUTPUT"
             exit 0
           fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git commit -m 'chore(chatgpt): refresh verified App Store prices'
           auth=$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)
-          git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $auth" push origin "HEAD:$TARGET"
+          push_head() {
+            git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $auth" push origin "HEAD:$TARGET"
+          }
+          if ! push_head; then
+            fetch_head
+            latest=$(git rev-parse FETCH_HEAD)
+            if [[ "$latest" != "$(git rev-parse HEAD)" ]]; then
+              [[ "$replayed" == false && "$latest" != "$publish_base" ]] || refused_advance
+              check_replay "$latest" || refused_advance
+              git checkout --detach "$latest"
+              install_candidate
+              git commit -m 'chore(chatgpt): refresh verified App Store prices'
+              push_head
+            fi
+          fi
           echo "pushed=true" >> "$GITHUB_OUTPUT"
           echo "pushed_sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
       - name: Wait for Pages build of published commit or successor
