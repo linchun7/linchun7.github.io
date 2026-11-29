@@ -3050,7 +3050,8 @@ test('falls back from an FX candidate that fails sanity to a sane open candidate
 test('falls back to fresh previous FX when every online candidate fails sanity', async () => {
   const previous = JSON.parse(await readFile(pricesUrl, 'utf8'));
   const saneRates = compatibleExchangeRates(previous);
-  previous.fx = { ...previous.fx, fetchedAt: new Date().toISOString(), rates: saneRates };
+  // Provider observations use whole Unix seconds; avoid a fictitious millisecond rollback.
+  previous.fx = { ...previous.fx, fetchedAt: new Date(Math.floor(Date.now() / 1_000) * 1_000).toISOString(), rates: saneRates };
   const anomalousRates = { ...saneRates, JPY: saneRates.JPY / 2 };
   const now = new Date();
   const timestamp = Math.floor(now.getTime() / 1_000);
