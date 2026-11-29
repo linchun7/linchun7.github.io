@@ -98,13 +98,18 @@ def _append(path: str | None, lines: list[str]) -> None:
         stream.write("\n".join(lines) + "\n")
 
 
+def history_ready(history: dict, data: dict) -> bool:
+    minimum_history.assert_matches(history, data)
+    # Structurally synchronized can still mean the newest observation was excluded.
+    return not history['pending_gap'] and history['checkpoint'] is not None
+
+
 def main() -> None:
     data = json.loads(DATA_PATH.read_text(encoding="utf-8"))
     now = datetime.now(timezone.utc).timestamp()
     try:
         history = json.loads(MINIMUM_HISTORY_PATH.read_text(encoding="utf-8"))
-        minimum_history.assert_matches(history, data)
-        history_clean = True
+        history_clean = history_ready(history, data)
     except (OSError, ValueError, KeyError, TypeError, json.JSONDecodeError):
         history_clean = False
     result = decide(
