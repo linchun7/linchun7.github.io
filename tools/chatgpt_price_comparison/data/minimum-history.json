@@ -18,6 +18,10 @@
     {
       "from": "2026-10-01T05:06:28Z",
       "to": "2026-10-02T05:21:39Z"
+    },
+    {
+      "from": "2026-11-26T09:29:44Z",
+      "to": "2026-11-29T02:11:17Z"
     }
   ],
   "events": [
@@ -1256,7 +1260,7 @@
       "at": "2026-11-29T02:11:17Z",
       "previous_at": "2026-11-26T09:29:44Z",
       "kind": "change",
-      "cause": "fx",
+      "cause": "unknown",
       "from": [
         {
           "code": "br",
@@ -1279,7 +1283,7 @@
         "prices_changed": false,
         "scope_changed": false,
         "fx_changed": true,
-        "gap": false
+        "gap": true
       },
       "source_revision": "175048a729adb065d92183765541db54b64028799bb929238052af2f6ddf9cbf",
       "comparison": {

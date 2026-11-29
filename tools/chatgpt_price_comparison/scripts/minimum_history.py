@@ -7,7 +7,7 @@ import copy
 import json
 import re
 import subprocess
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from decimal import Decimal, ROUND_HALF_UP
 from fractions import Fraction
 from pathlib import Path
@@ -15,6 +15,7 @@ from pathlib import Path
 import plan_identity as plan_ids
 
 FRESH = 36 * 3600
+BEIJING = timezone(timedelta(hours=8))
 PROJECT_SINCE = '2026-09-24'
 PLAN_ORDER = plan_ids.PLAN_ORDER
 PLAN = re.compile(r'ChatGPT [^\x00-\x1f\x7f<>]{1,70}\Z')
@@ -484,6 +485,13 @@ def validate_history(value: dict) -> dict:
     return value
 
 
+def skips_beijing_day(previous_at: str, current_at: str) -> bool:
+    """A missing calendar observation is evidence loss, not an observed change."""
+    previous_day = datetime.fromtimestamp(epoch(previous_at), BEIJING).date()
+    current_day = datetime.fromtimestamp(epoch(current_at), BEIJING).date()
+    return (current_day - previous_day).days > 1
+
+
 def advance_history(history: dict | None, data: dict) -> dict:
     result = copy.deepcopy(history) if history is not None else empty_history()
     validate_history(result)
@@ -506,7 +514,8 @@ def advance_history(history: dict | None, data: dict) -> dict:
         result['checked_at'] = current['at']
         return validate_history(result)
 
-    if last is not None and result['pending_gap']:
+    has_gap = result['pending_gap'] or (last is not None and skips_beijing_day(last['at'], current['at']))
+    if last is not None and has_gap:
         result['gaps'].append({'from': last['at'], 'to': current['at']})
     before = {plan['id']: plan for plan in (last['plans'] if last else [])}
     after = {plan['id']: plan for plan in current['plans']}
@@ -523,7 +532,7 @@ def advance_history(history: dict | None, data: dict) -> dict:
             'prices_changed': bool(old_plan and new_plan and canonical(old_plan['prices']) != canonical(new_plan['prices'])),
             'scope_changed': old_plan is None or new_plan is None or canonical(old_plan['scope']) != canonical(new_plan['scope']),
             'fx_changed': plan_fx_changed(last, current, old_plan, new_plan),
-            'gap': result['pending_gap'],
+            'gap': has_gap,
         }
         event = {
             'plan': plan_id,

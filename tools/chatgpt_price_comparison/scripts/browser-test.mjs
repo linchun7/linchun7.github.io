@@ -170,6 +170,22 @@ try {
   }
   assert.equal(await evaluate('document.querySelectorAll("[data-plan-header]").length'),plans.length,'one column per plan');
   assert.equal(await evaluate('document.querySelectorAll(".minimum-card").length'),plans.length,'one minimum card per plan');
+  const comparison = await evaluate(`(() => {
+    const status = document.querySelector('#comparisonStatus');
+    return {hidden:status.hidden, text:status.textContent, caveat:document.querySelector('#overviewTitle').parentElement.nextElementSibling.textContent};
+  })()`);
+  const sourceWarnings = expected.markets.some(m => m.status !== 'verified') || !expected.fx || expected.fx.fallback
+    || expected.markets.some(m => m.offers.some(o => /^(ChatGPT Pro (?:5[xX]|20[xX]|[$]100|[$]200|100|200))$/.test(o.label))
+      && [m.offers.filter(o => /^ChatGPT Pro (?:5[xX]|[$]100|100)$/.test(o.label)).length,
+          m.offers.filter(o => /^ChatGPT Pro (?:20[xX]|[$]200|200)$/.test(o.label)).length].some(n => n > 1));
+  assert.equal(comparison.hidden, !sourceWarnings, 'data degradation is visible without expiry or ranking changes');
+  assert.match(comparison.caveat, /Plus.*不代表月费/);
+  if (sourceWarnings) assert.match(comparison.text, /^按最近已核验报价比较：.+。$/);
+  const staticPage = await readFile(path.join(root, 'tools/chatgpt_price_comparison/index.html'), 'utf8');
+  const staticStatus = staticPage.match(/<p id="comparisonStatus" class="overview-note"( hidden)?>([^<]*)<\/p>/);
+  assert.ok(staticStatus, 'static HTML has a degradation status');
+  assert.equal(Boolean(staticStatus[1]), comparison.hidden, 'static and hydrated degradation visibility agrees');
+  assert.equal(staticStatus[2], comparison.text, 'static and hydrated degradation wording agrees');
   assert.equal(await evaluate(`document.querySelector('#overviewTitle').textContent`),'各套餐全球最低价','overview wording matches iCloud pattern');
   assert.equal(await evaluate(`document.querySelector('#priceWorkspace .workspace-heading h2').textContent`),'全球 ChatGPT App Store 标价','workspace wording matches iCloud pattern');
   assert.equal(await evaluate(`document.querySelector('#marketCount').textContent`),`${expected.markets.filter(m=>m.offers.length).length} 个地区`,'coverage uses the compact iCloud count wording');
