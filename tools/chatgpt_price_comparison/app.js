@@ -18,7 +18,7 @@
   const STATUS = { verified: '已核验', retained: '沿用旧价', pending: '待复核', unavailable: '暂无标价' };
   const $ = (id) => document.getElementById(id);
   const el = {
-    updatedAt: $('updatedAt'), freshnessWarning: $('freshnessWarning'),
+    updatedAt: $('updatedAt'), freshnessWarning: $('freshnessWarning'), comparisonStatus: $('comparisonStatus'),
     minimumSummary: $('minimumSummary'), minimumHistoryButton: $('minimumHistoryButton'), marketCount: $('marketCount'),
     currencyCount: $('currencyCount'), planCount: $('planCount'),
     resultSummary: $('resultSummary'), rankHeaderLabel: $('rankHeaderLabel'), searchInput: $('searchInput'),
@@ -380,7 +380,23 @@
     return '价格更新于 ' + (first.slice(0, 10) === last.slice(0, 10) ? last : first.slice(0, 10) + ' 至 ' + last.slice(0, 10));
   }
 
+  function comparisonStatus(data) {
+    const parts = ['retained', 'pending', 'unavailable'].map(status => {
+      const count = data.markets.filter(market => market.status === status).length;
+      return count ? count + ' 个地区' + STATUS[status] : '';
+    }).filter(Boolean);
+    if (!data.fx) parts.push('汇率暂不可用');
+    else if (data.fx.fallback) parts.push('沿用旧汇率');
+    const ambiguous = data.markets.filter(market =>
+      new Set(market.offers.map(offer => planIdentity(offer.label))).size < market.offers.length).length;
+    if (ambiguous) parts.push(ambiguous + ' 个地区的同档套餐有歧义，相关报价不参与排名');
+    return parts.length ? '按最近已核验报价比较：' + parts.join('；') + '。' : '';
+  }
+
   function renderFreshness() {
+    const status = comparisonStatus(state.data);
+    el.comparisonStatus.textContent = status;
+    el.comparisonStatus.hidden = !status;
     el.updatedAt.textContent = priceDateLabel();
     el.updatedAt.title = '北京时间；各地区实际核验时间见价格历史';
     el.freshnessWarning.hidden = true;
@@ -557,7 +573,8 @@
     });
     const secondary = document.createElement('span');
     secondary.className = 'country-name-en';
-    secondary.textContent = `${market.code.toUpperCase()} · ${market.currency || '—'}`;
+    const status = market.status === 'verified' ? '' : ` · ${STATUS[market.status]}`;
+    secondary.textContent = `${market.code.toUpperCase()} · ${market.currency || '—'}${status}`;
     const arrow = Object.assign(document.createElement('span'), {
       className: 'history-affordance',
       textContent: '›',
