@@ -8,7 +8,7 @@ import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import test, { mock } from 'node:test';
 import {
-  readBoundedResponse, runCli, createCurrentMainReader,
+  readBoundedResponse, runCli, createCurrentMainReader, confirmCanonicalRecoveryEvidence,
   MAX_HISTORY_RESPONSE_BYTES,
   MAX_RUN_LOG_RESPONSE_BYTES,
   PRODUCTION_HISTORY_URL,
@@ -722,4 +722,24 @@ test('live main reader repairs real depth-one fetch boundaries before proving A 
   assert.equal((await git(checkout, ['rev-parse', '--is-shallow-repository'])).stdout.trim(), 'false');
   await git(checkout, ['merge-base', '--is-ancestor', 'HEAD', b]);
   await reader.confirmCurrentMain();
+});
+
+test('requests recovery evidence only for a confirmed stale canonical artifact', async () => {
+  const expected = shiftedArtifact(committed, 1);
+  const older = await startSequenceServer([{ artifact: committed }]);
+  const malformed = await startSequenceServer([{ artifact: committed, responses: { prices: { body: '{bad json' } } }]);
+  const denied = await startSequenceServer([{ artifact: committed, responses: { prices: { status: 403 } } }]);
+  const current = await startSequenceServer([{ artifact: expected }]);
+  try {
+    assert.equal(await confirmCanonicalRecoveryEvidence(expected, null, 'prices-not-deployed', older.urls), 'canonical-stale');
+    assert.ok(older.observedRequests.every(({ diagnostic }) => !diagnostic));
+    assert.equal(await confirmCanonicalRecoveryEvidence(expected, null, 'prices-not-deployed', malformed.urls), null);
+    assert.equal(await confirmCanonicalRecoveryEvidence(expected, null, 'prices-not-deployed', denied.urls), null);
+    assert.equal(await confirmCanonicalRecoveryEvidence(expected, null, 'prices-not-deployed', current.urls), null);
+    const previousCount = older.observedRequests.length;
+    assert.equal(await confirmCanonicalRecoveryEvidence(expected, null, 'request-timeout', older.urls), null);
+    assert.equal(older.observedRequests.length, previousCount);
+  } finally {
+    await Promise.all([older.close(), malformed.close(), denied.close(), current.close()]);
+  }
 });

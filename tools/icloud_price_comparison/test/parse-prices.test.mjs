@@ -820,3 +820,10 @@ test('reports currencies without a usable exchange rate', async () => {
     []
   );
 });
+
+test('rejects ambiguous mixed thousands separators without loosening decimal locale support', async () => {
+  const fixture = await readFile(fixtureUrl, 'utf8');
+  for (const markup of ['$12,345.678', '$1.234,567', '$1,234’567']) {
+    assert.throws(() => parseApplePrices(fixture.replace('$2.99', () => markup)), /Unable to parse price|Both Apple parsers failed/, markup);
+  }
+});

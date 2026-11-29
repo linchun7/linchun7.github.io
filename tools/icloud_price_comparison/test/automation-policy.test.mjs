@@ -24,6 +24,39 @@ const LONG_LIVED_WORKFLOWS = [
   'validate-static-tools.yml',
 ];
 
+// The ChatGPT publisher may inspect only intervening generated iCloud paths to
+// decide if its OWN output can be replayed. It does not own iCloud automation.
+// Strip these exact read-only replay references, never a whole workflow/step.
+function containsICloudAutomation(workflowName, workflow) {
+  if (workflowName === 'update-chatgpt-prices.yml') {
+    workflow = workflow
+      .replace(/^[ \t]*# iCloud's four generated outputs\. All other advances fail closed\.\r?$/m, '')
+      .replace(/^[ \t]*python3 tools\/chatgpt_price_comparison\/scripts\/deployment_scope\.py \\\r?\n[ \t]*--base "\$BASE" --head "\$1" --allow-icloud-generated-advance\r?$/m, '')
+      .replace(/^[ \t]*echo '::error::Main changed outside permitted iCloud-generated output or could not be verified\. Start a fresh run\.'\r?$/m, '');
+  }
+  return /icloud/i.test(workflowName) || /icloud/i.test(workflow);
+}
+
+test('allows only the exact read-only ChatGPT replay references, not iCloud operations', () => {
+  const verified = [
+    "          # iCloud's four generated outputs. All other advances fail closed.",
+    "            python3 tools/chatgpt_price_comparison/scripts/deployment_scope.py \\",
+    '              --base "$BASE" --head "$1" --allow-icloud-generated-advance',
+    "            echo '::error::Main changed outside permitted iCloud-generated output or could not be verified. Start a fresh run.'"
+  ].join('\n');
+  const chatgpt = 'update-chatgpt-prices.yml';
+  assert.equal(containsICloudAutomation(chatgpt, verified), false);
+  for (const unreviewed of [
+    '          node tools/icloud_price_comparison/scripts/update-prices.mjs',
+    '          EXCHANGE_RATE_API_KEY: ICLOUD_AUTOMATION_SECRET',
+    '          gh workflow run update-icloud-prices.yml',
+    '          git push origin iCloud-main'
+  ]) {
+    assert.equal(containsICloudAutomation(chatgpt, verified + '\n' + unreviewed), true, unreviewed);
+  }
+  assert.equal(containsICloudAutomation('unrelated.yml', verified), true);
+});
+
 test('keeps iCloud automation limited to seven reviewed workflows without owning unrelated tools', async () => {
   const workflows = (await readdir(workflowsDirUrl))
     .filter((name) => /\.ya?ml$/i.test(name))
@@ -37,7 +70,7 @@ test('keeps iCloud automation limited to seven reviewed workflows without owning
   for (const workflowName of workflows) {
     if (LONG_LIVED_WORKFLOWS.includes(workflowName)) continue;
     const workflow = await readFile(new URL(workflowName, workflowsDirUrl), 'utf8');
-    if (/icloud/i.test(workflowName) || /icloud/i.test(workflow)) {
+    if (containsICloudAutomation(workflowName, workflow)) {
       unexpectedICloudWorkflows.push(workflowName);
     }
   }

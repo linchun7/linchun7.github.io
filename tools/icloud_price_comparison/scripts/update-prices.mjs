@@ -454,6 +454,10 @@ export async function getExchangeRates(previousData, {
       });
       const parsed = parseExchangeRatePayload(payload, source.ratesField);
       validateExchangeRateFreshness(parsed.fetchedAt, now);
+      const previousFxTime = Date.parse(previousData?.fx?.fetchedAt);
+      if (Number.isFinite(previousFxTime) && Date.parse(parsed.fetchedAt) < previousFxTime) {
+        throw exchangeRateError('Exchange-rate response predates the last published rates', 'stale-response');
+      }
       const missingRequiredRates = requiredCurrencies.filter(
         (currency) => !Number.isFinite(parsed.rates[currency]) || parsed.rates[currency] <= 0
       );

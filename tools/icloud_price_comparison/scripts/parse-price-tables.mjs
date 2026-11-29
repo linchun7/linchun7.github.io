@@ -92,7 +92,7 @@ function parseNumericToken(token) {
     .replace(/[\u00a0\u202f]/g, ' ')
     .replace(/’/g, "'")
     .trim();
-  const groupedInteger = /[1-9]\d{0,2}(?:[.,' ]\d{3})+/;
+  const groupedInteger = /[1-9]\d{0,2}(?:(?:,\d{3})+|(?:\.\d{3})+|(?:'\d{3})+|(?: \d{3})+)/;
   const decimal = new RegExp(`^(?:${groupedInteger.source}|\\d+)[.,]\\d{1,2}$`);
   const grouped = new RegExp(`^${groupedInteger.source}$`);
   const plain = /^\d+$/;

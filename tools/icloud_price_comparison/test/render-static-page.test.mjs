@@ -112,7 +112,8 @@ test('static rendering keeps accepted values and minimum cues when FX is retaine
   assert.ok($('.minimum-badge, .is-minimum, .rank-top').length > 0);
   assert.equal($('#rankingScopeNote').is('[hidden]'), true);
   assert.match($('#updatedAt').text(), /更新于/);
-  assert.match($('#fxStatus').text(), /汇率更新/);
+  assert.match($('#fxStatus').text(), /汇率沿用/);
+  assert.match($('#updatedAt').text(), /沿用上次汇率/);
   assert.ok($('.price-local').first().text());
   assert.ok($('.price-cny').first().text().includes('¥'));
   assert.equal($('meta[name="icloud-price-snapshot"]').attr('data-fingerprint'), publicPayloadFingerprint(payload));

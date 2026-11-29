@@ -213,3 +213,12 @@ test('live Apple About feature lists are not unexplained market prices', () => {
   const unrelatedAmount = html.replace('</body>', '<h2>Billing examples</h2><ul><li>Example: $0.99 per month</li></ul></body>');
   assert.deepEqual(parseApplePrices(unrelatedAmount), parseApplePrices(CURRENT_TABLE_HTML));
 });
+
+test('rejects ambiguous mixed grouping in the current Apple table format', () => {
+  for (const text of ['$12,345.678', '$1.234,567', '$1,234’567']) {
+    assert.throws(() => parseApplePrices(CURRENT_TABLE_HTML.replace('$3.49', () => text)), /Unable to parse table price/, text);
+  }
+  for (const text of ['$1,234.56', '$1.234,56']) {
+    assert.equal(parseApplePrices(CURRENT_TABLE_HTML.replace('$3.49', () => text)).countries[0].plans['200GB'].price, 1234.56);
+  }
+});
