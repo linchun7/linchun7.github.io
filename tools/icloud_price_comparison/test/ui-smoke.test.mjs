@@ -1182,9 +1182,12 @@ test('keeps the simplified price table hierarchy and affordances consistent', { 
     assert.equal(await page.locator('.source-heading').count(), 0);
     assert.equal(await page.locator('#sourceLinks svg').count(), 0);
     assert.equal(
-      (await page.locator('.data-disclaimer > p').textContent()).trim(),
+      (await page.locator('.data-disclaimer > p').first().textContent()).trim(),
       '价格来自 Apple 官方支持页，人民币金额按参考汇率换算，仅用于比较。实际费用可能受税费、账号地区等因素影响，请以 Apple 实际结算为准。'
     );
+    const koreaScope = page.locator('.data-disclaimer > p').nth(1);
+    assert.match(await koreaScope.textContent(), /韩国.*2024 年 8 月 21 日.*新订阅.*原订阅价格/);
+    assert.equal(await koreaScope.locator('a').getAttribute('href'), 'https://support.apple.com/zh-cn/108047');
     assert.equal(await page.locator('.data-disclaimer details').count(), 0);
   } finally {
     await page.close();
