@@ -27,18 +27,19 @@ test('accepted snapshot validation never reads the visitor clock', () => {
   assert.doesNotMatch(source, /Date\.now\s*\(/, 'production frontend has no wall-clock availability gate');
 });
 test('price, rank, minimum and displayed dates depend on accepted evidence only', () => {
-  const names = ['orderedPlans', 'offerFor', 'minCny', 'calculateMinimums', 'calculateRanks', 'rankFor', 'cnyText', 'priceDateLabel', 'renderFreshness'];
-  const el = { updatedAt: {}, freshnessWarning: {}, fxStatus: {} };
+  const names = ['orderedPlans', 'offerFor', 'minCny', 'calculateMinimums', 'calculateRanks', 'rankFor', 'cnyText', 'priceDateLabel', 'comparisonStatus', 'renderFreshness'];
+  const el = { updatedAt: {}, freshnessWarning: {}, fxStatus: {}, comparisonStatus: {} };
   const result = execute(names, `
     state.data = prices; state.plans = orderedPlans(); state.sortPlan = state.plans[0];
     calculateMinimums(); calculateRanks(); renderFreshness();
     JSON.stringify({ ranks: prices.markets.map(rankFor), minimums: [...state.minimums],
       cny: prices.markets.map(m => { const o = offerFor(m, state.sortPlan); return o ? cnyText(m, o.amounts[0]) : null; }),
-      priceDate: el.updatedAt.textContent, fxDate: el.fxStatus.textContent, warningHidden: el.freshnessWarning.hidden });
+      priceDate: el.updatedAt.textContent, fxDate: el.fxStatus.textContent, warningHidden: el.freshnessWarning.hidden, comparisonHidden: el.comparisonStatus.hidden });
   `, { state: {}, el, dateTime: value => value });
   const actual = JSON.parse(result);
   assert.ok(actual.ranks.some(Number.isInteger));
   assert.equal(actual.warningHidden, true);
+  assert.equal(actual.comparisonHidden, true);
   assert.ok(actual.priceDate.includes('价格更新于'));
   assert.ok(actual.fxDate.includes(prices.fx.updated_at));
 });
