@@ -49,7 +49,8 @@
             <h2 id="overviewTitle">各套餐全球最低价</h2>
             <button id="minimumHistoryButton" class="minimum-history-button" type="button" disabled>最低价历史</button>
           </div>
-          <p class="overview-note">按人民币换算，方便比较不同地区价格。</p>
+          <p class="overview-note">按人民币换算；Plus 为同名套餐的最低公开标价，不代表月费。</p>
+          <p id="comparisonStatus" class="overview-note"{{COMPARISON_STATUS_VISIBILITY}}>{{COMPARISON_STATUS_TEXT}}</p>
         </div>
         <div id="minimumSummary" class="minimum-stats overview-stat-list" role="group" aria-label="各套餐全球最低价概览" style="--plan-count: {{PLAN_COUNT_STYLE}}">
 {{MINIMUMS}}
