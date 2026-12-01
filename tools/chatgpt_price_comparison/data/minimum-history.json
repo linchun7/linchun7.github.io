@@ -2,8 +2,8 @@
   "schema": 1,
   "project_since": "2026-09-24",
   "first_observed_at": "2026-09-24T02:13:15Z",
-  "checked_at": "2026-12-01T01:06:36Z",
-  "observations": 76,
+  "checked_at": "2026-12-01T17:21:13Z",
+  "observations": 77,
   "excluded_versions": 3,
   "pending_gap": false,
   "gaps": [
@@ -1452,8 +1452,8 @@
     }
   ],
   "checkpoint": {
-    "at": "2026-12-01T01:06:36Z",
-    "revision": "9bd7a317b8934a3f05aa414592217532cf9cf12d8f3e65853a96a9f954120a9b",
+    "at": "2026-12-01T17:21:13Z",
+    "revision": "9b97b07746aa3f79afd207ee0e68bcf023e11a1179ecd8f7ae5c3694d126dc33",
     "fx": {
       "updated_at": "2026-12-01T00:02:31Z",
       "rates": {
