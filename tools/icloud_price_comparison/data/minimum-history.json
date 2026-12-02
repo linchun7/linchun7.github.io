@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "projectSince": "2024-12-08",
   "firstObservedAt": "2026-07-30T01:01:10.212Z",
-  "checkedAt": "2026-12-02T00:06:21.371Z",
-  "observations": 189,
+  "checkedAt": "2026-12-02T21:34:19.020Z",
+  "observations": 190,
   "excludedVersions": 3,
   "pendingGap": false,
   "gaps": [
@@ -505,8 +505,8 @@
     }
   ],
   "checkpoint": {
-    "at": "2026-12-02T00:06:21.371Z",
-    "fingerprint": "3ba0ed38085acd40c91d782bcdc7c8e14b32a02d6bc2ff21ef6f32340cc1c624",
+    "at": "2026-12-02T21:34:19.020Z",
+    "fingerprint": "0fdab64fc337d6ed457ed29493fbe880063925d630ad54e5032d68371a1185c6",
     "sourceCommit": null,
     "basis": "stored-ranks",
     "tiers": [
