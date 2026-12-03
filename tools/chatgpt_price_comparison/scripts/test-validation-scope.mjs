@@ -175,3 +175,54 @@ test('a proven release-only or docs PR saves browser and live-source work withou
   assert.match(live, /dependency_only != 'true' && needs\.validation-scope\.outputs\.release_only != 'true'/);
   assert.match(live, /validate_live_candidate/);
 });
+
+test('the CLI classifies actual Git merge trees and fails wide for mixed changes', async t => {
+  const { execFileSync } = await import('node:child_process');
+  const { mkdir, mkdtemp, writeFile, rm } = await import('node:fs/promises');
+  const { tmpdir } = await import('node:os');
+  const { dirname, join } = await import('node:path');
+  const { fileURLToPath } = await import('node:url');
+  const cwd = await mkdtemp(join(tmpdir(), 'chatgpt-release-scope-'));
+  t.after(() => rm(cwd, { recursive: true, force: true }));
+  const git = (...args) => execFileSync('git', ['-c', 'commit.gpgsign=false', ...args], { cwd, encoding: 'utf8' }).trim();
+  const file = name => join(cwd, name);
+  const app = 'tools/chatgpt_price_comparison/app.js';
+  await mkdir(dirname(file(docs)), { recursive: true });
+  await writeFile(file(docs), 'original\n');
+  await writeFile(file(app), 'export {};\n');
+  git('init', '-b', 'main');
+  git('config', 'user.name', 'Fixture');
+  git('config', 'user.email', 'fixture@example.invalid');
+  git('add', '--', docs, app);
+  git('commit', '-m', 'base');
+  const base = git('rev-parse', 'HEAD');
+  git('switch', '-c', 'topic');
+  await writeFile(file(docs), 'documentation edit\n');
+  git('add', '--', docs);
+  git('commit', '-m', 'docs');
+  const eventPath = file('event.json');
+  const out = file('output');
+  const selector = fileURLToPath(new URL('./release-validation-scope.mjs', import.meta.url));
+
+  async function check(branch, expected) {
+    const head = git('rev-parse', 'topic');
+    git('switch', '-c', branch, base);
+    git('merge', '--no-ff', '--no-edit', 'topic');
+    const value = event();
+    value.pull_request.base.sha = base;
+    value.pull_request.head.sha = head;
+    await writeFile(eventPath, JSON.stringify(value));
+    await writeFile(out, '');
+    execFileSync(process.execPath, [selector], {
+      cwd, env: { ...process.env, GITHUB_SHA: git('rev-parse', 'HEAD'), GITHUB_REPOSITORY: value.repository.full_name,
+        GITHUB_EVENT_PATH: eventPath, GITHUB_OUTPUT: out },
+    });
+    assert.equal(await readFile(out, 'utf8'), 'release_only=' + expected + '\n');
+  }
+  await check('test-docs', 'true');
+  git('switch', 'topic');
+  await writeFile(file(app), 'export const changed = true;\n');
+  git('add', '--', app);
+  git('commit', '-m', 'mixed code');
+  await check('test-mixed', 'false');
+});
