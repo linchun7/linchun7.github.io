@@ -185,7 +185,7 @@ test('keeps the scheduled update workflow guarded and ordered', async () => {
   assert.match(workflow, /pnpm render:static/);
   assert.doesNotMatch(workflow, /pnpm render:static:check/, 'core owns the static projection check');
   assert.match(workflow, /icloud-price-index\.html\.sha256[\s\S]*?sha256sum --check icloud-price-index\.html\.sha256/);
-  assert.match(workflow, /validate-data-artifact\.mjs --data-dir tools\/icloud_price_comparison\/data[\s\S]*?tar --format=ustar/);
+  assert.match(updateJob, /id: candidate_gate\s+run: pnpm test:daily-candidate[\s\S]*?id: package_data[\s\S]*?tar --format=ustar/);
   assert.match(workflow, /validate-data-artifact\.mjs"[\s\S]*?--archive icloud-price-data\.tar[\s\S]*?tar --extract[\s\S]*?--no-same-owner --no-same-permissions[\s\S]*?--data-dir unpacked\/tools\/icloud_price_comparison\/data/);
   assert.doesNotMatch(workflow, /tar -tf icloud-price-data\.tar|find unpacked\/tools\/icloud_price_comparison\/data/);
   assert.match(workflow, /validated_data=.*unpacked\/tools\/icloud_price_comparison\/data[\s\S]*?rm -rf tools\/icloud_price_comparison\/data[\s\S]*?cp -a "\$validated_data" tools\/icloud_price_comparison\/data/);
@@ -352,7 +352,7 @@ test('keeps pull-request validation read-only, complete, and SHA-pinned', async 
   assert.match(ciWorkflow, /strategy:[\s\S]*?fail-fast: false[\s\S]*?browser: \[chromium, firefox, webkit\]/);
   assert.match(ciWorkflow, /pnpm exec playwright install --with-deps \$\{\{ matrix\.browser \}\}/);
   assert.match(ciWorkflow, /run: pnpm test:core/);
-  assert.match(ciWorkflow, /run: pnpm validate:artifact/);
+  assert.match(ciWorkflow, /run: pnpm test:daily-candidate/);
   assert.match(ciWorkflow, /schedule:[\s\S]*?cron:\s*['"]5 22 \* \* 0['"]/);
   assert.match(ciWorkflow, /run: pnpm validate:snapshots/);
   assert.equal(ciWorkflow.includes("if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'"), false);
