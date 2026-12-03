@@ -181,7 +181,14 @@ test('real CLI reads environment and writes exact success or failure outputs', a
       "  const scenario = process.env.FIXTURE_SCENARIO;",
       "  if (scenario === 'permanent') return new Response('{}', {status:403});",
       "  const commit = scenario === 'successor' ? 'b'.repeat(40) : process.env.TARGET_SHA;",
-      "  const status = scenario === 'failed' ? 'invalid' : 'built';",
+      "  const status = scenario === 'failed' ? 'errored' : 'built';",
+      "  if (scenario === 'failed') {",
+      "    const clock = Date.now();",
+      "    let ticks = 0;",
+      "    Date.now = () => clock + 30000 * ++ticks;",
+      "    const originalTimeout = globalThis.setTimeout;",
+      "    globalThis.setTimeout = (fn, delay, ...args) => originalTimeout(fn, delay === 5000 ? 0 : delay, ...args);",
+      "  }",
       "  return new Response(JSON.stringify([{commit,status,error:null}]), {status:200});",
       "};"
     ].join('\n'));
@@ -207,7 +214,7 @@ test('real CLI reads environment and writes exact success or failure outputs', a
         assert.match(result.stdout, /Pages built/);
       } else {
         assert.equal(actual, 'existing=preserved\n' + (scenario === 'missing-env' ? '' : 'pages_built=false\n'));
-        assert.match(result.stderr, scenario === 'failed' ? /PAGES_INVALID_BUILD_STATUS/ :
+        assert.match(result.stderr, scenario === 'failed' ? /PAGES_BUILD_FAILED/ :
           scenario === 'permanent' ? /PAGES_API_HTTP_403/ : /PAGES_MISSING_ENV/);
         assert.doesNotMatch(actual, /pages_built=true|built_sha=|build_relation=/);
       }
