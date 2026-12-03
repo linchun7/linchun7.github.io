@@ -160,9 +160,8 @@ test('keeps the scheduled update workflow guarded and ordered', async () => {
   assert.match(workflow, /publish:[\s\S]*?permissions:[\s\S]*?contents: write[\s\S]*?pages: write/);
   assert.match(workflow, /steps\.push_data\.outputs\.pushed == 'true'[\s\S]*?gh api --method POST[\s\S]*?repos\/\$GITHUB_REPOSITORY\/pages\/builds/);
   assert.match(workflow, /wait_pages_build[\s\S]*?node \.github\/scripts\/wait-pages-build\.mjs/);
-  assert.match(workflow, /steps\.request_pages_build\.outcome[^]*?failure[^]*?pages_request_failed/);
-  assert.match(workflow, /steps\.wait_pages_build\.outcome[^]*?failure[^]*?pages_build_failed/);
-  assert.match(workflow, /verify-production:[\s\S]*?needs:[\s\S]*?- publish[\s\S]*?publish_outcome == 'pages_built'[\s\S]*?publish_outcome == 'no_data_changes'/);
+  assert.match(workflow, /steps\.push_data\.outputs\.pushed_sha[^]*?publish_outcome=pages_built[^]*?publish_outcome=pages_unconfirmed/);
+  assert.match(workflow, /verify-production:[\s\S]*?needs:[\s\S]*?- publish[\s\S]*?publish_outcome == 'pages_built'[\s\S]*?publish_outcome == 'no_data_changes'[^]*?publish_outcome == 'pages_unconfirmed'/);
   const verifyProductionJob = workflow.slice(
     workflow.indexOf('\n  verify-production:'),
     workflow.indexOf('\n  verify-existing-production:')
@@ -171,7 +170,7 @@ test('keeps the scheduled update workflow guarded and ordered', async () => {
   assert.doesNotMatch(verifyProductionJob, /ref: main/, 'verification code must never come from mutable main');
   assert.match(verifyProductionJob, /git -C "\$GITHUB_WORKSPACE" fetch origin main --depth=1[\s\S]*?CURRENT_MAIN_SHA=\$\(git -C "\$GITHUB_WORKSPACE" rev-parse origin\/main\)[\s\S]*?git -C "\$GITHUB_WORKSPACE" archive --format=tar "\$CURRENT_MAIN_SHA" tools\/icloud_price_comparison\/data[\s\S]*?--data-dir "\$current_main_root\/tools\/icloud_price_comparison\/data"/);
   assert.match(workflow, /validate_expected_artifact[\s\S]*?sha256sum --check[\s\S]*?--archive[\s\S]*?--data-dir[\s\S]*?verify-production-deployment\.mjs/);
-  assert.match(workflow, /verify_production\.outcome[^]*?failure[^]*?severe_failure=true[^]*?production_not_updated[\s\S]*?PUBLISH_PRODUCTION_NOT_UPDATED/);
+  assert.match(workflow, /verify_production\.outcome[^]*?!= "success"[^]*?severe_failure=true[^]*?production_not_updated[\s\S]*?PUBLISH_PRODUCTION_NOT_UPDATED/);
   assert.match(workflow, /PREPARE_SEVERE_FAILURE:[\s\S]*?UPDATE_SEVERE_FAILURE:[\s\S]*?PUBLISH_SEVERE_FAILURE:/);
   assert.match(workflow, /VERIFY_RESULT:\s*\$\{\{ needs\.verify-production\.result \}\}/);
   assert.match(workflow, /VERIFY_SEVERE_FAILURE:\s*\$\{\{ needs\.verify-production\.outputs\.severe_failure \}\}/);
@@ -487,6 +486,8 @@ test('retained FX stays publishable but cannot report a healthy heartbeat or ski
   };
   for (const [overrides, expected] of [
     [{}, 'PING=0'],
+    [{ PUBLISH_OUTCOME: 'pages_unconfirmed' }, 'PING=0'],
+    [{ PUBLISH_OUTCOME: 'pages_unconfirmed', VERIFY_RESULT: 'failure', VERIFY_SEVERE_FAILURE: 'true' }, 'PING=1'],
     [{ UPDATE_RETAINED_FX: 'true' }, '宽限期'],
     [{ UPDATE_RETAINED_FX: 'true', UPDATE_SEVERE_FAILURE: 'true' }, 'PING=1'],
     [{ VERIFY_RESULT: 'failure' }, '单次暂时故障'],
@@ -612,4 +613,52 @@ test('Pages recovery is scoped to exact verified main, once, and cannot recollec
   assert.ok(job.indexOf(guard) < request && job.lastIndexOf(guard) > request);
   assert.match(job, /validate-data-artifact\.mjs[\s\S]*render-static-page\.mjs --check[\s\S]*update-asset-versions\.mjs --check[\s\S]*gh api --method POST/);
   assert.match(job, /wait-pages-build\.mjs[\s\S]*verify-production-deployment\.mjs/);
+});
+
+test('Pages API ambiguity can never substitute for exact iCloud live verification', async () => {
+  const workflow = await readFile(workflowUrl, 'utf8');
+  const publish = workflow.split('id: classify_publish')[1].split('\n  verify-production:')[0];
+  const verify = workflow.split('\n  verify-production:')[1].split('\n  verify-existing-production:')[0];
+  assert.match(publish, /steps\.push_data\.outcome[^]*?failure[^]*?publish_outcome=push_failed[^]*?pushed_sha[^]*?publish_outcome=pages_unconfirmed/);
+  assert.match(verify, /current_main=\(\)[^]*?if \[\[ "\$PUBLISH_OUTCOME" != pages_unconfirmed \]\]; then[^]*?current_main=\(--current-main-data-dir[^]*?verify-production-deployment\.mjs[^]*?"\$\{current_main\[@\]\}"/);
+  assert.match(verify, /steps\.verify_production\.outcome[^]*?!= "success"[^]*?production_not_updated[^]*?exit 1/);
+});
+
+test('the iCloud publisher advances to verification only for an accepted no-op or a proven push', async t => {
+  const { mkdtemp, rm } = await import('node:fs/promises');
+  const { tmpdir } = await import('node:os');
+  const tmp = await mkdtemp(path.join(tmpdir(), 'icloud-pages-classifier-'));
+  t.after(() => rm(tmp, { recursive: true, force: true }));
+  const workflow = await readFile(workflowUrl, 'utf8');
+  const classifier = workflow.split('id: classify_publish')[1].split('\n  verify-production:')[0]
+    .split('        run: |\n')[1].split('\n').map(line => line.slice(10)).join('\n');
+  for (const [caseName, overrides, outcome, exitCode] of [
+    ['Pages API errors after push', {}, 'pages_unconfirmed', 0],
+    ['replacement build recorded', { 'steps.wait_pages_build.outputs.pages_built': 'true' }, 'pages_built', 0],
+    ['no push', { 'steps.push_data.outputs.pushed': 'false' }, 'push_failed', 1],
+    ['no verified commit SHA', { 'steps.push_data.outputs.pushed_sha': '' }, 'push_failed', 1],
+    ['failed artifact', { 'steps.validate_data_artifact.outcome': 'failure' }, 'artifact_invalid', 1],
+    ['main advanced', { 'steps.push_data.outputs.main_advanced': 'true' }, 'main_advanced', 1],
+    ['unchanged package', { 'steps.prepare_publish.outputs.publish_candidate': 'no_data_changes', 'steps.push_data.outputs.pushed': 'false' }, 'no_data_changes', 0],
+  ]) {
+    const values = {
+      'steps.validate_data_artifact.outcome': 'success',
+      'steps.push_data.outcome': 'success',
+      'steps.push_data.outputs.pushed': 'true',
+      'steps.push_data.outputs.pushed_sha': 'a'.repeat(40),
+      ...overrides,
+    };
+    const rendered = classifier.replace(/\$\{\{ ([^}]+?) \}\}/g, (_whole, name) => values[name] ?? '');
+    const outputFile = path.join(tmp, outcome + '-' + Object.keys(overrides).join('-') + '.out');
+    let status = 0;
+    try {
+      execFileSync('bash', ['-c', rendered], {
+        env: { ...process.env, GITHUB_OUTPUT: outputFile }, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'],
+      });
+    } catch (error) {
+      status = error.status;
+    }
+    assert.equal(status, exitCode, caseName);
+    assert.ok((await readFile(outputFile, 'utf8')).split('\n').includes('publish_outcome=' + outcome), caseName);
+  }
 });

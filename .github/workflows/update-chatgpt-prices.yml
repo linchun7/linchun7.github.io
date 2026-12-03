@@ -164,6 +164,7 @@ jobs:
     timeout-minutes: 25
     outputs:
       published_sha: ${{ steps.push_data.outputs.pushed_sha }}
+      pages_unconfirmed: ${{ steps.pages.outcome == 'failure' }}
       failure_stage: ${{ steps.artifact_check.outcome == 'failure' && '发布工件复验' || steps.push_data.outcome == 'failure' && '原子发布或并发保护' || steps.pages.outcome == 'failure' && 'Pages 部署' || '环境准备' }}
     permissions:
       contents: write
@@ -248,6 +249,8 @@ jobs:
           echo "pushed_sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
       - name: Wait for Pages build of published commit or successor
         id: pages
+        # A failed Pages API probe cannot decide whether the exact candidate is live.
+        continue-on-error: true
         timeout-minutes: 20
         if: steps.push_data.outputs.pushed == 'true'
         env:
@@ -281,12 +284,17 @@ jobs:
         id: freshness
         env:
           PUBLISHED_SHA: ${{ needs.publish.outputs.published_sha }}
+          PAGES_UNCONFIRMED: ${{ needs.publish.outputs.pages_unconfirmed }}
         shell: bash
         run: |
           set -euo pipefail
           echo "should_verify=true" >> "$GITHUB_OUTPUT"
           echo "superseded=false" >> "$GITHUB_OUTPUT"
           [[ "$PUBLISHED_SHA" =~ ^[0-9a-f]{40}$ ]] || { echo "::error title=CHATGPT_PUBLISHED_SHA_MISSING::Publish did not expose an exact production commit."; exit 1; }
+          if [[ "$PAGES_UNCONFIRMED" == true ]]; then
+            echo "::warning::Pages did not confirm the deployment; require the exact canonical candidate."
+            exit 0
+          fi
           git fetch origin main --depth=1
           current_main_sha=$(git rev-parse origin/main)
           if [[ "$current_main_sha" == "$PUBLISHED_SHA" ]]; then exit 0; fi
@@ -310,11 +318,17 @@ jobs:
 
       - name: Recheck supersession after failed production verification
         id: recheck
-        if: ${{ !cancelled() && steps.verification.outcome == 'failure' }}
+        if: ${{ !cancelled() && steps.verification.outcome == 'failure' && needs.publish.outputs.pages_unconfirmed != 'true' }}
         env:
           BASE_SHA: ${{ needs.publish.outputs.published_sha }}
         shell: bash
         run: bash tools/chatgpt_price_comparison/scripts/recheck-production.sh
+
+      - name: Require exact canonical proof if Pages did not confirm
+        if: ${{ !cancelled() && needs.publish.outputs.pages_unconfirmed == 'true' && steps.verification.outcome != 'success' }}
+        run: |
+          echo "::error title=CHATGPT_PAGES_UNCONFIRMED::Pages did not confirm the deployment and the exact canonical candidate was not verified."
+          exit 1
 
   verify-existing-production:
     name: Verify existing deployed ChatGPT price page

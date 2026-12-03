@@ -496,15 +496,14 @@ jobs:
           elif [[ "${{ steps.push_data.outcome }}" == "failure" ]]; then
             severe_failure=true
             publish_outcome=push_failed
-          elif [[ "${{ steps.request_pages_build.outcome }}" == "failure" ]]; then
-            severe_failure=true
-            publish_outcome=pages_request_failed
-          elif [[ "${{ steps.wait_pages_build.outcome }}" == "failure" ]]; then
-            severe_failure=true
-            publish_outcome=pages_build_failed
           elif [[ "${{ steps.push_data.outputs.pushed }}" == "true" ]] \
-            && [[ "${{ steps.wait_pages_build.outputs.pages_built }}" == "true" ]]; then
-            publish_outcome=pages_built
+            && [[ "${{ steps.push_data.outputs.pushed_sha }}" =~ ^[0-9a-f]{40}$ ]]; then
+            if [[ "${{ steps.wait_pages_build.outputs.pages_built }}" == "true" ]]; then
+              publish_outcome=pages_built
+            else
+              publish_outcome=pages_unconfirmed
+              echo "::warning title=PUBLISH_PAGES_UNCONFIRMED::已推送候选；由 canonical 线上验证判定是否已上线。"
+            fi
           else
             severe_failure=true
             publish_outcome=push_failed
@@ -518,10 +517,6 @@ jobs:
           if [[ "$severe_failure" == "true" ]]; then
             if [[ "$publish_outcome" == "artifact_invalid" ]]; then
               echo "::error title=PUBLISH_ARTIFACT_INVALID::已测试的数据工件未通过发布边界校验。"
-            elif [[ "$publish_outcome" == "pages_request_failed" ]]; then
-              echo "::error title=PUBLISH_PAGES_REQUEST_FAILED::数据已推送，但 Pages build 请求未成功受理。"
-            elif [[ "$publish_outcome" == "pages_build_failed" ]]; then
-              echo "::error title=PUBLISH_PAGES_BUILD_FAILED::数据已推送，但 Pages 未完成对应提交或合法后继提交的构建。"
             else
               echo "::error title=PUBLISH_PUSH_FAILED::待发布提交未能推送到 main。"
             fi
@@ -533,7 +528,7 @@ jobs:
     needs:
       - update
       - publish
-    if: needs.publish.result == 'success' && (needs.publish.outputs.publish_outcome == 'pages_built' || needs.publish.outputs.publish_outcome == 'no_data_changes')
+    if: needs.publish.result == 'success' && (needs.publish.outputs.publish_outcome == 'pages_built' || needs.publish.outputs.publish_outcome == 'no_data_changes' || needs.publish.outputs.publish_outcome == 'pages_unconfirmed')
     permissions:
       contents: read
     runs-on: ubuntu-latest
@@ -584,11 +579,18 @@ jobs:
       - name: 轮询真实生产 URL
         id: verify_production
         continue-on-error: true
+        env:
+          PUBLISH_OUTCOME: ${{ needs.publish.outputs.publish_outcome }}
         shell: bash
         run: |
+          set -euo pipefail
+          current_main=()
+          if [[ "$PUBLISH_OUTCOME" != pages_unconfirmed ]]; then
+            current_main=(--current-main-data-dir "$RUNNER_TEMP/current-main-artifact/tools/icloud_price_comparison/data")
+          fi
           node tools/icloud_price_comparison/scripts/verify-production-deployment.mjs \
             --expected-data-dir "$RUNNER_TEMP/icloud-price-data/unpacked/tools/icloud_price_comparison/data" \
-            --current-main-data-dir "$RUNNER_TEMP/current-main-artifact/tools/icloud_price_comparison/data" \
+            "${current_main[@]}" \
             --run-id "${{ github.run_id }}" \
             --summary-file "$GITHUB_STEP_SUMMARY"
 
@@ -602,7 +604,7 @@ jobs:
           if [[ "${{ steps.validate_expected_artifact.outcome }}" == "failure" ]]; then
             severe_failure=true
             verification_status=artifact_invalid
-          elif [[ "${{ steps.verify_production.outcome }}" == "failure" ]]; then
+          elif [[ "${{ steps.verify_production.outcome }}" != "success" ]]; then
             severe_failure=true
             verification_status=production_not_updated
           fi
@@ -830,7 +832,7 @@ jobs:
                 && [[ "$UPDATE_RESULT" == success ]] \
                 && [[ "$PUBLISH_RESULT" == success ]] \
                 && [[ "$VERIFY_RESULT" == success ]] \
-                && { [[ "$PUBLISH_OUTCOME" == pages_built ]] || [[ "$PUBLISH_OUTCOME" == no_data_changes ]]; }; }; }; then
+                && { [[ "$PUBLISH_OUTCOME" == pages_built ]] || [[ "$PUBLISH_OUTCOME" == no_data_changes ]] || [[ "$PUBLISH_OUTCOME" == pages_unconfirmed ]]; }; }; }; then
             status=0
           else
             echo "本次属于单次暂时故障，不发送失败信号；由 Healthchecks 连续缺少成功心跳的宽限期处理。"
