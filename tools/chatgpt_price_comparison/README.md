@@ -41,7 +41,7 @@
 
 独立的 Playwright package/lock 已纳入 Dependabot 每周升级；共享 tools/browser-tests 的版本不覆盖本项目。单依赖、稳定向前、同 major 的更新在离线回归、依赖审计及 Chromium/Firefox/WebKit 全通过后，才可由默认分支的可信校验器合并精确测试提交。major、锁文件单改、新依赖及任何脚本/配置/工作流混改均须人工复核。
 
-仅真实 Dependabot、同仓且 Git base/head 与合并检出一致的纯 package+lock 更新可省略 PR 的 Apple 实时来源步骤。固定完整性 pnpm 在无凭据的隔离临时 HOME/config/store 中，从明确的 npm 官方 registry 重新解析候选 pin，完整比对锁文件，拒绝额外依赖、registry/integrity 及其他锁语义改写。使用 pnpm 自身生成标准锁，不手写 YAML 解析器；正常锁格式在 Actions 做真实 roundtrip。未来 pnpm 格式或依赖图的变化若无法重现则保守保留实时来源并交由复核。网络、Git 或解析失败保留原实时校验，也不能使自动合并放行。离线 fixtures、三浏览器和 audit 始终执行；源码/采集/解析改动仍验全部实时市场，main 线上验收及生产采集发布门禁不变。
+以下两类 PR 可省略 Apple 全量实时来源步骤：经原规则核验的 Dependabot 纯 package+lock 更新；或基准主线的范围检查器确认、实际合并树仅修改白名单内 README、Pages 等待器及其测试、或发布接管脚本，且均为原有普通文件。后者也不跑 PR 三浏览器矩阵，仍跑离线 fixtures 与发布回归；main 的三浏览器及线上验收照旧。工作流、价格源、数据、模板、依赖、未知范围、混合改动或核验失败均不给后者豁免。固定完整性 pnpm 在无凭据的隔离临时 HOME/config/store 中，从明确的 npm 官方 registry 重新解析候选 pin，完整比对锁文件，拒绝额外依赖、registry/integrity 及其他锁语义改写。使用 pnpm 自身生成标准锁，不手写 YAML 解析器；正常锁格式在 Actions 做真实 roundtrip。未来 pnpm 格式或依赖图的变化若无法重现则保守保留实时来源并交由复核。网络、Git 或解析失败保留原实时校验，也不能使自动合并放行。Dependabot 的离线 fixtures、三浏览器和 audit 不变；源码/采集/解析改动仍验全部实时市场，main 线上验收及生产采集发布门禁不变。
 
 从仓库根目录运行：
 
