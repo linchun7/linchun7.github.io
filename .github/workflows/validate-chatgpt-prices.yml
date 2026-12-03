@@ -18,6 +18,7 @@ jobs:
     timeout-minutes: 3
     outputs:
       dependency_only: ${{ steps.scope.outputs.dependency_only }}
+      release_only: ${{ steps.release_scope.outputs.release_only }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -29,6 +30,22 @@ jobs:
       - name: Verify manifest and official-registry lock without credentials
         id: scope
         run: node tools/chatgpt_price_comparison/scripts/validation-scope.mjs
+
+      - name: Check trusted PR scope for docs and publication-only changes
+        id: release_scope
+        if: ${{ !cancelled() }}
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          path=tools/chatgpt_price_comparison/scripts/release-validation-scope.mjs
+          selector="$RUNNER_TEMP/chatgpt-release-validation-scope.mjs"
+          if [[ "$BASE_SHA" =~ ^[0-9a-f]{40}$ ]] && git show "$BASE_SHA:$path" > "$selector"; then
+            node "$selector"
+          else
+            echo "release_only=false" >> "$GITHUB_OUTPUT"
+          fi
 
   tests:
     runs-on: ubuntu-latest
@@ -107,7 +124,8 @@ jobs:
 
   browser-matrix:
     name: Browser smoke (${{ matrix.browser }})
-    needs: tests
+    needs: [tests, validation-scope]
+    if: ${{ !cancelled() && needs.tests.result == 'success' && needs.validation-scope.outputs.release_only != 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     strategy:
@@ -211,7 +229,7 @@ jobs:
   live-source:
     name: Verify live App Store sources without publishing
     needs: validation-scope
-    if: ${{ !cancelled() && github.event_name == 'pull_request' && needs.validation-scope.outputs.dependency_only != 'true' }}
+    if: ${{ !cancelled() && github.event_name == 'pull_request' && needs.validation-scope.outputs.dependency_only != 'true' && needs.validation-scope.outputs.release_only != 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
