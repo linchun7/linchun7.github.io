@@ -204,15 +204,11 @@ jobs:
         run: |
           pnpm render:static
 
-      # 在实际候选上验证全部 core；bot 数据提交不触发 push CI，更新前的绿灯不能替代它。
-      - name: 运行解析与数据安全测试
-        id: core_tests
-        run: pnpm test:core
-
-      - name: 验证更新后的页面
-        id: ui_tests
-        # GITHUB_TOKEN 发布提交不会再次触发 push workflow；每日门禁在本 workflow 内完成 core/data + 固定 Playwright Chromium，Chromium + Firefox + WebKit 由代码变更/每周独立验证补充。
-        run: pnpm test:ui
+      # GITHUB_TOKEN 发布提交不会再次触发 push workflow；实际候选保留数据、工件和静态投影门禁。
+      # 完整 core 与固定 Playwright Chromium + Firefox + WebKit 在代码变更和每周 CI 运行。
+      - name: 验证实际候选的数据、静态页面与资源
+        id: candidate_gate
+        run: pnpm test:daily-candidate
 
       - name: 上传诊断信息和 Apple 规范化快照
         if: always()
@@ -229,8 +225,6 @@ jobs:
         working-directory: .
         shell: bash
         run: |
-          node tools/icloud_price_comparison/scripts/validate-data-artifact.mjs --data-dir tools/icloud_price_comparison/data > /dev/null
-          echo "已验证待发布 iCloud 数据工件。"
           tar --format=ustar -cf "$RUNNER_TEMP/icloud-price-data.tar" tools/icloud_price_comparison/data
           cp tools/icloud_price_comparison/index.html "$RUNNER_TEMP/icloud-price-index.html"
           cd "$RUNNER_TEMP"
@@ -279,9 +273,8 @@ jobs:
         run: |
           severe_failure=false
           retained_fx=false
-          if [[ "${{ steps.core_tests.outcome }}" == "failure" ]] \
+          if [[ "${{ steps.candidate_gate.outcome }}" == "failure" ]] \
             || [[ "${{ steps.render_static.outcome }}" == "failure" ]] \
-            || [[ "${{ steps.ui_tests.outcome }}" == "failure" ]] \
             || [[ "${{ steps.package_data.outcome }}" == "failure" ]]; then
             severe_failure=true
           fi

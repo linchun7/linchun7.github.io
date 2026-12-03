@@ -39,8 +39,11 @@ test('daily token and pinned browser behavior remain documented accurately', asy
   const workflow = await repo('.github/workflows/update-icloud-prices.yml');
   assert.match(operations, /GITHUB_TOKEN.*不会再触发普通 push 验证/);
   assert.match(workflow, /GITHUB_TOKEN 发布提交不会再次触发 push workflow/);
-  assert.match(workflow, /固定 Playwright Chromium/);
-  assert.match(workflow, /Chromium \+ Firefox \+ WebKit/);
+  assert.match(operations, /实际候选/);
+  assert.match(operations, /pnpm test:daily-candidate/);
+  assert.match(workflow, /run: pnpm test:daily-candidate/);
+  assert.match(await repo('.github/workflows/validate-icloud-price-comparison.yml'),
+    /browser: \[chromium, firefox, webkit\]/);
 });
 
 test('critical-change gate requires the maintained guides with only a verified pin-only exception', async () => {

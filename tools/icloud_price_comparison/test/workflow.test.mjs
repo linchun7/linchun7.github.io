@@ -117,12 +117,9 @@ test('keeps the scheduled update workflow guarded and ordered', async () => {
   assert.match(workflow, /name: 启用并校验 pnpm[\s\S]*?corepack enable[\s\S]*?pnpm --version/);
   assert.doesNotMatch(workflow, /npm install[^\n]*pnpm/);
   assert.match(workflow, /pnpm install --frozen-lockfile --ignore-scripts/);
-  assert.match(workflow, /name: 运行解析与数据安全测试[\s\S]*?id: core_tests[\s\S]*?run: pnpm test:core/);
-  assert.match(workflow, /name: 验证更新后的页面[\s\S]*?run: pnpm test:ui/);
-  assert.doesNotMatch(workflow, /ui_failed|pnpm test:ui\s*\|\||记录浏览器界面测试警告/);
-  assert.doesNotMatch(workflow, /name: 验证更新后的页面[\s\S]*?playwright install|name: 验证更新后的页面[\s\S]*?pnpm test:browsers/);
-  assert.doesNotMatch(workflow, /ui_before|运行浏览器界面测试（更新前）/, 'the workflow must not repeat UI tests before fetching data');
-  assert.doesNotMatch(workflow, /id: data_tests|run: pnpm test:data/, 'data validation is covered by the one candidate core suite');
+  assert.match(updateJob, /name: 验证实际候选的数据、静态页面与资源[\s\S]*?id: candidate_gate\s+run: pnpm test:daily-candidate/);
+  assert.doesNotMatch(updateJob, /run: pnpm test:(?:core|ui|browsers)\b|playwright install/, 'software and browser matrices belong to change/weekly CI');
+  assert.match(updateJob, /steps\.candidate_gate\.outcome[^]*?failure[^]*?severe_failure=true/);
   assert.match(workflow, /name: 抓取并校验 Apple 价格[\s\S]*?id: update_data[\s\S]*?EXCHANGE_RATE_API_KEY:\s*\$\{\{ secrets\.EXCHANGE_RATE_API_KEY \}\}[\s\S]*?run: pnpm update:data/);
   assert.doesNotMatch(workflow, /v6\/\$\{\{ secrets\.EXCHANGE_RATE_API_KEY \}\}/, 'the API key must not be placed in a request URL');
   assert.match(workflow, /actions\/upload-artifact@[a-f0-9]{40} # v\d+\.\d+\.\d+/);
@@ -188,7 +185,7 @@ test('keeps the scheduled update workflow guarded and ordered', async () => {
   assert.match(workflow, /pnpm render:static/);
   assert.doesNotMatch(workflow, /pnpm render:static:check/, 'core owns the static projection check');
   assert.match(workflow, /icloud-price-index\.html\.sha256[\s\S]*?sha256sum --check icloud-price-index\.html\.sha256/);
-  assert.match(workflow, /validate-data-artifact\.mjs --data-dir tools\/icloud_price_comparison\/data[\s\S]*?tar --format=ustar/);
+  assert.match(updateJob, /id: candidate_gate\s+run: pnpm test:daily-candidate[\s\S]*?id: package_data[\s\S]*?tar --format=ustar/);
   assert.match(workflow, /validate-data-artifact\.mjs"[\s\S]*?--archive icloud-price-data\.tar[\s\S]*?tar --extract[\s\S]*?--no-same-owner --no-same-permissions[\s\S]*?--data-dir unpacked\/tools\/icloud_price_comparison\/data/);
   assert.doesNotMatch(workflow, /tar -tf icloud-price-data\.tar|find unpacked\/tools\/icloud_price_comparison\/data/);
   assert.match(workflow, /validated_data=.*unpacked\/tools\/icloud_price_comparison\/data[\s\S]*?rm -rf tools\/icloud_price_comparison\/data[\s\S]*?cp -a "\$validated_data" tools\/icloud_price_comparison\/data/);
@@ -225,27 +222,31 @@ test('keeps the scheduled update workflow guarded and ordered', async () => {
   assert.doesNotMatch(updater, /::warning title=Unknown Apple market requires registry review::/);
   assert.doesNotMatch(updater, /UNKNOWN_APPLE_MARKET[^\n]*(?:throw|fail)/i);
 
-  const firstCoreTest = workflow.indexOf('run: pnpm test:core');
-  const duplicateCoreTest = workflow.indexOf('run: pnpm test:core', firstCoreTest + 1);
-  const update = workflow.indexOf('run: pnpm update:data');
-  const browserTest = workflow.indexOf('run: pnpm test:ui');
-  const duplicateBrowserTest = workflow.indexOf('pnpm test:ui', browserTest + 'pnpm test:ui'.length);
-  const packageData = workflow.indexOf('name: 打包已测试的数据工件');
-  const productionVerification = workflow.indexOf('id: verify_production');
-  const healthcheckSuccess = workflow.indexOf('status=0');
-  const render = workflow.indexOf('pnpm render:static');
-  assert.ok(update < render && render < firstCoreTest && firstCoreTest < browserTest, 'the actual rendered candidate must pass full core before UI and publication');
-  assert.equal(duplicateCoreTest, -1, 'the workflow runs full core exactly once, against the actual candidate');
-  const packageJson = JSON.parse(await readFile(new URL('../package.json', import.meta.url), 'utf8'));
-  for (const file of ['data-contract', 'data-integrity', 'state-contract']) assert.ok(packageJson.scripts['test:core'].includes('test/' + file + '.test.mjs'));
-  assert.ok(packageJson.scripts['test:core'].includes('pnpm render:static:check'));
-  assert.ok(packageJson.scripts['test:data'], 'manual focused data entry point is preserved');
-  assert.equal(duplicateBrowserTest, -1, 'the workflow must run the system Chrome suite only once');
-  assert.ok(browserTest < packageData, 'the updated browser tests must finish before packaging for publication');
-  assert.ok(productionVerification > packageData && healthcheckSuccess > productionVerification, 'Healthcheck success must follow production verification');
-
-  const uiStepBlock = workflow.slice(browserTest, workflow.indexOf('name: 上传诊断信息'));
-  assert.doesNotMatch(uiStepBlock, /continue-on-error|\|\|/, 'the updated UI validation must block production commits');
+  const candidateGate = updateJob.indexOf('run: pnpm test:daily-candidate');
+  const update = updateJob.indexOf('run: pnpm update:data');
+  const render = updateJob.indexOf('pnpm render:static');
+  const packageData = updateJob.indexOf('id: package_data');
+  assert.ok(update >= 0 && update < render && render < candidateGate && candidateGate < packageData,
+    'the actual rendered candidate must pass its gate before packaging');
+  assert.equal((updateJob.match(/run: pnpm test:daily-candidate\b/g) ?? []).length, 1);
+  const gateStep = updateJob.slice(updateJob.indexOf('id: candidate_gate'), candidateGate);
+  assert.doesNotMatch(gateStep, /continue-on-error|\bif:/);
+  const packageStep = updateJob.match(/id: package_data[^]*?(?=\n      - name:)/)?.[0];
+  assert.ok(packageStep);
+  assert.doesNotMatch(packageStep, /validate-data-artifact/);
+  const packageJson = JSON.parse(await readFile(packageUrl, 'utf8'));
+  assert.equal(packageJson.scripts['test:daily-candidate'],
+    'node --check script.js && pnpm assets:check && pnpm render:static:check && pnpm test:data && pnpm validate:artifact');
+  for (const file of ['data-contract', 'data-integrity', 'state-contract']) {
+    assert.ok(packageJson.scripts['test:core'].includes('test/' + file + '.test.mjs'));
+    assert.ok(packageJson.scripts['test:data'].includes('test/' + file + '.test.mjs'));
+  }
+  const ciWorkflow = await readFile(ciWorkflowUrl, 'utf8');
+  assert.match(ciWorkflow, /run: pnpm test:daily-candidate/);
+  assert.match(ciWorkflow, /run: pnpm test:core/);
+  assert.match(ciWorkflow, /browser: \[chromium, firefox, webkit\]/);
+  assert.ok(workflow.indexOf('id: verify_production') < workflow.indexOf('status=0'),
+    'Healthcheck success must follow production verification');
 
 });
 
@@ -351,7 +352,7 @@ test('keeps pull-request validation read-only, complete, and SHA-pinned', async 
   assert.match(ciWorkflow, /strategy:[\s\S]*?fail-fast: false[\s\S]*?browser: \[chromium, firefox, webkit\]/);
   assert.match(ciWorkflow, /pnpm exec playwright install --with-deps \$\{\{ matrix\.browser \}\}/);
   assert.match(ciWorkflow, /run: pnpm test:core/);
-  assert.match(ciWorkflow, /run: pnpm validate:artifact/);
+  assert.match(ciWorkflow, /run: pnpm test:daily-candidate/);
   assert.match(ciWorkflow, /schedule:[\s\S]*?cron:\s*['"]5 22 \* \* 0['"]/);
   assert.match(ciWorkflow, /run: pnpm validate:snapshots/);
   assert.equal(ciWorkflow.includes("if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'"), false);

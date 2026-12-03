@@ -112,8 +112,8 @@ jobs:
           git diff --exit-code -- index.html script.js data-contract.js data-model.js
       - name: 运行核心与数据测试
         run: pnpm test:core
-      - name: 深度验证当前完整数据工件
-        run: pnpm validate:artifact
+      - name: 对同一快照运行日更候选门禁（无发布）
+        run: pnpm test:daily-candidate
       - name: 深度审计全部 Apple 快照
         run: pnpm validate:snapshots
       - name: 检查依赖漏洞
