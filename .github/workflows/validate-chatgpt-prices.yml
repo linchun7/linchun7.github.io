@@ -166,7 +166,8 @@ jobs:
 
   production-smoke:
     name: Verify deployed ChatGPT price page
-    if: github.event_name == 'push'
+    # The PR scope job is skipped on main; do not inherit that indirect skip.
+    if: ${{ !cancelled() && github.event_name == 'push' && needs.tests.result == 'success' && needs.browser-matrix.result == 'success' }}
     needs: [tests, browser-matrix]
     runs-on: ubuntu-latest
     timeout-minutes: 25
