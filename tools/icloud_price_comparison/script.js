@@ -122,7 +122,7 @@ const hasStaticSnapshot = /^\d{4}-\d{2}-\d{2}T/.test(staticSnapshotGeneratedAt ?
 
 async function loadIcons() {
   try {
-    ({ createIcons } = await import('./vendor/lucide-subset.js?v=2b21b7af'));
+    ({ createIcons } = await import('./vendor/lucide-subset.js?v=4acb1658'));
     refreshIcons();
   } catch (error) {
     console.warn(`图标加载失败：${error.message}`);
