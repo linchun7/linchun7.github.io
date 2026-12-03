@@ -3515,7 +3515,8 @@ test('review: all mobile static tiers remain accessible without JavaScript', { t
   const { page, browser, data, url } = env;
   try {
     await page.goto(`${url}?tier=6TB`, { waitUntil: 'domcontentloaded' });
-    assert.equal(await page.locator('.noscript-notice').isVisible(), true);
+    // Styles may still be settling in Firefox immediately after DOMContentLoaded.
+    await page.locator('.noscript-notice').waitFor({ state: 'visible', timeout: 5_000 });
     assert.equal(await page.locator('.workspace.price-ui-ready').count(), 0);
     await reviewAssertAllStaticTiers(page, data);
     assert.equal(await page.locator('th[data-tier="200GB"]').getAttribute('aria-sort'), 'ascending');
