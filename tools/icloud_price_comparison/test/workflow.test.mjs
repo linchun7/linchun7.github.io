@@ -624,7 +624,11 @@ test('Pages API ambiguity can never substitute for exact iCloud live verificatio
   assert.match(verify, /steps\.verify_production\.outcome[^]*?!= "success"[^]*?production_not_updated[^]*?exit 1/);
 });
 
-test('the iCloud publisher advances to verification only for an accepted no-op or a proven push', async () => {
+test('the iCloud publisher advances to verification only for an accepted no-op or a proven push', async t => {
+  const { mkdtemp, rm } = await import('node:fs/promises');
+  const { tmpdir } = await import('node:os');
+  const tmp = await mkdtemp(path.join(tmpdir(), 'icloud-pages-classifier-'));
+  t.after(() => rm(tmp, { recursive: true, force: true }));
   const workflow = await readFile(workflowUrl, 'utf8');
   const classifier = workflow.split('id: classify_publish')[1].split('\n  verify-production:')[0]
     .split('        run: |\n')[1].split('\n').map(line => line.slice(10)).join('\n');
@@ -634,7 +638,7 @@ test('the iCloud publisher advances to verification only for an accepted no-op o
     ['no push', { 'steps.push_data.outputs.pushed': 'false' }, 'push_failed', 1],
     ['no verified commit SHA', { 'steps.push_data.outputs.pushed_sha': '' }, 'push_failed', 1],
     ['failed artifact', { 'steps.validate_data_artifact.outcome': 'failure' }, 'artifact_invalid', 1],
-    ['rejected rebase', { 'steps.push_data.outputs.main_advanced': 'true' }, 'main_advanced', 1],
+    ['main advanced', { 'steps.push_data.outputs.main_advanced': 'true' }, 'main_advanced', 1],
     ['unchanged package', { 'steps.prepare_publish.outputs.publish_candidate': 'no_data_changes', 'steps.push_data.outputs.pushed': 'false' }, 'no_data_changes', 0],
   ]) {
     const values = {
@@ -645,15 +649,16 @@ test('the iCloud publisher advances to verification only for an accepted no-op o
       ...overrides,
     };
     const rendered = classifier.replace(/\$\{\{ ([^}]+?) \}\}/g, (_whole, name) => values[name] ?? '');
-    let result;
+    const outputFile = path.join(tmp, outcome + '-' + Object.keys(overrides).join('-') + '.out');
+    let status = 0;
     try {
-      result = { status: 0, stdout: execFileSync('bash', ['-c', rendered], {
-        env: { ...process.env, GITHUB_OUTPUT: '/dev/stdout' }, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'],
-      }) };
+      execFileSync('bash', ['-c', rendered], {
+        env: { ...process.env, GITHUB_OUTPUT: outputFile }, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'],
+      });
     } catch (error) {
-      result = error;
+      status = error.status;
     }
-    assert.equal(result.status, exitCode, caseName);
-    assert.ok(result.stdout?.split('\n').includes('publish_outcome=' + outcome), caseName);
+    assert.equal(status, exitCode, caseName);
+    assert.ok((await readFile(outputFile, 'utf8')).split('\n').includes('publish_outcome=' + outcome), caseName);
   }
 });
