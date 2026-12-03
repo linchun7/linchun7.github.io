@@ -170,7 +170,7 @@ test('a proven release-only or docs PR saves browser and live-source work withou
   assert.match(core, /unittest discover/);
   assert.match(browser, /!cancelled\(\) && needs\.tests\.result == 'success' && needs\.validation-scope\.outputs\.release_only != 'true'/);
   assert.match(browser, /browser: \[chromium, firefox, webkit\]/);
-  assert.match(main, /github\.event_name == 'push'[^]*?needs: \[tests, browser-matrix\]/);
+  assert.match(main, /!cancelled\(\) && github\.event_name == 'push' && needs\.tests\.result == 'success' && needs\.browser-matrix\.result == 'success'[^]*?needs: \[tests, browser-matrix\]/);
   assert.match(main, /verify-production\.mjs/);
   assert.match(live, /dependency_only != 'true' && needs\.validation-scope\.outputs\.release_only != 'true'/);
   assert.match(live, /validate_live_candidate/);
