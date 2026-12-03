@@ -55,7 +55,7 @@ export async function githubJson(url, { token, fetchImpl = fetch, sleep = pause,
 }
 
 export async function waitForPages({ repository, targetSha, token, maxWaitMs = 900000,
-  maxPolls = 180, intervalMs = 5000, now = Date.now, sleep = pause,
+  maxPolls = 180, intervalMs = 5000, failedBuildGraceMs = 30000, now = Date.now, sleep = pause,
   request = githubJson, log = console.log } = {}) {
   if (!/^[\w.-]+\/[\w.-]+$/.test(repository || '') || !SHA.test(targetSha || '')) {
     throw new Error('PAGES_INVALID_TARGET');
@@ -64,10 +64,13 @@ export async function waitForPages({ repository, targetSha, token, maxWaitMs = 9
   const base = 'https://api.github.com/repos/' + repository;
   const relations = new Map();
   let observed = 'none';
+  let firstBuildFailureAt;
+  let latestBuildFailure;
   for (let poll = 1; poll <= maxPolls && now() < deadline; poll++) {
     const options = { token, now, sleep, deadline };
     const builds = await request(base + '/pages/builds?per_page=100', options);
     if (!Array.isArray(builds) || builds.length > 100) throw new Error('PAGES_INVALID_BUILD_LIST');
+    latestBuildFailure = undefined;
     // GitHub lists builds newest first. The first relevant attempt owns the result.
     for (const build of builds) {
       if (!build || !SHA.test(build.commit || '') || typeof build.status !== 'string' ||
@@ -85,7 +88,15 @@ export async function waitForPages({ repository, targetSha, token, maxWaitMs = 9
         relations.set(build.commit, relation);
       }
       if (relation === 'unrelated') continue;
-      if (build.status === 'errored' || build.error?.message) throw new Error('PAGES_BUILD_FAILED: ' + observed);
+      if (build.status === 'errored' || build.error?.message) {
+        // A newly requested build may not be visible yet when a competing
+        // attempt for this same push has already been cancelled. Read only,
+        // and never use an older success to override this latest failure.
+        firstBuildFailureAt ??= now();
+        latestBuildFailure = 'PAGES_BUILD_FAILED: ' + observed;
+        if (now() - firstBuildFailureAt >= failedBuildGraceMs) throw new Error(latestBuildFailure);
+        break;
+      }
       if (build.status === 'built') {
         if (now() >= deadline) throw new Error('PAGES_API_DEADLINE');
         return { built_sha: build.commit, build_relation: relation };
@@ -97,7 +108,7 @@ export async function waitForPages({ repository, targetSha, token, maxWaitMs = 9
     if (poll < maxPolls && now() + intervalMs < deadline) await sleep(intervalMs);
     else break;
   }
-  throw new Error('PAGES_BUILD_TIMEOUT: ' + observed);
+  throw new Error(latestBuildFailure ?? ('PAGES_BUILD_TIMEOUT: ' + observed));
 }
 
 export async function main(env = process.env) {
