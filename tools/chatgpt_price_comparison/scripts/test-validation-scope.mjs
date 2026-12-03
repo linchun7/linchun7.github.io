@@ -94,3 +94,14 @@ test('code/config changes, malformed evidence, scripts/registry/integrity edits 
     regenerate: async () => { throw new Error('npm unavailable'); },
   }))).dependencyOnly, false);
 });
+
+test('a failed ChatGPT Pages poll requires exact canonical proof, not supersession', async () => {
+  const workflow = await readFile(new URL('../../../.github/workflows/update-chatgpt-prices.yml', import.meta.url), 'utf8');
+  const publish = workflow.split('\n  publish:')[1].split('\n  verify-production:')[0];
+  const verify = workflow.split('\n  verify-production:')[1].split('\n  verify-existing-production:')[0];
+  assert.match(publish, /pages_unconfirmed:.*steps\.pages\.outcome == 'failure'/);
+  assert.match(publish, /id: pages[^]*?continue-on-error: true[^]*?if: steps\.push_data\.outputs\.pushed == 'true'/);
+  assert.match(verify, /PUBLISHED_SHA_MISSING[^]*?if \[\[ "\$PAGES_UNCONFIRMED" == true \]\]; then[^]*?exit 0[^]*?SUPERSEDED_CHATGPT_UPDATE_VERIFY/);
+  assert.match(verify, /id: recheck[^]*?pages_unconfirmed != 'true'/);
+  assert.match(verify, /pages_unconfirmed == 'true' && steps\.verification\.outcome != 'success'[^]*?CHATGPT_PAGES_UNCONFIRMED[^]*?exit 1/);
+});
