@@ -55,7 +55,7 @@ pnpm test:browsers
 pnpm audit --audit-level low
 ```
 
-定向生成/检查：`pnpm render:static`、`pnpm render:static:check`、`pnpm assets:update`、`pnpm assets:check`。日更使用锁定 Playwright 配套 Chromium。`pnpm check:live` 为只读在线诊断，`pnpm update:data` 会写数据，不用于试探排障。
+定向生成/检查：`pnpm render:static`、`pnpm render:static:check`、`pnpm assets:update`、`pnpm assets:check`。日更用 `pnpm test:daily-candidate` 核验当次候选的数据契约、完整工件、确定性静态页及资源版本；完整 core 和锁定 Playwright 三浏览器在代码变更及每周 CI 运行。`pnpm check:live` 为只读在线诊断，`pnpm update:data` 会写数据，不用于试探排障。
 
 
 上传工件使用固定 SHA 的 actions/upload-artifact v7.0.2，沿用原工件名称、保留期和发布范围。
