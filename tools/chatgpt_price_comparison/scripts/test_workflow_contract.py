@@ -113,7 +113,9 @@ class WorkflowContractTests(unittest.TestCase):
     def test_push_validation_verifies_real_pages_after_cross_browser_gate(self):
         validate = (ROOT / ".github" / "workflows" / "validate-chatgpt-prices.yml").read_text(encoding="utf-8")
         self.assertIn("production-smoke:", validate)
-        self.assertIn("if: github.event_name == 'push'", validate)
+        condition = "if: ${{ !cancelled() && github.event_name == 'push' && needs.tests.result == 'success' && needs.browser-matrix.result == 'success' }}"
+        production = validate.split("  production-smoke:", 1)[1].split("  live-source:", 1)[0]
+        self.assertIn(condition, production)
         self.assertIn("needs: [tests, browser-matrix]", validate)
         self.assertIn("node .github/scripts/wait-pages-build.mjs", validate)
         self.assertNotIn("pages/builds/latest", validate)
