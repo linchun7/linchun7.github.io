@@ -6,7 +6,7 @@ const target = 'a'.repeat(40), other = 'b'.repeat(40);
 const build = (status, commit = target, error = null) => ({ commit, status, error });
 function harness(lists, comparison = 'behind') {
   let n = 0, time = 0, compares = 0;
-  return { options: { repository: 'fixture/repo', targetSha: target, maxPolls: 3, intervalMs: 5,
+  return { options: { repository: 'fixture/repo', targetSha: target, maxPolls: 3, intervalMs: 5, failedBuildGraceMs: 10,
     now: () => time, sleep: async ms => { time += ms; }, log: () => {},
     request: async url => url.includes('/compare/') ? (compares++, { status: comparison }) : lists[Math.min(n++, lists.length - 1)] },
     counts: () => ({ polls: n, compares }) };
@@ -25,15 +25,34 @@ test('verified successor accepted; unrelated and malformed comparison rejected',
   }
   await assert.rejects(waitForPages(harness([[build('built', other)]], 'invalid').options), /INVALID_COMPARISON/);
 });
-test('newest pending cannot use an older success; newest error fails immediately', async () => {
+test('a newer pending or failed attempt cannot use an older success', async () => {
   const pending = harness([[build('building'), build('built')]]);
   await assert.rejects(waitForPages(pending.options), /TIMEOUT/);
   assert.equal(pending.counts().polls, 3);
   for (const b of [build('errored'), build('built', target, { message: 'failure' })]) {
     const h = harness([[b, build('built')]]);
     await assert.rejects(waitForPages(h.options), /BUILD_FAILED/);
-    assert.equal(h.counts().polls, 1);
+    assert.equal(h.counts().polls, 3);
   }
+});
+test('replacement Pages attempt can recover after an initial same-SHA failure', async () => {
+  const failed = build('errored');
+  const h = harness([[failed, build('built')], [build('queued'), failed], [build('built'), failed]]);
+  assert.deepEqual(await waitForPages(h.options), { built_sha: target, build_relation: 'identical' });
+  assert.equal(h.counts().polls, 3);
+  const invisible = harness([[failed], [build('built', other)], [failed]]);
+  await assert.rejects(waitForPages(invisible.options), /PAGES_BUILD_FAILED/);
+  const bounded = harness([[failed]]);
+  await assert.rejects(waitForPages({ ...bounded.options, maxWaitMs: 4 }), /PAGES_BUILD_FAILED/);
+  assert.equal(bounded.counts().polls, 1);
+});
+test('default grace is bounded at 30 seconds and never accepts an older build', async () => {
+  const h = harness([[build('errored'), build('built')]]);
+  delete h.options.failedBuildGraceMs;
+  h.options.intervalMs = 5000;
+  h.options.maxPolls = 20;
+  await assert.rejects(waitForPages(h.options), /PAGES_BUILD_FAILED/);
+  assert.equal(h.counts().polls, 7);
 });
 test('empty history, malformed schema, unknown state and wrong target fail closed', async () => {
   await assert.rejects(waitForPages(harness([[]]).options), /TIMEOUT/);
@@ -162,7 +181,7 @@ test('real CLI reads environment and writes exact success or failure outputs', a
       "  const scenario = process.env.FIXTURE_SCENARIO;",
       "  if (scenario === 'permanent') return new Response('{}', {status:403});",
       "  const commit = scenario === 'successor' ? 'b'.repeat(40) : process.env.TARGET_SHA;",
-      "  const status = scenario === 'failed' ? 'errored' : 'built';",
+      "  const status = scenario === 'failed' ? 'invalid' : 'built';",
       "  return new Response(JSON.stringify([{commit,status,error:null}]), {status:200});",
       "};"
     ].join('\n'));
@@ -188,7 +207,7 @@ test('real CLI reads environment and writes exact success or failure outputs', a
         assert.match(result.stdout, /Pages built/);
       } else {
         assert.equal(actual, 'existing=preserved\n' + (scenario === 'missing-env' ? '' : 'pages_built=false\n'));
-        assert.match(result.stderr, scenario === 'failed' ? /PAGES_BUILD_FAILED/ :
+        assert.match(result.stderr, scenario === 'failed' ? /PAGES_INVALID_BUILD_STATUS/ :
           scenario === 'permanent' ? /PAGES_API_HTTP_403/ : /PAGES_MISSING_ENV/);
         assert.doesNotMatch(actual, /pages_built=true|built_sha=|build_relation=/);
       }
