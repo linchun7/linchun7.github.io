@@ -1,4 +1,4 @@
-import {priorFor,changeFor,changeSort} from "./comparison.mjs";
+import {priorFor,changeFor,changeSort,historyFor} from "./comparison.mjs?v=2";
 export function mount({validateIndex,validateRows,queryRows,kind}) {
   const el=id=>document.getElementById(id);
   const sel=el("editions"),search=el("companySearch"),table=el("resultTable"),body=el("resultRows"),status=el("resultStatus"),source=el("datasetSource"),dialog=el("companyDetail");
@@ -23,17 +23,33 @@ export function mount({validateIndex,validateRows,queryRows,kind}) {
     function fact(label,value){const dt=document.createElement("dt"),dd=document.createElement("dd");dt.textContent=label;dd.textContent=value;dl.append(dt,dd);}
     for(const c of cols(active)){if(!["name","rank"].includes(c))fact(names[c],amt(row[fields[c]??c],c));}
     if(change.before)fact(`${prior.edition.dataYear} 年原榜名次`,`第 ${change.before.rank} 名`);
-    const hint=document.createElement("p");
-    hint.textContent=active.notes||"各期数据按原榜口径展示。";
-    const refs=document.createElement("p");refs.append(makeLink(active.source,"本期原榜"));
-    if(prior.edition)refs.append(document.createTextNode(" · "),makeLink(prior.edition.source,"上期原榜"));
-    out.replaceChildren(dl,hint,refs);
+    const history=document.createElement("table");history.className="history-table";
+    const caption=history.createCaption();caption.textContent="历年上榜记录";
+    const header=history.createTHead().insertRow();
+    const keys=sc?["revenueWan"]:["sales","stores"];
+    for(const label of ["数据年份","名次",...keys.map(k=>names[k])]){
+      const th=document.createElement("th");th.scope="col";th.textContent=label;header.append(th);
+    }
+    const records=history.createTBody();
+    for(const entry of historyFor(row,active,editions,y=>loaded.get(y))){
+      const tr=records.insertRow();
+      const year=makeLink(entry.edition.source,String(entry.edition.dataYear));
+      year.title=`${entry.edition.publishedYear} 年发布 · 原榜`;
+      tr.insertCell().append(year);
+      tr.insertCell().textContent=entry.row.rank;
+      for(const k of keys)tr.insertCell().textContent=amt(entry.row[fields[k]??k],k);
+      if(entry.current)tr.className="current-history-row";
+    }
+    const hint=document.createElement("p");hint.className="history-source-name";
+    hint.textContent="仅列同名且可唯一匹配的记录；点击年份可查看原榜。";
+    const detail=document.createElement("div");detail.className="enterprise-history-wrap";detail.append(history);
+    out.replaceChildren(dl,detail,hint);
     focusTarget=trigger;dialog.showModal();
   }
   dialog.addEventListener("close",()=>{if(focusTarget?.isConnected)focusTarget.focus();focusTarget=null;});
   function companyCell(td,row){
     const b=document.createElement("button");b.type="button";b.className="bank-history-button";b.setAttribute("aria-haspopup","dialog");
-    const name=document.createElement("span");name.className="bank-name";name.textContent=row.name;b.title=row.name;const more=document.createElement("span");more.className="history-affordance";more.setAttribute("aria-hidden","true");more.textContent="›";b.append(name,more);b.addEventListener("click",()=>showDetail(row,b));td.replaceChildren(b);
+    const name=document.createElement("span");name.className="bank-name";name.textContent=row.name;b.title=`查看${row.name}历年上榜记录`;const more=document.createElement("span");more.className="history-affordance";more.setAttribute("aria-hidden","true");more.textContent="›";b.append(name,more);b.addEventListener("click",()=>showDetail(row,b));td.replaceChildren(b);
   }
   function populateFilters(e){
     if(!sc)return;
@@ -48,8 +64,9 @@ export function mount({validateIndex,validateRows,queryRows,kind}) {
   function describe(e) {
     el("workspaceTitle").textContent=`${e.edition} 版${document.body.dataset.rankingName}`;
     el("tableCaption").textContent=`${e.edition} 版 · ${e.dataYear} 年统计`;
-    const a=makeLink(e.source,sc?"本版发布资料":"协会原榜");
-    source.replaceChildren(a,document.createTextNode(` · ${e.publishedYear} 年发布${e.notes?" · "+e.notes:""}`));
+    const a=makeLink(e.source,sc?"四川省工商业联合会":"中国连锁经营协会（CCFA）");
+    source.replaceChildren(document.createTextNode("数据来源："),a,document.createTextNode(` · ${e.publishedYear} 年发布`));
+    el("datasetNotes").textContent="说明："+(sc?"":"2026 年起改按发布年命名；此前按统计年命名。")+(e.notes||"数据按原榜口径展示。");
   }
   function render(){
     if(!active)return;
