@@ -1,6 +1,6 @@
 import {test} from "node:test";
 import assert from "node:assert/strict";
-import {priorFor,changeFor,changeSort,historyFor} from "./comparison.mjs";
+import {priorFor,changeFor,changeSort,historyFor,companyDisplayName} from "./comparison.mjs";
 test("compare reporting years, even when editions are 2026 and 2024",()=>{
  const e={edition:2026,dataYear:2025},p={edition:2024,dataYear:2024};
  const now=[{rank:1,name:"甲（中国） "},{rank:2,name:"乙"},{rank:3,name:"改名公司"}],last=[{rank:2,name:"甲(中国)"},{rank:1,name:"乙"}];
@@ -28,4 +28,12 @@ test("history follows the data years and never joins ambiguous names",()=>{
   assert.deepEqual(historyFor(current,editions[1],editions,lookup).map(x=>[x.edition.dataYear,x.row.rank,x.current]),[[2025,2,true],[2024,5,false]]);
   const dup=documents[2022][1];
   assert.deepEqual(historyFor(dup,editions[3],editions,lookup).map(x=>x.row.rank),[8]);
+});
+
+test("display names hide only the verified compound-name explanation",()=>{
+  const compound="成都蛟龙港(成都蛟龙投资有限责任公司、成都蛟龙经济开发有限公司)";
+  assert.equal(companyDisplayName(compound,"sichuan"),"成都蛟龙港");
+  assert.equal(companyDisplayName(compound.replace("、","，"),"sichuan"),"成都蛟龙港");
+  assert.equal(companyDisplayName(compound,"chain"),compound);
+  assert.equal(companyDisplayName("沃尔玛（中国）投资有限公司","sichuan"),"沃尔玛（中国）投资有限公司");
 });
