@@ -1,0 +1,24 @@
+name: Validate chain ranking query
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+    paths:
+      - 'tools/chain_rank/**'
+      - '.github/workflows/chain-rank-query.yml'
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - run: |
+          node --check tools/chain_rank/query.mjs
+          node --test tools/chain_rank/model.test.mjs
+          python3 tools/annual_rankings/verify.py
+  release-data:
+    if: github.event.pull_request.draft == false
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - run: node tools/chain_rank/validate-release.mjs

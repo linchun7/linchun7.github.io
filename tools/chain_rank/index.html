@@ -1,13 +1,22 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>中国连锁 Top100｜历年榜单与发布来源</title>
-<meta name="description" content="覆盖综合零售、超市、便利店、专业店等业态，按协会公布的含税销售规模排列。"><link rel="canonical" href="https://www.linchun.com.cn/tools/chain_rank/">
-<link rel="icon" href="/images/favicon.ico"><link rel="stylesheet" href="../annual_rankings/style.css?v=1"></head>
-<body><a class="skip" href="#archive">跳到历年原榜</a><header class="mast"><div class="frame"><b>年度百强榜 · 来源档案</b><a href="/">返回网站首页</a></div></header>
+<title>中国连锁 Top100｜历年榜单与企业查询</title>
+<meta name="description" content="覆盖综合零售、超市、便利店、专业店等业态，按协会公布的销售规模排列；个别企业采用营业收入或 GMV 口径。"><link rel="canonical" href="https://www.linchun.com.cn/tools/chain_rank/">
+<link rel="icon" href="/images/favicon.ico"><link rel="stylesheet" href="../annual_rankings/style.css?v=1"><link rel="stylesheet" href="query.css?v=1"><script type="module" src="query.mjs?v=1"></script></head>
+<body><a class="skip" href="#results">跳到企业榜单</a><header class="mast"><div class="frame"><b>年度百强榜 · 来源档案</b><a href="/">返回网站首页</a></div></header>
 <main class="frame"><section class="panel hero" aria-labelledby="title"><p class="eyebrow">跨零售业态看企业规模</p><h1 id="title">中国连锁 Top100</h1>
 <p>发布机构：中国连锁经营协会（CCFA）。覆盖综合零售、超市、便利店、专业店等业态，按协会公布的含税销售规模排列。</p>
 <p><strong>2026 版</strong> · 统计 2025 年 · <a href="https://www.ccfa.org.cn/portal/cn/xiangxi.jsp?id=447216">查看最新原榜来源</a></p>
 <dl class="facts"><div class="fact"><dt>百强销售规模</dt><dd>2.07 万亿元</dd></div><div class="fact"><dt>百强门店总数</dt><dd>28.97 万家</dd></div></dl></section>
+<section class="panel results" aria-labelledby="resultsTitle" id="results">
+<div class="panel-head results-head"><div><h2 id="resultsTitle">历年企业榜单</h2><p id="resultStatus" role="status">正在加载榜单数据。</p></div>
+<div class="controls"><label>榜单版次<select id="editions" disabled><option>正在加载</option></select></label><label>搜索企业<input id="companySearch" type="search" placeholder="输入企业名称" disabled></label></div></div>
+<noscript><p class="panel-head">请启用 JavaScript 使用查询，或在下方打开原榜。</p></noscript>
+<div id="resultTable" class="rank-scroll" role="region" tabindex="0" aria-label="中国连锁企业数据，可左右滚动" hidden>
+<table class="rank-table"><caption id="tableCaption">中国连锁 Top100</caption><thead><tr>
+<th scope="col"><button data-sort="rank">原榜名次</button></th><th scope="col"><button data-sort="name">企业名称</button></th><th scope="col"><button data-sort="sales">榜单销售规模（亿元）</button></th><th scope="col"><button data-sort="stores">门店数（家）</button></th>
+</tr></thead><tbody id="resultRows"></tbody></table></div>
+<p id="datasetSource" class="panel-head" hidden></p></section>
 <section class="panel" aria-labelledby="archive"><div class="panel-head"><h2 id="archive">历年发布档案</h2><p>协会从 2026 版起按发布年份命名。2024 版与 2026 版对应相邻统计年度，并非漏收 2025 年数据。</p>
 <nav class="year-jump" aria-label="跳转到指定版次"><a href="#edition-2026">2026 版</a><a href="#edition-2024">2024 版</a><a href="#edition-2023">2023 版</a><a href="#edition-2022">2022 版</a><a href="#edition-2021">2021 版</a></nav></div>
 <ol class="archive"><li id="edition-2026"><strong>2026 版 <span class="latest">最新</span></strong><span class="stat">统计 2025 年</span><span class="publish">发布 2026 年</span><a href="https://www.ccfa.org.cn/portal/cn/xiangxi.jsp?id=447216" aria-label="2026 版：协会原榜">协会原榜 ↗</a></li>
@@ -15,5 +24,5 @@
 <li id="edition-2023"><strong>2023 版 </strong><span class="stat">统计 2023 年</span><span class="publish">发布 2024 年</span><a href="https://www.ccfa.org.cn/portal/cn/xiangxi.jsp?id=445745" aria-label="2023 版：协会原榜">协会原榜 ↗</a></li>
 <li id="edition-2022"><strong>2022 版 </strong><span class="stat">统计 2022 年</span><span class="publish">发布 2023 年</span><a href="https://www.ccfa.org.cn/portal/cn/xiangxi.jsp?id=444632" aria-label="2022 版：协会原榜">协会原榜 ↗</a></li>
 <li id="edition-2021"><strong>2021 版 </strong><span class="stat">统计 2021 年</span><span class="publish">发布 2022 年</span><a href="https://www.ccfa.org.cn/portal/cn/xiangxi.jsp?id=443675" aria-label="2021 版：协会原榜">协会原榜 ↗</a></li></ol></section>
-<footer class="bottom"><p>本页只整理发布链接和公开汇总指标，未转载企业明细。名次以原发布资料为准，不能跨榜合并数值。</p>
+<footer class="bottom"><p>名次以协会原发布资料为准。点击列标题切换排序，不改动原榜名次；企业统计口径可能有个别例外，以当年原榜注释为准。</p>
 <nav class="siblings" aria-label="其他年度榜单"><a href="../supermarket_rank/">中国超市 Top100</a><a href="../sichuan_private_rank/">四川民营企业 100 强</a><a href="../bank_rank/">中国银行业 100 强</a><a href="../hospital_rank/">复旦医院排行榜</a></nav></footer></main></body></html>
