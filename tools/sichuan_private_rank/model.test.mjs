@@ -11,8 +11,8 @@ const expected = new Map([
   [2022,[25265247,297810,142006471,["city"]]], [2021,[21807950,208064,115330826,["city","sector"]]]
 ]);
 test("publishes six complete editions; totals, first and last rows, and available columns match verified baselines",()=>{
-  assert.deepEqual(editions.map(e=>e.edition),[...expected.keys()]);
-  for(const e of editions){
+  assert.deepEqual(editions.map(e=>e.edition),[...expected.keys(),2020,2019]);
+  for(const e of editions.filter(e=>!e.rankOnly)){
     const rows=validateRows(json(e.file),e), [top,bottom,total,columns]=expected.get(e.edition);
     assert.deepEqual(e.columns,columns);
     assert.equal(rows.find(r=>r.rank===1).revenueWan,top);
@@ -38,4 +38,17 @@ test("rejects partial editions, wrong data year, malformed source, and inferred 
   assert.throws(()=>validateRows({...doc,rows:doc.rows.slice(1)},latest));
   assert.throws(()=>validateRows({...doc,rows:[{...doc.rows[0],city:"成都市"},...doc.rows.slice(1)]},latest));
   assert.throws(()=>validateRows({...doc,rows:[{...doc.rows[0],revenueWan:"25589465"},...doc.rows.slice(1)]},latest));
+});
+
+test("early rankings contain all rows but may not invent revenues",()=>{
+  const historic=editions.filter(e=>e.rankOnly);
+  assert.deepEqual(historic.map(e=>e.edition),[2020,2019]);
+  for(const e of historic){
+    const doc=json(e.file),rows=validateRows(doc,e);
+    assert.equal(rows.length,100);
+    assert.equal(rows[0].name,"新希望集团有限公司");
+    assert.ok(rows.every((row,i)=>row.rank===i+1&&row.revenueWan===null));
+    assert.throws(()=>validateRows({...doc,rows:[{...rows[0],revenueWan:1},...rows.slice(1)]},e));
+    if(e.edition===2020)assert.equal(rows.filter(r=>r.city==="成都市").length,47);
+  }
 });

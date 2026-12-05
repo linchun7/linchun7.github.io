@@ -52,7 +52,7 @@ for(const slug of ["chain_rank","supermarket_rank","sichuan_private_rank"]){
     if(entries.length!==100)throw new Error(slug+" incomplete edition "+issue.edition);
     for(const [i,row] of entries.entries()){
       const prev=entries[i-1], amount=row[amountKey], name=row.name.normalize("NFKC").replace(/\s+/g,"").toLowerCase();
-      const origTie=slug==="supermarket_rank"&&i>0&&prev.rank===row.rank&&prev[amountKey]===amount;
+      const origTie=(slug==="supermarket_rank"||issue.tiedRanks?.includes(row.rank))&&i>0&&prev.rank===row.rank&&prev[amountKey]===amount;
       if(!name||seen.has(name)||(!origTie&&row.rank!==i+1)||
          (issue.rankOnly?slug!=="sichuan_private_rank"||amount!==null:!Number.isSafeInteger(amount)||amount<=0||(prev&&prev[amountKey]<amount))||(amountKey==="salesWan"&&(!Number.isSafeInteger(row.stores)||row.stores<=0)))
         throw new Error(slug+" inconsistent rank or figures in "+issue.edition+" row "+(i+1));
