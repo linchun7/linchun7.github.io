@@ -1,7 +1,10 @@
 /* Enterprise-specific layout over the common bank ranking stylesheet. */
 [hidden]{display:none!important}
 .visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-.enterprise-ranking .filters{grid-template-columns:132px minmax(215px,1fr);width:min(490px,100%)}
+.enterprise-ranking .year-field{width:min(126px,100%)}
+.enterprise-ranking .year-field .field-control>svg{display:none}
+.enterprise-ranking .year-field select{padding-inline:10px 12px}
+.enterprise-ranking .filters{grid-template-columns:126px minmax(215px,1fr);width:min(490px,100%)}
 .enterprise-ranking.sichuan .filters:has(#cityFilter:not(:disabled)){width:min(650px,100%);grid-template-columns:repeat(2,minmax(125px,.8fr)) minmax(210px,1.35fr)}
 .enterprise-ranking.sichuan .filters:has(#sectorFilter:not(:disabled)){width:min(820px,100%);grid-template-columns:repeat(3,minmax(125px,.8fr)) minmax(210px,1.35fr)}
 .enterprise-ranking .enterprise-table{min-width:730px}
