@@ -44,3 +44,20 @@ export function companyDisplayName(name,kind) {
   if(kind==="sichuan"&&/^成都蛟龙港\(成都蛟龙投资有限责任公司[，、]成都蛟龙经济开发有限公司\)$/.test(name.normalize("NFKC").replace(",", "，")))return "成都蛟龙港";
   return name;
 }
+
+export function registrationView(edition,editions,lookup) {
+  const rows=lookup(edition.edition);
+  if(edition.columns.includes("city"))return {columns:["city"],rows,historicalYear:null};
+  const prior=priorFor(edition,editions,lookup);
+  if(!prior.edition?.columns.includes("city"))return {columns:[],rows,historicalYear:null};
+  return {
+    columns:["city"],historicalYear:prior.edition.publishedYear,
+    rows:rows.map(row=>{
+      const matched=changeFor(row,prior).before;
+      return {...row,city:matched?.city??null};
+    })
+  };
+}
+export function registrationNote(year){
+  return year?`注册地仅供参考：同名企业沿用 ${year} 年版披露；无法匹配的显示「—」。`:"";
+}

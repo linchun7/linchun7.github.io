@@ -1,15 +1,15 @@
-import {priorFor,changeFor,changeSort,historyFor,companyDisplayName} from "./comparison.mjs?v=3";
+import {priorFor,changeFor,changeSort,historyFor,companyDisplayName,registrationView,registrationNote} from "./comparison.mjs?v=4";
 export function mount({validateIndex,validateRows,queryRows,kind}) {
   const el=id=>document.getElementById(id);
   const sel=el("editions"),search=el("companySearch"),table=el("resultTable"),body=el("resultRows"),status=el("resultStatus"),source=el("datasetSource"),dialog=el("companyDetail");
-  const buttons=[...table.querySelectorAll("button[data-sort]")], sc=kind==="sichuan", market=kind==="supermarket", city=el("cityFilter"), sector=el("sectorFilter");
+  const buttons=[...table.querySelectorAll("button[data-sort]")], sc=kind==="sichuan", market=kind==="supermarket", city=el("cityFilter");
   const integer=new Intl.NumberFormat("zh-CN"), decimals=new Intl.NumberFormat("zh-CN",{minimumFractionDigits:2,maximumFractionDigits:sc?2:4});
   const amt=(v,c)=>v==null?"—":c==="sales"||c==="revenueWan"?decimals.format(v/10000):c==="stores"?integer.format(v):v;
   const paths={none:["m21 16-4 4-4-4","M17 20V4","m3 8 4-4 4 4","M7 4v16"],asc:["m5 12 7-7 7 7","M12 19V5"],desc:["M12 5v14","m19 12-7 7-7-7"]};
   const iconState=(button,dir)=>{const svg=button.querySelector("[data-sort-icon]");if(!svg||svg.dataset.dir===dir)return;svg.dataset.dir=dir;svg.replaceChildren(...paths[dir].map(d=>{const p=document.createElementNS("http://www.w3.org/2000/svg","path");p.setAttribute("d",d);return p;}));};
-  const fields={sales:"salesWan"}, names={rank:"排名",name:"企业",sales:"榜单销售规模（亿元）",stores:"门店数（家）",brand:"超市品牌",revenueWan:"营收总额（亿元）",city:"注册地",sector:"所属行业"};
-  const cols=e=>sc?["rank","name",...e.columns,"revenueWan"]:market?["rank","name","brand","sales","stores"]:["rank","name","sales","stores"];
-  let sort="rank",direction="asc",active=null,rows=[],editions=[],loaded=new Map(),prior=null,focusTarget=null;
+  const fields={sales:"salesWan"}, names={rank:"排名",name:"企业",sales:"榜单销售规模（亿元）",stores:"门店数（家）",brand:"超市品牌",revenueWan:"营收总额（亿元）",city:"注册地"};
+  const cols=e=>sc?["rank","name",...displayColumns,"revenueWan"]:market?["rank","name","brand","sales","stores"]:["rank","name","sales","stores"];
+  let sort="rank",direction="asc",active=null,rows=[],editions=[],loaded=new Map(),prior=null,focusTarget=null,displayColumns=[],historicalYear=null;
 
   const makeLink=(url,title)=>{const a=document.createElement("a");a.href=url;a.textContent=title;return a;};
   const summary=e=>`${e.publishedYear} 年版（统计 ${e.dataYear} 年）`;
@@ -21,7 +21,7 @@ export function mount({validateIndex,validateRows,queryRows,kind}) {
     const out=el("companyDetailBody");
     const dl=document.createElement("dl");dl.className="rank-detail-facts";
     function fact(label,value){const dt=document.createElement("dt"),dd=document.createElement("dd");dt.textContent=label;dd.textContent=value;dl.append(dt,dd);}
-    for(const c of cols(active)){if(!["name","rank"].includes(c))fact(names[c],amt(row[fields[c]??c],c));}
+    for(const c of cols(active)){if(!["name","rank"].includes(c))fact(c==="city"&&historicalYear&&row.city?`注册地（${historicalYear} 年版）`:names[c],amt(row[fields[c]??c],c));}
     if(change.before)fact(`${prior.edition.dataYear} 年原榜名次`,`第 ${change.before.rank} 名`);
     const history=document.createElement("table");history.className="history-table";
     const caption=history.createCaption();caption.textContent="历年上榜记录";
@@ -51,28 +51,34 @@ export function mount({validateIndex,validateRows,queryRows,kind}) {
     const b=document.createElement("button");b.type="button";b.className="bank-history-button";b.setAttribute("aria-haspopup","dialog");
     const name=document.createElement("span");name.className="bank-name";name.textContent=companyDisplayName(row.name,kind);b.title=`查看${row.name}历年上榜记录`;const more=document.createElement("span");more.className="history-affordance";more.setAttribute("aria-hidden","true");more.textContent="›";b.append(name,more);b.addEventListener("click",()=>showDetail(row,b));td.replaceChildren(b);
   }
-  function populateFilters(e){
+  function setEdition(e){
+    active=e;
+    if(sc){
+      const view=registrationView(e,editions,y=>loaded.get(y));
+      rows=view.rows;displayColumns=view.columns;historicalYear=view.historicalYear;
+    }else rows=loaded.get(e.edition);
+    prior=priorFor(e,editions,y=>loaded.get(y));
+  }
+  function populateFilters(){
     if(!sc)return;
-    for(const [sel,key,label] of [[city,"city","全部注册地"],[sector,"sector","全部行业"]]){
-      const enabled=e.columns.includes(key);
-      const values=enabled?[...new Set(rows.map(r=>r[key]).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"zh-CN")):[];
-      sel.replaceChildren(new Option(label,""),...values.map(v=>new Option(v,v)));
-      sel.disabled=!enabled;sel.closest("label").hidden=!enabled;
-    }
-    search.placeholder=e.columns.length===2?"企业、注册地或行业":e.columns.length===1?"企业或注册地":"输入企业名称";
+    const enabled=displayColumns.includes("city");
+    const values=enabled?[...new Set(rows.map(r=>r.city).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"zh-CN")):[];
+    city.replaceChildren(new Option("全部注册地",""),...values.map(v=>new Option(v,v)));
+    city.disabled=!enabled;city.closest("label").hidden=!enabled;
+    search.placeholder=enabled?"企业或注册地":"输入企业名称";
   }
   function describe(e) {
     el("workspaceTitle").textContent=`${e.publishedYear} 年版${document.body.dataset.rankingName}`;
     el("tableCaption").textContent=`${e.publishedYear} 年版 · ${e.dataYear} 年统计`;
     const a=makeLink(e.source,sc?"四川省工商业联合会":"中国连锁经营协会（CCFA）");
     source.replaceChildren(document.createTextNode("数据来源："),a,document.createTextNode(` · ${e.publishedYear} 年发布`));
-    el("datasetNotes").textContent="说明："+(sc?"":"2026 年起改按发布年命名；此前按统计年命名。")+(e.notes||"数据按原榜口径展示。");
+    el("datasetNotes").textContent="说明："+(sc?"":"2026 年起改按发布年命名；此前按统计年命名。")+(e.notes||"数据按原榜口径展示。")+registrationNote(historicalYear);
   }
   function render(){
     if(!active)return;
     const columns=cols(active);
-    const eligible=sc?rows.filter(r=>(!city.value||r.city===city.value)&&(!sector.value||r.sector===sector.value)):rows;
-    let matched=queryRows(eligible,search.value,sort==="delta"?"rank":sort,direction,active.columns);
+    const eligible=sc?rows.filter(r=>(!city.value||r.city===city.value)):rows;
+    let matched=queryRows(eligible,search.value,sort==="delta"?"rank":sort,direction,sc?displayColumns:active.columns);
     if(sort==="delta")matched=changeSort(matched,prior,direction);
     status.textContent=`${active.publishedYear} 年版 · 统计 ${active.dataYear} 年 · ${matched.length} / ${rows.length} 家`;
     for(const b of buttons){
@@ -100,22 +106,21 @@ export function mount({validateIndex,validateRows,queryRows,kind}) {
     const payload=JSON.parse(el("rankingData").textContent);
     editions=validateIndex(payload.index);
     loaded=new Map(editions.map(e=>[e.edition,validateRows(payload.documents[e.edition],e)]));
-    active=editions[0];rows=loaded.get(active.edition);
+    setEdition(editions[0]);
     if(body.rows.length!==rows.length)throw new Error("static rows differ");
-    prior=priorFor(active,editions,y=>loaded.get(y));
     sel.value=String(active.edition);
   } catch {status.textContent="查询暂不可用，下方仍显示最新完整榜单。";return;}
   [...body.rows].forEach((tr,i)=>companyCell(tr.cells[1],rows[i]));
-  sel.disabled=false;search.disabled=false;populateFilters(active);
+  sel.disabled=false;search.disabled=false;populateFilters();
   for(const b of buttons)b.disabled=false;
   sel.addEventListener("change",()=>{
     const next=editions.find(e=>String(e.edition)===sel.value);if(!next)return;
-    active=next;rows=loaded.get(next.edition);prior=priorFor(next,editions,y=>loaded.get(y));
+    setEdition(next);
     if(sort!=="delta"&&!cols(next).includes(sort)){sort="rank";direction="asc";}
-    populateFilters(next);describe(next);render();
+    populateFilters();describe(next);render();
   });
   search.addEventListener("input",render);
-  if(sc){city.addEventListener("change",render);sector.addEventListener("change",render);}
+  if(sc)city.addEventListener("change",render);
   for(const b of buttons)b.addEventListener("click",()=>{
     const k=b.dataset.sort;
     direction=sort===k?(direction==="asc"?"desc":"asc"):["sales","stores","revenueWan","delta"].includes(k)?"desc":"asc";
