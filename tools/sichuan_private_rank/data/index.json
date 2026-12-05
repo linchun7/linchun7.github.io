@@ -68,6 +68,29 @@
       ],
       "notes": "注册地按本版发布时口径。",
       "file": "data/2021.json"
+    },
+    {
+      "edition": 2020,
+      "dataYear": 2019,
+      "publishedYear": 2020,
+      "source": "https://cbgc.scol.com.cn/news/388455",
+      "columns": [
+        "city"
+      ],
+      "notes": "原榜列名次、企业名称和市（州），未公布逐家营收。",
+      "rankOnly": true,
+      "file": "data/2020.json"
+    },
+    {
+      "edition": 2019,
+      "dataYear": 2018,
+      "publishedYear": 2019,
+      "source": "https://www.maigoo.com/news/525810.html",
+      "columns": [],
+      "notes": "四川省工商联发布；本版仅收录交叉核验过的名次与企业名称，未取得完整逐家营收。",
+      "rankOnly": true,
+      "file": "data/2019.json",
+      "sourceLabel": "完整榜单转载（买购）"
     }
   ]
 }

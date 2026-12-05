@@ -1,0 +1,605 @@
+{
+  "edition": 2020,
+  "rows": [
+    {
+      "rank": 1,
+      "name": "新希望集团有限公司",
+      "revenueWan": null,
+      "city": "成都市"
+    },
+    {
+      "rank": 2,
+      "name": "通威集团有限公司",
+      "revenueWan": null,
+      "city": "成都市"
+    },
+    {
+      "rank": 3,
+      "name": "蓝光投资控股集团有限公司",
+      "revenueWan": null,
+      "city": "成都市"
+    },
+    {
+      "rank": 4,
+      "name": "蓝润集团有限公司",
+      "revenueWan": null,
+      "city": "成都市"
+    },
+    {
+      "rank": 5,
+      "name": "四川省川威集团有限公司",
+      "revenueWan": null,
+      "city": "内江市"
+    },
+    {
+      "rank": 6,
+      "name": "四川德胜集团钒钛有限公司",
+      "revenueWan": null,
+      "city": "乐山市"
+    },
+    {
+      "rank": 7,
+      "name": "四川科伦实业集团有限公司",
+      "revenueWan": null,
+      "city": "成都市"
+    },
+    {
+      "rank": 8,
+      "name": "成都京东世纪贸易有限公司",
+      "revenueWan": null,
+      "city": "成都市"
+    },
+    {
+      "rank": 9,
+      "name": "浩均发展集团有限公司",
+      "revenueWan": null,
+      "city": "成都市"
+    },
+    {
+      "rank": 10,
+      "name": "中国金属资源利用有限公司",
+      "revenueWan": null,
+      "city": "绵阳市"
+    },
+    {
+      "rank": 11,
+      "name": "正黄集团有限公司",
+      "revenueWan": null,
+      "city": "遂宁市"
+    },
+    {
+      "rank": 12,
+      "name": "成都蛟龙港",
+      "revenueWan": null,
+      "city": "成都市"
+    },
+    {
+      "rank": 13,
+      "name": "攀枝花钢城集团有限公司",
+      "revenueWan": null,
+      "city": "攀枝花市"
+    },
+    {
+      "rank": 14,
+      "name": "润达丰控股集团有限公司",
+      "revenueWan": null,
+      "city": "成都市"
+    },
+    {
+      "rank": 15,
+      "name": "四川浩旺实业集团有限公司",
+      "revenueWan": null,
+      "city": "成都市"
+    },
+    {
+      "rank": 16,
+      "name": "四川省达州钢铁集团有限责任公司",
+      "revenueWan": null,
+      "city": "达州市"
+    },
+    {
+      "rank": 17,
+      "name": "成都红旗连锁股份有限公司",
+      "revenueWan": null,
+      "city": "成都市"
+    },
+    {
+      "rank": 18,
+      "name": "华侨凤凰集团股份有限公司",
+      "revenueWan": null,
+      "city": "成都市"
+    },
+    {
+      "rank": 19,
+      "name": "成都建国汽车贸易有限公司",
+      "revenueWan": null,
+      "city": "成都市"
+    },
+    {
+      "rank": 20,
+      "name": "四川和邦投资集团有限公司",
+      "revenueWan": null,
+      "city": "乐山市"
+    },
+    {
+      "rank": 21,
+      "name": "宜宾恒旭投资集团有限公司",
+      "revenueWan": null,
+      "city": "宜宾市"
+    },
+    {
+      "rank": 22,
+      "name": "四川剑南春(集团)有限责任公司",
+      "revenueWan": null,
+      "city": "德阳市"
+    },
+    {
+      "rank": 23,
+      "name": "四川铁骑力士实业有限公司",
+      "revenueWan": null,
+      "city": "绵阳市"
+    },
+    {
+      "rank": 24,
+      "name": "四川宏达(集团)有限公司",
+      "revenueWan": null,
+      "city": "德阳市"
+    },
+    {
+      "rank": 25,
+      "name": "四川省景茂置业集团有限公司",
+      "revenueWan": null,
+      "city": "成都市"
+    },
+    {
+      "rank": 26,
+      "name": "超宇集团有限公司",
+      "revenueWan": null,
+      "city": "成都市"
+    },
+    {
+      "rank": 27,
+      "name": "四川高金实业集团有限公司",
+      "revenueWan": null,
+      "city": "遂宁市"
+    },
+    {
+      "rank": 28,
+      "name": "四川郎酒集团有限责任公司",
+      "revenueWan": null,
+      "city": "泸州市"
+    },
+    {
+      "rank": 29,
+      "name": "宏义实业集团有限公司",
+      "revenueWan": null,
+      "city": "成都市"
+    },
+    {
+      "rank": 30,
+      "name": "成都永辉商业发展有限公司",
+      "revenueWan": null,
+      "city": "成都市"
+    },
+    {
+      "rank": 31,
+      "name": "四川海天投资有限责任公司",
+      "revenueWan": null,
+      "city": "成都市"
+    },
+    {
+      "rank": 32,
+      "name": "壹玖壹玖酒类平台科技股份有限公司",
+      "revenueWan": null,
+      "city": "成都市"
+    },
+    {
+      "rank": 33,
+      "name": "四川邦泰投资有限责任公司",
+      "revenueWan": null,
+      "city": "成都市"
+    },
+    {
+      "rank": 34,
+      "name": "四川省远达集团有限公司",
+      "revenueWan": null,
+      "city": "自贡市"
+    },
+    {
+      "rank": 35,
+      "name": "明宇实业集团有限公司",
+      "revenueWan": null,
+      "city": "成都市"
+    },
+    {
+      "rank": 36,
+      "name": "中诚投建工集团有限公司",
+      "revenueWan": null,
+      "city": "成都市"
+    },
+    {
+      "rank": 37,
+      "name": "四川建设集团有限公司",
+      "revenueWan": null,
+      "city": "广安市"
+    },
+    {
+      "rank": 38,
+      "name": "成都华川公路建设集团有限公司",
+      "revenueWan": null,
+      "city": "成都市"
+    },
+    {
+      "rank": 39,
+      "name": "四川濠吉食品集团有限公司",
+      "revenueWan": null,
+      "city": "凉山彝族自治州"
+    },
+    {
+      "rank": 40,
+      "name": "四川四环锌锗科技有限公司",
+      "revenueWan": null,
+      "city": "雅安市"
+    },
+    {
+      "rank": 41,
+      "name": "四川峨胜水泥集团股份有限公司",
+      "revenueWan": null,
+      "city": "乐山市"
+    },
+    {
+      "rank": 42,
+      "name": "四川省开元集团有限公司",
+      "revenueWan": null,
+      "city": "成都市"
+    },
+    {
+      "rank": 43,
+      "name": "天齐锂业股份有限公司",
+      "revenueWan": null,
+      "city": "遂宁市"
+    },
+    {
+      "rank": 44,
+      "name": "四川雅安安山钢铁有限公司",
+      "revenueWan": null,
+      "city": "雅安市"
+    },
+    {
+      "rank": 45,
+      "name": "全友家私有限公司",
+      "revenueWan": null,
+      "city": "成都市"
+    },
+    {
+      "rank": 46,
+      "name": "龙蟒大地农业有限公司",
+      "revenueWan": null,
+      "city": "德阳市"
+    },
+    {
+      "rank": 47,
+      "name": "益海(广汉)粮油饲料有限公司",
+      "revenueWan": null,
+      "city": "德阳市"
+    },
+    {
+      "rank": 48,
+      "name": "泸州益鑫钢铁有限公司",
+      "revenueWan": null,
+      "city": "泸州市"
+    },
+    {
+      "rank": 49,
+      "name": "好医生药业集团有限公司",
+      "revenueWan": null,
+      "city": "绵阳市"
+    },
+    {
+      "rank": 50,
+      "name": "四川鑫达企业集团有限公司",
+      "revenueWan": null,
+      "city": "南充市"
+    },
+    {
+      "rank": 51,
+      "name": "四川省高宇集团有限公司",
+      "revenueWan": null,
+      "city": "成都市"
+    },
+    {
+      "rank": 52,
+      "name": "成都市长峰钢铁集团有限公司",
+      "revenueWan": null,
+      "city": "成都市"
+    },
+    {
+      "rank": 53,
+      "name": "亨源实业集团有限公司",
+      "revenueWan": null,
+      "city": "成都市"
+    },
+    {
+      "rank": 54,
+      "name": "华西能源工业股份有限公司",
+      "revenueWan": null,
+      "city": "自贡市"
+    },
+    {
+      "rank": 55,
+      "name": "四川富临实业集团有限公司",
+      "revenueWan": null,
+      "city": "绵阳市"
+    },
+    {
+      "rank": 56,
+      "name": "海特集团",
+      "revenueWan": null,
+      "city": "成都市"
+    },
+    {
+      "rank": 57,
+      "name": "成都康弘药业集团股份有限公司",
+      "revenueWan": null,
+      "city": "成都市"
+    },
+    {
+      "rank": 58,
+      "name": "成都阳光铝制品有限公司",
+      "revenueWan": null,
+      "city": "成都市"
+    },
+    {
+      "rank": 59,
+      "name": "四川雅化实业集团股份有限公司",
+      "revenueWan": null,
+      "city": "雅安市"
+    },
+    {
+      "rank": 60,
+      "name": "四川省佳乐企业集团有限公司",
+      "revenueWan": null,
+      "city": "泸州市"
+    },
+    {
+      "rank": 61,
+      "name": "四川美乐集团实业有限公司",
+      "revenueWan": null,
+      "city": "绵阳市"
+    },
+    {
+      "rank": 62,
+      "name": "启阳(成都)投资管理有限公司",
+      "revenueWan": null,
+      "city": "成都市"
+    },
+    {
+      "rank": 63,
+      "name": "攀枝花骏丰矿业有限公司",
+      "revenueWan": null,
+      "city": "攀枝花市"
+    },
+    {
+      "rank": 64,
+      "name": "四川沱牌舍得集团有限公司",
+      "revenueWan": null,
+      "city": "遂宁市"
+    },
+    {
+      "rank": 65,
+      "name": "四川中桂川中燃气投资有限公司",
+      "revenueWan": null,
+      "city": "成都市"
+    },
+    {
+      "rank": 66,
+      "name": "四川金象赛瑞化工股份有限公司",
+      "revenueWan": null,
+      "city": "眉山市"
+    },
+    {
+      "rank": 67,
+      "name": "四川省华中建设集团有限公司",
+      "revenueWan": null,
+      "city": "南充市"
+    },
+    {
+      "rank": 68,
+      "name": "四川贵通控股集团有限公司",
+      "revenueWan": null,
+      "city": "成都市"
+    },
+    {
+      "rank": 69,
+      "name": "成都市路桥工程股份有限公司",
+      "revenueWan": null,
+      "city": "成都市"
+    },
+    {
+      "rank": 70,
+      "name": "成都华阳建筑股份有限公司",
+      "revenueWan": null,
+      "city": "成都市"
+    },
+    {
+      "rank": 71,
+      "name": "阿坝铝厂",
+      "revenueWan": null,
+      "city": "阿坝藏族羌族自治州"
+    },
+    {
+      "rank": 72,
+      "name": "成都天台山制药有限公司",
+      "revenueWan": null,
+      "city": "成都市"
+    },
+    {
+      "rank": 73,
+      "name": "四川龙蟒矿冶有限责任公司",
+      "revenueWan": null,
+      "city": "攀枝花市"
+    },
+    {
+      "rank": 74,
+      "name": "四川亿胜建设集团有限公司",
+      "revenueWan": null,
+      "city": "宜宾市"
+    },
+    {
+      "rank": 75,
+      "name": "四川都钢钢铁集团股份有限公司",
+      "revenueWan": null,
+      "city": "成都市"
+    },
+    {
+      "rank": 76,
+      "name": "广安诚信化工有限责任公司",
+      "revenueWan": null,
+      "city": "广安市"
+    },
+    {
+      "rank": 77,
+      "name": "江阳建设集团有限公司",
+      "revenueWan": null,
+      "city": "泸州市"
+    },
+    {
+      "rank": 78,
+      "name": "四川省宜宾惠美线业有限责任公司",
+      "revenueWan": null,
+      "city": "宜宾市"
+    },
+    {
+      "rank": 79,
+      "name": "永逸集团有限公司",
+      "revenueWan": null,
+      "city": "遂宁市"
+    },
+    {
+      "rank": 80,
+      "name": "四川新金路集团股份有限公司",
+      "revenueWan": null,
+      "city": "德阳市"
+    },
+    {
+      "rank": 81,
+      "name": "成都极米科技股份有限公司",
+      "revenueWan": null,
+      "city": "成都市"
+    },
+    {
+      "rank": 82,
+      "name": "四川绿然科技集团有限责任公司",
+      "revenueWan": null,
+      "city": "遂宁市"
+    },
+    {
+      "rank": 83,
+      "name": "巴中华兴实业集团有限公司",
+      "revenueWan": null,
+      "city": "巴中市"
+    },
+    {
+      "rank": 84,
+      "name": "四川雄飞集团有限责任公司",
+      "revenueWan": null,
+      "city": "自贡市"
+    },
+    {
+      "rank": 85,
+      "name": "中融国城建设有限公司",
+      "revenueWan": null,
+      "city": "成都市"
+    },
+    {
+      "rank": 86,
+      "name": "四川天邑康和通信股份有限公司",
+      "revenueWan": null,
+      "city": "成都市"
+    },
+    {
+      "rank": 87,
+      "name": "成都远鸿置业集团",
+      "revenueWan": null,
+      "city": "成都市"
+    },
+    {
+      "rank": 88,
+      "name": "宝生集团有限公司",
+      "revenueWan": null,
+      "city": "成都市"
+    },
+    {
+      "rank": 89,
+      "name": "四川星星建设集团有限公司",
+      "revenueWan": null,
+      "city": "广安市"
+    },
+    {
+      "rank": 90,
+      "name": "四川英祥实业集团有限公司",
+      "revenueWan": null,
+      "city": "自贡市"
+    },
+    {
+      "rank": 91,
+      "name": "四川省输变电工程公司",
+      "revenueWan": null,
+      "city": "广安市"
+    },
+    {
+      "rank": 92,
+      "name": "四川振鸿钢制品有限公司",
+      "revenueWan": null,
+      "city": "德阳市"
+    },
+    {
+      "rank": 93,
+      "name": "四川成中控股集团股份有限公司",
+      "revenueWan": null,
+      "city": "宜宾市"
+    },
+    {
+      "rank": 94,
+      "name": "中顺洁柔(四川)纸业有限公司",
+      "revenueWan": null,
+      "city": "成都市"
+    },
+    {
+      "rank": 95,
+      "name": "四川省岳池县石垭建安总公司",
+      "revenueWan": null,
+      "city": "广安市"
+    },
+    {
+      "rank": 96,
+      "name": "康泰塑胶科技集团有限公司",
+      "revenueWan": null,
+      "city": "成都市"
+    },
+    {
+      "rank": 97,
+      "name": "特变电工(德阳)电缆股份有限公司",
+      "revenueWan": null,
+      "city": "德阳市"
+    },
+    {
+      "rank": 98,
+      "name": "成都宏基建材股份有限公司",
+      "revenueWan": null,
+      "city": "成都市"
+    },
+    {
+      "rank": 99,
+      "name": "四川东材科技集团股份有限公司",
+      "revenueWan": null,
+      "city": "绵阳市"
+    },
+    {
+      "rank": 100,
+      "name": "中铁隆工程集团有限公司",
+      "revenueWan": null,
+      "city": "成都市"
+    }
+  ]
+}

@@ -72,6 +72,7 @@ export function companyDisplayName(name,kind) {
 export function registrationView(edition,editions,lookup) {
   const rows=lookup(edition.edition);
   if(edition.columns.includes("city"))return {columns:["city"],rows,historicalYear:null};
+  if(edition.rankOnly)return {columns:[],rows,historicalYear:null};
   const prior=priorFor(edition,editions,lookup,"sichuan");
   if(!prior.edition?.columns.includes("city"))return {columns:[],rows,historicalYear:null};
   return {

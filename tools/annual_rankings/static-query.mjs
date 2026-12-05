@@ -1,4 +1,4 @@
-import {priorFor,changeFor,changeSort,historyFor,companyDisplayName,registrationView,registrationNote,sourceNote} from "./comparison.mjs?v=7";
+import {priorFor,changeFor,changeSort,historyFor,companyDisplayName,registrationView,registrationNote,sourceNote} from "./comparison.mjs?v=8";
 export function mount({validateIndex,validateRows,queryRows,kind}) {
   const el=id=>document.getElementById(id);
   const sel=el("editions"),search=el("companySearch"),table=el("resultTable"),body=el("resultRows"),status=el("resultStatus"),source=el("datasetSource"),dialog=el("companyDetail");
@@ -11,7 +11,7 @@ export function mount({validateIndex,validateRows,queryRows,kind}) {
   const iconState=(button,dir)=>{const svg=button.querySelector("[data-sort-icon]");if(!svg||svg.dataset.dir===dir)return;svg.dataset.dir=dir;svg.replaceChildren(...paths[dir].map(d=>{const p=document.createElementNS("http://www.w3.org/2000/svg","path");p.setAttribute("d",d);return p;}));};
   const fields={sales:"salesWan"}, names={rank:"排名",name:"企业",sales:"榜单销售规模（亿元）",stores:"门店数（家）",brand:"超市品牌",revenueWan:"营收总额（亿元）",city:"注册地"};
   const fullLabel=k=>moneyFields.includes(k)?names[k].replace("亿元","万元"):names[k];
-  const cols=e=>sc?["rank","name",...displayColumns,"revenueWan"]:market?["rank","name","brand","sales","stores"]:["rank","name","sales","stores"];
+  const cols=e=>sc?["rank","name",...displayColumns,...(e.rankOnly?[]:["revenueWan"])]:market?["rank","name","brand","sales","stores"]:["rank","name","sales","stores"];
   let sort="rank",direction="asc",active=null,rows=[],editions=[],loaded=new Map(),prior=null,focusTarget=null,displayColumns=[],historicalYear=null;
 
   const makeLink=(url,title)=>{const a=document.createElement("a");a.href=url;a.textContent=title;return a;};
@@ -75,7 +75,7 @@ export function mount({validateIndex,validateRows,queryRows,kind}) {
   function describe(e) {
     el("workspaceTitle").textContent=`${e.publishedYear} 年版${document.body.dataset.rankingName}`;
     el("tableCaption").textContent=`${e.publishedYear} 年版`;
-    const a=makeLink(e.source,sc?"四川省工商业联合会":"中国连锁经营协会（CCFA）");
+    const a=makeLink(e.source,e.sourceLabel||(sc?"四川省工商业联合会":"中国连锁经营协会（CCFA）"));
     source.replaceChildren(document.createTextNode("数据来源："),a,document.createTextNode(` · ${e.publishedYear} 年发布`));
     el("datasetNotes").textContent="说明："+sourceNote(e,kind)+registrationNote(historicalYear);
   }
@@ -85,7 +85,7 @@ export function mount({validateIndex,validateRows,queryRows,kind}) {
     const eligible=sc?rows.filter(r=>(!city.value||r.city===city.value)):rows;
     let matched=queryRows(eligible,search.value,sort==="delta"?"rank":sort,direction,sc?displayColumns:active.columns);
     if(sort==="delta")matched=changeSort(matched,prior,direction);
-    status.textContent=`${active.publishedYear} 年版 · 统计 ${active.dataYear} 年 · ${matched.length} / ${rows.length} 家`;
+    status.textContent=`${active.publishedYear} 年版 · 统计 ${active.dataYear} 年 · ${matched.length} / ${rows.length} 家${active.rankOnly?" · 仅排名":""}`;
     for(const b of buttons){
       const k=b.dataset.sort,th=b.closest("th");th.hidden=k!=="delta"&&!columns.includes(k);
       if(k===sort)th.setAttribute("aria-sort",direction==="asc"?"ascending":"descending");else th.setAttribute("aria-sort","none");
