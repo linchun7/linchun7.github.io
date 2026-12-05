@@ -7,7 +7,7 @@
       "publishedYear": 2026,
       "source": "https://www.sctyzx.gov.cn/tzzx/202610/54322770.html",
       "columns": [],
-      "notes": "本版榜单未列注册地、所属行业，不用其他年份补填。",
+      "notes": "本版原榜未公布注册地。",
       "file": "data/2026.json"
     },
     {
@@ -19,7 +19,7 @@
         "city",
         "sector"
       ],
-      "notes": "注册地与行业按本版发布时口径。",
+      "notes": "注册地按本版发布时口径。",
       "file": "data/2025.json"
     },
     {
@@ -31,7 +31,7 @@
         "city",
         "sector"
       ],
-      "notes": "注册地与行业按本版发布时口径。",
+      "notes": "注册地按本版发布时口径。",
       "file": "data/2024.json"
     },
     {
@@ -43,7 +43,7 @@
         "city",
         "sector"
       ],
-      "notes": "注册地与行业按本版发布时口径。",
+      "notes": "注册地按本版发布时口径。",
       "file": "data/2023.json"
     },
     {
@@ -54,7 +54,7 @@
       "columns": [
         "city"
       ],
-      "notes": "本版榜单未列所属行业。",
+      "notes": "注册地按本版发布时口径。",
       "file": "data/2022.json"
     },
     {
@@ -66,7 +66,7 @@
         "city",
         "sector"
       ],
-      "notes": "注册地与行业按本版发布时口径。",
+      "notes": "注册地按本版发布时口径。",
       "file": "data/2021.json"
     }
   ]
