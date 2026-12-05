@@ -1,3 +1,4 @@
+import {readFileSync} from "node:fs";
 import assert from "node:assert/strict";
 import {test} from "node:test";
 import {validateIndex,validateRows,queryRows} from "./model.mjs";
@@ -18,4 +19,23 @@ test("query normalizes punctuation; missing values always last; sort retains off
   assert.equal(queryRows(example.rows,"","sales","asc").at(-1).rank,1);
   assert.equal(queryRows(example.rows,"","stores","desc")[0].rank,1);
   assert.equal(queryRows(example.rows,"不存在","rank","asc").length,0);
+});
+test("2016 archive preserves the printed tie and rejects undocumented duplicate ranks",()=>{
+  const read=p=>JSON.parse(readFileSync(new URL(p,import.meta.url),"utf8"));
+  const official=validateIndex(read("data/index.json")).find(e=>e.edition===2016);
+  assert.deepEqual(official.tiedRanks,[74]);
+  const doc=read(official.file),rows=validateRows(doc,official);
+  assert.equal(rows.filter(r=>r.rank===74).length,2);
+  assert.equal(rows.some(r=>r.rank===75),false);
+  assert.deepEqual(rows.reduce((a,r)=>[a[0]+r.salesWan,a[1]+r.stores],[0,0]),[211397464,114224]);
+  assert.throws(()=>validateRows(doc,{...official,tiedRanks:[]}));
+});
+
+test("2018 ranks and corrected official totals",()=>{
+  const read=p=>JSON.parse(readFileSync(new URL(p,import.meta.url),"utf8"));
+  const issue=validateIndex(read("data/index.json")).find(e=>e.edition===2018);
+  const rows=validateRows(read(issue.file),issue);
+  assert.equal(rows[23].salesWan,2592670);
+  assert.equal(rows[58].stores,3880);
+  assert.deepEqual(rows.reduce((a,r)=>[a[0]+r.salesWan,a[1]+r.stores],[0,0]),[239282709,138325]);
 });
