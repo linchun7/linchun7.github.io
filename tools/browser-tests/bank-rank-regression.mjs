@@ -257,9 +257,13 @@ try {
       await page.setViewportSize({ width, height: 900 });
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), true, `${width}px viewport overflow`);
       if (width < 500) {
+        const full = page.getByRole('checkbox', { name: '完整表格' });
+        assert.equal(await page.locator('.table-scroll').evaluate(node => node.scrollWidth <= node.clientWidth + 1), true, 'compact table fits the viewport');
+        await full.check();
         await page.locator('.table-scroll').evaluate(node => { node.scrollLeft = 0; node.focus(); });
         await page.keyboard.press('ArrowRight');
         await page.waitForFunction(() => document.querySelector('.table-scroll').scrollLeft > 0);
+        await full.uncheck();
       }
       if (process.env.BANK_RANK_ARTIFACTS && [390, 1365].includes(width)) {
         await mkdir(process.env.BANK_RANK_ARTIFACTS, { recursive: true });

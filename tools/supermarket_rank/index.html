@@ -6,6 +6,8 @@
 <link rel="stylesheet" href="../bank_rank/style.css?v=6b5edb3e">
 <link rel="stylesheet" href="../annual_rankings/bank-ui-overrides.css?v=7">
 <script type="module" src="query.mjs?v=16"></script>
+<link rel="stylesheet" href="../annual_rankings/mobile-table.css?v=1">
+<script src="../annual_rankings/mobile-table.js?v=1" defer></script>
 </head>
 <body class="enterprise-ranking supermarket" data-ranking-name="中国超市 Top100">
 <a class="skip-link" href="#results">跳到企业榜单</a>
@@ -15,7 +17,8 @@
 
 <label class="filter-field search-field" for="companySearch"><span class="filter-label">搜索企业或品牌</span><span class="field-control"><svg  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input id="companySearch" type="search" autocomplete="off" placeholder="搜索企业或品牌" disabled></span></label></div></div>
 <noscript><p class="noscript-notice">下方可直接阅读最新榜单。启用 JavaScript 后可搜索、切换年份和排序。</p></noscript>
-<div id="resultTable" class="table-scroll" role="region" tabindex="0" aria-label="中国超市企业数据，可左右滚动">
+<label class="rank-mobile-mode"><input type="checkbox" id="rank-full-table">完整表格</label>
+<div id="resultTable" class="table-scroll" data-rank-mobile="supermarket" role="region" tabindex="0" aria-label="中国超市企业数据，可左右滚动">
 <table class="bank-table enterprise-table"><caption class="visually-hidden" id="tableCaption">2026 版 · 2025 年统计</caption><thead><tr>
 <th scope="col" aria-sort="ascending"><button type="button" disabled data-sort="rank">排名 <svg data-sort-icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg></button></th><th scope="col"><button type="button" disabled data-sort="name">企业名称 <svg data-sort-icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 16-4 4-4-4"/><path d="M17 20V4"/><path d="m3 8 4-4 4 4"/><path d="M7 4v16"/></svg></button></th><th scope="col"><button type="button" disabled data-sort="brand">超市品牌 <svg data-sort-icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 16-4 4-4-4"/><path d="M17 20V4"/><path d="m3 8 4-4 4 4"/><path d="M7 4v16"/></svg></button></th><th scope="col"><button type="button" disabled data-sort="sales">榜单销售规模（亿元） <svg data-sort-icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 16-4 4-4-4"/><path d="M17 20V4"/><path d="m3 8 4-4 4 4"/><path d="M7 4v16"/></svg></button></th><th scope="col"><button type="button" disabled data-sort="stores">门店数（家） <svg data-sort-icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 16-4 4-4-4"/><path d="M17 20V4"/><path d="m3 8 4-4 4 4"/><path d="M7 4v16"/></svg></button></th>
 <th scope="col"><button type="button" disabled data-sort="delta">较上年 <svg data-sort-icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 16-4 4-4-4"/><path d="M17 20V4"/><path d="m3 8 4-4 4 4"/><path d="M7 4v16"/></svg></button></th></tr></thead><tbody id="resultRows">

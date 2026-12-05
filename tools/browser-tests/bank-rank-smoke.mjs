@@ -106,7 +106,7 @@ try {
   assert.equal((await page.locator('body').innerText()).match(/数据来源：中国银行业协会/g)?.length, 1, 'data source should appear once below the table');
   assert.equal((await page.locator('.page-footer').innerText()).trim(), '© 2026 林春写字的地方');
 
-  assert.match(await page.locator('link[rel="stylesheet"]').getAttribute('href'), /^style\.css\?v=[0-9a-f]{8}$/i, 'stylesheet should use a content version');
+  assert.match(await page.locator('link[rel="stylesheet"][href^="style.css?"]').getAttribute('href'), /^style\.css\?v=[0-9a-f]{8}$/i, 'stylesheet should use a content version');
   assert.match(await page.locator('script[src^="script.js"]').getAttribute('src'), /^script\.js\?v=[0-9a-f]{8}$/i, 'script should use a content version');
 
   const hydratedFirstRow = page.locator('#bankList tr.data-row').first();
@@ -256,7 +256,11 @@ try {
   });
   assert.ok(mobileLayout.documentWidth <= mobileLayout.viewportWidth + 1, `mobile page should not overflow horizontally: ${JSON.stringify(mobileLayout)}`);
   assert.ok(mobileLayout.typeTop > mobileLayout.yearTop && mobileLayout.searchTop > mobileLayout.typeTop, 'mobile filters should stack vertically');
-  assert.ok(mobileLayout.tableScrollWidth > mobileLayout.tableClientWidth, 'wide bank table should scroll inside its own container on mobile');
+  assert.ok(mobileLayout.tableScrollWidth <= mobileLayout.tableClientWidth + 1, 'compact bank table should fit its container on mobile');
+  const fullTable = page.getByRole('checkbox', { name: '完整表格' });
+  await fullTable.check();
+  assert.equal(await page.locator('[data-rank-mobile]').evaluate(el => el.scrollWidth > el.clientWidth), true);
+  await fullTable.uncheck();
   assert.ok(mobileLayout.tableLeft >= -1 && mobileLayout.tableRight <= mobileLayout.viewportWidth + 1, 'table scroll container should stay inside the mobile viewport');
   assert.ok(mobileLayout.yearFontSize >= 16 && mobileLayout.typeFontSize >= 16 && mobileLayout.searchFontSize >= 16, `mobile form controls should stay at 16px or larger: ${JSON.stringify(mobileLayout)}`);
 

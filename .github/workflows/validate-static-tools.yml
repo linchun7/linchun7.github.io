@@ -19,6 +19,7 @@ on:
       - 'tools/pinyin/**'
       - 'tools/hospital_rank/**'
       - 'tools/bank_rank/**'
+      - 'tools/annual_rankings/mobile-table.*'
       - 'tools/vendor/**'
       - 'tools/browser-tests/**'
   push:
@@ -40,6 +41,7 @@ on:
       - 'tools/pinyin/**'
       - 'tools/hospital_rank/**'
       - 'tools/bank_rank/**'
+      - 'tools/annual_rankings/mobile-table.*'
       - 'tools/vendor/**'
       - 'tools/browser-tests/**'
   schedule:
@@ -124,6 +126,7 @@ jobs:
           server_pid=$!
           trap 'kill "$server_pid" 2>/dev/null || true' EXIT
           sleep 1
+          node tools/browser-tests/ranking-mobile-smoke.mjs
           STATIC_VENDOR=pangu node tools/browser-tests/static-vendor-smoke.mjs
           node tools/browser-tests/static-tools-smoke.mjs
           node tools/browser-tests/navigation-smoke.mjs

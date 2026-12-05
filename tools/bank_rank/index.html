@@ -11,6 +11,8 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
   <title>中国银行业 100 强榜单｜历年排名与银行查询</title>
   <link rel="stylesheet" href="style.css?v=6b5edb3e">
+<link rel="stylesheet" href="../annual_rankings/mobile-table.css?v=1">
+<script src="../annual_rankings/mobile-table.js?v=1" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#bankTable">跳到银行榜单</a>
@@ -78,7 +80,8 @@
 
       <noscript><p class="noscript-notice">当前静态页已显示最新完整 100 强；启用 JavaScript 后可切换年份、筛选、排序和查看历年排名。</p></noscript>
 
-      <div class="table-scroll" tabindex="0" role="region" aria-label="银行榜单，可左右滚动">
+      <label class="rank-mobile-mode"><input type="checkbox" id="rank-full-table">完整表格</label>
+      <div class="table-scroll" data-rank-mobile="bank" tabindex="0" role="region" aria-label="银行榜单，可左右滚动">
         <table id="bankTable" class="bank-table">
           <thead>
             <tr>
