@@ -256,7 +256,11 @@ try {
   });
   assert.ok(mobileLayout.documentWidth <= mobileLayout.viewportWidth + 1, `mobile page should not overflow horizontally: ${JSON.stringify(mobileLayout)}`);
   assert.ok(mobileLayout.typeTop > mobileLayout.yearTop && mobileLayout.searchTop > mobileLayout.typeTop, 'mobile filters should stack vertically');
-  assert.ok(mobileLayout.tableScrollWidth > mobileLayout.tableClientWidth, 'wide bank table should scroll inside its own container on mobile');
+  assert.ok(mobileLayout.tableScrollWidth <= mobileLayout.tableClientWidth + 1, 'compact bank table should fit its container on mobile');
+  const fullTable = page.getByRole('checkbox', { name: '完整表格' });
+  await fullTable.check();
+  assert.equal(await page.locator('[data-rank-mobile]').evaluate(el => el.scrollWidth > el.clientWidth), true);
+  await fullTable.uncheck();
   assert.ok(mobileLayout.tableLeft >= -1 && mobileLayout.tableRight <= mobileLayout.viewportWidth + 1, 'table scroll container should stay inside the mobile viewport');
   assert.ok(mobileLayout.yearFontSize >= 16 && mobileLayout.typeFontSize >= 16 && mobileLayout.searchFontSize >= 16, `mobile form controls should stay at 16px or larger: ${JSON.stringify(mobileLayout)}`);
 

@@ -11,6 +11,8 @@
     <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
     <title>复旦版医院排名查询</title>
     <link rel="stylesheet" href="style.css?v=9a315a2f-53e3cc51">
+<link rel="stylesheet" href="../annual_rankings/mobile-table.css?v=1">
+<script src="../annual_rankings/mobile-table.js?v=1" defer></script>
 </head>
 <body>
     <a class="skip-link" href="#hospitalTable">跳到医院榜单</a>
@@ -94,7 +96,8 @@
 
             <noscript><p class="noscript-notice">当前已展示最新年度静态榜单；启用 JavaScript 后可切换年份、筛选、排序和查看医院历年榜单。</p></noscript>
 
-            <div class="table-scroll">
+            <label class="rank-mobile-mode"><input type="checkbox" id="rank-full-table">完整表格</label>
+            <div class="table-scroll" data-rank-mobile="hospital">
                 <table id="hospitalTable" class="hospital-table single-year grade-mode">
                     <thead>
                         <tr>

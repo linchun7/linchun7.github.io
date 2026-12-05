@@ -270,12 +270,15 @@ try {
     await page.waitForFunction(() => document.querySelector('#hospitalTable')?.classList.contains('grade-mode'));
     const tableOverflow = await page.locator('.table-scroll').evaluate(element => element.scrollWidth - element.clientWidth);
     assert.ok(tableOverflow <= 1, `single-year grade table should fit a 390px viewport, overflow=${tableOverflow}`);
-    const cityHeaderBox = await page.locator('#hospitalTable th').nth(7).boundingBox();
-    const scrollBox = await page.locator('.table-scroll').boundingBox();
-    assert.ok(cityHeaderBox && scrollBox && cityHeaderBox.x + cityHeaderBox.width <= scrollBox.x + scrollBox.width + 1, 'city column should stay visible on narrow phones');
+    const cityHeader = page.locator('#hospitalTable th').nth(7);
+    assert.equal(await cityHeader.isVisible(), false, 'compact mode keeps grade and hospital name');
+    const fullTable = page.getByRole('checkbox', { name: '完整表格' });
+    await fullTable.check();
+    assert.equal(await cityHeader.isVisible(), true, 'full mode restores geography');
     const firstMobileRow = page.locator('#hospitalList tr.data-row').first();
     assert.match(await firstMobileRow.locator('td').nth(6).innerText(), /市|省|区/);
     assert.match(await firstMobileRow.locator('td').nth(7).innerText(), /市|州|区|县/);
+    await fullTable.uncheck();
 
     const bottomNotice = await page.locator('.data-disclaimer').innerText();
     assert.equal(bottomNotice.trim(), '榜单说明：数字年份按官方名次展示；等级内官方不分先后。本站按最近一次数字排名作同等级参考排序，不代表当年名次。', 'bottom explanation should stay concise and final');

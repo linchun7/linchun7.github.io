@@ -19,6 +19,7 @@ on:
       - 'tools/pinyin/**'
       - 'tools/hospital_rank/**'
       - 'tools/bank_rank/**'
+      - 'tools/annual_rankings/mobile-table.*'
       - 'tools/vendor/**'
       - 'tools/browser-tests/**'
   push:
@@ -40,6 +41,7 @@ on:
       - 'tools/pinyin/**'
       - 'tools/hospital_rank/**'
       - 'tools/bank_rank/**'
+      - 'tools/annual_rankings/mobile-table.*'
       - 'tools/vendor/**'
       - 'tools/browser-tests/**'
   schedule:
@@ -150,6 +152,7 @@ jobs:
           python3 tools/hospital_rank/scripts/validate_data.py
           node tools/browser-tests/hospital-rank-smoke.mjs
           node tools/browser-tests/bank-rank-smoke.mjs
+          node tools/browser-tests/ranking-mobile-smoke.mjs
 
       - name: 检查差异格式
         if: github.event_name == 'pull_request'

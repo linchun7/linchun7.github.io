@@ -1,0 +1,100 @@
+.rank-mobile-mode, .mobile-rank-delta { display: none; }
+
+@supports selector(label:has(:checked)) {
+@media (max-width: 680px) {
+  .rank-mobile-mode {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 12px;
+    margin: 0;
+    border-top: 1px solid var(--line);
+    color: var(--ink-soft);
+    font-size: 13px;
+    cursor: pointer;
+  }
+  .rank-mobile-mode input { width: 16px; height: 16px; margin: 0; accent-color: var(--accent); }
+  .rank-mobile-mode:focus-within { outline: 2px solid var(--accent); outline-offset: -2px; }
+
+  .rank-mobile-mode:not(:has(:checked)) + [data-rank-mobile] {
+    overflow-x: hidden;
+  }
+  .rank-mobile-mode:not(:has(:checked)) + [data-rank-mobile] :is(.bank-table, #hospitalTable) {
+    width: 100%;
+    min-width: 0;
+    table-layout: fixed;
+  }
+
+  /* Keep the same rows and sort buttons in both views. Sichuan's optional
+     registration column changes cell positions, so select its fields by name. */
+  .rank-mobile-mode:not(:has(:checked)) + [data-rank-mobile="bank"] :is(th, td):is(:nth-child(3), :nth-child(n+5)),
+  .rank-mobile-mode:not(:has(:checked)) + [data-rank-mobile="chain"] :is(th, td):nth-child(n+4),
+  .rank-mobile-mode:not(:has(:checked)) + [data-rank-mobile="supermarket"] :is(th, td):is(:nth-child(3), :nth-child(n+5)),
+  .rank-mobile-mode:not(:has(:checked)) + [data-rank-mobile="sichuan"] :is(th, td):is([data-col="city"], [data-col="sector"], :not([data-col]):nth-child(n+3)),
+  .rank-mobile-mode:not(:has(:checked)) + [data-rank-mobile="hospital"] #hospitalTable :is(th, td):is(:nth-child(4), :nth-child(5), :nth-child(n+7)) {
+    display: none;
+  }
+
+  .rank-mobile-mode:not(:has(:checked)) + [data-rank-mobile] :is(.bank-table, #hospitalTable) :is(th, td) {
+    min-width: 0;
+  }
+  .rank-mobile-mode:not(:has(:checked)) + [data-rank-mobile] :is(.bank-table, #hospitalTable) td {
+    padding-inline: 7px;
+  }
+  .rank-mobile-mode:not(:has(:checked)) + [data-rank-mobile] :is(.bank-table, #hospitalTable) th button {
+    padding-inline: 4px;
+    white-space: normal;
+    line-height: 1.2;
+    gap: 2px;
+  }
+  .rank-mobile-mode:not(:has(:checked)) + [data-rank-mobile] :is(.bank-table, #hospitalTable) th button svg[data-sort-icon] {
+    width: 11px;
+    height: 11px;
+    flex-basis: 11px;
+  }
+
+  .rank-mobile-mode:not(:has(:checked)) + [data-rank-mobile] .bank-table :is(th, td):first-child:not([colspan]) { width: 52px; }
+  .rank-mobile-mode:not(:has(:checked)) + [data-rank-mobile] .bank-table :is(th, td):nth-child(2),
+  .rank-mobile-mode:not(:has(:checked)) + [data-rank-mobile="hospital"] #hospitalTable :is(th, td):nth-child(3) {
+    width: auto;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .rank-mobile-mode:not(:has(:checked)) + [data-rank-mobile] .bank-table :is(th, td):nth-child(n+3),
+  .rank-mobile-mode:not(:has(:checked)) + [data-rank-mobile="hospital"] #hospitalTable :is(th, td):nth-child(6) {
+    width: 104px;
+  }
+
+  /* The year still disambiguates rows when the hospital filter spans years. */
+  .rank-mobile-mode:not(:has(:checked)) + [data-rank-mobile="hospital"] #hospitalTable :is(th, td):nth-child(1):not([colspan]) { width: 44px; }
+  .rank-mobile-mode:not(:has(:checked)) + [data-rank-mobile="hospital"] #hospitalTable :is(th, td):nth-child(2) { width: 52px; }
+  .rank-mobile-mode:not(:has(:checked)) + [data-rank-mobile="hospital"] #hospitalTable .grade-badge { min-width: 0; padding-inline: 4px; }
+
+  .rank-mobile-mode:not(:has(:checked)) + [data-rank-mobile] .bank-history-button { padding-inline-end: 15px; }
+  .rank-mobile-mode:not(:has(:checked)) + [data-rank-mobile] .hospital-history-button { padding-inline-end: 15px; }
+  .rank-mobile-mode:not(:has(:checked)) + [data-rank-mobile] #hospitalTable .hospital-name { position: static; padding-inline-end: 0; }
+  .rank-mobile-mode:not(:has(:checked)) + [data-rank-mobile] .bank-name,
+  .rank-mobile-mode:not(:has(:checked)) + [data-rank-mobile] #hospitalTable .hospital-name {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    overflow: hidden;
+    line-height: 1.25;
+    padding-block: 0;
+  }
+  .rank-mobile-mode:not(:has(:checked)) + [data-rank-mobile] :is(.bank-history-button, .hospital-history-button) {
+    min-height: 44px;
+    align-content: center;
+  }
+  .rank-mobile-mode:not(:has(:checked)) + [data-rank-mobile] .mobile-rank-delta {
+    display: block;
+    font-size: 11px;
+    line-height: 1.2;
+  }
+  .rank-mobile-mode:has(:checked) + [data-rank-mobile="hospital"] #hospitalTable.single-year.grade-mode { min-width: 560px; }
+}
+}
