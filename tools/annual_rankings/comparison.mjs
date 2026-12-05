@@ -26,3 +26,15 @@ export function changeSort(rows,prior,direction){
     return (direction==="asc"?a-b:b-a)||x.rank-y.rank;
   }).map(([row])=>row);
 }
+
+export function historyFor(row,current,editions,lookup) {
+  const key=identity(row.name);
+  const matches=e=>lookup(e.edition).filter(candidate=>identity(candidate.name)===key);
+  const currentUnique=matches(current).length===1;
+  return editions.slice().sort((a,b)=>b.dataYear-a.dataYear||b.publishedYear-a.publishedYear).flatMap(edition=>{
+    if(edition.edition===current.edition)return [{edition,row,current:true}];
+    if(!currentUnique)return [];
+    const found=matches(edition);
+    return found.length===1?[{edition,row:found[0],current:false}]:[];
+  });
+}
