@@ -15,7 +15,7 @@
     ['ChatGPT Pro 100', 'ChatGPT Pro 5x'],
     ['ChatGPT Pro 200', 'ChatGPT Pro 20x'],
   ]);
-  const STATUS = { verified: '已核验', pending: '待复核', unavailable: '暂无标价' };
+  const STATUS = { verified: '已核验', retained: '沿用旧价', pending: '待复核', unavailable: '暂无标价' };
   const $ = (id) => document.getElementById(id);
   const el = {
     updatedAt: $('updatedAt'), freshnessWarning: $('freshnessWarning'), comparisonStatus: $('comparisonStatus'),
@@ -570,7 +570,7 @@
     });
     const secondary = document.createElement('span');
     secondary.className = 'country-name-en';
-    const status = STATUS[market.status];
+    const status = market.status === 'retained' ? '' : STATUS[market.status];
     secondary.textContent = `${market.code.toUpperCase()} · ${market.currency || '—'}${status && market.status !== 'verified' ? ` · ${status}` : ''}`;
     const arrow = Object.assign(document.createElement('span'), {
       className: 'history-affordance',
