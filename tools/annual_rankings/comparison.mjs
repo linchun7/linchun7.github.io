@@ -23,7 +23,7 @@ const aliasGroups={
 const aliasMaps=Object.fromEntries(Object.entries(aliasGroups).map(([k,groups])=>[k,new Map(groups.flatMap(group=>group.map(name=>[identity(name),identity(group[0])])))]));
 export function entityKey(name,kind){const key=identity(name);return aliasMaps[kind]?.get(key)??key;}
 export function sourceNote(e,kind){
-  return `统计年度：${e.dataYear} 年。`+(kind==="sichuan"?"":"本站按发布年选版；协会 2026 年前的原榜标题按统计年命名。")+(e.notes||"数据按原榜口径展示。");
+  return (kind==="sichuan"?"":"本站按发布年选版；协会 2026 年前的原榜标题按统计年命名。")+(e.notes||"数据按原榜口径展示。");
 }
 export function priorFor(current,editions,lookup,kind) {
   const candidates=editions.filter(e=>e.dataYear===current.dataYear-1);

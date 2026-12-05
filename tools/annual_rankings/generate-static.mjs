@@ -27,7 +27,7 @@ function buildStatic(html,slug,bundle){
     .replace(/(<p class="source-summary" id="datasetSource">)[\s\S]*?<\/p>/,(_,tag)=>`${tag}数据来源：<a href="${esc(e.source)}">${sc?"四川省工商业联合会":"中国连锁经营协会（CCFA）"}</a> · ${e.publishedYear} 年发布</p>`)
     .replace(/(<p id="datasetNotes">)[\s\S]*?<\/p>/,(_,tag)=>`${tag}说明：${esc(sourceNote(e,kind)+registrationNote(registration?.historicalYear))}</p>`)
     .replaceAll(/<th scope="col"(?:( aria-sort="ascending")|)( data-col="rank")?>(?=<button (?:type="button" )?data-sort="rank")/g,(_,a,b)=>`<th scope="col" aria-sort="ascending"${b??""}>`)
-    .replace(/query\.mjs\?v=\d+/,"query.mjs?v=15")
+    .replace(/query\.mjs\?v=\d+/,"query.mjs?v=16")
     .replace(/<script type="application\/json" id="rankingData">[\s\S]*?<\/script>\n?/,"")
     .replace("</body>",payload+"\n</body>");
   if(sc){
