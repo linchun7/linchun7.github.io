@@ -1,0 +1,17 @@
+name: Validate Sichuan private enterprise rankings
+on:
+  pull_request:
+    paths:
+      - 'tools/sichuan_private_rank/**'
+      - '.github/workflows/sichuan-private-rank-query.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - run: |
+          node --check tools/sichuan_private_rank/query.mjs
+          node --test tools/sichuan_private_rank/model.test.mjs
+          python3 tools/annual_rankings/verify.py

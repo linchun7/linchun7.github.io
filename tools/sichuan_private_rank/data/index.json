@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "editions": [
+    {
+      "edition": 2026,
+      "dataYear": 2025,
+      "publishedYear": 2026,
+      "source": "https://www.sctyzx.gov.cn/tzzx/202610/54322770.html",
+      "columns": [],
+      "notes": "本版榜单未列注册地、所属行业，不用其他年份补填。",
+      "file": "data/2026.json"
+    },
+    {
+      "edition": 2025,
+      "dataYear": 2024,
+      "publishedYear": 2025,
+      "source": "https://cbgc.scol.com.cn/news/6931217",
+      "columns": [
+        "city",
+        "sector"
+      ],
+      "notes": "注册地与行业按本版发布时口径。",
+      "file": "data/2025.json"
+    },
+    {
+      "edition": 2024,
+      "dataYear": 2023,
+      "publishedYear": 2024,
+      "source": "https://www.sctyzx.gov.cn/tzzx/202410/54310133.html",
+      "columns": [
+        "city",
+        "sector"
+      ],
+      "notes": "注册地与行业按本版发布时口径。",
+      "file": "data/2024.json"
+    },
+    {
+      "edition": 2023,
+      "dataYear": 2022,
+      "publishedYear": 2023,
+      "source": "https://www.acfic.org.cn/gdgslgz/sc/bjgslgz/202311/t20231109_296181.html",
+      "columns": [
+        "city",
+        "sector"
+      ],
+      "notes": "注册地与行业按本版发布时口径。",
+      "file": "data/2023.json"
+    },
+    {
+      "edition": 2022,
+      "dataYear": 2021,
+      "publishedYear": 2022,
+      "source": "https://sichuan.scol.com.cn/ggxw/202211/58765887.html",
+      "columns": [
+        "city"
+      ],
+      "notes": "本版榜单未列所属行业。",
+      "file": "data/2022.json"
+    },
+    {
+      "edition": 2021,
+      "dataYear": 2020,
+      "publishedYear": 2021,
+      "source": "https://sichuan.scol.com.cn/ggxw/202110/58305965.html",
+      "columns": [
+        "city",
+        "sector"
+      ],
+      "notes": "注册地与行业按本版发布时口径。",
+      "file": "data/2021.json"
+    }
+  ]
+}
