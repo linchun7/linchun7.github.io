@@ -1,4 +1,8 @@
 /* Enterprise-specific layout over the common bank ranking stylesheet. */
+html:has(> body.enterprise-ranking){scrollbar-gutter:stable both-edges}
+.enterprise-ranking :is(.app-header-inner,.page-main,.page-footer){max-width:1060px}
+.enterprise-ranking .enterprise-table .bank-history-button{display:flex;align-items:center;gap:6px;padding-inline-end:0}
+.enterprise-ranking .enterprise-table .history-affordance{position:static;flex:none;transform:none}
 [hidden]{display:none!important}
 .visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .enterprise-ranking .year-field{width:min(126px,100%)}
