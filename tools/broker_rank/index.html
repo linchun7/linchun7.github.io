@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>券商经营业绩榜｜2022–2025 年财务查询</title>
+<meta name="description" content="查询证券公司历年营业收入、净利润、总资产和净资产。仅含已核验的持牌法人单体样本，不代表全行业。">
+<link rel="canonical" href="https://www.linchun.com.cn/tools/broker_rank/">
+<link rel="icon" href="/images/favicon.ico">
+<link rel="stylesheet" href="../bank_rank/style.css?v=6b5edb3e">
+<link rel="stylesheet" href="../annual_rankings/bank-ui-overrides.css?v=7">
+<link rel="stylesheet" href="../annual_rankings/mobile-table.css?v=1">
+<link rel="stylesheet" href="broker.css?v=1">
+<script src="../annual_rankings/mobile-table.js?v=1" defer></script>
+<script type="module" src="query.mjs?v=1"></script></head>
+<body class="enterprise-ranking chain broker-rank">
+<a class="skip-link" href="#results">跳到券商榜单</a>
+<header class="app-header"><div class="app-header-inner"><a class="app-brand" href="./"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 20h18M5 17V9m5 8V5m5 12v-5m5 5V3"/></svg></span><span class="brand-copy"><strong>券商经营业绩榜</strong></span></a><div class="data-status">最新统计 2025 年</div></div></header>
+<main class="page-main">
+<section class="workspace" id="results" aria-labelledby="workspaceTitle">
+<div class="workspace-toolbar"><div class="workspace-heading">
+<h1 id="workspaceTitle">券商经营业绩榜</h1><p role="status" id="resultStatus">2025 年 · 12 / 12 家 · 非全行业</p>
+</div><div class="filters" aria-label="榜单筛选">
+<label class="filter-field year-field"><span class="filter-label">财务年度</span><span class="field-control"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg><select id="editions" disabled><option value="2025">2025 年度</option><option value="2024">2024 年度</option><option value="2023">2023 年度</option><option value="2022">2022 年度</option></select></span></label>
+<label class="filter-field"><span class="filter-label">排名指标</span><span class="field-control"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg><select id="metric" disabled><option value="revenue">营业收入</option><option value="profit">净利润</option><option value="assets">总资产</option><option value="equity">净资产</option></select></span></label>
+<label class="filter-field search-field"><span class="filter-label">查找券商</span><span class="field-control"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg><input id="companySearch" type="search" placeholder="搜索名称" autocomplete="off" maxlength="80" disabled></span></label>
+</div></div>
+<noscript><p class="noscript-notice">下方为最新年度。启用 JavaScript 后可搜索、换年及查看历年详情。</p></noscript>
+<label class="rank-mobile-mode"><input type="checkbox" id="rank-full-table">完整表格</label>
+<div class="table-scroll" data-rank-mobile="chain" role="region" tabindex="0" aria-label="券商数据，可左右滚动"><table class="bank-table enterprise-table">
+<caption id="tableCaption" class="visually-hidden">2025 年券商样本，按营业收入排名</caption><thead><tr><th scope="col">排名</th><th scope="col">券商名称</th>
+<th scope="col">营业收入（亿元）</th><th scope="col">净利润（亿元）</th><th scope="col">总资产（亿元）</th><th scope="col">净资产（亿元）</th><th scope="col">较上年</th></tr></thead>
+<tbody id="resultRows"><tr><td><span class="rank-value">1</span></td><td>中信证券股份有限公司</td><td>451.27</td><td>227.20</td><td>13,417.43</td><td>2,565.13</td><td class="rank-delta">持平</td></tr>
+<tr><td><span class="rank-value">2</span></td><td>中国银河证券股份有限公司</td><td>231.65</td><td>111.03</td><td>7,167.01</td><td>1,411.47</td><td class="rank-delta"><span class="change up">↑ 2</span></td></tr>
+<tr><td><span class="rank-value">3</span></td><td>广发证券股份有限公司</td><td>231.55</td><td>109.77</td><td>7,939.55</td><td>1,376.07</td><td class="rank-delta">持平</td></tr>
+<tr><td><span class="rank-value">4</span></td><td>招商证券股份有限公司</td><td>227.06</td><td>117.78</td><td>6,792.38</td><td>1,243.69</td><td class="rank-delta"><span class="change up">↑ 1</span></td></tr>
+<tr><td><span class="rank-value">5</span></td><td>华泰证券股份有限公司</td><td>222.97</td><td>105.25</td><td>8,462.03</td><td>1,708.98</td><td class="rank-delta"><span class="change down">↓ 3</span></td></tr>
+<tr><td><span class="rank-value">6</span></td><td>中信建投证券股份有限公司</td><td>196.20</td><td>77.53</td><td>5,766.12</td><td>1,118.81</td><td class="rank-delta">持平</td></tr>
+<tr><td><span class="rank-value">7</span></td><td>平安证券股份有限公司</td><td>129.48</td><td>55.34</td><td>3,483.83</td><td>532.03</td><td class="rank-delta">持平</td></tr>
+<tr><td><span class="rank-value">8</span></td><td>国投证券股份有限公司</td><td>86.99</td><td>27.49</td><td>2,427.01</td><td>505.43</td><td class="rank-delta"><span class="change up">↑ 1</span></td></tr>
+<tr><td><span class="rank-value">9</span></td><td>光大证券股份有限公司</td><td>85.21</td><td>27.66</td><td>2,536.32</td><td>696.59</td><td class="rank-delta"><span class="change down">↓ 1</span></td></tr>
+<tr><td><span class="rank-value">10</span></td><td>国金证券股份有限公司</td><td>72.24</td><td>19.69</td><td>1,377.67</td><td>341.30</td><td class="rank-delta">持平</td></tr>
+<tr><td><span class="rank-value">11</span></td><td>国联民生证券股份有限公司</td><td>35.74</td><td>13.50</td><td>1,411.59</td><td>507.74</td><td class="rank-delta">–</td></tr>
+<tr><td><span class="rank-value">12</span></td><td>上海证券有限责任公司</td><td>29.55</td><td>12.33</td><td>797.28</td><td>194.70</td><td class="rank-delta"><span class="change down">↓ 1</span></td></tr></tbody></table></div></section>
+<section class="workspace broker-notes" aria-labelledby="sourceTitle"><h2 id="sourceTitle">数据来源与说明</h2>
+<p>本页收录四个完整财年均有可核验审计报表的部分券商，上市及非上市均可纳入。不代表全行业；排名只在本站收录的同一组券商内比较。</p>
+<p>按持牌证券公司单体报表统计，不使用集团合并口径。净资产为股东权益合计，不是净资本。金额显示为亿元，排序用未经展示四舍五入的原数，同值并列。并购、口径变动或不可比的记录不显示升降。</p>
+<p>来源为券商及交易所披露的年度审计报告，点券商名称可查历年原表。</p></section>
+</main>
+<dialog id="issuerDetail" aria-labelledby="issuerTitle"><div class="broker-dialog-header"><h2 id="issuerTitle"></h2><form method="dialog"><button type="submit">关闭</button></form></div><div id="issuerRows"></div></dialog>
+<footer class="page-footer"><a href="/">返回主站</a></footer>
+</body></html>
