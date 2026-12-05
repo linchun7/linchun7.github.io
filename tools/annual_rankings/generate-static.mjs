@@ -21,7 +21,7 @@ function buildStatic(html,slug,bundle){
     .replace(/(<div id="resultTable"[^>]*?) hidden(?=>)/,'$1')
     .replace(/(<caption id="tableCaption">)[\s\S]*?<\/caption>/,`$1${e.edition} 版 · ${e.dataYear} 年统计</caption>`)
     .replace(/(<tbody id="resultRows">)[\s\S]*?<\/tbody>/,`$1\n${tableRows}\n</tbody>`)
-    .replace(/(<p id="datasetSource" class="panel-head")(?: hidden)?>([\s\S]*?)<\/p>/,(_,attrs)=>`${attrs}><a href="${esc(e.source)}">${sc?"本版发布资料":"协会原榜"}</a> · ${e.publishedYear} 年发布${e.notes?" · "+esc(e.notes):""}</p>`)
+    .replace(/(<p (?:id="datasetSource" class="panel-head"|class="source-summary" id="datasetSource"))(?: hidden)?>([\s\S]*?)<\/p>/,(_,attrs)=>`${attrs}><a href="${esc(e.source)}">${sc?"本版发布资料":"协会原榜"}</a> · ${e.publishedYear} 年发布${e.notes?" · "+esc(e.notes):""}</p>`)
     .replaceAll(/<th scope="col"(?:( aria-sort="ascending")|)( data-col="rank")?>(?=<button (?:type="button" )?data-sort="rank")/g,(_,a,b)=>`<th scope="col" aria-sort="ascending"${b??""}>`)
     .replace(/query\.mjs\?v=\d+/,"query.mjs?v=5")
     .replace(/<script type="application\/json" id="rankingData">[\s\S]*?<\/script>\n?/,"")
@@ -31,7 +31,7 @@ function buildStatic(html,slug,bundle){
       .replace(/(<dd id="threshold">)[\s\S]*?<\/dd>/,`$1${amount.format(Math.min(...rows.map(r=>r.revenueWan))/10000)} 亿元</dd>`)
       .replace(/(<dd id="totalRevenue">)[\s\S]*?<\/dd>/,`$1${amount.format(rows.reduce((n,r)=>n+r.revenueWan,0)/10000)} 亿元</dd>`);
   }
-  if(!out.includes(payload)||!out.includes(tableRows))throw new Error("missing static slots for "+slug);
+  if(!out.includes(payload)||!out.includes(tableRows)||!/id="datasetSource"[^>]*><a href=/.test(out))throw new Error("missing static slots for "+slug);
   return out.trimEnd()+"\n";
 }
 const check=process.argv.includes("--check");
