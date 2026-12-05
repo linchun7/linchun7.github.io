@@ -1,21 +1,45 @@
 export function identity(s) {
   return s.normalize("NFKC").replace(/\s+/g,"").toLocaleLowerCase("zh-CN");
 }
-export function priorFor(current,editions,lookup) {
+// Only corroborated, ranking-specific identities; never match by a shared brand or group alone.
+const aliasGroups={
+  chain: [
+    ["福建万辰生物科技集团股份有限公司","福建万辰食品集团股份有限公司"], // https://disc.static.szse.cn/disc/disk03/finalpage/2026-01-15/fc8b9e96-3c96-4b16-8564-e1e4921f42c5.PDF
+    ["重庆百货大楼股份有限公司","重庆重百科技集团股份有限公司"], // https://static.cninfo.com.cn/finalpage/2026-05-07/1225279549.PDF
+    ["四川省老邻居商贸连锁有限责任公司","四川省老邻居连锁股份有限公司"], // https://www.scllj.com/portal/article/index/id/425.html
+    ["世纪华联超市连锁(江苏)有限公司","集百控股商业连锁(江苏)有限公司(原世纪华联)","集百控股商业连锁(江苏)有限公司"], // https://www.cnpp.cn/focus/521835.html
+    ["居然之家新零售集团股份有限公司","居然智家新零售集团股份有限公司"], // https://paper.cnstock.com/html/2024-12/10/content_2004006.htm
+    ["湖南鸣鸣很忙商业连锁有限公司(零食很忙、赵一鸣)","湖南鸣鸣很忙商业连锁股份有限公司"], // https://static.cninfo.com.cn/finalpage/2025-05-12/1223526648.PDF
+  ],
+  sichuan: [
+    ["成都蛟龙港","成都蛟龙港(成都蛟龙投资有限责任公司，成都蛟龙经济开发有限公司)","成都蛟龙港(成都蛟龙投资有限责任公司、成都蛟龙经济开发有限公司)"], // https://cbgc.scol.com.cn/news/8051914
+    ["成都极米科技股份有限公司","极米科技股份有限公司"], // https://www.sse.com.cn/disclosure/listedinfo/announcement/c/new/2024-08-30/688696_20240830_022N.pdf
+    ["成都冶金实验厂有限公司","成都治金实验厂有限公司"], // https://www.scrzhc.com/page91?article_id=13045&pagenum=all
+  ],
+  supermarket: [
+    ["上海芯果科技有限公司","上海芯果科技有限公司(Hotmaxx)","上海芯果科技有限公司(好特卖)"], // https://www.hotmaxx.cn/joins.html
+  ],
+};
+const aliasMaps=Object.fromEntries(Object.entries(aliasGroups).map(([k,groups])=>[k,new Map(groups.flatMap(group=>group.map(name=>[identity(name),identity(group[0])])))]));
+export function entityKey(name,kind){const key=identity(name);return aliasMaps[kind]?.get(key)??key;}
+export function sourceNote(e,kind){
+  return `统计年度：${e.dataYear} 年。`+(kind==="sichuan"?"":"本站按发布年选版；协会 2026 年前的原榜标题按统计年命名。")+(e.notes||"数据按原榜口径展示。");
+}
+export function priorFor(current,editions,lookup,kind) {
   const candidates=editions.filter(e=>e.dataYear===current.dataYear-1);
-  if(candidates.length!==1)return {edition:null,byName:new Map(),unique:new Set()};
+  if(candidates.length!==1)return {edition:null,kind,byName:new Map(),unique:new Set()};
   const edition=candidates[0], lookupNames=new Map(), unique=new Set(), duplicates=new Set();
-  for(const row of lookup(current.edition)){const key=identity(row.name);if(unique.has(key))duplicates.add(key);unique.add(key);}
+  for(const row of lookup(current.edition)){const key=entityKey(row.name,kind);if(unique.has(key))duplicates.add(key);unique.add(key);}
   for(const key of duplicates)unique.delete(key);
   for(const row of lookup(edition.edition)) {
-    const key=identity(row.name);
+    const key=entityKey(row.name,kind);
     lookupNames.set(key,lookupNames.has(key)?null:row);
   }
-  return {edition,byName:lookupNames,unique};
+  return {edition,kind,byName:lookupNames,unique};
 }
 export function changeFor(row,prior) {
   if(!prior.edition)return {label:"-",kind:"missing",delta:null,before:null};
-  const key=identity(row.name),before=prior.unique.has(key)?prior.byName.get(key):null;
+  const key=entityKey(row.name,prior.kind),before=prior.unique.has(key)?prior.byName.get(key):null;
   if(!before)return {label:"-",kind:"missing",delta:null,before:null};
   const delta=before.rank-row.rank;
   return {label:delta>0?`↑ ${delta}`:delta<0?`↓ ${-delta}`:"持平",kind:delta>0?"up":delta<0?"down":"same",delta,before};
@@ -27,9 +51,9 @@ export function changeSort(rows,prior,direction){
   }).map(([row])=>row);
 }
 
-export function historyFor(row,current,editions,lookup) {
-  const key=identity(row.name);
-  const matches=e=>lookup(e.edition).filter(candidate=>identity(candidate.name)===key);
+export function historyFor(row,current,editions,lookup,kind) {
+  const key=entityKey(row.name,kind);
+  const matches=e=>lookup(e.edition).filter(candidate=>entityKey(candidate.name,kind)===key);
   const currentUnique=matches(current).length===1;
   return editions.slice().sort((a,b)=>b.dataYear-a.dataYear||b.publishedYear-a.publishedYear).flatMap(edition=>{
     if(edition.edition===current.edition)return [{edition,row,current:true}];
@@ -48,7 +72,7 @@ export function companyDisplayName(name,kind) {
 export function registrationView(edition,editions,lookup) {
   const rows=lookup(edition.edition);
   if(edition.columns.includes("city"))return {columns:["city"],rows,historicalYear:null};
-  const prior=priorFor(edition,editions,lookup);
+  const prior=priorFor(edition,editions,lookup,"sichuan");
   if(!prior.edition?.columns.includes("city"))return {columns:[],rows,historicalYear:null};
   return {
     columns:["city"],historicalYear:prior.edition.publishedYear,

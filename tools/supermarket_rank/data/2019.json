@@ -1,0 +1,705 @@
+{
+  "edition": 2019,
+  "rows": [
+    {
+      "rank": 1,
+      "name": "华润万家有限公司",
+      "brand": "华润万家",
+      "salesWan": 9510000,
+      "stores": 3234
+    },
+    {
+      "rank": 2,
+      "name": "康成投资(中国)有限公司",
+      "brand": "大润发",
+      "salesWan": 9470000,
+      "stores": 414
+    },
+    {
+      "rank": 3,
+      "name": "永辉超市股份有限公司",
+      "brand": "永辉",
+      "salesWan": 9315003,
+      "stores": 1440
+    },
+    {
+      "rank": 4,
+      "name": "沃尔玛(中国)投资有限公司",
+      "brand": "沃尔玛",
+      "salesWan": 8228000,
+      "stores": 442
+    },
+    {
+      "rank": 5,
+      "name": "联华超市股份有限公司",
+      "brand": "联华",
+      "salesWan": 5463022,
+      "stores": 3381
+    },
+    {
+      "rank": 6,
+      "name": "上海盒马网络科技有限公司",
+      "brand": "盒马鲜生",
+      "salesWan": 4000000,
+      "stores": 250
+    },
+    {
+      "rank": 7,
+      "name": "物美科技集团有限公司",
+      "brand": "物美",
+      "salesWan": 3790626,
+      "stores": 475
+    },
+    {
+      "rank": 8,
+      "name": "家乐福(中国)管理咨询服务有限公司",
+      "brand": "家乐福",
+      "salesWan": 3128448,
+      "stores": 233
+    },
+    {
+      "rank": 9,
+      "name": "家家悦控股集团股份有限公司",
+      "brand": "家家悦",
+      "salesWan": 2763302,
+      "stores": 755
+    },
+    {
+      "rank": 10,
+      "name": "步步高集团",
+      "brand": "步步高",
+      "salesWan": 2425293,
+      "stores": 355
+    },
+    {
+      "rank": 11,
+      "name": "锦江麦德龙现购自运有限公司",
+      "brand": "麦德龙",
+      "salesWan": 2300000,
+      "stores": 97
+    },
+    {
+      "rank": 12,
+      "name": "中百仓储超市有限公司",
+      "brand": "中百仓储",
+      "salesWan": 2234328,
+      "stores": 192
+    },
+    {
+      "rank": 13,
+      "name": "世纪华联超市连锁(江苏)有限公司",
+      "brand": "世纪华联",
+      "salesWan": 1705400,
+      "stores": 3903
+    },
+    {
+      "rank": 14,
+      "name": "欧尚(中国)投资有限公司",
+      "brand": "欧尚",
+      "salesWan": 1508800,
+      "stores": 72
+    },
+    {
+      "rank": 15,
+      "name": "成都红旗连锁股份有限公司",
+      "brand": "红旗",
+      "salesWan": 1357508,
+      "stores": 3070
+    },
+    {
+      "rank": 16,
+      "name": "永旺(中国)投资有限公司",
+      "brand": "永旺",
+      "salesWan": 1236225,
+      "stores": 77
+    },
+    {
+      "rank": 17,
+      "name": "北京华联综合超市股份有限公司",
+      "brand": "北京华联",
+      "salesWan": 1199273,
+      "stores": 163
+    },
+    {
+      "rank": 18,
+      "name": "武汉武商超市管理有限公司",
+      "brand": "武商超市",
+      "salesWan": 1143053,
+      "stores": 76
+    },
+    {
+      "rank": 19,
+      "name": "广州易初莲花超市有限公司",
+      "brand": "卜蜂莲花",
+      "salesWan": 1084000,
+      "stores": 113
+    },
+    {
+      "rank": 20,
+      "name": "郑州丹尼斯百货有限公司",
+      "brand": "丹尼斯",
+      "salesWan": 1039779,
+      "stores": 67
+    },
+    {
+      "rank": 21,
+      "name": "重庆百货大楼股份有限公司",
+      "brand": "重百超市、新世纪百货超市、重客隆",
+      "salesWan": 1024525,
+      "stores": 175
+    },
+    {
+      "rank": 22,
+      "name": "长春欧亚集团股份有限公司",
+      "brand": "欧亚",
+      "salesWan": 976400,
+      "stores": 147
+    },
+    {
+      "rank": 23,
+      "name": "北人集团",
+      "brand": "北国超市",
+      "salesWan": 890775,
+      "stores": 47
+    },
+    {
+      "rank": 24,
+      "name": "山西美特好连锁超市股份有限公司",
+      "brand": "美特好",
+      "salesWan": 821856,
+      "stores": 83
+    },
+    {
+      "rank": 25,
+      "name": "天虹商场股份有限公司",
+      "brand": "天虹超市",
+      "salesWan": 771435,
+      "stores": 93
+    },
+    {
+      "rank": 26,
+      "name": "人人乐连锁商业集团股份有限公司",
+      "brand": "人人乐",
+      "salesWan": 757574,
+      "stores": 144
+    },
+    {
+      "rank": 27,
+      "name": "山东潍坊百货集团股份有限公司",
+      "brand": "佳乐家、中百超市",
+      "salesWan": 747402,
+      "stores": 94
+    },
+    {
+      "rank": 28,
+      "name": "湖南佳惠百货有限责任公司",
+      "brand": "佳惠",
+      "salesWan": 611415,
+      "stores": 115
+    },
+    {
+      "rank": 29,
+      "name": "河南大张实业有限公司",
+      "brand": "大张惠利佳",
+      "salesWan": 610340,
+      "stores": 72
+    },
+    {
+      "rank": 30,
+      "name": "成都伊藤洋华堂有限公司",
+      "brand": "伊藤洋华堂",
+      "salesWan": 601000,
+      "stores": 9
+    },
+    {
+      "rank": 31,
+      "name": "供销大集集团股份有限公司",
+      "brand": "酷铺",
+      "salesWan": 582937,
+      "stores": 157
+    },
+    {
+      "rank": 32,
+      "name": "银座集团",
+      "brand": "银座超市",
+      "salesWan": 575815,
+      "stores": 91
+    },
+    {
+      "rank": 33,
+      "name": "济南华联超市有限公司",
+      "brand": "济南华联",
+      "salesWan": 567500,
+      "stores": 22
+    },
+    {
+      "rank": 34,
+      "name": "中百超市有限公司",
+      "brand": "中百超市",
+      "salesWan": 566906,
+      "stores": 707
+    },
+    {
+      "rank": 35,
+      "name": "广东嘉荣超市有限公司",
+      "brand": "嘉荣",
+      "salesWan": 566298,
+      "stores": 112
+    },
+    {
+      "rank": 36,
+      "name": "江苏吉麦隆超市管理有限公司",
+      "brand": "吉麦隆",
+      "salesWan": 520000,
+      "stores": 90
+    },
+    {
+      "rank": 37,
+      "name": "北京超市发连锁股份有限公司",
+      "brand": "超市发",
+      "salesWan": 512594,
+      "stores": 138
+    },
+    {
+      "rank": 38,
+      "name": "武汉中商超市连锁有限公司",
+      "brand": "中商超市",
+      "salesWan": 461639,
+      "stores": 65
+    },
+    {
+      "rank": 39,
+      "name": "江苏新合作常客隆连锁超市有限公司",
+      "brand": "新合作常客隆",
+      "salesWan": 450747,
+      "stores": 748
+    },
+    {
+      "rank": 40,
+      "name": "哈尔滨地利生鲜农产品企业管理有限公司",
+      "brand": "地利生鲜",
+      "salesWan": 439253,
+      "stores": 254
+    },
+    {
+      "rank": 41,
+      "name": "阜阳华联集团股份有限公司",
+      "brand": "阜阳华联超市",
+      "salesWan": 435302,
+      "stores": 596
+    },
+    {
+      "rank": 42,
+      "name": "三江购物俱乐部股份有限公司",
+      "brand": "三江购物",
+      "salesWan": 417084,
+      "stores": 207
+    },
+    {
+      "rank": 43,
+      "name": "银川新华百货商业集团股份有限公司",
+      "brand": "新百",
+      "salesWan": 412892,
+      "stores": 163
+    },
+    {
+      "rank": 44,
+      "name": "大商股份有限公司",
+      "brand": "新玛特",
+      "salesWan": 405502,
+      "stores": 36
+    },
+    {
+      "rank": 45,
+      "name": "北京京客隆商业集团股份有限公司",
+      "brand": "京客隆",
+      "salesWan": 399150,
+      "stores": 70
+    },
+    {
+      "rank": 46,
+      "name": "安徽百大合家福连锁超市股份有限公司",
+      "brand": "合家福",
+      "salesWan": 395399,
+      "stores": 189
+    },
+    {
+      "rank": 47,
+      "name": "贵州合力惠民民生超市股份有限公司",
+      "brand": "合力",
+      "salesWan": 389225,
+      "stores": 80
+    },
+    {
+      "rank": 48,
+      "name": "青岛利客来集团股份有限公司",
+      "brand": "利客来",
+      "salesWan": 384859,
+      "stores": 45
+    },
+    {
+      "rank": 49,
+      "name": "新华都购物广场股份有限公司",
+      "brand": "新华都",
+      "salesWan": 371310,
+      "stores": 80
+    },
+    {
+      "rank": 50,
+      "name": "北京华冠商业科技发展有限公司",
+      "brand": "华冠",
+      "salesWan": 366634,
+      "stores": 77
+    },
+    {
+      "rank": 51,
+      "name": "大统华超市商业管理有限公司",
+      "brand": "大统华",
+      "salesWan": 364175,
+      "stores": 70
+    },
+    {
+      "rank": 52,
+      "name": "烟台振华量贩超市有限公司",
+      "brand": "振华量贩",
+      "salesWan": 356711,
+      "stores": 114
+    },
+    {
+      "rank": 53,
+      "name": "湖北黄商集团股份有限公司",
+      "brand": "黄商超市",
+      "salesWan": 315522,
+      "stores": 25
+    },
+    {
+      "rank": 54,
+      "name": "山东全福元商业集团有限责任公司",
+      "brand": "全福元",
+      "salesWan": 301625,
+      "stores": 75
+    },
+    {
+      "rank": 55,
+      "name": "河北宽广控股集团有限公司",
+      "brand": "宽广超市",
+      "salesWan": 289015,
+      "stores": 78
+    },
+    {
+      "rank": 56,
+      "name": "十堰市新合作超市有限公司",
+      "brand": "新合作",
+      "salesWan": 284795,
+      "stores": 185
+    },
+    {
+      "rank": 57,
+      "name": "广东壹加壹商业连锁有限公司",
+      "brand": "壹加壹",
+      "salesWan": 259000,
+      "stores": 70
+    },
+    {
+      "rank": 58,
+      "name": "河北美食林商贸集团有限公司",
+      "brand": "美食林",
+      "salesWan": 257657,
+      "stores": 30
+    },
+    {
+      "rank": 59,
+      "name": "浙江凯虹集团有限公司",
+      "brand": "华之友",
+      "salesWan": 250000,
+      "stores": 17
+    },
+    {
+      "rank": 60,
+      "name": "福建冠业投资发展有限公司",
+      "brand": "冠超市",
+      "salesWan": 248442,
+      "stores": 48
+    },
+    {
+      "rank": 61,
+      "name": "江西省绿滋肴实业有限公司",
+      "brand": "绿滋肴",
+      "salesWan": 243573,
+      "stores": 107
+    },
+    {
+      "rank": 62,
+      "name": "河北惠友商业连锁发展有限公司",
+      "brand": "惠友",
+      "salesWan": 234299,
+      "stores": 51
+    },
+    {
+      "rank": 63,
+      "name": "肇庆市昌大昌超级购物广场有限公司",
+      "brand": "昌大昌",
+      "salesWan": 227296,
+      "stores": 25
+    },
+    {
+      "rank": 64,
+      "name": "九江联盛超市连锁股份有限公司",
+      "brand": "联盛",
+      "salesWan": 210821,
+      "stores": 50
+    },
+    {
+      "rank": 65,
+      "name": "深圳市美宜多运营管理有限公司",
+      "brand": "美宜多",
+      "salesWan": 204612,
+      "stores": 270
+    },
+    {
+      "rank": 66,
+      "name": "王一实业集团有限公司",
+      "brand": "精彩生活",
+      "salesWan": 200000,
+      "stores": 23
+    },
+    {
+      "rank": 67,
+      "name": "广东天和商贸集团有限公司",
+      "brand": "天和、顶之选",
+      "salesWan": 189060,
+      "stores": 19
+    },
+    {
+      "rank": 68,
+      "name": "绥化市华辰商贸有限公司",
+      "brand": "华辰",
+      "salesWan": 179851,
+      "stores": 42
+    },
+    {
+      "rank": 69,
+      "name": "绿地全球商品贸易港集团",
+      "brand": "绿地优选",
+      "salesWan": 179758,
+      "stores": 83
+    },
+    {
+      "rank": 70,
+      "name": "包头市永盛成百货有限责任公司",
+      "brand": "永盛成",
+      "salesWan": 178800,
+      "stores": 39
+    },
+    {
+      "rank": 71,
+      "name": "新疆汇嘉时代百货股份有限公司",
+      "brand": "汇嘉时代、好家乡",
+      "salesWan": 153345,
+      "stores": 12
+    },
+    {
+      "rank": 72,
+      "name": "北京首航国力商贸有限公司",
+      "brand": "首航国力",
+      "salesWan": 141230,
+      "stores": 45
+    },
+    {
+      "rank": 73,
+      "name": "安徽省徽商红府连锁超市有限责任公司",
+      "brand": "红府",
+      "salesWan": 140860,
+      "stores": 27
+    },
+    {
+      "rank": 74,
+      "name": "秦皇岛兴龙广缘商业连锁有限公司",
+      "brand": "兴龙广缘",
+      "salesWan": 134480,
+      "stores": 39
+    },
+    {
+      "rank": 75,
+      "name": "新疆友好(集团)股份有限公司",
+      "brand": "友好",
+      "salesWan": 133779,
+      "stores": 15
+    },
+    {
+      "rank": 76,
+      "name": "湖南丰彩实业发展有限公司",
+      "brand": "好润佳",
+      "salesWan": 129682,
+      "stores": 22
+    },
+    {
+      "rank": 77,
+      "name": "四川德惠商业股份有限公司",
+      "brand": "德惠",
+      "salesWan": 126073,
+      "stores": 32
+    },
+    {
+      "rank": 78,
+      "name": "唐山百货大楼集团八方购物广场有限责任公司",
+      "brand": "八方购物广场超市",
+      "salesWan": 125945,
+      "stores": 8
+    },
+    {
+      "rank": 79,
+      "name": "大同市华林有限责任公司",
+      "brand": "华林",
+      "salesWan": 116972,
+      "stores": 11
+    },
+    {
+      "rank": 80,
+      "name": "河南美道家实业有限公司",
+      "brand": "美道家",
+      "salesWan": 115760,
+      "stores": 7
+    },
+    {
+      "rank": 81,
+      "name": "山东胜利油田胜大超市有限公司",
+      "brand": "胜大",
+      "salesWan": 110173,
+      "stores": 84
+    },
+    {
+      "rank": 82,
+      "name": "安徽生鲜传奇商业有限公司",
+      "brand": "生鲜传奇",
+      "salesWan": 107000,
+      "stores": 130
+    },
+    {
+      "rank": 83,
+      "name": "邯郸市阳光超市有限公司",
+      "brand": "阳光",
+      "salesWan": 105373,
+      "stores": 20
+    },
+    {
+      "rank": 84,
+      "name": "安徽安德利百货股份有限公司",
+      "brand": "安德利",
+      "salesWan": 104039,
+      "stores": 56
+    },
+    {
+      "rank": 85,
+      "name": "山东新星集团有限公司",
+      "brand": "新星",
+      "salesWan": 101989,
+      "stores": 3
+    },
+    {
+      "rank": 86,
+      "name": "哈尔滨中央红小月亮超市有限责任公司",
+      "brand": "中央红小月亮",
+      "salesWan": 99535,
+      "stores": 32
+    },
+    {
+      "rank": 87,
+      "name": "唐山家万佳超市有限公司",
+      "brand": "家万佳",
+      "salesWan": 94466,
+      "stores": 17
+    },
+    {
+      "rank": 88,
+      "name": "湖州浙北大厦超市有限公司",
+      "brand": "浙北大厦",
+      "salesWan": 91413,
+      "stores": 81
+    },
+    {
+      "rank": 89,
+      "name": "浙江万客隆商贸有限公司",
+      "brand": "万客隆",
+      "salesWan": 90404,
+      "stores": 53
+    },
+    {
+      "rank": 90,
+      "name": "山东德百集团超市有限公司",
+      "brand": "德百超市",
+      "salesWan": 85649,
+      "stores": 9
+    },
+    {
+      "rank": 91,
+      "name": "济宁九龙贵和购物广场有限公司",
+      "brand": "贵和",
+      "salesWan": 81058,
+      "stores": 17
+    },
+    {
+      "rank": 92,
+      "name": "浙江雄风超市有限公司",
+      "brand": "雄风",
+      "salesWan": 79037,
+      "stores": 91
+    },
+    {
+      "rank": 93,
+      "name": "台州市三和连锁超市有限公司",
+      "brand": "三和",
+      "salesWan": 78316,
+      "stores": 61
+    },
+    {
+      "rank": 94,
+      "name": "甘肃新乐连锁超市有限责任公司",
+      "brand": "新乐",
+      "salesWan": 75600,
+      "stores": 31
+    },
+    {
+      "rank": 95,
+      "name": "天津迎宾超市商贸有限公司",
+      "brand": "迎宾",
+      "salesWan": 69642,
+      "stores": 5
+    },
+    {
+      "rank": 96,
+      "name": "江苏欢乐买商贸股份有限公司",
+      "brand": "欢乐买",
+      "salesWan": 65992,
+      "stores": 20
+    },
+    {
+      "rank": 97,
+      "name": "无锡天惠超市股份有限公司",
+      "brand": "天惠",
+      "salesWan": 65000,
+      "stores": 63
+    },
+    {
+      "rank": 98,
+      "name": "甘肃东方百佳商贸有限公司",
+      "brand": "东方百佳",
+      "salesWan": 63056,
+      "stores": 34
+    },
+    {
+      "rank": 99,
+      "name": "嘉峪关市西部天地商贸有限责任公司",
+      "brand": "西部天地、为佳",
+      "salesWan": 61300,
+      "stores": 20
+    },
+    {
+      "rank": 100,
+      "name": "浙江人本超市有限公司",
+      "brand": "人本",
+      "salesWan": 59804,
+      "stores": 26
+    }
+  ]
+}
