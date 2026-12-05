@@ -40,6 +40,22 @@
       "source": "https://www.ccfa.org.cn/portal/cn/xiangxi.jsp?id=443675",
       "notes": "原榜按统计年度命名；个别公司统计范围见原榜注释。",
       "file": "data/2021.json"
+    },
+    {
+      "edition": 2020,
+      "dataYear": 2020,
+      "publishedYear": 2021,
+      "source": "https://www.ccfa.org.cn/portal/cn/xiangxi.jsp?id=442668&type=10003",
+      "notes": "原榜按统计年度命名；各企业销售、门店范围及协会同比口径以原榜为准。",
+      "file": "data/2020.json"
+    },
+    {
+      "edition": 2019,
+      "dataYear": 2019,
+      "publishedYear": 2020,
+      "source": "https://www.ccfa.org.cn/portal/cn/xiangxi.jsp?id=441987&type=10003",
+      "notes": "原榜按统计年度命名；明细销售额相加比原榜合计高 1 万元，保留逐行原值。部分企业采用财年或不同的收入定义。",
+      "file": "data/2019.json"
     }
   ]
 }
