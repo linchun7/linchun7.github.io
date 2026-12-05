@@ -126,6 +126,7 @@ jobs:
           server_pid=$!
           trap 'kill "$server_pid" 2>/dev/null || true' EXIT
           sleep 1
+          node tools/browser-tests/ranking-mobile-smoke.mjs
           STATIC_VENDOR=pangu node tools/browser-tests/static-vendor-smoke.mjs
           node tools/browser-tests/static-tools-smoke.mjs
           node tools/browser-tests/navigation-smoke.mjs
@@ -152,7 +153,6 @@ jobs:
           python3 tools/hospital_rank/scripts/validate_data.py
           node tools/browser-tests/hospital-rank-smoke.mjs
           node tools/browser-tests/bank-rank-smoke.mjs
-          node tools/browser-tests/ranking-mobile-smoke.mjs
 
       - name: 检查差异格式
         if: github.event_name == 'pull_request'

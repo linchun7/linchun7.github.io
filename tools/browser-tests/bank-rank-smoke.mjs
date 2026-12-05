@@ -106,7 +106,7 @@ try {
   assert.equal((await page.locator('body').innerText()).match(/数据来源：中国银行业协会/g)?.length, 1, 'data source should appear once below the table');
   assert.equal((await page.locator('.page-footer').innerText()).trim(), '© 2026 林春写字的地方');
 
-  assert.match(await page.locator('link[rel="stylesheet"]').getAttribute('href'), /^style\.css\?v=[0-9a-f]{8}$/i, 'stylesheet should use a content version');
+  assert.match(await page.locator('link[rel="stylesheet"][href^="style.css?"]').getAttribute('href'), /^style\.css\?v=[0-9a-f]{8}$/i, 'stylesheet should use a content version');
   assert.match(await page.locator('script[src^="script.js"]').getAttribute('src'), /^script\.js\?v=[0-9a-f]{8}$/i, 'script should use a content version');
 
   const hydratedFirstRow = page.locator('#bankList tr.data-row').first();
