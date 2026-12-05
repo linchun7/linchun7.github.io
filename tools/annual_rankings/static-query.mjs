@@ -12,7 +12,7 @@ export function mount({validateIndex,validateRows,queryRows,kind}) {
   let sort="rank",direction="asc",active=null,rows=[],editions=[],loaded=new Map(),prior=null,focusTarget=null;
 
   const makeLink=(url,title)=>{const a=document.createElement("a");a.href=url;a.textContent=title;return a;};
-  const summary=e=>`${e.edition} 版（统计 ${e.dataYear} 年）`;
+  const summary=e=>`${e.publishedYear} 年版（统计 ${e.dataYear} 年）`;
   const priorMsg=change=>!prior.edition?"上年未收录":!change.before?"上期未匹配同名企业":change.delta>0?`上升 ${change.delta} 位`:change.delta<0?`下降 ${-change.delta} 位`:"持平";
   function showDetail(row,trigger){
     const change=changeFor(row,prior);
@@ -62,8 +62,8 @@ export function mount({validateIndex,validateRows,queryRows,kind}) {
     search.placeholder=e.columns.length===2?"企业、注册地或行业":e.columns.length===1?"企业或注册地":"输入企业名称";
   }
   function describe(e) {
-    el("workspaceTitle").textContent=`${e.edition} 版${document.body.dataset.rankingName}`;
-    el("tableCaption").textContent=`${e.edition} 版 · ${e.dataYear} 年统计`;
+    el("workspaceTitle").textContent=`${e.publishedYear} 年版${document.body.dataset.rankingName}`;
+    el("tableCaption").textContent=`${e.publishedYear} 年版 · ${e.dataYear} 年统计`;
     const a=makeLink(e.source,sc?"四川省工商业联合会":"中国连锁经营协会（CCFA）");
     source.replaceChildren(document.createTextNode("数据来源："),a,document.createTextNode(` · ${e.publishedYear} 年发布`));
     el("datasetNotes").textContent="说明："+(sc?"":"2026 年起改按发布年命名；此前按统计年命名。")+(e.notes||"数据按原榜口径展示。");
@@ -74,7 +74,7 @@ export function mount({validateIndex,validateRows,queryRows,kind}) {
     const eligible=sc?rows.filter(r=>(!city.value||r.city===city.value)&&(!sector.value||r.sector===sector.value)):rows;
     let matched=queryRows(eligible,search.value,sort==="delta"?"rank":sort,direction,active.columns);
     if(sort==="delta")matched=changeSort(matched,prior,direction);
-    status.textContent=`${active.edition} 版 · 统计 ${active.dataYear} 年 · ${matched.length} / ${rows.length} 家`;
+    status.textContent=`${active.publishedYear} 年版 · 统计 ${active.dataYear} 年 · ${matched.length} / ${rows.length} 家`;
     for(const b of buttons){
       const k=b.dataset.sort,th=b.closest("th");th.hidden=k!=="delta"&&!columns.includes(k);
       if(k===sort)th.setAttribute("aria-sort",direction==="asc"?"ascending":"descending");else th.setAttribute("aria-sort","none");
