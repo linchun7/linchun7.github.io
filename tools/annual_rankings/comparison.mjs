@@ -14,9 +14,9 @@ export function priorFor(current,editions,lookup) {
   return {edition,byName:lookupNames,unique};
 }
 export function changeFor(row,prior) {
-  if(!prior.edition)return {label:"—",kind:"missing",delta:null,before:null};
+  if(!prior.edition)return {label:"-",kind:"missing",delta:null,before:null};
   const key=identity(row.name),before=prior.unique.has(key)?prior.byName.get(key):null;
-  if(!before)return {label:"未匹配",kind:"missing",delta:null,before:null};
+  if(!before)return {label:"-",kind:"missing",delta:null,before:null};
   const delta=before.rank-row.rank;
   return {label:delta>0?`↑ ${delta}`:delta<0?`↓ ${-delta}`:"持平",kind:delta>0?"up":delta<0?"down":"same",delta,before};
 }
