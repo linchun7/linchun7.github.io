@@ -1,6 +1,6 @@
 import {test} from "node:test";
 import assert from "node:assert/strict";
-import {priorFor,changeFor,changeSort,historyFor,companyDisplayName} from "./comparison.mjs";
+import {priorFor,changeFor,changeSort,historyFor,companyDisplayName,registrationView} from "./comparison.mjs";
 test("compare reporting years, even when editions are 2026 and 2024",()=>{
  const e={edition:2026,dataYear:2025},p={edition:2024,dataYear:2024};
  const now=[{rank:1,name:"甲（中国） "},{rank:2,name:"乙"},{rank:3,name:"改名公司"}],last=[{rank:2,name:"甲(中国)"},{rank:1,name:"乙"}];
@@ -36,4 +36,19 @@ test("display names hide only the verified compound-name explanation",()=>{
   assert.equal(companyDisplayName(compound.replace("、","，"),"sichuan"),"成都蛟龙港");
   assert.equal(companyDisplayName(compound,"chain"),compound);
   assert.equal(companyDisplayName("沃尔玛（中国）投资有限公司","sichuan"),"沃尔玛（中国）投资有限公司");
+});
+
+test("registration carry-forward uses adjacent same-name records only, without touching originals",()=>{
+  const now={edition:2026,publishedYear:2026,dataYear:2025,columns:[]};
+  const prev={edition:2025,publishedYear:2025,dataYear:2024,columns:["city","sector"]};
+  const old={edition:2024,publishedYear:2024,dataYear:2023,columns:["city"]};
+  const a=[{name:"已知企业",rank:1},{name:"只有更老记录",rank:2},{name:"歧义企业",rank:3}];
+  const docs={2026:a,2025:[{name:"已知企业",city:"成都市",rank:2},{name:"歧义企业",city:"自贡市",rank:3},{name:"歧义企业",city:"德阳市",rank:4}],2024:[{name:"只有更老记录",city:"达州市",rank:1}]};
+  const find=y=>docs[y];
+  const view=registrationView(now,[now,prev,old],find);
+  assert.deepEqual(view.columns,["city"]);
+  assert.equal(view.historicalYear,2025);
+  assert.deepEqual(view.rows.map(r=>r.city),["成都市",null,null]);
+  assert.equal(a[0].city,undefined);
+  assert.deepEqual(registrationView(prev,[now,prev,old],find).columns,["city"]);
 });
