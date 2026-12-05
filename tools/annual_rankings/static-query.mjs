@@ -5,6 +5,8 @@ export function mount({validateIndex,validateRows,queryRows,kind}) {
   const buttons=[...table.querySelectorAll("button[data-sort]")], sc=kind==="sichuan", market=kind==="supermarket", city=el("cityFilter"), sector=el("sectorFilter");
   const integer=new Intl.NumberFormat("zh-CN"), decimals=new Intl.NumberFormat("zh-CN",{minimumFractionDigits:2,maximumFractionDigits:sc?2:4});
   const amt=(v,c)=>v==null?"—":c==="sales"||c==="revenueWan"?decimals.format(v/10000):c==="stores"?integer.format(v):v;
+  const paths={none:["m21 16-4 4-4-4","M17 20V4","m3 8 4-4 4 4","M7 4v16"],asc:["m5 12 7-7 7 7","M12 19V5"],desc:["M12 5v14","m19 12-7 7-7-7"]};
+  const iconState=(button,dir)=>{const svg=button.querySelector("[data-sort-icon]");if(!svg||svg.dataset.dir===dir)return;svg.dataset.dir=dir;svg.replaceChildren(...paths[dir].map(d=>{const p=document.createElementNS("http://www.w3.org/2000/svg","path");p.setAttribute("d",d);return p;}));};
   const fields={sales:"salesWan"}, names={rank:"原榜名次",name:"企业",sales:"榜单销售规模（亿元）",stores:"门店数（家）",brand:"超市品牌",revenueWan:"营收总额（亿元）",city:"注册地",sector:"所属行业"};
   const cols=e=>sc?["rank","name",...e.columns,"revenueWan"]:market?["rank","name","brand","sales","stores"]:["rank","name","sales","stores"];
   let sort="rank",direction="asc",active=null,rows=[],editions=[],loaded=new Map(),prior=null,focusTarget=null;
@@ -30,8 +32,8 @@ export function mount({validateIndex,validateRows,queryRows,kind}) {
   }
   dialog.addEventListener("close",()=>{if(focusTarget?.isConnected)focusTarget.focus();focusTarget=null;});
   function companyCell(td,row){
-    const b=document.createElement("button");b.type="button";b.className="rank-company";b.setAttribute("aria-haspopup","dialog");
-    b.textContent=row.name;b.addEventListener("click",()=>showDetail(row,b));td.replaceChildren(b);
+    const b=document.createElement("button");b.type="button";b.className="bank-history-button";b.setAttribute("aria-haspopup","dialog");
+    const name=document.createElement("span");name.className="bank-name";name.textContent=row.name;b.title=row.name;const more=document.createElement("span");more.className="history-affordance";more.setAttribute("aria-hidden","true");more.textContent="›";b.append(name,more);b.addEventListener("click",()=>showDetail(row,b));td.replaceChildren(b);
   }
   function populateFilters(e){
     if(!sc)return;
@@ -44,13 +46,10 @@ export function mount({validateIndex,validateRows,queryRows,kind}) {
     search.placeholder=e.columns.length===2?"企业、注册地或行业":e.columns.length===1?"企业或注册地":"输入企业名称";
   }
   function describe(e) {
+    el("workspaceTitle").textContent=`${e.edition} 版${document.body.dataset.rankingName}`;
     el("tableCaption").textContent=`${e.edition} 版 · ${e.dataYear} 年统计`;
     const a=makeLink(e.source,sc?"本版发布资料":"协会原榜");
     source.replaceChildren(a,document.createTextNode(` · ${e.publishedYear} 年发布${e.notes?" · "+e.notes:""}`));
-    if(sc){
-      el("threshold").textContent=amt(Math.min(...rows.map(r=>r.revenueWan)),"revenueWan")+" 亿元";
-      el("totalRevenue").textContent=amt(rows.reduce((n,r)=>n+r.revenueWan,0),"revenueWan")+" 亿元";
-    }
   }
   function render(){
     if(!active)return;
@@ -61,16 +60,17 @@ export function mount({validateIndex,validateRows,queryRows,kind}) {
     status.textContent=`${active.edition} 版 · 统计 ${active.dataYear} 年 · ${matched.length} / ${rows.length} 家`;
     for(const b of buttons){
       const k=b.dataset.sort,th=b.closest("th");th.hidden=k!=="delta"&&!columns.includes(k);
-      if(k===sort)th.setAttribute("aria-sort",direction==="asc"?"ascending":"descending");else th.removeAttribute("aria-sort");
+      if(k===sort)th.setAttribute("aria-sort",direction==="asc"?"ascending":"descending");else th.setAttribute("aria-sort","none");
+      iconState(b,k===sort?direction:"none");
     }
     const view=matched.map(r=>{
       const tr=document.createElement("tr");
       for(const c of columns){
         const td=document.createElement("td");if(sc)td.dataset.col=c;
-        if(c==="name")companyCell(td,r);else td.textContent=amt(r[fields[c]??c],c);
+        if(c==="name")companyCell(td,r);else if(c==="rank"){const value=document.createElement("span");value.className="rank-value";value.textContent=r.rank;td.append(value);}else td.textContent=amt(r[fields[c]??c],c);
         tr.append(td);
       }
-      const change=changeFor(r,prior),td=document.createElement("td");td.className="rank-delta rank-"+change.kind;td.textContent=change.label;tr.append(td);
+      const change=changeFor(r,prior),td=document.createElement("td");td.className="rank-delta";const badge=document.createElement("span");badge.className="change "+(change.kind==="missing"?"new":change.kind);badge.textContent=change.label;td.append(badge);tr.append(td);
       return tr;
     });
     if(!view.length){
