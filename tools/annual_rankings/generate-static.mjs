@@ -12,18 +12,20 @@ function buildStatic(html,slug,bundle){
     const change=changeFor(r,prior);
     return "<tr>"+C.map(c=>`<td${sc?` data-col="${c}"`:""}>${c==="rank"?`<span class="rank-value">${esc(val(r,c))}</span>`:esc(val(r,c))}</td>`).join("")+`<td class="rank-delta"><span class="change ${change.kind==="missing"?"new":change.kind}">${esc(change.label)}</span></td></tr>`;
   }).join("\n");
-  const entries=index.editions.slice().sort((a,b)=>b.dataYear-a.dataYear||b.edition-a.edition).map(d=>`<option value="${d.edition}"${d.edition===e.edition?" selected":""}>${d.edition} 版（${d.dataYear} 年数据）</option>`).join("");
+  const entries=index.editions.slice().sort((a,b)=>b.dataYear-a.dataYear||b.edition-a.edition).map(d=>`<option value="${d.edition}"${d.edition===e.edition?" selected":""}>${d.publishedYear} 年版</option>`).join("");
   const packed=JSON.stringify(bundle).replaceAll("<","\\u003c").replaceAll(">","\\u003e").replaceAll("&","\\u0026");
   const payload=`<script type="application/json" id="rankingData">${packed}</script>`;
-  let out=html.replace(/(<p id="resultStatus"[^>]*>)[\s\S]*?<\/p>/,`$1${e.edition} 版 · 统计 ${e.dataYear} 年 · ${rows.length} / ${rows.length} 家</p>`)
+  let out=html.replace(/(<p id="resultStatus"[^>]*>)[\s\S]*?<\/p>/,`$1${e.publishedYear} 年版 · 统计 ${e.dataYear} 年 · ${rows.length} / ${rows.length} 家</p>`)
+    .replace(/(<h1 id="workspaceTitle">)\d{4}\s*(?:年)?版/,(_,tag)=>`${tag}${e.publishedYear} 年版`)
     .replace(/(<select id="editions" disabled>)[\s\S]*?<\/select>/,`$1${entries}</select>`)
     .replace(/<noscript>[\s\S]*?<\/noscript>/,'<noscript><p class="noscript-notice">下方可直接阅读最新榜单。启用 JavaScript 后可搜索、切换年份和排序。</p></noscript>')
     .replace(/(<div id="resultTable"[^>]*?) hidden(?=>)/,'$1')
-    .replace(/(<caption id="tableCaption">)[\s\S]*?<\/caption>/,`$1${e.edition} 版 · ${e.dataYear} 年统计</caption>`)
+    .replace(/(<caption id="tableCaption">)[\s\S]*?<\/caption>/,`$1${e.publishedYear} 年版 · ${e.dataYear} 年统计</caption>`)
     .replace(/(<tbody id="resultRows">)[\s\S]*?<\/tbody>/,`$1\n${tableRows}\n</tbody>`)
-    .replace(/(<p (?:id="datasetSource" class="panel-head"|class="source-summary" id="datasetSource"))(?: hidden)?>([\s\S]*?)<\/p>/,(_,attrs)=>`${attrs}><a href="${esc(e.source)}">${sc?"本版发布资料":"协会原榜"}</a> · ${e.publishedYear} 年发布${e.notes?" · "+esc(e.notes):""}</p>`)
+    .replace(/(<p class="source-summary" id="datasetSource">)[\s\S]*?<\/p>/,(_,tag)=>`${tag}数据来源：<a href="${esc(e.source)}">${sc?"四川省工商业联合会":"中国连锁经营协会（CCFA）"}</a> · ${e.publishedYear} 年发布</p>`)
+    .replace(/(<p id="datasetNotes">)[\s\S]*?<\/p>/,(_,tag)=>`${tag}说明：${!sc?"2026 年起改按发布年命名；此前按统计年命名。":""}${esc(e.notes||"数据按原榜口径展示。")}</p>`)
     .replaceAll(/<th scope="col"(?:( aria-sort="ascending")|)( data-col="rank")?>(?=<button (?:type="button" )?data-sort="rank")/g,(_,a,b)=>`<th scope="col" aria-sort="ascending"${b??""}>`)
-    .replace(/query\.mjs\?v=\d+/,"query.mjs?v=5")
+    .replace(/query\.mjs\?v=\d+/,"query.mjs?v=7")
     .replace(/<script type="application\/json" id="rankingData">[\s\S]*?<\/script>\n?/,"")
     .replace("</body>",payload+"\n</body>");
   if(sc){
@@ -31,7 +33,7 @@ function buildStatic(html,slug,bundle){
       .replace(/(<dd id="threshold">)[\s\S]*?<\/dd>/,`$1${amount.format(Math.min(...rows.map(r=>r.revenueWan))/10000)} 亿元</dd>`)
       .replace(/(<dd id="totalRevenue">)[\s\S]*?<\/dd>/,`$1${amount.format(rows.reduce((n,r)=>n+r.revenueWan,0)/10000)} 亿元</dd>`);
   }
-  if(!out.includes(payload)||!out.includes(tableRows)||!/id="datasetSource"[^>]*><a href=/.test(out))throw new Error("missing static slots for "+slug);
+  if(!out.includes(payload)||!out.includes(tableRows)||!/id="datasetSource"[^>]*>数据来源：<a href=/.test(out)||!/id="datasetNotes">说明：/.test(out))throw new Error("missing static slots for "+slug);
   return out.trimEnd()+"\n";
 }
 const check=process.argv.includes("--check");

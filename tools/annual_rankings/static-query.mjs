@@ -1,4 +1,4 @@
-import {priorFor,changeFor,changeSort} from "./comparison.mjs";
+import {priorFor,changeFor,changeSort,historyFor} from "./comparison.mjs?v=2";
 export function mount({validateIndex,validateRows,queryRows,kind}) {
   const el=id=>document.getElementById(id);
   const sel=el("editions"),search=el("companySearch"),table=el("resultTable"),body=el("resultRows"),status=el("resultStatus"),source=el("datasetSource"),dialog=el("companyDetail");
@@ -7,12 +7,12 @@ export function mount({validateIndex,validateRows,queryRows,kind}) {
   const amt=(v,c)=>v==null?"—":c==="sales"||c==="revenueWan"?decimals.format(v/10000):c==="stores"?integer.format(v):v;
   const paths={none:["m21 16-4 4-4-4","M17 20V4","m3 8 4-4 4 4","M7 4v16"],asc:["m5 12 7-7 7 7","M12 19V5"],desc:["M12 5v14","m19 12-7 7-7-7"]};
   const iconState=(button,dir)=>{const svg=button.querySelector("[data-sort-icon]");if(!svg||svg.dataset.dir===dir)return;svg.dataset.dir=dir;svg.replaceChildren(...paths[dir].map(d=>{const p=document.createElementNS("http://www.w3.org/2000/svg","path");p.setAttribute("d",d);return p;}));};
-  const fields={sales:"salesWan"}, names={rank:"原榜名次",name:"企业",sales:"榜单销售规模（亿元）",stores:"门店数（家）",brand:"超市品牌",revenueWan:"营收总额（亿元）",city:"注册地",sector:"所属行业"};
+  const fields={sales:"salesWan"}, names={rank:"排名",name:"企业",sales:"榜单销售规模（亿元）",stores:"门店数（家）",brand:"超市品牌",revenueWan:"营收总额（亿元）",city:"注册地",sector:"所属行业"};
   const cols=e=>sc?["rank","name",...e.columns,"revenueWan"]:market?["rank","name","brand","sales","stores"]:["rank","name","sales","stores"];
   let sort="rank",direction="asc",active=null,rows=[],editions=[],loaded=new Map(),prior=null,focusTarget=null;
 
   const makeLink=(url,title)=>{const a=document.createElement("a");a.href=url;a.textContent=title;return a;};
-  const summary=e=>`${e.edition} 版（统计 ${e.dataYear} 年）`;
+  const summary=e=>`${e.publishedYear} 年版（统计 ${e.dataYear} 年）`;
   const priorMsg=change=>!prior.edition?"上年未收录":!change.before?"上期未匹配同名企业":change.delta>0?`上升 ${change.delta} 位`:change.delta<0?`下降 ${-change.delta} 位`:"持平";
   function showDetail(row,trigger){
     const change=changeFor(row,prior);
@@ -23,17 +23,33 @@ export function mount({validateIndex,validateRows,queryRows,kind}) {
     function fact(label,value){const dt=document.createElement("dt"),dd=document.createElement("dd");dt.textContent=label;dd.textContent=value;dl.append(dt,dd);}
     for(const c of cols(active)){if(!["name","rank"].includes(c))fact(names[c],amt(row[fields[c]??c],c));}
     if(change.before)fact(`${prior.edition.dataYear} 年原榜名次`,`第 ${change.before.rank} 名`);
-    const hint=document.createElement("p");
-    hint.textContent=active.notes||"各期数据按原榜口径展示。";
-    const refs=document.createElement("p");refs.append(makeLink(active.source,"本期原榜"));
-    if(prior.edition)refs.append(document.createTextNode(" · "),makeLink(prior.edition.source,"上期原榜"));
-    out.replaceChildren(dl,hint,refs);
+    const history=document.createElement("table");history.className="history-table";
+    const caption=history.createCaption();caption.textContent="历年上榜记录";
+    const header=history.createTHead().insertRow();
+    const keys=sc?["revenueWan"]:["sales","stores"];
+    for(const label of ["数据年份","排名",...keys.map(k=>names[k])]){
+      const th=document.createElement("th");th.scope="col";th.textContent=label;header.append(th);
+    }
+    const records=history.createTBody();
+    for(const entry of historyFor(row,active,editions,y=>loaded.get(y))){
+      const tr=records.insertRow();
+      const year=makeLink(entry.edition.source,String(entry.edition.dataYear));
+      year.title=`${entry.edition.publishedYear} 年发布 · 原榜`;
+      tr.insertCell().append(year);
+      tr.insertCell().textContent=entry.row.rank;
+      for(const k of keys)tr.insertCell().textContent=amt(entry.row[fields[k]??k],k);
+      if(entry.current)tr.className="current-history-row";
+    }
+    const hint=document.createElement("p");hint.className="history-source-name";
+    hint.textContent="仅列同名且可唯一匹配的记录；点击年份可查看原榜。";
+    const detail=document.createElement("div");detail.className="enterprise-history-wrap";detail.append(history);
+    out.replaceChildren(dl,detail,hint);
     focusTarget=trigger;dialog.showModal();
   }
   dialog.addEventListener("close",()=>{if(focusTarget?.isConnected)focusTarget.focus();focusTarget=null;});
   function companyCell(td,row){
     const b=document.createElement("button");b.type="button";b.className="bank-history-button";b.setAttribute("aria-haspopup","dialog");
-    const name=document.createElement("span");name.className="bank-name";name.textContent=row.name;b.title=row.name;const more=document.createElement("span");more.className="history-affordance";more.setAttribute("aria-hidden","true");more.textContent="›";b.append(name,more);b.addEventListener("click",()=>showDetail(row,b));td.replaceChildren(b);
+    const name=document.createElement("span");name.className="bank-name";name.textContent=row.name;b.title=`查看${row.name}历年上榜记录`;const more=document.createElement("span");more.className="history-affordance";more.setAttribute("aria-hidden","true");more.textContent="›";b.append(name,more);b.addEventListener("click",()=>showDetail(row,b));td.replaceChildren(b);
   }
   function populateFilters(e){
     if(!sc)return;
@@ -46,10 +62,11 @@ export function mount({validateIndex,validateRows,queryRows,kind}) {
     search.placeholder=e.columns.length===2?"企业、注册地或行业":e.columns.length===1?"企业或注册地":"输入企业名称";
   }
   function describe(e) {
-    el("workspaceTitle").textContent=`${e.edition} 版${document.body.dataset.rankingName}`;
-    el("tableCaption").textContent=`${e.edition} 版 · ${e.dataYear} 年统计`;
-    const a=makeLink(e.source,sc?"本版发布资料":"协会原榜");
-    source.replaceChildren(a,document.createTextNode(` · ${e.publishedYear} 年发布${e.notes?" · "+e.notes:""}`));
+    el("workspaceTitle").textContent=`${e.publishedYear} 年版${document.body.dataset.rankingName}`;
+    el("tableCaption").textContent=`${e.publishedYear} 年版 · ${e.dataYear} 年统计`;
+    const a=makeLink(e.source,sc?"四川省工商业联合会":"中国连锁经营协会（CCFA）");
+    source.replaceChildren(document.createTextNode("数据来源："),a,document.createTextNode(` · ${e.publishedYear} 年发布`));
+    el("datasetNotes").textContent="说明："+(sc?"":"2026 年起改按发布年命名；此前按统计年命名。")+(e.notes||"数据按原榜口径展示。");
   }
   function render(){
     if(!active)return;
@@ -57,7 +74,7 @@ export function mount({validateIndex,validateRows,queryRows,kind}) {
     const eligible=sc?rows.filter(r=>(!city.value||r.city===city.value)&&(!sector.value||r.sector===sector.value)):rows;
     let matched=queryRows(eligible,search.value,sort==="delta"?"rank":sort,direction,active.columns);
     if(sort==="delta")matched=changeSort(matched,prior,direction);
-    status.textContent=`${active.edition} 版 · 统计 ${active.dataYear} 年 · ${matched.length} / ${rows.length} 家`;
+    status.textContent=`${active.publishedYear} 年版 · 统计 ${active.dataYear} 年 · ${matched.length} / ${rows.length} 家`;
     for(const b of buttons){
       const k=b.dataset.sort,th=b.closest("th");th.hidden=k!=="delta"&&!columns.includes(k);
       if(k===sort)th.setAttribute("aria-sort",direction==="asc"?"ascending":"descending");else th.setAttribute("aria-sort","none");
