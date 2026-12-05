@@ -373,15 +373,12 @@
   }
 
   function priceDateLabel() {
-    const dates = state.data.markets.filter(market => market.offers.length)
-      .map(market => market.last_verified_at).sort((a, b) => Date.parse(a) - Date.parse(b));
-    if (!dates.length) return '暂无价格记录';
-    const first = dateTime(dates[0]), last = dateTime(dates.at(-1));
-    return '价格更新于 ' + (first.slice(0, 10) === last.slice(0, 10) ? last : first.slice(0, 10) + ' 至 ' + last.slice(0, 10));
+    if (!state.data.markets.some(market => market.offers.length)) return '暂无价格记录';
+    return '更新于 ' + dateTime(state.data.generated_at);
   }
 
   function comparisonStatus(data) {
-    const parts = ['retained', 'pending', 'unavailable'].map(status => {
+    const parts = ['pending', 'unavailable'].map(status => {
       const count = data.markets.filter(market => market.status === status).length;
       return count ? count + ' 个地区' + STATUS[status] : '';
     }).filter(Boolean);
@@ -573,8 +570,8 @@
     });
     const secondary = document.createElement('span');
     secondary.className = 'country-name-en';
-    const status = market.status === 'verified' ? '' : ` · ${STATUS[market.status]}`;
-    secondary.textContent = `${market.code.toUpperCase()} · ${market.currency || '—'}${status}`;
+    const status = market.status === 'retained' ? '' : STATUS[market.status];
+    secondary.textContent = `${market.code.toUpperCase()} · ${market.currency || '—'}${status && market.status !== 'verified' ? ` · ${status}` : ''}`;
     const arrow = Object.assign(document.createElement('span'), {
       className: 'history-affordance',
       textContent: '›',

@@ -34,14 +34,48 @@ test('price, rank, minimum and displayed dates depend on accepted evidence only'
     calculateMinimums(); calculateRanks(); renderFreshness();
     JSON.stringify({ ranks: prices.markets.map(rankFor), minimums: [...state.minimums],
       cny: prices.markets.map(m => { const o = offerFor(m, state.sortPlan); return o ? cnyText(m, o.amounts[0]) : null; }),
-      priceDate: el.updatedAt.textContent, fxDate: el.fxStatus.textContent, warningHidden: el.freshnessWarning.hidden, comparisonHidden: el.comparisonStatus.hidden });
+      priceDate: el.updatedAt.textContent, fxDate: el.fxStatus.textContent, warningHidden: el.freshnessWarning.hidden });
   `, { state: {}, el, dateTime: value => value });
   const actual = JSON.parse(result);
   assert.ok(actual.ranks.some(Number.isInteger));
   assert.equal(actual.warningHidden, true);
-  assert.equal(actual.comparisonHidden, true);
-  assert.ok(actual.priceDate.includes('价格更新于'));
+  assert.equal(actual.priceDate, prices.markets.some(m => m.offers.length)
+    ? '更新于 ' + prices.generated_at : '暂无价格记录');
   assert.ok(actual.fxDate.includes(prices.fx.updated_at));
+});
+test('comparison notices follow controlled evidence, not the daily snapshot or visitor clock', () => {
+  const names = ['priceDateLabel', 'comparisonStatus', 'renderFreshness'];
+  const generated_at = '2026-12-05T01:06:00Z';
+  const fx = { updated_at: '2026-12-05T01:00:00Z', fallback: false };
+  const market = (status, labels = ['Plus']) => ({ status, offers: labels.map(label => ({ label })) });
+  const render = (markets, rates = fx) => {
+    const el = { updatedAt: {}, freshnessWarning: {}, fxStatus: {}, comparisonStatus: {} };
+    execute(names, 'state.data = prices; renderFreshness();', {
+      el, state: {}, prices: { generated_at, markets, fx: rates }, dateTime: value => value,
+    });
+    return el;
+  };
+  for (const status of ['verified', 'retained']) {
+    const el = render([market(status)]);
+    assert.equal(el.updatedAt.textContent, '更新于 ' + generated_at);
+    assert.equal(el.freshnessWarning.hidden, true);
+    assert.equal(el.comparisonStatus.hidden, true);
+    assert.equal(el.comparisonStatus.textContent, '');
+  }
+  for (const [markets, rates, expected] of [
+    [[market('retained'), market('pending')], fx, '1 个地区待复核'],
+    [[market('unavailable', [])], fx, '1 个地区暂无标价'],
+    [[market('verified')], { ...fx, fallback: true }, '沿用旧汇率'],
+    [[market('verified')], null, '汇率暂不可用'],
+    [[market('verified', ['Plus', 'Plus'])], fx, '1 个地区的同档套餐有歧义，相关报价不参与排名'],
+  ]) {
+    const el = render(markets, rates);
+    assert.equal(el.comparisonStatus.hidden, false);
+    assert.equal(el.comparisonStatus.textContent, '按最近已核验报价比较：' + expected + '。');
+    assert.equal(el.updatedAt.textContent, markets.some(m => m.offers.length)
+      ? '更新于 ' + generated_at : '暂无价格记录');
+    assert.equal(el.fxStatus.textContent, rates ? '汇率更新：' + rates.updated_at : '汇率暂不可用');
+  }
 });
 test('future or old minimum-history cutoffs are accepted independently of device time', () => {
   const shifted = structuredClone(history);

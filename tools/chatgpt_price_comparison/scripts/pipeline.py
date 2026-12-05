@@ -856,14 +856,12 @@ def render_price_options(market: dict, plan: str, minimum: Decimal | None) -> st
 
 
 def price_date_label(data: dict) -> str:
-    dates = sorted(m['last_verified_at'] for m in data['markets'] if m['offers'])
-    if not dates:
+    if not any(m['offers'] for m in data['markets']):
         return '暂无价格记录'
-    first, last = beijing_display(dates[0]), beijing_display(dates[-1])
-    return '价格更新于 ' + (last if first[:10] == last[:10] else first[:10] + ' 至 ' + last[:10])
+    return '更新于 ' + beijing_display(data['generated_at'])
 
 
-MARKET_STATUS_LABELS = {'retained': '沿用旧价', 'pending': '待复核', 'unavailable': '暂无标价'}
+MARKET_STATUS_LABELS = {'pending': '待复核', 'unavailable': '暂无标价'}
 
 
 def comparison_status(data: dict) -> str:
