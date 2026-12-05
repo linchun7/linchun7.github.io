@@ -31,7 +31,7 @@ async function select(e) {
     const a=document.createElement("a");a.href=e.source;a.textContent="协会原榜";
     source.replaceChildren(a,document.createTextNode(` · ${e.publishedYear} 年发布${e.notes ? " · "+e.notes : ""}`));
     search.disabled=false;table.hidden=false;source.hidden=false;render();
-  }catch{if(stamp===generation)status.textContent="所选版次未能加载或校验未通过，请使用下方协会原榜。";}
+  }catch{if(stamp===generation)status.textContent="所选版次未能加载或校验未通过，请使用上方协会原榜。";}
 }
 search.addEventListener("input",render);
 for(const b of buttons)b.addEventListener("click",()=>{
@@ -43,4 +43,4 @@ try {
   sel.disabled=false;
   sel.addEventListener("change",()=>select(editions.find(e=>String(e.edition)===sel.value)));
   await select(editions[0]);
-} catch { status.textContent="本站暂未开放企业明细查询，下方原榜入口仍可使用。"; }
+} catch { status.textContent="本站暂未开放企业明细查询，上方原榜入口仍可使用。"; }

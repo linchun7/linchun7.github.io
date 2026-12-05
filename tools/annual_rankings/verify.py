@@ -29,16 +29,21 @@ for slug, years in EXPECTED.items():
     page = Page()
     page.feed(html)
     assert f'https://www.linchun.com.cn/tools/{slug}/' in page.links
-    assert re.findall(r'<li id="edition-(\d+)">', html) == list(map(str, years))
-    for year in years:
-        assert f"#edition-{year}" in page.links
-        data = year - 1 if slug == "sichuan_private_rank" or year == 2026 else year
-        published = year if slug == "sichuan_private_rank" or year == 2026 else year + 1
-        row = html.split(f'<li id="edition-{year}">')[1].split("</li>")[0]
-        assert f"统计 {data} 年" in row and f"发布 {published} 年" in row
-        assert 'href="https://' in row
-        if slug in {"chain_rank", "supermarket_rank"}:
-            assert 'href="https://www.ccfa.org.cn/' in row
+    if 'aria-labelledby="archive"' in html:
+        assert re.findall(r'<li id="edition-(\d+)">', html) == list(map(str, years))
+        for year in years:
+            assert f"#edition-{year}" in page.links
+            data = year - 1 if slug == "sichuan_private_rank" or year == 2026 else year
+            published = year if slug == "sichuan_private_rank" or year == 2026 else year + 1
+            row = html.split(f'<li id="edition-{year}">')[1].split("</li>")[0]
+            assert f"统计 {data} 年" in row and f"发布 {published} 年" in row
+            assert 'href="https://' in row
+            if slug in {"chain_rank", "supermarket_rank"}:
+                assert 'href="https://www.ccfa.org.cn/' in row
+    else:
+        assert "<table" in html, (slug, "interactive version missing enterprise table")
+        assert "<select" in html, (slug, "interactive version missing edition control")
+        assert "来源档案" not in html and "历年发布档案" not in html, slug
     for href in page.links:
         url = urlsplit(href)
         if url.scheme:
@@ -48,4 +53,4 @@ for slug, years in EXPECTED.items():
             assert target.exists(), (slug, target)
         else:
             assert url.fragment in page.ids, (slug, href)
-    print(f"{slug}: {len(years)} edition entries and navigation verified")
+    print(f"{slug}: navigation and page structure verified")
