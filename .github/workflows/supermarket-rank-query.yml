@@ -1,0 +1,23 @@
+name: Validate supermarket ranking query
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+    paths:
+      - 'tools/supermarket_rank/**'
+      - '.github/workflows/supermarket-rank-query.yml'
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - run: |
+          node --check tools/supermarket_rank/query.mjs
+          node --test tools/supermarket_rank/model.test.mjs
+  release-data:
+    if: github.event.pull_request.draft == false
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - run: node tools/supermarket_rank/validate-release.mjs

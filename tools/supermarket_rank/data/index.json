@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "editions": [
+    {
+      "edition": 2026,
+      "dataYear": 2025,
+      "publishedYear": 2026,
+      "source": "https://www.ccfa.org.cn/portal/cn/xiangxi.jsp?id=447259",
+      "notes": "2026 版按发布年命名。协会公布的同比采用 91 家连续入榜企业：销售额增长 5.4%，门店数下降 5.4%；不等于直接比较两版百强合计。",
+      "file": "data/2026.json"
+    },
+    {
+      "edition": 2024,
+      "dataYear": 2024,
+      "publishedYear": 2025,
+      "source": "https://www.ccfa.org.cn/portal/cn/xiangxi.jsp?id=446667",
+      "notes": "协会发布的同比与直接比较两版百强合计不同；原榜部分企业使用估算或年报数据。",
+      "file": "data/2024.json"
+    },
+    {
+      "edition": 2023,
+      "dataYear": 2023,
+      "publishedYear": 2024,
+      "source": "https://www.ccfa.org.cn/portal/cn/xiangxi.jsp?id=445828",
+      "notes": "奥乐齐和嗨特购原榜同为第 82 名。",
+      "file": "data/2023.json"
+    },
+    {
+      "edition": 2022,
+      "dataYear": 2022,
+      "publishedYear": 2023,
+      "source": "https://www.ccfa.org.cn/portal/cn/xiangxi.jsp?id=444651",
+      "notes": "行级销售规模相加与协会新闻简报合计相差 2 万元；未对企业数值做摊平。",
+      "file": "data/2022.json"
+    },
+    {
+      "edition": 2021,
+      "dataYear": 2021,
+      "publishedYear": 2022,
+      "source": "https://www.ccfa.org.cn/portal/cn/xiangxi.jsp?id=443785",
+      "notes": "榜单规模与协会同比口径以原发布说明为准。",
+      "file": "data/2021.json"
+    },
+    {
+      "edition": 2020,
+      "dataYear": 2020,
+      "publishedYear": 2021,
+      "source": "https://www.ccfa.org.cn/portal/cn/xiangxi.jsp?id=442775",
+      "notes": "原榜将超市品牌列在企业名前；页面字段已按统一顺序展示。",
+      "file": "data/2020.json"
+    }
+  ]
+}
