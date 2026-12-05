@@ -47,7 +47,7 @@ export function mount({validateIndex,validateRows,queryRows,kind}) {
   dialog.addEventListener("close",()=>{if(focusTarget?.isConnected)focusTarget.focus();focusTarget=null;});
   function companyCell(td,row){
     const b=document.createElement("button");b.type="button";b.className="bank-history-button";b.setAttribute("aria-haspopup","dialog");
-    const name=document.createElement("span");name.className="bank-name";name.textContent=companyDisplayName(row.name,kind);b.title=`查看${row.name}历年上榜记录`;b.append(name);b.addEventListener("click",()=>showDetail(row,b));td.replaceChildren(b);
+    const name=document.createElement("span");name.className="bank-name";name.textContent=companyDisplayName(row.name,kind);b.title=`查看${row.name}历年上榜记录`;const more=document.createElement("span");more.className="history-affordance";more.setAttribute("aria-hidden","true");more.textContent="›";b.append(name,more);b.addEventListener("click",()=>showDetail(row,b));td.replaceChildren(b);
   }
   function setEdition(e){
     active=e;
