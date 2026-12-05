@@ -7,7 +7,7 @@ export function mount({validateIndex,validateRows,queryRows,kind}) {
   const amt=(v,c)=>v==null?"—":c==="sales"||c==="revenueWan"?decimals.format(v/10000):c==="stores"?integer.format(v):v;
   const paths={none:["m21 16-4 4-4-4","M17 20V4","m3 8 4-4 4 4","M7 4v16"],asc:["m5 12 7-7 7 7","M12 19V5"],desc:["M12 5v14","m19 12-7 7-7-7"]};
   const iconState=(button,dir)=>{const svg=button.querySelector("[data-sort-icon]");if(!svg||svg.dataset.dir===dir)return;svg.dataset.dir=dir;svg.replaceChildren(...paths[dir].map(d=>{const p=document.createElementNS("http://www.w3.org/2000/svg","path");p.setAttribute("d",d);return p;}));};
-  const fields={sales:"salesWan"}, names={rank:"原榜名次",name:"企业",sales:"榜单销售规模（亿元）",stores:"门店数（家）",brand:"超市品牌",revenueWan:"营收总额（亿元）",city:"注册地",sector:"所属行业"};
+  const fields={sales:"salesWan"}, names={rank:"排名",name:"企业",sales:"榜单销售规模（亿元）",stores:"门店数（家）",brand:"超市品牌",revenueWan:"营收总额（亿元）",city:"注册地",sector:"所属行业"};
   const cols=e=>sc?["rank","name",...e.columns,"revenueWan"]:market?["rank","name","brand","sales","stores"]:["rank","name","sales","stores"];
   let sort="rank",direction="asc",active=null,rows=[],editions=[],loaded=new Map(),prior=null,focusTarget=null;
 
@@ -27,7 +27,7 @@ export function mount({validateIndex,validateRows,queryRows,kind}) {
     const caption=history.createCaption();caption.textContent="历年上榜记录";
     const header=history.createTHead().insertRow();
     const keys=sc?["revenueWan"]:["sales","stores"];
-    for(const label of ["数据年份","名次",...keys.map(k=>names[k])]){
+    for(const label of ["数据年份","排名",...keys.map(k=>names[k])]){
       const th=document.createElement("th");th.scope="col";th.textContent=label;header.append(th);
     }
     const records=history.createTBody();
