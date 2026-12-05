@@ -53,8 +53,16 @@ function similarity(s1, s2) {
 function displayToolList(tools, keyword) {
     try {
         ul.innerHTML = "";
+        let group = "";
         tools.forEach(tool => {
             const li = document.createElement("li");
+            if (!keyword && tool.group && tool.group !== group) {
+                group = tool.group;
+                const heading = document.createElement("h2");
+                heading.className = "tool-group-label";
+                heading.textContent = group;
+                li.appendChild(heading);
+            }
             const link = document.createElement("a");
             link.className = "tool-link";
             link.href = tool.link;
@@ -83,16 +91,17 @@ function filterToolsByKeyword(keyword) {
     
     toolList.forEach(tool => {
         const name = tool.name.toLowerCase();
+        const searchable = [name, ...tool.aliases];
         
         // 1. 精确匹配（完全相同或包含关系）
-        if (name === keywordLower || name.includes(keywordLower)) {
+        if (searchable.some(value => value.includes(keywordLower))) {
             exactMatches.push(tool);
             return;
         }
         
         // 2. 无序关键词匹配（所有关键词都出现，不考虑顺序）
         if (keywords.length > 1) {
-            if (keywords.every(k => k.length > 0 && name.includes(k))) {
+            if (keywords.every(k => k.length > 0 && searchable.some(value => value.includes(k)))) {
                 exactMatches.push(tool);
                 return;
             }
@@ -250,7 +259,9 @@ let currentKeyword = "";
 const toolElements = Array.from(ul.getElementsByTagName("a"));
 toolList = toolElements.map(toolElement => ({
     name: toolElement.textContent,
-    link: toolElement.href
+    link: toolElement.href,
+    group: toolElement.dataset.group ?? "",
+    aliases: (toolElement.dataset.aliases ?? "").split("、").filter(Boolean).map(value => normalizeQuery(value).toLowerCase())
 }));
 
 displayToolList(toolList, "");
