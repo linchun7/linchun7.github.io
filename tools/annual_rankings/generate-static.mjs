@@ -10,20 +10,20 @@ function buildStatic(html,slug,bundle){
   const prior=priorFor(e,index.editions,y=>documents[y].rows);
   const tableRows=rows.map(r=>{
     const change=changeFor(r,prior);
-    return "<tr>"+C.map(c=>`<td${sc?` data-col="${c}"`:""}>${esc(val(r,c))}</td>`).join("")+`<td class="rank-delta rank-${change.kind}">${esc(change.label)}</td></tr>`;
+    return "<tr>"+C.map(c=>`<td${sc?` data-col="${c}"`:""}>${c==="rank"?`<span class="rank-value">${esc(val(r,c))}</span>`:esc(val(r,c))}</td>`).join("")+`<td class="rank-delta"><span class="change ${change.kind==="missing"?"new":change.kind}">${esc(change.label)}</span></td></tr>`;
   }).join("\n");
   const entries=index.editions.slice().sort((a,b)=>b.dataYear-a.dataYear||b.edition-a.edition).map(d=>`<option value="${d.edition}"${d.edition===e.edition?" selected":""}>${d.edition} 版（${d.dataYear} 年数据）</option>`).join("");
   const packed=JSON.stringify(bundle).replaceAll("<","\\u003c").replaceAll(">","\\u003e").replaceAll("&","\\u0026");
   const payload=`<script type="application/json" id="rankingData">${packed}</script>`;
   let out=html.replace(/(<p id="resultStatus"[^>]*>)[\s\S]*?<\/p>/,`$1${e.edition} 版 · 统计 ${e.dataYear} 年 · ${rows.length} / ${rows.length} 家</p>`)
     .replace(/(<select id="editions" disabled>)[\s\S]*?<\/select>/,`$1${entries}</select>`)
-    .replace(/<noscript>[\s\S]*?<\/noscript>/,'<noscript><p class="panel-head">下方可直接阅读最新榜单。启用 JavaScript 后可搜索、切换年份和排序。</p></noscript>')
+    .replace(/<noscript>[\s\S]*?<\/noscript>/,'<noscript><p class="noscript-notice">下方可直接阅读最新榜单。启用 JavaScript 后可搜索、切换年份和排序。</p></noscript>')
     .replace(/(<div id="resultTable"[^>]*?) hidden(?=>)/,'$1')
     .replace(/(<caption id="tableCaption">)[\s\S]*?<\/caption>/,`$1${e.edition} 版 · ${e.dataYear} 年统计</caption>`)
     .replace(/(<tbody id="resultRows">)[\s\S]*?<\/tbody>/,`$1\n${tableRows}\n</tbody>`)
     .replace(/(<p id="datasetSource" class="panel-head")(?: hidden)?>([\s\S]*?)<\/p>/,(_,attrs)=>`${attrs}><a href="${esc(e.source)}">${sc?"本版发布资料":"协会原榜"}</a> · ${e.publishedYear} 年发布${e.notes?" · "+esc(e.notes):""}</p>`)
     .replaceAll(/<th scope="col"(?:( aria-sort="ascending")|)( data-col="rank")?>(?=<button (?:type="button" )?data-sort="rank")/g,(_,a,b)=>`<th scope="col" aria-sort="ascending"${b??""}>`)
-    .replace(/query\.mjs\?v=\d+/,"query.mjs?v=4")
+    .replace(/query\.mjs\?v=\d+/,"query.mjs?v=5")
     .replace(/<script type="application\/json" id="rankingData">[\s\S]*?<\/script>\n?/,"")
     .replace("</body>",payload+"\n</body>");
   if(sc){

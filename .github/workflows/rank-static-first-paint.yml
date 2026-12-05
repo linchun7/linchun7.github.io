@@ -18,6 +18,11 @@ jobs:
           node tools/annual_rankings/generate-static.mjs --check
           node --test tools/annual_rankings/comparison.test.mjs
           node --check tools/annual_rankings/static-query.mjs
+          for page in tools/{chain_rank,supermarket_rank,sichuan_private_rank}/index.html; do
+            grep -q "../bank_rank/style.css" "$page"
+            grep -q "workspace-toolbar" "$page"
+            if grep -Eq 'class="(panel hero|facts|mast)"' "$page"; then exit 1; fi
+          done
           node --check tools/chain_rank/query.mjs
           node --check tools/supermarket_rank/query.mjs
           node --check tools/sichuan_private_rank/query.mjs
