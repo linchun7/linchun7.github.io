@@ -1,6 +1,6 @@
 import {test} from "node:test";
 import assert from "node:assert/strict";
-import {priorFor,changeFor,changeSort,historyFor,companyDisplayName,registrationView} from "./comparison.mjs";
+import {priorFor,changeFor,changeSort,historyFor,companyDisplayName,registrationView,entityKey} from "./comparison.mjs";
 test("compare reporting years, even when editions are 2026 and 2024",()=>{
  const e={edition:2026,dataYear:2025},p={edition:2024,dataYear:2024};
  const now=[{rank:1,name:"甲（中国） "},{rank:2,name:"乙"},{rank:3,name:"改名公司"}],last=[{rank:2,name:"甲(中国)"},{rank:1,name:"乙"}];
@@ -51,4 +51,16 @@ test("registration carry-forward uses adjacent same-name records only, without t
   assert.deepEqual(view.rows.map(r=>r.city),["成都市",null,null]);
   assert.equal(a[0].city,undefined);
   assert.deepEqual(registrationView(prev,[now,prev,old],find).columns,["city"]);
+});
+
+test("verified aliases join histories without joining unrelated group companies",()=>{
+  const e={edition:2026,dataYear:2025}, p={edition:2024,dataYear:2024};
+  const n={name:"福建万辰食品集团股份有限公司",rank:4};
+  const before={name:"福建万辰生物科技集团股份有限公司",rank:23};
+  const lookup=y=>y===2026?[n]:[before];
+  assert.equal(changeFor(n,priorFor(e,[e,p],lookup,"chain")).label,"↑ 19");
+  assert.deepEqual(historyFor(n,e,[e,p],lookup,"chain").map(x=>x.row.rank),[4,23]);
+  assert.equal(changeFor(n,priorFor(e,[e,p],lookup,"supermarket")).delta,null);
+  assert.notEqual(entityKey("成都蛟龙投资有限责任公司","sichuan"),entityKey("成都蛟龙港","sichuan"));
+  assert.notEqual(entityKey("重庆商社（集团）有限公司","chain"),entityKey("重庆重百科技集团股份有限公司","chain"));
 });

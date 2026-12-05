@@ -34,7 +34,13 @@ const normalize = s => s.normalize("NFKC").replace(/\s+/g,"").toLocaleLowerCase(
 export function queryRows(rows, search, sort, direction) {
   const k = {rank:"rank",name:"name",brand:"brand",sales:"salesWan",stores:"stores"}[sort];
   const needle = normalize(search);
-  return rows.filter(r=>normalize(r.name).includes(needle)||normalize(r.brand).includes(needle)).sort((a,b)=>{
+  const terms=search.split(/[\s、，,]+/).filter(Boolean).map(normalize);
+  return rows.filter(r=>{
+    const name=normalize(r.name),brand=normalize(r.brand);
+    if(name.includes(needle)||brand.includes(needle))return true;
+    const verifiedSynonyms=/hotmaxx|好特卖/.test(brand)?["hotmaxx","好特卖"]:[];
+    return terms.every(term=>name.includes(term)||brand.includes(term)||verifiedSynonyms.includes(term));
+  }).sort((a,b)=>{
     if (!k) return a.rank-b.rank;
     if (a[k] === null || b[k] === null) return (a[k] === null)-(b[k] === null) || a.rank-b.rank;
     const n = (k === "name" || k === "brand") ? collator.compare(a[k],b[k]) : a[k]-b[k];
