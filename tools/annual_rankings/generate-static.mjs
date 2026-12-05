@@ -6,7 +6,7 @@ function buildStatic(html,slug,bundle){
   const sc=slug==="sichuan_private_rank",market=slug==="supermarket_rank";
   const registration=sc?registrationView(e,index.editions,y=>documents[y].rows):null;
   const C=sc?["rank","name",...registration.columns,"revenueWan"]:market?["rank","name","brand","salesWan","stores"]:["rank","name","salesWan","stores"];
-  const integer=new Intl.NumberFormat("zh-CN"),amount=new Intl.NumberFormat("zh-CN",{minimumFractionDigits:2,maximumFractionDigits:sc?2:4});
+  const integer=new Intl.NumberFormat("zh-CN"),amount=new Intl.NumberFormat("zh-CN",{minimumFractionDigits:2,maximumFractionDigits:2});
   const val=(r,c)=>r[c]==null?"—":c==="salesWan"||c==="revenueWan"?amount.format(r[c]/10000):c==="stores"?integer.format(r[c]):r[c];
   const prior=priorFor(e,index.editions,y=>documents[y].rows);
   const tableRows=(registration?.rows??rows).map(r=>{
@@ -26,7 +26,7 @@ function buildStatic(html,slug,bundle){
     .replace(/(<p class="source-summary" id="datasetSource">)[\s\S]*?<\/p>/,(_,tag)=>`${tag}数据来源：<a href="${esc(e.source)}">${sc?"四川省工商业联合会":"中国连锁经营协会（CCFA）"}</a> · ${e.publishedYear} 年发布</p>`)
     .replace(/(<p id="datasetNotes">)[\s\S]*?<\/p>/,(_,tag)=>`${tag}说明：${!sc?"2026 年起改按发布年命名；此前按统计年命名。":""}${esc((e.notes||"数据按原榜口径展示。")+registrationNote(registration?.historicalYear))}</p>`)
     .replaceAll(/<th scope="col"(?:( aria-sort="ascending")|)( data-col="rank")?>(?=<button (?:type="button" )?data-sort="rank")/g,(_,a,b)=>`<th scope="col" aria-sort="ascending"${b??""}>`)
-    .replace(/query\.mjs\?v=\d+/,"query.mjs?v=12")
+    .replace(/query\.mjs\?v=\d+/,"query.mjs?v=13")
     .replace(/<script type="application\/json" id="rankingData">[\s\S]*?<\/script>\n?/,"")
     .replace("</body>",payload+"\n</body>");
   if(sc){
