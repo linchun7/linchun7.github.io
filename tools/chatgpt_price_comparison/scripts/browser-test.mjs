@@ -174,16 +174,22 @@ try {
     const status = document.querySelector('#comparisonStatus');
     return {hidden:status.hidden, text:status.textContent, caveat:document.querySelector('#overviewTitle').parentElement.nextElementSibling.textContent};
   })()`);
-  const sourceWarnings = expected.markets.some(m => m.status !== 'verified') || !expected.fx || expected.fx.fallback
+  const sourceWarnings = expected.markets.some(m => m.status === 'pending' || m.status === 'unavailable') || !expected.fx || expected.fx.fallback
     || expected.markets.some(m => m.offers.some(o => /^(ChatGPT Pro (?:5[xX]|20[xX]|[$]100|[$]200|100|200))$/.test(o.label))
       && [m.offers.filter(o => /^ChatGPT Pro (?:5[xX]|[$]100|100)$/.test(o.label)).length,
           m.offers.filter(o => /^ChatGPT Pro (?:20[xX]|[$]200|200)$/.test(o.label)).length].some(n => n > 1));
-  assert.equal(comparison.hidden, !sourceWarnings, 'data degradation is visible without expiry or ranking changes');
+  assert.equal(comparison.hidden, !sourceWarnings, 'actionable notices remain visible without expiry or ranking changes');
   assert.match(comparison.caveat, /Plus.*不代表月费/);
   if (sourceWarnings) assert.match(comparison.text, /^按最近已核验报价比较：.+。$/);
   const staticPage = await readFile(path.join(root, 'tools/chatgpt_price_comparison/index.html'), 'utf8');
   const staticStatus = staticPage.match(/<p id="comparisonStatus" class="overview-note"( hidden)?>([^<]*)<\/p>/);
   assert.ok(staticStatus, 'static HTML has a degradation status');
+  const visibleDate = await evaluate('document.querySelector("#updatedAt").textContent');
+  const snapshotDate = new Intl.DateTimeFormat('zh-CN', {timeZone:'Asia/Shanghai',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date(expected.generated_at));
+  assert.equal(visibleDate, expected.markets.some(m => m.offers.length) ? '更新于 ' + snapshotDate : '暂无价格记录');
+  assert.ok(staticPage.includes('>' + visibleDate + '</span>'), 'static date label matches hydrated date');
+  assert.equal(await evaluate('document.querySelector("#priceRows").textContent.includes("沿用旧价")'), false);
+  assert.doesNotMatch(staticPage, /沿用旧价/);
   assert.equal(Boolean(staticStatus[1]), comparison.hidden, 'static and hydrated degradation visibility agrees');
   assert.equal(staticStatus[2], comparison.text, 'static and hydrated degradation wording agrees');
   assert.equal(await evaluate(`document.querySelector('#overviewTitle').textContent`),'各套餐全球最低价','overview wording matches iCloud pattern');

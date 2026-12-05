@@ -40,7 +40,7 @@ test('price, rank, minimum and displayed dates depend on accepted evidence only'
   assert.ok(actual.ranks.some(Number.isInteger));
   assert.equal(actual.warningHidden, true);
   assert.equal(actual.comparisonHidden, true);
-  assert.ok(actual.priceDate.includes('价格更新于'));
+  assert.ok(actual.priceDate.startsWith('更新于 '));
   assert.ok(actual.fxDate.includes(prices.fx.updated_at));
 });
 test('future or old minimum-history cutoffs are accepted independently of device time', () => {
