@@ -3,11 +3,14 @@ export function mount({validateIndex,validateRows,queryRows,kind}) {
   const el=id=>document.getElementById(id);
   const sel=el("editions"),search=el("companySearch"),table=el("resultTable"),body=el("resultRows"),status=el("resultStatus"),source=el("datasetSource"),dialog=el("companyDetail");
   const buttons=[...table.querySelectorAll("button[data-sort]")], sc=kind==="sichuan", market=kind==="supermarket", city=el("cityFilter");
-  const integer=new Intl.NumberFormat("zh-CN"), decimals=new Intl.NumberFormat("zh-CN",{minimumFractionDigits:2,maximumFractionDigits:sc?2:4});
+  const integer=new Intl.NumberFormat("zh-CN"), decimals=new Intl.NumberFormat("zh-CN",{minimumFractionDigits:2,maximumFractionDigits:2});
   const amt=(v,c)=>v==null?"—":c==="sales"||c==="revenueWan"?decimals.format(v/10000):c==="stores"?integer.format(v):v;
+  const moneyFields=["sales","revenueWan"];
+  const fullAmt=(v,c)=>v==null?"—":moneyFields.includes(c)?integer.format(v):amt(v,c);
   const paths={none:["m21 16-4 4-4-4","M17 20V4","m3 8 4-4 4 4","M7 4v16"],asc:["m5 12 7-7 7 7","M12 19V5"],desc:["M12 5v14","m19 12-7 7-7-7"]};
   const iconState=(button,dir)=>{const svg=button.querySelector("[data-sort-icon]");if(!svg||svg.dataset.dir===dir)return;svg.dataset.dir=dir;svg.replaceChildren(...paths[dir].map(d=>{const p=document.createElementNS("http://www.w3.org/2000/svg","path");p.setAttribute("d",d);return p;}));};
   const fields={sales:"salesWan"}, names={rank:"排名",name:"企业",sales:"榜单销售规模（亿元）",stores:"门店数（家）",brand:"超市品牌",revenueWan:"营收总额（亿元）",city:"注册地"};
+  const fullLabel=k=>moneyFields.includes(k)?names[k].replace("亿元","万元"):names[k];
   const cols=e=>sc?["rank","name",...displayColumns,"revenueWan"]:market?["rank","name","brand","sales","stores"]:["rank","name","sales","stores"];
   let sort="rank",direction="asc",active=null,rows=[],editions=[],loaded=new Map(),prior=null,focusTarget=null,displayColumns=[],historicalYear=null;
 
@@ -21,13 +24,13 @@ export function mount({validateIndex,validateRows,queryRows,kind}) {
     const out=el("companyDetailBody");
     const dl=document.createElement("dl");dl.className="rank-detail-facts";
     function fact(label,value){const dt=document.createElement("dt"),dd=document.createElement("dd");dt.textContent=label;dd.textContent=value;dl.append(dt,dd);}
-    for(const c of cols(active)){if(!["name","rank"].includes(c))fact(c==="city"&&historicalYear&&row.city?`注册地（${historicalYear} 年版）`:names[c],amt(row[fields[c]??c],c));}
+    for(const c of cols(active)){if(!["name","rank"].includes(c))fact(c==="city"&&historicalYear&&row.city?`注册地（${historicalYear} 年版）`:fullLabel(c),fullAmt(row[fields[c]??c],c));}
     if(change.before)fact(`${prior.edition.dataYear} 年原榜名次`,`第 ${change.before.rank} 名`);
     const history=document.createElement("table");history.className="history-table";
     const caption=history.createCaption();caption.textContent="历年上榜记录";
     const header=history.createTHead().insertRow();
     const keys=sc?["revenueWan"]:["sales","stores"];
-    for(const label of ["数据年份","排名",...keys.map(k=>names[k])]){
+    for(const label of ["数据年份","排名",...keys.map(fullLabel)]){
       const th=document.createElement("th");th.scope="col";th.textContent=label;header.append(th);
     }
     const records=history.createTBody();
@@ -35,7 +38,7 @@ export function mount({validateIndex,validateRows,queryRows,kind}) {
       const tr=records.insertRow();
       tr.insertCell().textContent=entry.edition.dataYear;
       tr.insertCell().textContent=entry.row.rank;
-      for(const k of keys)tr.insertCell().textContent=amt(entry.row[fields[k]??k],k);
+      for(const k of keys)tr.insertCell().textContent=fullAmt(entry.row[fields[k]??k],k);
       if(entry.current)tr.className="current-history-row";
     }
     const hint=document.createElement("p");hint.className="history-source-name";
