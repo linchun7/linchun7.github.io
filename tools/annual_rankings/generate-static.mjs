@@ -27,7 +27,7 @@ function buildStatic(html,slug,bundle){
     .replace(/(<p class="source-summary" id="datasetSource">)[\s\S]*?<\/p>/,(_,tag)=>`${tag}数据来源：<a href="${esc(e.source)}">${sc?"四川省工商业联合会":"中国连锁经营协会（CCFA）"}</a> · ${e.publishedYear} 年发布</p>`)
     .replace(/(<p id="datasetNotes">)[\s\S]*?<\/p>/,(_,tag)=>`${tag}说明：${esc(sourceNote(e,kind)+registrationNote(registration?.historicalYear))}</p>`)
     .replaceAll(/<th scope="col"(?:( aria-sort="ascending")|)( data-col="rank")?>(?=<button (?:type="button" )?data-sort="rank")/g,(_,a,b)=>`<th scope="col" aria-sort="ascending"${b??""}>`)
-    .replace(/query\.mjs\?v=\d+/,"query.mjs?v=16")
+    .replace(/query\.mjs\?v=\d+/,slug==="chain_rank"?"query.mjs?v=17":"query.mjs?v=16")
     .replace(/<script type="application\/json" id="rankingData">[\s\S]*?<\/script>\n?/,"")
     .replace("</body>",payload+"\n</body>");
   if(sc){
@@ -52,7 +52,7 @@ for(const slug of ["chain_rank","supermarket_rank","sichuan_private_rank"]){
     if(entries.length!==100)throw new Error(slug+" incomplete edition "+issue.edition);
     for(const [i,row] of entries.entries()){
       const prev=entries[i-1], amount=row[amountKey], name=row.name.normalize("NFKC").replace(/\s+/g,"").toLowerCase();
-      const origTie=slug==="supermarket_rank"&&i>0&&prev.rank===row.rank&&prev[amountKey]===amount;
+      const origTie=(slug==="supermarket_rank"||issue.tiedRanks?.includes(row.rank))&&i>0&&prev.rank===row.rank&&prev[amountKey]===amount;
       if(!name||seen.has(name)||(!origTie&&row.rank!==i+1)||!Number.isSafeInteger(amount)||amount<=0||
          (prev&&prev[amountKey]<amount)||(amountKey==="salesWan"&&(!Number.isSafeInteger(row.stores)||row.stores<=0)))
         throw new Error(slug+" inconsistent rank or figures in "+issue.edition+" row "+(i+1));
