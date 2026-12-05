@@ -48,6 +48,14 @@
       "source": "https://www.ccfa.org.cn/portal/cn/xiangxi.jsp?id=442775",
       "notes": "原榜将超市品牌列在企业名前；页面字段已按统一顺序展示。",
       "file": "data/2020.json"
+    },
+    {
+      "edition": 2019,
+      "dataYear": 2019,
+      "publishedYear": 2020,
+      "source": "https://www.ccfa.org.cn/portal/cn/xiangxi.jsp?id=442034",
+      "notes": "协会自本期起单列超市百强；此前快消品百强兼含便利店，不按超市榜纳入。原榜行级销售规模合计 97,917,812 万元，较原表印刷合计高 3 万元；门店合计均为 26,207 家。企业行数值保留原榜，不作摊平。",
+      "file": "data/2019.json"
     }
   ]
 }
