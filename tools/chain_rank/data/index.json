@@ -66,6 +66,14 @@
       "file": "data/2018.json"
     },
     {
+      "edition": 2017,
+      "dataYear": 2017,
+      "publishedYear": 2018,
+      "source": "https://www.ccfa.org.cn/portal/cn/xiangxi.jsp?id=434638&imageType=0&type=31",
+      "notes": "原榜为 2018 年发布。红星美凯龙控股集团的销售额采用合并营业收入，门店数原表未公布。逐行销售额合计比原表印列总额高 1 万元，保留原值。",
+      "file": "data/2017.json"
+    },
+    {
       "edition": 2016,
       "dataYear": 2016,
       "publishedYear": 2017,
