@@ -33,15 +33,13 @@ export function mount({validateIndex,validateRows,queryRows,kind}) {
     const records=history.createTBody();
     for(const entry of historyFor(row,active,editions,y=>loaded.get(y))){
       const tr=records.insertRow();
-      const year=makeLink(entry.edition.source,String(entry.edition.dataYear));
-      year.title=`${entry.edition.publishedYear} 年发布 · 原榜`;
-      tr.insertCell().append(year);
+      tr.insertCell().textContent=entry.edition.dataYear;
       tr.insertCell().textContent=entry.row.rank;
       for(const k of keys)tr.insertCell().textContent=amt(entry.row[fields[k]??k],k);
       if(entry.current)tr.className="current-history-row";
     }
     const hint=document.createElement("p");hint.className="history-source-name";
-    hint.textContent="仅列同名且可唯一匹配的记录；点击年份可查看原榜。";
+    hint.textContent="仅列同名且可唯一匹配的记录。";
     const detail=document.createElement("div");detail.className="enterprise-history-wrap";detail.append(history);
     out.replaceChildren(dl,detail,hint);
     focusTarget=trigger;dialog.showModal();
@@ -49,7 +47,7 @@ export function mount({validateIndex,validateRows,queryRows,kind}) {
   dialog.addEventListener("close",()=>{if(focusTarget?.isConnected)focusTarget.focus();focusTarget=null;});
   function companyCell(td,row){
     const b=document.createElement("button");b.type="button";b.className="bank-history-button";b.setAttribute("aria-haspopup","dialog");
-    const name=document.createElement("span");name.className="bank-name";name.textContent=companyDisplayName(row.name,kind);b.title=`查看${row.name}历年上榜记录`;const more=document.createElement("span");more.className="history-affordance";more.setAttribute("aria-hidden","true");more.textContent="›";b.append(name,more);b.addEventListener("click",()=>showDetail(row,b));td.replaceChildren(b);
+    const name=document.createElement("span");name.className="bank-name";name.textContent=companyDisplayName(row.name,kind);b.title=`查看${row.name}历年上榜记录`;b.append(name);b.addEventListener("click",()=>showDetail(row,b));td.replaceChildren(b);
   }
   function setEdition(e){
     active=e;
