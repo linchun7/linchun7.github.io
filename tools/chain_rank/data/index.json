@@ -56,6 +56,14 @@
       "source": "https://www.ccfa.org.cn/portal/cn/xiangxi.jsp?id=441987&type=10003",
       "notes": "原榜按统计年度命名；明细销售额相加比原榜合计高 1 万元，保留逐行原值。部分企业采用财年或不同的收入定义。",
       "file": "data/2019.json"
+    },
+    {
+      "edition": 2016,
+      "dataYear": 2016,
+      "publishedYear": 2017,
+      "source": "https://www.ccfa.org.cn/portal/cn/xiangxi.jsp?id=430427&type=33",
+      "notes": "2017 年发布。原榜良品铺子与伊藤洋华堂并列第 74 名，无第 75 名；明细销售额合计比原表印列总额低 1 万元，保留逐行原值。",
+      "file": "data/2016.json"
     }
   ]
 }
