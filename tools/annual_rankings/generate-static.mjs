@@ -1,4 +1,4 @@
-import {priorFor,changeFor} from "./comparison.mjs";
+import {priorFor,changeFor,companyDisplayName} from "./comparison.mjs";
 import {readFileSync,writeFileSync} from "node:fs";
 function esc(x){return String(x).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;")}
 function buildStatic(html,slug,bundle){
@@ -10,7 +10,7 @@ function buildStatic(html,slug,bundle){
   const prior=priorFor(e,index.editions,y=>documents[y].rows);
   const tableRows=rows.map(r=>{
     const change=changeFor(r,prior);
-    return "<tr>"+C.map(c=>`<td${sc?` data-col="${c}"`:""}>${c==="rank"?`<span class="rank-value">${esc(val(r,c))}</span>`:esc(val(r,c))}</td>`).join("")+`<td class="rank-delta"><span class="change ${change.kind==="missing"?"new":change.kind}">${esc(change.label)}</span></td></tr>`;
+    return "<tr>"+C.map(c=>`<td${sc?` data-col="${c}"`:""}>${c==="rank"?`<span class="rank-value">${esc(val(r,c))}</span>`:esc(c==="name"?companyDisplayName(r.name,sc?"sichuan":"other"):val(r,c))}</td>`).join("")+`<td class="rank-delta"><span class="change ${change.kind==="missing"?"new":change.kind}">${esc(change.label)}</span></td></tr>`;
   }).join("\n");
   const entries=index.editions.slice().sort((a,b)=>b.dataYear-a.dataYear||b.edition-a.edition).map(d=>`<option value="${d.edition}"${d.edition===e.edition?" selected":""}>${d.publishedYear} 年版</option>`).join("");
   const packed=JSON.stringify(bundle).replaceAll("<","\\u003c").replaceAll(">","\\u003e").replaceAll("&","\\u0026");
@@ -25,7 +25,7 @@ function buildStatic(html,slug,bundle){
     .replace(/(<p class="source-summary" id="datasetSource">)[\s\S]*?<\/p>/,(_,tag)=>`${tag}数据来源：<a href="${esc(e.source)}">${sc?"四川省工商业联合会":"中国连锁经营协会（CCFA）"}</a> · ${e.publishedYear} 年发布</p>`)
     .replace(/(<p id="datasetNotes">)[\s\S]*?<\/p>/,(_,tag)=>`${tag}说明：${!sc?"2026 年起改按发布年命名；此前按统计年命名。":""}${esc(e.notes||"数据按原榜口径展示。")}</p>`)
     .replaceAll(/<th scope="col"(?:( aria-sort="ascending")|)( data-col="rank")?>(?=<button (?:type="button" )?data-sort="rank")/g,(_,a,b)=>`<th scope="col" aria-sort="ascending"${b??""}>`)
-    .replace(/query\.mjs\?v=\d+/,"query.mjs?v=7")
+    .replace(/query\.mjs\?v=\d+/,sc?"query.mjs?v=8":"query.mjs?v=7")
     .replace(/<script type="application\/json" id="rankingData">[\s\S]*?<\/script>\n?/,"")
     .replace("</body>",payload+"\n</body>");
   if(sc){
