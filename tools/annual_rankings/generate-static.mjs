@@ -1,0 +1,43 @@
+import {readFileSync,writeFileSync} from "node:fs";
+function esc(x){return String(x).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;")}
+function buildStatic(html,slug,bundle){
+  const {index,documents}=bundle,e=index.editions.slice().sort((a,b)=>b.dataYear-a.dataYear||b.edition-a.edition)[0],rows=documents[e.edition].rows;
+  const sc=slug==="sichuan_private_rank",market=slug==="supermarket_rank";
+  const C=sc?["rank","name",...e.columns,"revenueWan"]:market?["rank","name","brand","salesWan","stores"]:["rank","name","salesWan","stores"];
+  const integer=new Intl.NumberFormat("zh-CN"),amount=new Intl.NumberFormat("zh-CN",{minimumFractionDigits:2,maximumFractionDigits:sc?2:4});
+  const val=(r,c)=>r[c]===null?"—":c==="salesWan"||c==="revenueWan"?amount.format(r[c]/10000):c==="stores"?integer.format(r[c]):r[c];
+  const tableRows=rows.map(r=>"<tr>"+C.map(c=>`<td${sc?` data-col="${c}"`:""}>${esc(val(r,c))}</td>`).join("")+"</tr>").join("\n");
+  const entries=index.editions.slice().sort((a,b)=>b.dataYear-a.dataYear||b.edition-a.edition).map(d=>`<option value="${d.edition}"${d.edition===e.edition?" selected":""}>${d.edition} 版（${d.dataYear} 年数据）</option>`).join("");
+  const packed=JSON.stringify(bundle).replaceAll("<","\\u003c").replaceAll(">","\\u003e").replaceAll("&","\\u0026");
+  const payload=`<script type="application/json" id="rankingData">${packed}</script>`;
+  let out=html.replace(/(<p id="resultStatus"[^>]*>)[\s\S]*?<\/p>/,`$1${e.edition} 版 · 统计 ${e.dataYear} 年 · ${rows.length} / ${rows.length} 家</p>`)
+    .replace(/(<select id="editions" disabled>)[\s\S]*?<\/select>/,`$1${entries}</select>`)
+    .replace(/<noscript>[\s\S]*?<\/noscript>/,'<noscript><p class="panel-head">下方可直接阅读最新榜单。启用 JavaScript 后可搜索、切换年份和排序。</p></noscript>')
+    .replace(/(<div id="resultTable"[^>]*?) hidden(?=>)/,'$1')
+    .replace(/(<caption id="tableCaption">)[\s\S]*?<\/caption>/,`$1${e.edition} 版 · ${e.dataYear} 年统计</caption>`)
+    .replace(/(<tbody id="resultRows">)[\s\S]*?<\/tbody>/,`$1\n${tableRows}\n</tbody>`)
+    .replace(/(<p id="datasetSource" class="panel-head")(?: hidden)?>([\s\S]*?)<\/p>/,(_,attrs)=>`${attrs}><a href="${esc(e.source)}">${sc?"本版发布资料":"协会原榜"}</a> · ${e.publishedYear} 年发布${e.notes?" · "+esc(e.notes):""}</p>`)
+    .replaceAll(/<th scope="col"(?:( aria-sort="ascending")|)( data-col="rank")?>(?=<button (?:type="button" )?data-sort="rank")/g,(_,a,b)=>`<th scope="col" aria-sort="ascending"${b??""}>`)
+    .replace(/query\.mjs\?v=\d+/,"query.mjs?v=3")
+    .replace(/<script type="application\/json" id="rankingData">[\s\S]*?<\/script>\n?/,"")
+    .replace("</body>",payload+"\n</body>");
+  if(sc){
+    out=out.replace(/<th scope="col" data-col="(city|sector)"(?: hidden)?>/g,(_,c)=>`<th scope="col" data-col="${c}"${C.includes(c)?"":" hidden"}>`)
+      .replace(/(<dd id="threshold">)[\s\S]*?<\/dd>/,`$1${amount.format(Math.min(...rows.map(r=>r.revenueWan))/10000)} 亿元</dd>`)
+      .replace(/(<dd id="totalRevenue">)[\s\S]*?<\/dd>/,`$1${amount.format(rows.reduce((n,r)=>n+r.revenueWan,0)/10000)} 亿元</dd>`);
+  }
+  if(!out.includes(payload)||!out.includes(tableRows))throw new Error("missing static slots for "+slug);
+  return out.trimEnd()+"\n";
+}
+const check=process.argv.includes("--check");
+for(const slug of ["chain_rank","supermarket_rank","sichuan_private_rank"]){
+  const at=f=>new URL(`../${slug}/${f}`,import.meta.url);
+  const read=f=>JSON.parse(readFileSync(at(f),"utf8"));
+  const index=read("data/index.json"),documents=Object.fromEntries(index.editions.map(e=>[e.edition,read(e.file)]));
+  const html=readFileSync(at("index.html"),"utf8"),out=buildStatic(html,slug,{index,documents});
+  const rows=(out.match(/<tbody id="resultRows">([\s\S]*?)<\/tbody>/)[1].match(/<tr>/g)||[]).length;
+  if(rows!==100||/<div id="resultTable"[^>]*\shidden(?:\s|>)/.test(out)) throw new Error(slug+" missing complete visible first paint");
+  if(check&&html!==out)throw new Error(slug+" static page is stale; run generator and commit HTML");
+  if(!check)writeFileSync(at("index.html"),out);
+  console.log(slug+": "+rows+" static rows, "+index.editions.length+" embedded editions, "+Buffer.byteLength(out)+" bytes");
+}

@@ -1,0 +1,26 @@
+name: Validate static ranking first paint
+on:
+  pull_request:
+    paths:
+      - 'tools/annual_rankings/**'
+      - 'tools/chain_rank/**'
+      - 'tools/supermarket_rank/**'
+      - 'tools/sichuan_private_rank/**'
+      - '.github/workflows/rank-static-first-paint.yml'
+permissions:
+  contents: read
+jobs:
+  static:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - run: |
+          node tools/annual_rankings/generate-static.mjs --check
+          node --check tools/annual_rankings/static-query.mjs
+          node --check tools/chain_rank/query.mjs
+          node --check tools/supermarket_rank/query.mjs
+          node --check tools/sichuan_private_rank/query.mjs
+          if grep -En '(^|[^[:alnum:]_])fetch[[:space:]]*\(' tools/annual_rankings/static-query.mjs tools/{chain_rank,supermarket_rank,sichuan_private_rank}/query.mjs; then
+            echo "Ranking interaction must not fetch data"
+            exit 1
+          fi
