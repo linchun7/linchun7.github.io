@@ -38,3 +38,9 @@ export function historyFor(row,current,editions,lookup) {
     return found.length===1?[{edition,row:found[0],current:false}]:[];
   });
 }
+
+export function companyDisplayName(name,kind) {
+  // In this published name the parenthetical text lists the entities behind the short name.
+  if(kind==="sichuan"&&/^成都蛟龙港\(成都蛟龙投资有限责任公司[，、]成都蛟龙经济开发有限公司\)$/.test(name.normalize("NFKC").replace(",", "，")))return "成都蛟龙港";
+  return name;
+}
