@@ -1,3 +1,3 @@
 import {validateIndex,validateRows,queryRows} from "./model.mjs?v=1";
-import {mount} from "../annual_rankings/static-query.mjs?v=12";
+import {mount} from "../annual_rankings/static-query.mjs?v=13";
 mount({validateIndex,validateRows,queryRows,kind:"chain"});

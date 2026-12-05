@@ -16,7 +16,7 @@ function buildStatic(html,slug,bundle){
   const entries=index.editions.slice().sort((a,b)=>b.dataYear-a.dataYear||b.edition-a.edition).map(d=>`<option value="${d.edition}"${d.edition===e.edition?" selected":""}>${d.publishedYear} 年版</option>`).join("");
   const packed=JSON.stringify(bundle).replaceAll("<","\\u003c").replaceAll(">","\\u003e").replaceAll("&","\\u0026");
   const payload=`<script type="application/json" id="rankingData">${packed}</script>`;
-  let out=html.replace(/(<p id="resultStatus"[^>]*>)[\s\S]*?<\/p>/,`$1${e.publishedYear} 年版 · ${rows.length} 家</p>`)
+  let out=html.replace(/(<p id="resultStatus"[^>]*>)[\s\S]*?<\/p>/,`$1${e.publishedYear} 年版 · 统计 ${e.dataYear} 年 · ${rows.length} / ${rows.length} 家</p>`)
     .replace(/(<div class="data-status">)最新榜单 \d{4}\s*(?:年)?版(<\/div>)/,(_,tag,end)=>`${tag}最新榜单 ${e.publishedYear} 年版${end}`)
     .replace(/(<h1 id="workspaceTitle">)\d{4}\s*(?:年)?版/,(_,tag)=>`${tag}${e.publishedYear} 年版`)
     .replace(/(<select id="editions" disabled>)[\s\S]*?<\/select>/,`$1${entries}</select>`)
@@ -27,7 +27,7 @@ function buildStatic(html,slug,bundle){
     .replace(/(<p class="source-summary" id="datasetSource">)[\s\S]*?<\/p>/,(_,tag)=>`${tag}数据来源：<a href="${esc(e.source)}">${sc?"四川省工商业联合会":"中国连锁经营协会（CCFA）"}</a> · ${e.publishedYear} 年发布</p>`)
     .replace(/(<p id="datasetNotes">)[\s\S]*?<\/p>/,(_,tag)=>`${tag}说明：${esc(sourceNote(e,kind)+registrationNote(registration?.historicalYear))}</p>`)
     .replaceAll(/<th scope="col"(?:( aria-sort="ascending")|)( data-col="rank")?>(?=<button (?:type="button" )?data-sort="rank")/g,(_,a,b)=>`<th scope="col" aria-sort="ascending"${b??""}>`)
-    .replace(/query\.mjs\?v=\d+/,"query.mjs?v=14")
+    .replace(/query\.mjs\?v=\d+/,"query.mjs?v=15")
     .replace(/<script type="application\/json" id="rankingData">[\s\S]*?<\/script>\n?/,"")
     .replace("</body>",payload+"\n</body>");
   if(sc){

@@ -85,7 +85,7 @@ export function mount({validateIndex,validateRows,queryRows,kind}) {
     const eligible=sc?rows.filter(r=>(!city.value||r.city===city.value)):rows;
     let matched=queryRows(eligible,search.value,sort==="delta"?"rank":sort,direction,sc?displayColumns:active.columns);
     if(sort==="delta")matched=changeSort(matched,prior,direction);
-    status.textContent=`${active.publishedYear} 年版 · ${matched.length===rows.length?rows.length:`${matched.length} / ${rows.length}`} 家`;
+    status.textContent=`${active.publishedYear} 年版 · 统计 ${active.dataYear} 年 · ${matched.length} / ${rows.length} 家`;
     for(const b of buttons){
       const k=b.dataset.sort,th=b.closest("th");th.hidden=k!=="delta"&&!columns.includes(k);
       if(k===sort)th.setAttribute("aria-sort",direction==="asc"?"ascending":"descending");else th.setAttribute("aria-sort","none");
