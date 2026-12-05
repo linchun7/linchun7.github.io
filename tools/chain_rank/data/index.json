@@ -56,6 +56,14 @@
       "source": "https://www.ccfa.org.cn/portal/cn/xiangxi.jsp?id=441987&type=10003",
       "notes": "原榜按统计年度命名；明细销售额相加比原榜合计高 1 万元，保留逐行原值。部分企业采用财年或不同的收入定义。",
       "file": "data/2019.json"
+    },
+    {
+      "edition": 2018,
+      "dataYear": 2018,
+      "publishedYear": 2019,
+      "source": "https://www.ccfa.org.cn/portal/cn/xiangxi.jsp?id=438636&imageType=0&type=31",
+      "notes": "原榜按统计年度命名。100 家逐行合计销售额 239,282,709 万元、门店 138,325 家，与原榜合计一致。",
+      "file": "data/2018.json"
     }
   ]
 }
