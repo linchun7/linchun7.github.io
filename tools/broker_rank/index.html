@@ -459,7 +459,7 @@ function details(row,btn){
  const profile=make('section',undefined,'detail-aliases detail-company-profile');
  profile.append(make('h3','公司信息'));
  const facts=make('dl');
- const region=model.regionById[row.id];
+ const region=row.year===model.regionYear?regionOf(row.id):'';
  if(region)facts.append(make('dt','所在地区'),make('dd',region));
  const info=(model.profilesById??{})[row.id];
  const ownership=info?.ownership;
