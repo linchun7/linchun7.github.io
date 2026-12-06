@@ -435,8 +435,8 @@ function details(row,btn){
  fillHistory();table.append(body);frame.append(table);fr.append(frame);
  if(history.some(x=>x.kind)){
   const text={
-   basis:'公开报告缺编制基础说明，不参与排名。',
-   version:'次年比较数有调整；此处列原报告数，不参与排名。',
+   basis:'已披露财务数据，编制口径尚未核实，暂不参与排名。',
+   version:'次年报告调整了上年比较数；此处为原报告数，暂不参与排名。',
    partial:'审计期间不足全年，不参与排名。'
   };
   const notes=make('ul',undefined,'detail-reference-notes');
@@ -477,7 +477,7 @@ function details(row,btn){
  const registeredEvents=(model.eventsById[row.id]??[]).map(x=>({date:x.date,text:x.type+'：'+x.statement}));
  const events=[...new Map([...(info?.history??[]),...registeredEvents].map(event=>[JSON.stringify([event.date,event.text.trim()]),event])).values()]
   .sort((a,b)=>b.date.localeCompare(a.date));
- if(row.year===2024&&row.name==='海通证券股份有限公司')events.unshift({date:'2024 年',text:'可核实的全年数据为合并口径，不参与单体排名。'});
+ if(row.year===2024&&row.name==='海通证券股份有限公司')events.unshift({date:'2024 年',text:'已核实的全年数据为合并口径，暂不参与单体排名。'});
  const oldNames=[...namesByYear].filter(([n])=>n!==history[0].name);
  if(origin||oldNames.length){
   profile.append(make('h4','成立与沿革','detail-profile-events-title'));
