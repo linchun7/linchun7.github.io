@@ -579,8 +579,9 @@ function render(){
   else if(view==='metric'&&key===metric)th.setAttribute('aria-sort',asc?'ascending':'descending');
  }
  $('workspaceTitle').textContent=y+' 年中国证券公司业绩榜';
- const statusPrefix=y===2025?y+' 年度 · '+all.length+' 家按'+names[metric]+'排名':y+' 年度 · '+all.length+' / '+model.years[y].roster+' 家 · 按'+names[metric]+(y===2024?'排名（仅已核实样本）':'排名');
- $('resultStatus').textContent=statusPrefix+(q||(choice&&!sortRegion)?' · 找到 '+display.length+' 家有排名':'')+(referenceRows.length?(y===2025?' · '+referenceRows.length+' 家仅展示数据':' · 参考 '+referenceRows.length+' 家'):'')+(sortRegion?' · 按地区排列':'');
+ const tentative=referenceRows.filter(x=>x.kind==='missingStandalone').length;
+ const displayOnly=referenceRows.length-tentative;
+ $('resultStatus').textContent=y+' 年度 · '+all.length+' 家按'+names[metric]+'排名'+(q||(choice&&!sortRegion)?' · 找到 '+display.length+' 家有排名':'')+(displayOnly?' · '+displayOnly+' 家仅展示数据':'')+(tentative?' · '+tentative+' 家数据待核':'')+(sortRegion?' · 按地区排列':'');
  $('tableCaption').textContent=y+' 年券商榜，按'+names[metric]+'排名';
 }
 options.forEach(b=>b.addEventListener('click',()=>{
