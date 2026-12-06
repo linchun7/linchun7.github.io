@@ -525,8 +525,16 @@ function render(){
  const byRegion=x=>hasRegion&&q&&simple(regionOf(x.id)).includes(q);
  const matches=x=>(!choice||sortRegion||regionOf(x.id)===choice)&&([...aliases.get(x.id)].some(n=>n.includes(q))||byRegion(x));
  display=display.filter(matches);
- const isTableReference=x=>x.kind==='basis'||x.kind==='version';
+ const isTableReference=x=>x.kind==='basis'||x.kind==='version'||x.kind==='missingStandalone';
  const referenceRows=model.references.filter(x=>x.year===y&&isTableReference(x)&&matches(x));
+ // This is a navigation/coverage row, not an observation or a copy of any earlier figures.
+ if(y===2024){
+  const old=prior.find(x=>x.name==='海通证券股份有限公司');
+  if(old){
+   const haitong={id:old.id,name:old.name,year:y,kind:'missingStandalone'};
+   if(matches(haitong)||q&&simple('原海通证券').includes(q))referenceRows.push(haitong);
+  }
+ }
  const f=document.createDocumentFragment();
  for(const x of [...display,...referenceRows]){
   const tr=make('tr'), position=make('td'), name=make('td'), btn=make('button',undefined,'bank-history-button');
@@ -534,15 +542,15 @@ function render(){
   const rankLabel=make('span',isReference?'—':x.rank,'rank-value');
   if(isReference)rankLabel.setAttribute('aria-label','不参与排名');
   position.append(rankLabel);tr.append(position);
-  btn.type='button';btn.append(make('span',x.name,'bank-name'));
+  btn.type='button';btn.append(make('span',x.kind==='missingStandalone'?'原海通证券':x.name,'bank-name'));
   if(hasRegion&&(choice||byRegion(x))&&regionOf(x.id))btn.append(make('span',regionOf(x.id),'row-region'));
   btn.addEventListener('click',()=>details(x,btn));name.append(btn);
-  if(isReference)name.append(make('span','不参与排名','row-region'));
+  if(isReference)name.append(make('span',x.kind==='missingStandalone'?'全年单体数据待核 · 不参与排名':'不参与排名','row-region'));
   tr.append(name);
-  for(const k of metrics){const td=make('td',money(x[k]),k===metric?'is-metric':'');td.dataset.metric=k;tr.append(td);}
+  for(const k of metrics){const td=make('td',x.kind==='missingStandalone'?'—':money(x[k]),k===metric?'is-metric':'');td.dataset.metric=k;tr.append(td);}
   let td=make('td',undefined,'rank-delta');
   const delta=!isReference&&oldRanks.has(x.id)&&curRanks.has(x.id)?oldRanks.get(x.id)-curRanks.get(x.id):null;
-  td.append(make('span',delta===null?'-':delta===0?'持平':(delta>0?'↑ ':'↓ ')+Math.abs(delta),'change '+(delta===null?'none':delta===0?'same':delta>0?'up':'down')));tr.append(td);f.append(tr);
+  td.append(make('span',isReference?'—':delta===null?'-':delta===0?'持平':(delta>0?'↑ ':'↓ ')+Math.abs(delta),'change '+(delta===null?'none':delta===0?'same':delta>0?'up':'down')));tr.append(td);f.append(tr);
  }
  const refList=$('referenceRows');
  const extra=q?model.references.filter(x=>x.year===y&&!isTableReference(x)&&matches(x)):[];
@@ -558,12 +566,6 @@ function render(){
    const btn=make('button','查看原海通证券合并说明','bank-history-button detail-reference-link');
    btn.type='button';btn.addEventListener('click',()=>details(successor,btn));refNodes.push(btn);
   }
- }else if(oldHaitong&&y===2024){
-  const earlier=rows.filter(x=>x.name==='海通证券股份有限公司'&&x.year<y).sort((a,b)=>b.year-a.year)[0];
-  if(earlier&&!display.some(x=>x.id===earlier.id)){
-   const btn=make('button','查看海通证券详情','bank-history-button detail-reference-link');
-   btn.type='button';btn.addEventListener('click',()=>details({...earlier,year:y},btn));refNodes.push(btn);
-  }
  }
  refList.hidden=!refNodes.length;refList.replaceChildren(...refNodes);
  if(!display.length&&!referenceRows.length){const tr=make('tr'),td=make('td',refNodes.length?'没有符合排名条件的记录':'没有匹配的券商');td.colSpan=7;tr.append(td);f.append(tr);}
@@ -577,7 +579,7 @@ function render(){
   else if(view==='metric'&&key===metric)th.setAttribute('aria-sort',asc?'ascending':'descending');
  }
  $('workspaceTitle').textContent=y+' 年中国证券公司业绩榜';
- $('resultStatus').textContent=y+' 年度 · '+all.length+' / '+model.years[y].roster+' 家 · 按'+names[metric]+'排名'+(q||(choice&&!sortRegion)?' · 找到 '+display.length+' 家有排名':'')+(referenceRows.length?' · 参考 '+referenceRows.length+' 家':'')+(sortRegion?' · 按地区排列':'');
+ $('resultStatus').textContent=y+' 年度 · '+all.length+' / '+model.years[y].roster+' 家 · 按'+names[metric]+(y===2024?'排名（仅已核实样本）':'排名')+(q||(choice&&!sortRegion)?' · 找到 '+display.length+' 家有排名':'')+(referenceRows.length?' · 参考 '+referenceRows.length+' 家':'')+(sortRegion?' · 按地区排列':'');
  $('tableCaption').textContent=y+' 年券商榜，按'+names[metric]+'排名';
 }
 options.forEach(b=>b.addEventListener('click',()=>{
