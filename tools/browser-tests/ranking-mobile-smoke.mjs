@@ -294,6 +294,44 @@ try {
     await dialog.getByRole('button', { name: '关闭详情' }).click();
     await dialog.waitFor({ state: 'hidden' });
   }
+  // Historical ownership is limited to the row's issuer and selected financial year.
+  const top2024Missing = await ownershipPage.locator('#rankData').evaluate(el => {
+    const model = JSON.parse(el.textContent);
+    return model.rows.filter(r => r.year === 2024)
+      .sort((a, b) => b.revenue - a.revenue).slice(0, 15)
+      .filter(r => {
+        const profile = model.profilesById[r.id];
+        const o = profile?.ownershipByYear?.[2024] ?? profile?.ownership;
+        return o?.asOf !== '2024-12-31' || !o.group?.trim();
+      }).map(r => r.name);
+  });
+  assert.deepEqual(top2024Missing, []);
+  for (const [year, company, owner, control, excluded] of [
+    [2024, '中信证券股份有限公司', '越秀资本系', null, '19.84%'],
+    [2025, '中信证券股份有限公司', '中信金控（19.84%）〔中信集团旗下〕、越秀资本系', null, '6.1%'],
+    [2024, '华泰证券股份有限公司', '江苏国信集团、江苏交通控股', '江苏省国资委'],
+    [2024, '国泰君安证券股份有限公司', '上海国有资产经营有限公司', '上海国际集团'],
+    [2023, '中信证券股份有限公司', null, null, '越秀资本系'],
+  ]) {
+    await ownershipPage.locator('#editions').selectOption(String(year));
+    await ownershipPage.locator('#companySearch').fill(company);
+    await ownershipPage.getByRole('button', { name: company, exact: true }).click();
+    const dialog = ownershipPage.locator('#issuerDetail');
+    const profile = dialog.locator('.detail-company-profile');
+    const asOf = profile.locator('.detail-profile-asof');
+    if (owner) {
+      assert.equal(await asOf.innerText(), '股权数据截至 ' + year + '-12-31');
+      assert.ok((await profile.innerText()).includes(owner));
+    } else assert.equal(await asOf.count(), 0);
+    if (excluded) assert.ok(!(await profile.innerText()).includes(excluded));
+    const controllerLabel = profile.locator('dt').filter({ hasText: /^实际控制人$/ });
+    if (control) {
+      assert.equal(await controllerLabel.count(), 1);
+      assert.ok((await profile.innerText()).includes(control));
+    } else assert.equal(await controllerLabel.count(), 0);
+    await dialog.getByRole('button', { name: '关闭详情' }).click();
+    await dialog.waitFor({ state: 'hidden' });
+  }
   await ownershipPage.close();
   for (const [slug, yearId, searchId, metric, count] of specs) {
     const page = await browser.newPage({ viewport: { width: 320, height: 800 } });
