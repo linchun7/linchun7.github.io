@@ -54,7 +54,7 @@ try {
   await rosterPage.locator('#regionFilter').selectOption('乌鲁木齐');
   assert.ok((await resultRows.locator('.bank-name').allTextContents()).includes('申万宏源证券承销保荐有限责任公司'));
   for (const [year, ranked, total, lookup] of [
-    ['2006', 90, 104, '国泰君安证券股份有限公司'],
+    ['2006', 91, 104, '国泰君安证券股份有限公司'],
     ['2007', 96, 106, '上海远东证券有限公司'],
   ]) {
     await rosterPage.locator('#editions').selectOption(year);
@@ -70,6 +70,21 @@ try {
     assert.equal(await lookupRow.locator('td').first().innerText(), '—');
     await rosterPage.locator('#companySearch').fill('');
   }
+  await rosterPage.locator('#editions').selectOption('2006');
+  await rosterPage.locator('#metric').selectOption('revenue');
+  await rosterPage.locator('#companySearch').fill('大同证券');
+  const datong2006 = resultRows.locator('tr').filter({
+    has: rosterPage.locator('.bank-name').filter({ hasText: /^大同证券经纪有限责任公司$/ }),
+  });
+  assert.equal(await datong2006.count(), 1);
+  assert.equal(await datong2006.locator('td').first().innerText(), '71');
+  const dx2006 = await rosterPage.locator('#rankData').evaluate(el => {
+    const data = JSON.parse(el.textContent);
+    const same = x => x.year === 2006 && x.id === 'issuer-7ce1329f13c64aee76bd7464';
+    return { values: data.rows.filter(same).map(x => [x.revenue, x.profit, x.assets, x.equity]), lookup: data.references.filter(same).length };
+  });
+  assert.deepEqual(dx2006, { values: [['10834900294', '4248799876', '131183225811', '14035783075']], lookup: 0 });
+  await rosterPage.locator('#companySearch').fill('');
   await rosterPage.locator('#editions').selectOption('2008');
   const ranks2008 = await ranks();
   assert.equal(ranks2008.filter(x => x !== '—').length, 104);
