@@ -601,10 +601,10 @@ try {
     });
   });
   assert.deepEqual(ownershipCoverage, [
-    { year: 2005, total: 82, unique: 82, covered: 75, missing: ["金通证券股份有限公司","海通证券股份有限公司","大通证券股份有限公司","国盛证券有限责任公司","联讯证券经纪有限责任公司","广发证券股份有限公司","申银万国证券股份有限公司"] },
-    { year: 2006, total: 91, unique: 91, covered: 86, missing: ["国海证券有限责任公司","恒泰证券有限责任公司","民生证券有限责任公司","东海证券有限责任公司","大同证券经纪有限责任公司"] },
+    { year: 2005, total: 82, unique: 82, covered: 80, missing: ["金通证券股份有限公司","大通证券股份有限公司"] },
+    { year: 2006, total: 91, unique: 91, covered: 90, missing: ["大同证券经纪有限责任公司"] },
     { year: 2007, total: 96, unique: 96, covered: 95, missing: ["大同证券经纪有限责任公司"] },
-    { year: 2008, total: 104, unique: 104, covered: 102, missing: ["大同证券经纪有限责任公司","和兴证券经纪有限责任公司"] },
+    { year: 2008, total: 104, unique: 104, covered: 103, missing: ["大同证券经纪有限责任公司"] },
     { year: 2009, total: 105, unique: 105, covered: 104, missing: ["大同证券经纪有限责任公司"] },
     { year: 2010, total: 106, unique: 106, covered: 105, missing: ["大同证券经纪有限责任公司"] },
     { year: 2011, total: 108, unique: 108, covered: 108, missing: [] },
@@ -799,17 +799,17 @@ try {
     [2010, '东海证券有限责任公司', '常州投资集团、巨凝集团有限公司、吉林昊融有色金属集团、江苏华西集团公司', null, '常州市巨凝建材', '主要股东'],
     [2010, '西部证券股份有限公司', '陕西省电力建设投资开发公司、陕西省电力公司、西部信托有限公司', null, '上海城投', '主要股东'],
     [2010, '大同证券经纪有限责任公司', null, null, '大同银星'],
-    [2005, '广发证券股份有限公司', null, null, null],
-    [2005, '申银万国证券股份有限公司', null, null, null],
-    [2005, '海通证券股份有限公司', null, null, null],
-    [2005, '联讯证券经纪有限责任公司', null, null, null],
-    [2005, '国盛证券有限责任公司', null, null, null],
+    [2005, '广发证券股份有限公司', '辽宁成大、吉林敖东', null, null, '主要股东'],
+    [2005, '申银万国证券股份有限公司', '中央汇金投资有限责任公司、中国光大（集团）总公司、上海久事公司、上海国际集团有限公司、上海国有资产经营有限公司', null, null, '主要股东'],
+    [2005, '海通证券股份有限公司', '申能（集团）有限公司', null, null, '主要股东'],
+    [2005, '联讯证券经纪有限责任公司', '昆山中联综合开发公司、北京恒兆科贸有限责任公司', null, null, '主要股东'],
+    [2005, '国盛证券有限责任公司', '赣粤高速', null, null, '主要股东'],
     [2005, '金通证券股份有限公司', null, null, null],
     [2005, '大通证券股份有限公司', null, null, null],
-    [2006, '东海证券有限责任公司', null, null, null],
-    [2006, '国海证券有限责任公司', null, null, null],
-    [2006, '民生证券有限责任公司', null, null, null],
-    [2006, '恒泰证券有限责任公司', null, null, null],
+    [2006, '东海证券有限责任公司', '常州投资集团有限公司', null, null, '主要股东'],
+    [2006, '国海证券有限责任公司', '中恒集团', null, null, '主要股东'],
+    [2006, '民生证券有限责任公司', '中国泛海控股、山东省高新技术投资、南阳金冠集团、河南花园集团', null, null, '主要股东'],
+    [2006, '恒泰证券有限责任公司', '内蒙古吉兰泰盐化集团石材有限公司', null, null, '主要股东'],
     [2006, '大同证券经纪有限责任公司', null, null, null],
     [2005, '联合证券有限责任公司', '中国华闻投资控股、中国广东核电集团、中国国际航空', null, '华泰证券', '主要股东'],
     [2006, '联合证券有限责任公司', '华泰证券有限责任公司', null, '中国华闻投资控股', '控股股东'],
@@ -820,7 +820,7 @@ try {
     [2007, '华欧国际证券有限责任公司', '财富证券有限责任公司〔控股〕、里昂证券资本市场有限公司', null, '湖南财信', '主要股东'],
     [2007, '大同证券经纪有限责任公司', null, null, '大同银星'],
     [2008, '大同证券经纪有限责任公司', null, null, '大同银星'],
-    [2008, '和兴证券经纪有限责任公司', null, null, '四川信托'],
+    [2008, '和兴证券经纪有限责任公司', '凉山州投资公司', null, '四川信托', '主要股东'],
     [2008, '东海证券有限责任公司', '常州市巨凝建材', null, '巨凝集团有限公司', '主要股东'],
   ]) {
     await ownershipPage.locator('#editions').selectOption(String(year));
@@ -839,6 +839,11 @@ try {
       const shownOwner = await profile.locator('dt').filter({ hasText: new RegExp('^' + role + '$') })
         .evaluate(label => label.nextElementSibling.textContent);
       assert.ok(shownOwner.includes(owner), year + ' ' + company + ': ' + shownOwner);
+      if ((year === 2005 && ['申银万国证券股份有限公司', '广发证券股份有限公司', '海通证券股份有限公司', '国盛证券有限责任公司', '联讯证券经纪有限责任公司'].includes(company)) ||
+          (year === 2006 && ['民生证券有限责任公司', '东海证券有限责任公司', '国海证券有限责任公司', '恒泰证券有限责任公司'].includes(company)) ||
+          (year === 2008 && company === '和兴证券经纪有限责任公司')) {
+        assert.ok(!shownOwner.includes('%') && !shownOwner.includes('％'), year + ' ' + company + ': no shareholder percentages');
+      }
     }
     const controllerLabel = profile.locator('dt').filter({ hasText: /^实际控制人$/ });
     if (control) {
