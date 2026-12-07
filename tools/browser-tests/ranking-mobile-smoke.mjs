@@ -391,6 +391,90 @@ try {
     assert.equal(await important.getByText(note).count(), 1);
     await detail.getByRole('button', { name: '关闭详情' }).click();
   }
+  const expectedShortRoster = [
+    [2021, '星展证券（中国）有限公司', '2021-01-14'],
+    [2023, '渣打证券（中国）有限公司', '2023-05-05'],
+    [2023, '万联证券资产管理（广东）有限公司', '2023-02-01'],
+    [2023, '中信证券资产管理有限公司', '2023-03-01'],
+    [2024, '法巴证券（中国）有限公司', '2024-07-16'],
+    [2024, '华福证券资产管理有限公司', '2024-03 至 2024-12'],
+  ];
+  const setBrokerView = async (year, q = '', region = '') => {
+    await rosterPage.locator('#editions').selectOption(String(year));
+    await rosterPage.locator('#regionFilter').selectOption(region);
+    await rosterPage.locator('#companySearch').fill(q);
+  };
+  const getBrokerCounts = async () => {
+    const values = await ranks(); // Empty-state colspan is not a company row.
+    return [values.filter(v => /^\d+$/.test(v)).length,
+      values.filter(v => v === '—').length];
+  };
+  for (const [year, ranked, lookup] of [
+    [2020, 131, 7], [2021, 139, 1], [2022, 140, 0], [2023, 143, 3], [2024, 147, 3], [2025, 149, 2]
+  ]) {
+    await setBrokerView(year);
+    for (const metric of ['revenue', 'profit', 'assets', 'equity']) {
+      await rosterPage.locator('#metric').selectOption(metric);
+      assert.deepEqual(await getBrokerCounts(), [ranked, lookup]);
+      await rosterPage.locator('button[data-sort="' + metric + '"]').click();
+      const sorted = await ranks();
+      assert.ok(sorted.slice(ranked).every(text => text === '—'), year + ' ' + metric);
+    }
+  }
+  for (const [year, region, q, counts] of [
+    [2021, '上海', '', [30, 1]], [2023, '北京', '', [18, 2]], [2023, '广东', '', [6, 1]],
+    [2023, '北京', '渣打', [0, 1]], [2023, '广东', '渣打', [0, 0]],
+    [2024, '上海', '', [32, 2]], [2024, '福建', '', [3, 1]]
+  ]) {
+    await setBrokerView(year, q, region);
+    assert.deepEqual(await getBrokerCounts(), counts, year + ' ' + region + ' ' + q);
+    assert.match(await rosterPage.locator('#resultStatus').innerText(), new RegExp('找到 ' + counts[0] + ' 家有排名'));
+  }
+  await setBrokerView(2020);
+  assert.doesNotMatch(await rosterPage.locator('#resultStatus').innerText(), /7 家仅供查阅/);
+  await setBrokerView(2024, '', '@asc');
+  assert.doesNotMatch(await rosterPage.locator('#resultStatus').innerText(), /找到/);
+  for (const [year, name, period] of expectedShortRoster) {
+    await setBrokerView(year, name);
+    const match = rowNamed(name);
+    assert.equal(await match.count(), 1);
+    assert.deepEqual(await match.locator('td[data-metric]').allTextContents(), ['—','—','—','—']);
+    assert.equal(await match.locator('.rank-delta').innerText(), '—');
+    assert.equal(await rosterPage.locator('#referenceRows .detail-reference-link').count(), 0);
+    assert.match(await rosterPage.locator('#resultStatus').innerText(), /找到 0 家有排名 · 1 家仅供查阅/);
+    await match.getByRole('button').click();
+    assert.ok((await detail.locator('.detail-reference-notes').innerText()).includes(period));
+    const shownAmounts = await detail.locator('.detail-active-year td[data-detail-metric]').allTextContents();
+    assert.equal(shownAmounts.length, 4);
+    assert.ok(shownAmounts.every(x => x !== '—' && x.trim()));
+    await detail.getByRole('button', { name: '关闭详情' }).click();
+  }
+  for (const [year, query, name, expect, exclude] of [
+    [2005, '天元', '天元证券经纪有限责任公司', /证监会批准江海证券吸收合并天元证券经纪/, /更名为九州|更名为天源/],
+    [2005, '天源', '三江源证券经纪有限公司', /更名为九州证券有限公司/, /批准吸收合并天元/],
+    [2006, '江海证券', '江海证券经纪有限责任公司', /获证监会批准吸收合并天元证券经纪/, /曾用名：天元/],
+    [2005, '中国银河', '中国银河证券有限责任公司', /后更名为中国银河投资管理有限公司/, /2007 年 1 月 26 日新设/],
+    [2007, '中国银河', '中国银河证券股份有限公司', /2007 年 1 月 26 日新设/, /后更名为中国银河投资管理有限公司/],
+    [2014, '中信证券（浙江）', '中信证券（浙江）有限责任公司', /2014 年分立新设金通证券/, null],
+    [2015, '金通证券', '金通证券有限责任公司', /2014 年 8 月 27 日由中信证券（浙江）分立设立/, /2015 年 9 月并入/],
+    [2024, '长城证券资产管理', '长城证券资产管理有限公司', /2025-04[\s\S]*正式开展资产管理业务/, null],
+    [2011, '信达证券', '信达证券股份有限公司', /2012 年报追溯更正 2011 年部分收入及商誉/, /第 47 名/],
+    [2025, '万和证券', '万和证券股份有限公司', /比较数与 2024 年原报不同/, /前期差错/],
+    [2025, '中天国富', '中天国富证券有限公司', /公开文件未附编制基础说明/, null]
+  ]) {
+    await setBrokerView(year, query);
+    await rowNamed(name).getByRole('button').click();
+    const msg = await detail.innerText();
+    assert.match(msg, expect);
+    if (exclude) assert.doesNotMatch(msg, exclude);
+    await detail.getByRole('button', { name: '关闭详情' }).click();
+  }
+  await setBrokerView(2025, '国泰海通证券资产管理');
+  await rowNamed('上海国泰海通证券资产管理有限公司').getByRole('button').click();
+  const dates = await detail.locator('.detail-important-changes dt').allTextContents();
+  assert.equal(dates.filter(x => x === '2025-07-25').length, 1);
+  assert.equal(dates.filter(x => x === '2026-04-30').length, 1);
+  await detail.getByRole('button', { name: '关闭详情' }).click();
   await rosterPage.close();
 } catch (error) {
   await browser.close();
