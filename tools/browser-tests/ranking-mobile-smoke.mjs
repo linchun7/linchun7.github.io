@@ -89,6 +89,33 @@ try {
   const ranks2008 = await ranks();
   assert.equal(ranks2008.filter(x => x !== '—').length, 104);
   assert.deepEqual(ranks2008.slice(104), ['—', '—', '—']);
+  const restatements2008 = await rosterPage.locator('#rankData').evaluate(el => {
+    const peers = JSON.parse(el.textContent).rows.filter(r => r.year === 2008);
+    const metrics = ['revenue', 'profit', 'assets', 'equity'];
+    return [
+      'issuer-f60f54517331b3c5d1a69ae7',
+      'issuer-62807069f7a616426338533a',
+      'issuer-7ce1329f13c64aee76bd7464',
+    ].map(id => {
+      const row = peers.find(r => r.id === id);
+      return {
+        values: metrics.map(key => row[key]),
+        ranks: metrics.map(key => 1 + peers.filter(r => BigInt(r[key]) > BigInt(row[key])).length),
+      };
+    });
+  });
+  assert.deepEqual(restatements2008, [
+    { values: ['8570990786', '3204110318', '118124248343', '58588424505'], ranks: [90, 80, 90, 82] },
+    { values: ['2100761511', '-1166356662', '31268981457', '9855577409'], ranks: [98, 96, 103, 104] },
+    { values: ['28298209380', '10274311306', '196172255807', '33900186750'], ranks: [71, 59, 84, 91] },
+  ]);
+  await rosterPage.locator('#metric').selectOption('profit');
+  for (const [name, rank] of [['西安华弘证券经纪有限责任公司', '80'], ['万联证券有限责任公司', '79']]) {
+    const row = resultRows.locator('tr').filter({
+      has: rosterPage.getByText(name, { exact: true }).and(rosterPage.locator('.bank-name')),
+    });
+    assert.equal(await row.locator('td').first().innerText(), rank);
+  }
   const dx2008 = await rosterPage.locator('#rankData').evaluate(el => {
     const data = JSON.parse(el.textContent);
     const hasId = x => x.year === 2008 && x.id === 'issuer-a2ea93af56373e83ea996da2';
