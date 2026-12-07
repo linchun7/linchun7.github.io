@@ -310,7 +310,7 @@ try {
   const top2023Missing = await ownershipPage.locator('#rankData').evaluate(el => {
     const model = JSON.parse(el.textContent);
     return model.rows.filter(r => r.year === 2023)
-      .sort((a, b) => b.revenue - a.revenue).slice(0, 35)
+      .sort((a, b) => b.revenue - a.revenue).slice(0, 45)
       .filter(r => r.id !== 'issuer-74f85b559faece8e199f61d5')
       .filter(r => {
         const o = model.profilesById[r.id]?.ownershipByYear?.[2023];
@@ -333,6 +333,13 @@ try {
     values: ['12696853068', '-1323677447', '162756117114', '38695711087'],
     ranks: [84, 97, 86, 89]
   });
+  const debangNetAssets2008 = await ownershipPage.locator('#rankData').evaluate(el => {
+    const ranked = JSON.parse(el.textContent).rows.filter(r => r.year === 2008)
+      .sort((a, b) => b.equity - a.equity);
+    return ranked[54];
+  });
+  assert.equal(debangNetAssets2008.id, 'issuer-1b90ac021571366aed53a83f');
+  assert.equal(debangNetAssets2008.equity, '166323246014');
   const zheshang2008 = await ownershipPage.locator('#rankData').evaluate(el => {
     const ranked = JSON.parse(el.textContent).rows.filter(r => r.year === 2008)
       .sort((a, b) => b.revenue - a.revenue);
@@ -358,6 +365,8 @@ try {
     [2025, '东兴证券股份有限公司', '中国东方资产', '中央汇金', '财政部'],
     [2023, '民生证券股份有限公司', '无锡国联集团', null, '国联证券', '主要股东'],
     [2024, '华福证券有限责任公司', '福建省金融投资公司', '福建省人民政府'],
+    [2023, '国海证券股份有限公司', '最终控制方：广西壮族自治区国资委', null, null, '控股股东及实际控制人'],
+    [2023, '信达证券股份有限公司', '中国信达资产管理', '财政部', '中央汇金'],
     [2024, '东莞证券股份有限公司', '锦龙股份、东莞控股、东莞金控集团、东莞金控资本', '东莞市国资委', '75.40%'],
     [2025, '东莞证券股份有限公司', '东莞市投控集团', '东莞市国资委', '锦龙股份'],
     [2024, '东北证券股份有限公司', '亚泰集团、吉林省信托', null, '30.81%', '主要股东'],
