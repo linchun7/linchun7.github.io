@@ -332,6 +332,28 @@ try {
     assert.equal(await rowNamed(name).count(), 1);
   }
   // Exact signed annual-report corrections; published places remain unchanged.
+  const corrections2014 = await rosterPage.locator('#rankData').evaluate(el => {
+    const peers = JSON.parse(el.textContent).rows.filter(row => row.year === 2014);
+    return [
+      ['issuer-3bd3dc60cc52da61f5fe5719', 'revenue', '513376405527'],
+      ['issuer-e97e6f61c6dc6a9bb240ef9f', 'profit', '11374009426'],
+    ].map(([id, metric, previous]) => {
+      const row = peers.find(item => item.id === id);
+      const order = rows => [...rows].sort((a, b) => {
+        const l = BigInt(a[metric]), r = BigInt(b[metric]);
+        return l === r ? 0 : l > r ? -1 : 1;
+      }).map(item => item.id);
+      const currentOrder = order(peers);
+      const previousOrder = order(peers.map(item => item.id === id ? { ...item, [metric]: previous } : item));
+      return [row.name, row[metric], currentOrder.indexOf(id) + 1,
+        currentOrder.every((item, index) => item === previousOrder[index])];
+    });
+  });
+  assert.deepEqual(corrections2014, [
+    ['齐鲁证券有限公司', '513376405627', 12, true],
+    ['浙江浙商证券资产管理有限公司', '11378009426', 87, true],
+  ]);
+
   const correctedHistoricalFinancials = await rosterPage.locator('#rankData').evaluate(el => {
     const { rows } = JSON.parse(el.textContent);
     return [[2012, 'fy2013-sac-201404291714160', 'revenue'], [2013, 'issuer-3bd3dc60cc52da61f5fe5719', 'equity']]
@@ -349,6 +371,8 @@ try {
   for (const [year, metric, name, position] of [
     [2012, 'revenue', '华龙证券有限责任公司', '60'],
     [2013, 'equity', '齐鲁证券有限公司', '18'],
+    [2014, 'revenue', '齐鲁证券有限公司', '12'],
+    [2014, 'profit', '浙江浙商证券资产管理有限公司', '87'],
   ]) {
     await rosterPage.locator('#editions').selectOption(String(year));
     await rosterPage.locator('#metric').selectOption(metric);
