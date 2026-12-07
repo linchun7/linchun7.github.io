@@ -70,6 +70,20 @@ try {
     assert.equal(await lookupRow.locator('td').first().innerText(), '—');
     await rosterPage.locator('#companySearch').fill('');
   }
+  await rosterPage.locator('#editions').selectOption('2008');
+  const ranks2008 = await ranks();
+  assert.equal(ranks2008.filter(x => x !== '—').length, 103);
+  assert.ok(ranks2008.slice(103).every(x => x === '—'));
+  for (const name of ['信泰证券有限责任公司', '上海远东证券有限公司']) {
+    await rosterPage.locator('#companySearch').fill(name);
+    const lookupRow = resultRows.locator('tr').filter({
+      has: rosterPage.locator('.bank-name').filter({ hasText: name }),
+    });
+    assert.equal(await lookupRow.locator('td').first().innerText(), '—');
+    for (const metric of ['revenue', 'profit', 'assets', 'equity']) {
+      assert.equal(await lookupRow.locator(`td[data-metric="${metric}"]`).innerText(), '—');
+    }
+  }
   await rosterPage.close();
 } catch (error) {
   await browser.close();
