@@ -299,7 +299,7 @@ try {
   const top2024Missing = await ownershipPage.locator('#rankData').evaluate(el => {
     const model = JSON.parse(el.textContent);
     return model.rows.filter(r => r.year === 2024)
-      .sort((a, b) => b.revenue - a.revenue).slice(0, 40)
+      .sort((a, b) => b.revenue - a.revenue).slice(0, 50)
       .filter(r => {
         const profile = model.profilesById[r.id];
         const o = profile?.ownershipByYear?.[2024] ?? profile?.ownership;
@@ -310,7 +310,7 @@ try {
   const top2023Missing = await ownershipPage.locator('#rankData').evaluate(el => {
     const model = JSON.parse(el.textContent);
     return model.rows.filter(r => r.year === 2023)
-      .sort((a, b) => b.revenue - a.revenue).slice(0, 45)
+      .sort((a, b) => b.revenue - a.revenue).slice(0, 50)
       .filter(r => r.id !== 'issuer-74f85b559faece8e199f61d5')
       .filter(r => {
         const o = model.profilesById[r.id]?.ownershipByYear?.[2023];
@@ -366,6 +366,10 @@ try {
     [2023, '民生证券股份有限公司', '无锡国联集团', null, '国联证券', '主要股东'],
     [2024, '华福证券有限责任公司', '福建省金融投资公司', '福建省人民政府'],
     [2023, '国海证券股份有限公司', '最终控制方：广西壮族自治区国资委', null, null, '控股股东及实际控制人'],
+    [2024, '信达证券股份有限公司', '中国信达', '财政部', '中央汇金'],
+    [2025, '信达证券股份有限公司', '中国信达', '中央汇金', '财政部'],
+    [2024, '第一创业证券股份有限公司', '北京国管、北京京国瑞基金、首农食品集团', null, null, '主要股东'],
+    [2023, '天风证券股份有限公司', '湖北宏泰集团', '湖北省财政厅'],
     [2023, '信达证券股份有限公司', '中国信达资产管理', '财政部', '中央汇金'],
     [2024, '东莞证券股份有限公司', '锦龙股份、东莞控股、东莞金控集团、东莞金控资本', '东莞市国资委', '75.40%'],
     [2025, '东莞证券股份有限公司', '东莞市投控集团', '东莞市国资委', '锦龙股份'],
