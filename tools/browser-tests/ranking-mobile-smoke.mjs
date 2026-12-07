@@ -524,7 +524,7 @@ try {
     await page.close();
 
     const fallback = await browser.newPage({ viewport: { width: 390, height: 844 }, javaScriptEnabled: false });
-    await fallback.goto(`${base}/tools/${slug}/`, { waitUntil: 'domcontentloaded' });
+    await fallback.goto(`${base}/tools/${slug}/`, { waitUntil: 'load' });
     await compact(fallback.locator('[data-rank-mobile]'), count, `${slug}: static first paint`);
     await fallback.getByRole('checkbox', { name: '完整表格' }).check();
     assert.ok((await widths(fallback.locator('[data-rank-mobile]'))).fields > count);
