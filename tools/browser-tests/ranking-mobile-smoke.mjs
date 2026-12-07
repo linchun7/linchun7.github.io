@@ -84,6 +84,26 @@ try {
       assert.equal(await lookupRow.locator(`td[data-metric="${metric}"]`).innerText(), '—');
     }
   }
+  await rosterPage.locator('#companySearch').fill('');
+  await rosterPage.locator('#editions').selectOption('2011');
+  const hongta2010 = await rosterPage.locator('#rankData').evaluate(el => {
+    const item = JSON.parse(el.textContent).rows.find(x => x.year === 2010 && x.id === 'issuer-50686dbad40088069e8f4765');
+    return [item.revenue, item.profit, item.assets, item.equity];
+  });
+  assert.deepEqual(hongta2010, ['107508820378', '48434015643', '750046378485', '366500106285']);
+  const exactCITIC = await rosterPage.locator('#rankData').evaluate(el => {
+    const item = JSON.parse(el.textContent).rows.find(x => x.year === 2011 && x.id === 'citic-securities');
+    return [item.revenue, item.profit, item.assets, item.equity];
+  });
+  assert.deepEqual(exactCITIC, ['1479401128640', '736090991794', '11439040507304', '7377050938501']);
+  const ranks2011 = await ranks();
+  assert.equal(ranks2011.filter(x => x !== '—').length, 107);
+  assert.equal(ranks2011.filter(x => x === '—').length, 4);
+  await rosterPage.locator('#companySearch').fill('上海国泰君安证券资产管理有限公司');
+  const historicalManager = resultRows.locator('tr').filter({
+    has: rosterPage.locator('.bank-name').filter({ hasText: /^上海国泰君安证券资产管理有限公司$/ }),
+  });
+  assert.equal(await historicalManager.locator('td').first().innerText(), '—');
   await rosterPage.close();
 } catch (error) {
   await browser.close();
