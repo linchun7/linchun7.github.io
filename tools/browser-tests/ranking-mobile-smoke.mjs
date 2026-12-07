@@ -730,6 +730,36 @@ try {
   await ownershipPage.goto(base + '/tools/broker_rank/');
   await ownershipPage.waitForFunction(() => !document.querySelector('#editions').disabled);
   assert.equal(await ownershipPage.locator('[id="rankData"]').count(), 1);
+
+  // Archived company details retain original issuer boundaries and same-year ownership.
+  const archivedProfileCases = [
+    ['2006', '国元证券有限责任公司', /2001 年成立/, /由北京化二吸收合并/],
+    ['2005', '中国科技证券有限责任公司', /2002 年获准筹建/, /部分证券经纪业务由安信证券受让/],
+    ['2008', '上海远东证券有限公司', null, /新时代证券吸收合并完成工商变更/],
+  ];
+  for (const [year, company, origin, event] of archivedProfileCases) {
+    await ownershipPage.locator('#editions').selectOption(year);
+    await ownershipPage.locator('#companySearch').fill(company);
+    await ownershipPage.getByRole('button', { name: company, exact: true }).click();
+    const detail = ownershipPage.locator('#issuerDetail');
+    if (origin) assert.match(await detail.locator('.detail-profile-origin').innerText(), origin);
+    else assert.equal(await detail.locator('.detail-profile-origin').count(), 0);
+    assert.equal(await detail.locator('.detail-important-changes dd').filter({ hasText: event }).count(), 1);
+    await detail.getByRole('button', { name: '关闭详情' }).click();
+  }
+  await ownershipPage.locator('#editions').selectOption('2025');
+  await ownershipPage.locator('#companySearch').fill('中天国富');
+  const zhongtianRef = ownershipPage.locator('tr').filter({
+    has: ownershipPage.getByRole('button', { name: '中天国富证券有限公司', exact: true }),
+  });
+  assert.equal(await zhongtianRef.locator('td').first().innerText(), '—');
+  await zhongtianRef.getByRole('button').click();
+  const zhongtianDetail = ownershipPage.locator('#issuerDetail');
+  assert.match(await zhongtianDetail.innerText(), /中天金融集团/);
+  assert.match(await zhongtianDetail.innerText(), /2025-12-31/);
+  assert.doesNotMatch(await zhongtianDetail.innerText(), /实际控制人|94\.92%/);
+  await zhongtianDetail.getByRole('button', { name: '关闭详情' }).click();
+  await ownershipPage.locator('#companySearch').fill('');
   const incompleteOwners = await ownershipPage.locator('#rankData').evaluate(el => {
     const model = JSON.parse(el.textContent);
     return model.rows.filter(r => r.year === 2025 && !model.profilesById[r.id]?.ownership?.group).map(r => r.name);
