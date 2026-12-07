@@ -35,7 +35,7 @@ try {
     const dialog = ownershipPage.locator('#issuerDetail');
     assert.ok((await dialog.innerText()).includes(owner));
     assert.ok((await dialog.innerText()).includes('股权数据截至 2025-12-31'));
-    const controllerLabel = dialog.locator('dt').getByText('实际控制人', { exact: true });
+    const controllerLabel = dialog.locator('dt').filter({ hasText: /^实际控制人$/ });
     if (control) assert.ok((await dialog.locator('.detail-company-profile').innerText()).includes(control));
     else assert.equal(await controllerLabel.count(), 0);
     await dialog.getByRole('button', { name: '关闭详情' }).click();
