@@ -34,11 +34,11 @@ try {
   assert.ok(numbers.slice(rankedCount).every(x => x === '—'));
   await rosterPage.locator('#companySearch').fill('方正证券');
   const founder = resultRows.locator('tr').filter({
-    has: rosterPage.getByRole('button', { name: '方正证券有限责任公司', exact: true }),
+    has: rosterPage.locator('.bank-name').filter({ hasText: /^方正证券有限责任公司$/ }),
   });
   assert.equal(await founder.locator('td').first().innerText(), '—');
   await rosterPage.locator('#regionFilter').selectOption('浙江');
-  assert.equal(await founder.count(), 1);
+  assert.equal(await founder.locator('button .row-region').innerText(), '浙江');
   await rosterPage.locator('#regionFilter').selectOption('');
   await rosterPage.locator('#companySearch').fill('英大证券');
   const historical = resultRows.getByRole('button', { name: '蔚深证券有限责任公司', exact: true });
