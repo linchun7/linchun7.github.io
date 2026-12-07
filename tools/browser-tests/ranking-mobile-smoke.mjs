@@ -81,6 +81,25 @@ try {
     assert.ok((await widths(fallback.locator('[data-rank-mobile]'))).fields > count);
     await fallback.close();
   }
+  const rosterPage = await browser.newPage();
+  await rosterPage.goto(base + '/tools/broker_rank/');
+  await rosterPage.locator('#editions').selectOption('2005');
+  const resultRows = rosterPage.locator('#resultRows');
+  const ranks = () => resultRows.locator('tr td:first-child').allTextContents();
+  let numbers = await ranks();
+  const rankedCount = numbers.filter(text => text !== '—').length;
+  assert.ok(rankedCount >= 79);
+  assert.ok(numbers.slice(rankedCount).length >= 10);
+  assert.ok(numbers.slice(rankedCount).every(x => x === '—'));
+  await rosterPage.locator('button[data-sort="revenue"]').click();
+  numbers = await ranks();
+  assert.ok(numbers.slice(rankedCount).every(x => x === '—'));
+  await rosterPage.locator('#companySearch').fill('英大证券');
+  const historical = resultRows.getByRole('button', { name: '蔚深证券有限责任公司', exact: true });
+  await historical.click();
+  const detail = rosterPage.locator('#issuerDetail');
+  assert.match(await detail.innerText(), /2006 年更名为英大证券/);
+  await rosterPage.close();
   console.log('Mobile ranking tables pass at 320px, 390px and desktop: ' + specs.map(([name]) => name).join(', '));
 } finally {
   await browser.close();
