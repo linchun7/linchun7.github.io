@@ -167,6 +167,32 @@ try {
   for (const [metric, shown] of Object.entries({ revenue: '3.39', profit: '0.92', assets: '10.64', equity: '9.24' })) {
     assert.equal(await activeManagerYear.locator(`td[data-detail-metric="${metric}"]`).textContent(), shown);
   }
+  await historicalDetail.getByRole('button', { name: '关闭详情' }).click();
+  const aijian2015 = await rosterPage.locator('#rankData').evaluate(el => {
+    const x = JSON.parse(el.textContent).rows.find(row => row.year === 2015 && row.id === 'issuer-6e362f5bc3846fb1be26aef9');
+    return { values: [x.revenue, x.profit, x.assets, x.equity], note: x.sourceNote };
+  });
+  assert.deepEqual(aijian2015.values, ['54392749506', '17573424779', '635414135978', '134187784879']);
+  assert.match(aijian2015.note, /前期差错更正/);
+  await rosterPage.locator('#editions').selectOption('2024');
+  await rosterPage.locator('#companySearch').fill('原海通证券');
+  const legacyHaitong = resultRows.locator('tr').filter({
+    has: rosterPage.locator('.bank-name').filter({ hasText: /^原海通证券$/ }),
+  });
+  await rosterPage.locator('#regionFilter').selectOption('上海');
+  assert.equal(await legacyHaitong.count(), 1);
+  assert.equal(await legacyHaitong.locator('td').first().innerText(), '—');
+  await rosterPage.locator('#regionFilter').selectOption('北京');
+  assert.equal(await legacyHaitong.count(), 0);
+  await rosterPage.locator('#regionFilter').selectOption('');
+  assert.equal(await legacyHaitong.count(), 1);
+  await rosterPage.locator('#companySearch').fill('');
+  await rosterPage.locator('#editions').selectOption('2016');
+  const names2016 = await resultRows.locator('.bank-name').allTextContents();
+  assert.ok(names2016.includes('华林证券股份有限公司'));
+  assert.ok(names2016.includes('万和证券股份有限公司'));
+  assert.ok(!names2016.includes('华林证券有限责任公司'));
+  assert.ok(!names2016.includes('万和证券有限责任公司'));
   await rosterPage.close();
 } catch (error) {
   await browser.close();
