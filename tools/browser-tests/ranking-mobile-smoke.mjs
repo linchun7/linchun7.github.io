@@ -298,7 +298,7 @@ try {
   const top2024Missing = await ownershipPage.locator('#rankData').evaluate(el => {
     const model = JSON.parse(el.textContent);
     return model.rows.filter(r => r.year === 2024)
-      .sort((a, b) => b.revenue - a.revenue).slice(0, 15)
+      .sort((a, b) => b.revenue - a.revenue).slice(0, 25)
       .filter(r => {
         const profile = model.profilesById[r.id];
         const o = profile?.ownershipByYear?.[2024] ?? profile?.ownership;
@@ -306,12 +306,29 @@ try {
       }).map(r => r.name);
   });
   assert.deepEqual(top2024Missing, []);
+  const top2023Missing = await ownershipPage.locator('#rankData').evaluate(el => {
+    const model = JSON.parse(el.textContent);
+    return model.rows.filter(r => r.year === 2023)
+      .sort((a, b) => b.revenue - a.revenue).slice(0, 10)
+      .filter(r => r.id !== 'issuer-74f85b559faece8e199f61d5')
+      .filter(r => {
+        const o = model.profilesById[r.id]?.ownershipByYear?.[2023];
+        return o?.asOf !== '2023-12-31' || !o.group?.trim();
+      }).map(r => r.name);
+  });
+  assert.deepEqual(top2023Missing, []);
   for (const [year, company, owner, control, excluded] of [
     [2024, '中信证券股份有限公司', '越秀资本系', null, '19.84%'],
     [2025, '中信证券股份有限公司', '中信金控（19.84%）〔中信集团旗下〕、越秀资本系', null, '6.1%'],
     [2024, '华泰证券股份有限公司', '江苏国信集团、江苏交通控股', '江苏省国资委'],
     [2024, '国泰君安证券股份有限公司', '上海国有资产经营有限公司', '上海国际集团'],
-    [2023, '中信证券股份有限公司', null, null, '越秀资本系'],
+    [2024, '长江证券股份有限公司', '新理益集团、湖北能源、三峡资本', null, '长江产业投资集团'],
+    [2025, '长江证券股份有限公司', '长江产业投资集团、新理益集团', null, '湖北能源'],
+    [2024, '财通证券股份有限公司', '浙江省金融控股有限公司', '浙江省财政厅', '浙江省创新投资集团'],
+    [2025, '财通证券股份有限公司', '浙江省创新投资集团', '浙江省财政厅', '浙江省金融控股有限公司'],
+    [2023, '中信证券股份有限公司', '中信金控〔中信集团旗下〕、越秀资本系', null, '19.84%'],
+    [2023, '中国银河证券股份有限公司', '中国银河金融控股', '中央汇金'],
+    [2022, '中信证券股份有限公司', null, null, '越秀资本系'],
   ]) {
     await ownershipPage.locator('#editions').selectOption(String(year));
     await ownershipPage.locator('#companySearch').fill(company);
