@@ -53,6 +53,23 @@ try {
   await rosterPage.locator('#editions').selectOption('2015');
   await rosterPage.locator('#regionFilter').selectOption('乌鲁木齐');
   assert.ok((await resultRows.locator('.bank-name').allTextContents()).includes('申万宏源证券承销保荐有限责任公司'));
+  for (const [year, ranked, total, lookup] of [
+    ['2006', 90, 104, '国泰君安证券股份有限公司'],
+    ['2007', 96, 106, '上海远东证券有限公司'],
+  ]) {
+    await rosterPage.locator('#editions').selectOption(year);
+    await rosterPage.locator('#regionFilter').selectOption('');
+    const displayedRanks = await ranks();
+    assert.equal(displayedRanks.length, total);
+    assert.equal(displayedRanks.filter(x => x !== '—').length, ranked);
+    assert.ok(displayedRanks.slice(ranked).every(x => x === '—'));
+    await rosterPage.locator('#companySearch').fill(lookup);
+    const lookupRow = resultRows.locator('tr').filter({
+      has: rosterPage.locator('.bank-name').filter({ hasText: lookup }),
+    });
+    assert.equal(await lookupRow.locator('td').first().innerText(), '—');
+    await rosterPage.locator('#companySearch').fill('');
+  }
   await rosterPage.close();
 } catch (error) {
   await browser.close();
