@@ -54,6 +54,10 @@ try {
     assert.equal(await huahong.locator('td').first().innerText(), rank);
     assert.equal(await huahong.locator('.rank-delta').textContent(), '—');
   }
+  await huahong.getByRole('button').click();
+  const huahongDetail = rosterPage.locator('#issuerDetail');
+  assert.match(await huahongDetail.locator('.detail-reference-notes').innerText(), /2005 年数据取自 2006 年审计报告的公司报表比较数/);
+  await huahongDetail.getByRole('button', { name: '关闭详情' }).click();
   await rosterPage.locator('#companySearch').fill('');
   await rosterPage.locator('#regionFilter').selectOption('');
   await rosterPage.locator('#metric').selectOption('revenue');
