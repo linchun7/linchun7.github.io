@@ -381,6 +381,27 @@ try {
     ['浙江浙商证券资产管理有限公司', '11378009426', 87, true],
   ]);
 
+  const oldestStandaloneCorrections = await rosterPage.locator('#rankData').evaluate(el => {
+    const { rows } = JSON.parse(el.textContent);
+    const rank = (group, row, metric, value) =>
+      1 + group.filter(peer => peer.id !== row.id && BigInt(peer[metric]) > BigInt(value)).length;
+    const samples = [
+      [2006, 'fy2013-sac-201404281620300', 'assets', '762037322098'],
+      [2007, 'issuer-2ca805c92d88b955cf3a21c8', 'assets', '1366771849100'],
+      [2007, 'issuer-2ca805c92d88b955cf3a21c8', 'equity', '291746012700'],
+    ];
+    return samples.map(([year, id, metric, previous]) => {
+      const group = rows.filter(row => row.year === year);
+      const row = group.find(row => row.id === id);
+      return [group.length, row[metric], rank(group, row, metric, previous),
+        rank(group, row, metric, row[metric]), row.revenue, row.profit, row.equity];
+    });
+  });
+  assert.deepEqual(oldestStandaloneCorrections, [
+    [91, '760181587175', 18, 18, '55917762497', '22790405805', '351881456945'],
+    [96, '2413709905800', 26, 14, '496324006800', '122910813400', '250324618800'],
+    [96, '250324618800', 22, 27, '496324006800', '122910813400', '250324618800'],
+  ]);
   const additionalSignedCorrections = await rosterPage.locator('#rankData').evaluate(el => {
     const { rows } = JSON.parse(el.textContent);
     return [
@@ -479,6 +500,9 @@ try {
   ]);
   await rosterPage.locator('#companySearch').fill('');
   for (const [year, metric, name, position] of [
+    [2006, 'assets', '宏源证券股份有限公司', '18'],
+    [2007, 'assets', '中国国际金融有限公司', '14'],
+    [2007, 'equity', '中国国际金融有限公司', '27'],
     [2012, 'revenue', '华龙证券有限责任公司', '60'],
     [2013, 'equity', '齐鲁证券有限公司', '18'],
     [2014, 'revenue', '齐鲁证券有限公司', '12'],
