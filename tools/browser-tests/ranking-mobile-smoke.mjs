@@ -354,6 +354,49 @@ try {
     ['浙江浙商证券资产管理有限公司', '11378009426', 87, true],
   ]);
 
+  const additionalSignedCorrections = await rosterPage.locator('#rankData').evaluate(el => {
+    const { rows } = JSON.parse(el.textContent);
+    return [
+      [2014, 'issuer-970e7118df29b835ab76b223', 'equity', '78418475134'],
+      [2016, 'issuer-3bd3dc60cc52da61f5fe5719', 'revenue', '620633818582'],
+      [2016, 'issuer-7f5b6f5cd0e9af760175daf1', 'profit', '738778609200'],
+    ].map(([year, id, metric, before]) => {
+      const group = rows.filter(row => row.year === year);
+      const order = peers => [...peers].sort((a, b) => {
+        const left = BigInt(a[metric]), right = BigInt(b[metric]);
+        return left === right ? 0 : left > right ? -1 : 1;
+      }).map(row => row.id);
+      const actual = order(group);
+      const previous = order(group.map(row => row.id === id ? { ...row, [metric]: before } : row));
+      return [group.find(row => row.id === id)[metric], actual.indexOf(id) + 1,
+        actual.every((other, index) => other === previous[index])];
+    });
+  });
+  assert.deepEqual(additionalSignedCorrections, [
+    ['78418477134', 101, true],
+    ['620633818552', 13, true],
+    ['739778609200', 2, true],
+  ]);
+  for (const [year, query, display] of [
+    [2013, '东莞证券股份有限公司', '东莞证券有限责任公司'],
+    [2014, '东莞证券有限责任公司', '东莞证券股份有限公司'],
+  ]) {
+    await rosterPage.locator('#editions').selectOption(String(year));
+    await rosterPage.locator('#companySearch').fill(query);
+    assert.equal(await rowNamed(display).count(), 1);
+  }
+  await rosterPage.locator('#editions').selectOption('2014');
+  await rosterPage.locator('#companySearch').fill('恒泰长财证券有限责任公司');
+  await rowNamed('恒泰长财证券有限责任公司').getByRole('button').click();
+  const hengtaiChanges = detail.locator('.detail-important-changes');
+  const hengtaiSwap = hengtaiChanges.locator('dt').filter({ hasText: /^2014$/ });
+  assert.equal(await hengtaiSwap.count(), 1);
+  assert.equal(await hengtaiSwap.evaluate(node => node.nextElementSibling.textContent),
+    '完成与恒泰证券的业务及资产置换，转出证券经纪业务，承接投资银行业务。');
+  assert.equal(await hengtaiChanges.getByText('恒泰证券完成全资收购。', { exact: true }).count(), 1);
+  await detail.getByRole('button', { name: '关闭详情' }).click();
+  await detail.waitFor({ state: 'hidden' });
+
   const correctedHistoricalFinancials = await rosterPage.locator('#rankData').evaluate(el => {
     const { rows } = JSON.parse(el.textContent);
     return [[2012, 'fy2013-sac-201404291714160', 'revenue'], [2013, 'issuer-3bd3dc60cc52da61f5fe5719', 'equity']]
