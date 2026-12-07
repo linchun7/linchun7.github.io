@@ -356,28 +356,23 @@ try {
     await dialog.waitFor({ state: 'hidden' });
   }
   // Historical ownership is limited to the row's issuer and selected financial year.
-  const top2024Missing = await ownershipPage.locator('#rankData').evaluate(el => {
+  const ownershipCoverage = await ownershipPage.locator('#rankData').evaluate(el => {
     const model = JSON.parse(el.textContent);
-    return model.rows.filter(r => r.year === 2024)
-      .sort((a, b) => b.revenue - a.revenue).slice(0, 70)
-      .filter(r => {
-        const profile = model.profilesById[r.id];
-        const o = profile?.ownershipByYear?.[2024] ?? profile?.ownership;
-        return o?.asOf !== '2024-12-31' || !o.group?.trim();
-      }).map(r => r.name);
+    return [[2023, 65], [2024, 100]].map(([year, top]) => {
+      const list = model.rows.filter(r => r.year === year).sort((a, b) => b.revenue - a.revenue);
+      const hasSnapshot = ({ id }) => {
+        const p = model.profilesById[id];
+        const ownership = p?.ownershipByYear?.[year] ?? p?.ownership;
+        return ownership?.asOf === year + '-12-31' && !!ownership.group?.trim();
+      };
+      return { year, total: list.length, covered: list.filter(hasSnapshot).length,
+        topMissing: list.slice(0, top).filter(r => !hasSnapshot(r)).map(r => r.name) };
+    });
   });
-  assert.deepEqual(top2024Missing, []);
-  const top2023Missing = await ownershipPage.locator('#rankData').evaluate(el => {
-    const model = JSON.parse(el.textContent);
-    return model.rows.filter(r => r.year === 2023)
-      .sort((a, b) => b.revenue - a.revenue).slice(0, 65)
-      .filter(r => r.id !== 'issuer-74f85b559faece8e199f61d5')
-      .filter(r => {
-        const o = model.profilesById[r.id]?.ownershipByYear?.[2023];
-        return o?.asOf !== '2023-12-31' || !o.group?.trim();
-      }).map(r => r.name);
-  });
-  assert.deepEqual(top2023Missing, ['申港证券股份有限公司', '高盛（中国）证券有限责任公司']);
+  assert.deepEqual(ownershipCoverage, [
+    { year: 2023, total: 143, covered: 66, topMissing: [] },
+    { year: 2024, total: 147, covered: 100, topMissing: [] },
+  ]);
   const aeronautical2008 = await ownershipPage.locator('#rankData').evaluate(el => {
     const peers = JSON.parse(el.textContent).rows.filter(r => r.year === 2008);
     const issuer = peers.find(r => r.id === 'issuer-b94ef16262c56748be2ba75a');
@@ -436,6 +431,13 @@ try {
     [2024, '第一创业证券股份有限公司', '北京国管、北京京国瑞基金、首农食品集团', null, null, '主要股东'],
     [2024, '国都证券股份有限公司', '浙商证券', null, '浙江省交通投资集团', '主要股东'],
     [2025, '国都证券股份有限公司', '浙商证券', '浙江省交通投资集团', null, '控股股东'],
+    [2023, '申港证券股份有限公司', '茂宸集团控股、裕承环球市场、上海长甲投资、中诚信投资集团', null, null, '主要股东'],
+    [2023, '高盛（中国）证券有限责任公司', '高盛集团有限公司', null, '北京高望', '全资股东'],
+    [2023, '北京高华证券有限责任公司', null, null, '高盛集团有限公司'],
+    [2023, '瑞银证券有限责任公司', '北京市国有资产经营', null, null, '控股股东'],
+    [2024, '瑞银证券有限责任公司', '北京市国有资产经营', null, null, '控股股东'],
+    [2025, '瑞银证券有限责任公司', '瑞士银行（UBS AG）', null, '北京市国有资产经营', '全资股东'],
+    [2024, '国开证券股份有限公司', '国家开发银行', null, null, '控股股东及实际控制人'],
     [2024, '高盛（中国）证券有限责任公司', '高盛集团有限公司', null, '高盛（亚洲）'],
     [2024, '上海国泰君安证券资产管理有限公司', '国泰君安证券', null, '国泰海通证券'],
     [2023, '天风证券股份有限公司', '湖北宏泰集团', '湖北省财政厅'],
