@@ -19,7 +19,7 @@ try {
   const ranks = () => resultRows.locator('tr td:first-child').allTextContents();
   let numbers = await ranks();
   const rankedCount = numbers.filter(text => text !== '—').length;
-  assert.ok(rankedCount >= 81);
+  assert.equal(rankedCount, 82);
   const exactFY05 = await rosterPage.locator('#rankData').evaluate(el => JSON.parse(el.textContent).rows
     .filter(x => x.year === 2005 && ['众成证券经纪有限责任公司', '广州证券有限责任公司'].includes(x.name))
     .map(x => [x.name, x.revenue, x.profit, x.assets, x.equity]));
@@ -27,7 +27,36 @@ try {
     ['众成证券经纪有限责任公司', '2705436867', '-2231075072', '32230918561', '4392181354'],
     ['广州证券有限责任公司', '-3835487085', '-1970651291', '133409650945', '42705132159'],
   ].sort());
-  assert.equal(numbers.slice(rankedCount).length, 35);
+  assert.equal(numbers.length, 116);
+  assert.equal(numbers.slice(rankedCount).length, 34);
+  const xianhuahong2005 = await rosterPage.locator('#rankData').evaluate(el => {
+    const model = JSON.parse(el.textContent);
+    const idMatches = row => row.year === 2005 && row.id === 'issuer-f60f54517331b3c5d1a69ae7';
+    return {
+      values: model.rows.filter(idMatches).map(x => [x.revenue, x.profit, x.assets, x.equity]),
+      lookup: model.references.filter(idMatches).length,
+      full: model.years[2005].full,
+      industry: model.years[2005].industry,
+    };
+  });
+  assert.deepEqual(xianhuahong2005, {
+    values: [['1270156331', '-1880547441', '15403814308', '256280122']],
+    lookup: 0, full: 82, industry: 116,
+  });
+  await rosterPage.locator('#regionFilter').selectOption('陕西');
+  const huahong = resultRows.locator('tr').filter({
+    has: rosterPage.locator('.bank-name').filter({ hasText: /^西安华弘证券经纪有限责任公司$/ }),
+  });
+  for (const [k, rank] of [['revenue','65'], ['profit','40'], ['assets','79'], ['equity','72']]) {
+    await rosterPage.locator('#metric').selectOption(k);
+    await rosterPage.locator('#companySearch').fill(k === 'revenue' ? '西安华弘' : '中邮');
+    assert.equal(await huahong.count(), 1);
+    assert.equal(await huahong.locator('td').first().innerText(), rank);
+    assert.equal(await huahong.locator('.rank-delta').textContent(), '—');
+  }
+  await rosterPage.locator('#companySearch').fill('');
+  await rosterPage.locator('#regionFilter').selectOption('');
+  await rosterPage.locator('#metric').selectOption('revenue');
   assert.ok(numbers.slice(rankedCount).every(x => x === '—'));
   await rosterPage.locator('button[data-sort="revenue"]').click();
   numbers = await ranks();
