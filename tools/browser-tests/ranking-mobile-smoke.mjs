@@ -426,7 +426,8 @@ try {
   const correctedHistoricalFinancials = await rosterPage.locator('#rankData').evaluate(el => {
     const { rows } = JSON.parse(el.textContent);
     return [[2012, 'fy2013-sac-201404291714160', 'revenue'], [2013, 'issuer-3bd3dc60cc52da61f5fe5719', 'equity'],
-      [2017, 'issuer-e7c5a0ff8f0ed401fd7a786d', 'equity'], [2018, 'csc-financial', 'equity']]
+      [2017, 'issuer-e7c5a0ff8f0ed401fd7a786d', 'equity'], [2018, 'csc-financial', 'equity'],
+      [2018, 'issuer-dd871ed570854a0620536807', 'equity'], [2020, 'issuer-dd871ed570854a0620536807', 'assets']]
       .map(([year, id, metric]) => {
         const peers = rows.filter(row => row.year === year);
         const row = peers.find(item => item.id === id);
@@ -438,6 +439,8 @@ try {
     ['齐鲁证券有限公司', '1158516854587', 18],
     ['华金证券股份有限公司', '390714914280', 87],
     ['中信建投证券股份有限公司', '4605485449960', 12],
+    ['川财证券有限责任公司', '140542614827', 110],
+    ['川财证券有限责任公司', '301408711216', 111],
   ]);
   await rosterPage.locator('#companySearch').fill('');
   for (const [year, metric, name, position] of [
@@ -451,6 +454,8 @@ try {
     [2017, 'equity', '首创证券有限责任公司', '86'],
     [2017, 'equity', '华金证券股份有限公司', '87'],
     [2018, 'equity', '中信建投证券股份有限公司', '12'],
+    [2018, 'equity', '川财证券有限责任公司', '110'],
+    [2020, 'assets', '川财证券有限责任公司', '111'],
   ]) {
     await rosterPage.locator('#editions').selectOption(String(year));
     await rosterPage.locator('#metric').selectOption(metric);
