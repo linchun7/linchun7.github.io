@@ -331,6 +331,45 @@ try {
     await rosterPage.locator('#companySearch').fill(search);
     assert.equal(await rowNamed(name).count(), 1);
   }
+  // Exact signed annual-report corrections; published places remain unchanged.
+  const correctedHistoricalFinancials = await rosterPage.locator('#rankData').evaluate(el => {
+    const { rows } = JSON.parse(el.textContent);
+    return [[2012, 'fy2013-sac-201404291714160', 'revenue'], [2013, 'issuer-3bd3dc60cc52da61f5fe5719', 'equity']]
+      .map(([year, id, metric]) => {
+        const peers = rows.filter(row => row.year === year);
+        const row = peers.find(item => item.id === id);
+        return [row.name, row[metric], 1 + peers.filter(item => BigInt(item[metric]) > BigInt(row[metric])).length];
+      });
+  });
+  assert.deepEqual(correctedHistoricalFinancials, [
+    ['华龙证券有限责任公司', '60698485360', 60],
+    ['齐鲁证券有限公司', '1158516854587', 18],
+  ]);
+  await rosterPage.locator('#companySearch').fill('');
+  for (const [year, metric, name, position] of [
+    [2012, 'revenue', '华龙证券有限责任公司', '60'],
+    [2013, 'equity', '齐鲁证券有限公司', '18'],
+  ]) {
+    await rosterPage.locator('#editions').selectOption(String(year));
+    await rosterPage.locator('#metric').selectOption(metric);
+    assert.equal(await rowNamed(name).locator('td').first().innerText(), position);
+  }
+  await rosterPage.locator('#metric').selectOption('revenue');
+  for (const [year, search, name] of [
+    [2018, '粤开证券股份有限公司', '联讯证券股份有限公司'],
+    [2019, '联讯证券股份有限公司', '粤开证券股份有限公司'],
+  ]) {
+    await rosterPage.locator('#editions').selectOption(String(year));
+    await rosterPage.locator('#companySearch').fill(search);
+    await rowNamed(name).getByRole('button').click();
+    const changes = detail.locator('.detail-important-changes');
+    const eventLabel = changes.locator('dt').filter({ hasText: /^2019-12-04$/ });
+    assert.equal(await eventLabel.count(), 1);
+    assert.equal(await eventLabel.evaluate(node => node.nextElementSibling.textContent), '联讯证券更名为粤开证券。');
+    assert.equal(await changes.getByText('完成工商更名，由联讯证券更为粤开证券。', { exact: true }).count(), 0);
+    await detail.getByRole('button', { name: '关闭详情' }).click();
+    await detail.waitFor({ state: 'hidden' });
+  }
   await rosterPage.locator('#companySearch').fill('');
   for (const [year, counts] of [
     [2006, /91 家参与排名、13 家未参与排名/],
