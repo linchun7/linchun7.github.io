@@ -356,28 +356,25 @@ try {
     await dialog.waitFor({ state: 'hidden' });
   }
   // Historical ownership is limited to the row's issuer and selected financial year.
-  const top2024Missing = await ownershipPage.locator('#rankData').evaluate(el => {
+  const ownershipCoverage = await ownershipPage.locator('#rankData').evaluate(el => {
     const model = JSON.parse(el.textContent);
-    return model.rows.filter(r => r.year === 2024)
-      .sort((a, b) => b.revenue - a.revenue).slice(0, 70)
-      .filter(r => {
-        const profile = model.profilesById[r.id];
-        const o = profile?.ownershipByYear?.[2024] ?? profile?.ownership;
-        return o?.asOf !== '2024-12-31' || !o.group?.trim();
-      }).map(r => r.name);
+    const allowed = ['控股股东','主要股东','控股股东及实际控制人','全资股东','控股股东兼实际控制人'];
+    return [2023, 2024].map(year => {
+      const ranked = model.rows.filter(r => r.year === year);
+      const identities = new Set(ranked.map(r => r.id));
+      const missing = ranked.filter(({ id }) => {
+        const p = model.profilesById[id];
+        const o = p?.ownershipByYear?.[year] ?? p?.ownership;
+        return o?.asOf !== year + '-12-31' || !allowed.includes(o.role) || !o.group?.trim();
+      });
+      return { year, total: ranked.length, unique: identities.size, covered: ranked.length - missing.length,
+        missing: missing.map(r => r.name) };
+    });
   });
-  assert.deepEqual(top2024Missing, []);
-  const top2023Missing = await ownershipPage.locator('#rankData').evaluate(el => {
-    const model = JSON.parse(el.textContent);
-    return model.rows.filter(r => r.year === 2023)
-      .sort((a, b) => b.revenue - a.revenue).slice(0, 65)
-      .filter(r => r.id !== 'issuer-74f85b559faece8e199f61d5')
-      .filter(r => {
-        const o = model.profilesById[r.id]?.ownershipByYear?.[2023];
-        return o?.asOf !== '2023-12-31' || !o.group?.trim();
-      }).map(r => r.name);
-  });
-  assert.deepEqual(top2023Missing, ['申港证券股份有限公司', '高盛（中国）证券有限责任公司']);
+  assert.deepEqual(ownershipCoverage, [
+    { year: 2023, total: 143, unique: 143, covered: 143, missing: [] },
+    { year: 2024, total: 147, unique: 147, covered: 147, missing: [] },
+  ]);
   const aeronautical2008 = await ownershipPage.locator('#rankData').evaluate(el => {
     const peers = JSON.parse(el.textContent).rows.filter(r => r.year === 2008);
     const issuer = peers.find(r => r.id === 'issuer-b94ef16262c56748be2ba75a');
@@ -436,6 +433,20 @@ try {
     [2024, '第一创业证券股份有限公司', '北京国管、北京京国瑞基金、首农食品集团', null, null, '主要股东'],
     [2024, '国都证券股份有限公司', '浙商证券', null, '浙江省交通投资集团', '主要股东'],
     [2025, '国都证券股份有限公司', '浙商证券', '浙江省交通投资集团', null, '控股股东'],
+    [2023, '申港证券股份有限公司', '茂宸集团控股、裕承环球市场、上海长甲投资、中诚信投资集团', null, null, '主要股东'],
+    [2023, '高盛（中国）证券有限责任公司', '高盛集团有限公司', null, '北京高望', '全资股东'],
+    [2023, '北京高华证券有限责任公司', '北京厚丰、北京高望、北京德尚', null, '高盛集团有限公司', '主要股东'],
+    [2023, '德邦证券股份有限公司', '上海兴业投资发展', '郭广昌', '山东财金', '控股股东'],
+    [2024, '德邦证券股份有限公司', '山东财金', '山东财金', '郭广昌', '主要股东'],
+    [2023, '联储证券股份有限公司', '青岛全球财富中心开发建设', null, '青岛金家岭', '主要股东'],
+    [2024, '联储证券股份有限公司', '青岛金家岭', null, '青岛全球财富中心开发建设', '主要股东'],
+    [2023, '银泰证券有限责任公司', '国银金融租赁', null, '绵阳久盛', '控股股东'],
+    [2024, '银泰证券有限责任公司', '绵阳久盛', null, '国银金融租赁', '控股股东'],
+    [2024, '宏信证券有限责任公司', '四川信托', null, '蜀道', '控股股东'],
+    [2023, '瑞银证券有限责任公司', '北京市国有资产经营', null, null, '控股股东'],
+    [2024, '瑞银证券有限责任公司', '北京市国有资产经营', null, null, '控股股东'],
+    [2025, '瑞银证券有限责任公司', '瑞士银行（UBS AG）', null, '北京市国有资产经营', '全资股东'],
+    [2024, '国开证券股份有限公司', '国家开发银行', null, null, '控股股东及实际控制人'],
     [2024, '高盛（中国）证券有限责任公司', '高盛集团有限公司', null, '高盛（亚洲）'],
     [2024, '上海国泰君安证券资产管理有限公司', '国泰君安证券', null, '国泰海通证券'],
     [2023, '天风证券股份有限公司', '湖北宏泰集团', '湖北省财政厅'],
@@ -522,7 +533,7 @@ try {
     await page.close();
 
     const fallback = await browser.newPage({ viewport: { width: 390, height: 844 }, javaScriptEnabled: false });
-    await fallback.goto(`${base}/tools/${slug}/`, { waitUntil: 'domcontentloaded' });
+    await fallback.goto(`${base}/tools/${slug}/`, { waitUntil: 'load' });
     await compact(fallback.locator('[data-rank-mobile]'), count, `${slug}: static first paint`);
     await fallback.getByRole('checkbox', { name: '完整表格' }).check();
     assert.ok((await widths(fallback.locator('[data-rank-mobile]'))).fields > count);
