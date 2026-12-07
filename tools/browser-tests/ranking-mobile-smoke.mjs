@@ -439,7 +439,7 @@ try {
   const ownershipCoverage = await ownershipPage.locator('#rankData').evaluate(el => {
     const model = JSON.parse(el.textContent);
     const allowed = ['控股股东','主要股东','控股股东及实际控制人','全资股东','控股股东兼实际控制人'];
-    return [2019, 2020, 2021, 2022, 2023, 2024].map(year => {
+    return [2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024].map(year => {
       const ranked = model.rows.filter(r => r.year === year);
       const identities = new Set(ranked.map(r => r.id));
       const missing = ranked.filter(({ id }) => {
@@ -452,10 +452,12 @@ try {
     });
   });
   assert.deepEqual(ownershipCoverage, [
+    { year: 2017, total: 127, unique: 127, covered: 127, missing: [] },
+    { year: 2018, total: 130, unique: 130, covered: 130, missing: [] },
     { year: 2019, total: 129, unique: 129, covered: 129, missing: [] },
     { year: 2020, total: 131, unique: 131, covered: 131, missing: [] },
     { year: 2021, total: 139, unique: 139, covered: 139, missing: [] },
-    { year: 2022, total: 140, unique: 140, covered: 139, missing: ['九州证券股份有限公司'] },
+    { year: 2022, total: 140, unique: 140, covered: 140, missing: [] },
     { year: 2023, total: 143, unique: 143, covered: 143, missing: [] },
     { year: 2024, total: 147, unique: 147, covered: 147, missing: [] },
   ]);
@@ -513,6 +515,13 @@ try {
   assert.equal(zheshang2008.id, 'issuer-a776592df20da30e76d4267f');
   assert.equal(zheshang2008.revenue, '76364233831');
   for (const [year, company, owner, control, excluded, role] of [
+    [2017, '中信证券股份有限公司', '中信股份', null, '中信金控', '主要股东'],
+    [2018, '中信证券股份有限公司', '中信有限', null, '中信股份', '主要股东'],
+    [2017, '申港证券股份有限公司', '茂宸集团控股有限公司、民众证券有限公司', null, null, '主要股东'],
+    [2017, '中天国富证券有限公司', '贵阳金融控股有限公司', null, null, '控股股东'],
+    [2018, '中天国富证券有限公司', '中天金融集团', null, null, '控股股东'],
+    [2018, '招商证券股份有限公司', '深圳市招融投资控股有限公司', '招商局集团', '深圳市招商投资控股有限公司', '控股股东'],
+    [2020, '招商证券股份有限公司', '深圳市招融投资控股有限公司', '招商局集团', '深圳市招商投资控股有限公司', '控股股东'],
     [2019, '中信证券股份有限公司', '中信有限', null, '中信金控', '主要股东'],
     [2020, '中信证券股份有限公司', '中信有限', null, '中信金控', '主要股东'],
     [2019, '中原证券股份有限公司', '河南投资集团', null, '河南省财政厅', '控股股东'],
@@ -532,7 +541,7 @@ try {
     [2021, '方正证券股份有限公司', '北大方正集团', '北京大学', '新方正集团', '控股股东'],
     [2022, '方正证券股份有限公司', '新方正集团', '中国平安', '北大方正集团', '控股股东'],
     [2021, '九州证券股份有限公司', '同创九鼎集团', null, '武汉开发投资', '控股股东'],
-    [2022, '九州证券股份有限公司', null, null, '武汉开发投资'],
+    [2022, '九州证券股份有限公司', '同创九鼎投资管理集团股份有限公司', null, '武汉开发投资', '控股股东'],
     [2021, '网信证券有限责任公司', '联合创业集团', null, '指南针', '控股股东'],
     [2022, '网信证券有限责任公司', '指南针', null, '联合创业集团', '全资股东'],
     [2024, '中信证券股份有限公司', '越秀资本系', null, '19.84%'],
@@ -587,7 +596,7 @@ try {
     [2024, '民生证券股份有限公司', '国联证券', '无锡国联集团', '国联民生证券'],
     [2025, '民生证券股份有限公司', '国联民生证券', '无锡国联集团'],
     [2023, '长江证券股份有限公司', '新理益集团及国华人寿', null, '长江产业投资集团'],
-    [2018, '中信证券股份有限公司', null, null, '越秀资本系'],
+    [2016, '中信证券股份有限公司', null, null, '越秀资本系'],
   ]) {
     await ownershipPage.locator('#editions').selectOption(String(year));
     await ownershipPage.locator('#companySearch').fill(company);
@@ -601,7 +610,7 @@ try {
     } else assert.equal(await asOf.count(), 0);
     if (excluded) assert.ok(!(await profile.innerText()).includes(excluded));
     if (role) assert.equal(await profile.getByText(role, { exact: true }).count(), 1);
-    if (owner && role && (year === 2019 || year === 2020)) {
+    if (owner && role && ((year >= 2017 && year <= 2020) || (year === 2022 && company === '九州证券股份有限公司'))) {
       const shownOwner = await profile.locator('dt').filter({ hasText: new RegExp('^' + role + '$') })
         .evaluate(label => label.nextElementSibling.textContent);
       assert.ok(shownOwner.includes(owner), year + ' ' + company + ': ' + shownOwner);
