@@ -270,6 +270,7 @@ try {
   const ownershipPage = await browser.newPage();
   await ownershipPage.goto(base + '/tools/broker_rank/');
   await ownershipPage.waitForFunction(() => !document.querySelector('#editions').disabled);
+  assert.equal(await ownershipPage.locator('[id="rankData"]').count(), 1);
   const incompleteOwners = await ownershipPage.locator('#rankData').evaluate(el => {
     const model = JSON.parse(el.textContent);
     return model.rows.filter(r => r.year === 2025 && !model.profilesById[r.id]?.ownership?.group).map(r => r.name);
@@ -298,7 +299,7 @@ try {
   const top2024Missing = await ownershipPage.locator('#rankData').evaluate(el => {
     const model = JSON.parse(el.textContent);
     return model.rows.filter(r => r.year === 2024)
-      .sort((a, b) => b.revenue - a.revenue).slice(0, 35)
+      .sort((a, b) => b.revenue - a.revenue).slice(0, 40)
       .filter(r => {
         const profile = model.profilesById[r.id];
         const o = profile?.ownershipByYear?.[2024] ?? profile?.ownership;
@@ -309,7 +310,7 @@ try {
   const top2023Missing = await ownershipPage.locator('#rankData').evaluate(el => {
     const model = JSON.parse(el.textContent);
     return model.rows.filter(r => r.year === 2023)
-      .sort((a, b) => b.revenue - a.revenue).slice(0, 30)
+      .sort((a, b) => b.revenue - a.revenue).slice(0, 35)
       .filter(r => r.id !== 'issuer-74f85b559faece8e199f61d5')
       .filter(r => {
         const o = model.profilesById[r.id]?.ownershipByYear?.[2023];
@@ -317,6 +318,21 @@ try {
       }).map(r => r.name);
   });
   assert.deepEqual(top2023Missing, []);
+  const aeronautical2008 = await ownershipPage.locator('#rankData').evaluate(el => {
+    const peers = JSON.parse(el.textContent).rows.filter(r => r.year === 2008);
+    const issuer = peers.find(r => r.id === 'issuer-b94ef16262c56748be2ba75a');
+    const metrics = ['revenue', 'profit', 'assets', 'equity'];
+    return {
+      name: issuer.name,
+      values: metrics.map(key => issuer[key]),
+      ranks: metrics.map(key => 1 + peers.filter(row => BigInt(row[key]) > BigInt(issuer[key])).length)
+    };
+  });
+  assert.deepEqual(aeronautical2008, {
+    name: '航空证券有限责任公司',
+    values: ['12696853068', '-1323677447', '162756117114', '38695711087'],
+    ranks: [84, 97, 86, 89]
+  });
   const zheshang2008 = await ownershipPage.locator('#rankData').evaluate(el => {
     const ranked = JSON.parse(el.textContent).rows.filter(r => r.year === 2008)
       .sort((a, b) => b.revenue - a.revenue);
@@ -342,6 +358,8 @@ try {
     [2025, '东兴证券股份有限公司', '中国东方资产', '中央汇金', '财政部'],
     [2023, '民生证券股份有限公司', '无锡国联集团', null, '国联证券', '主要股东'],
     [2024, '华福证券有限责任公司', '福建省金融投资公司', '福建省人民政府'],
+    [2024, '东莞证券股份有限公司', '锦龙股份、东莞控股、东莞金控集团、东莞金控资本', '东莞市国资委', '75.40%'],
+    [2025, '东莞证券股份有限公司', '东莞市投控集团', '东莞市国资委', '锦龙股份'],
     [2024, '东北证券股份有限公司', '亚泰集团、吉林省信托', null, '30.81%', '主要股东'],
     [2024, '民生证券股份有限公司', '国联证券', '无锡国联集团', '国联民生证券'],
     [2025, '民生证券股份有限公司', '国联民生证券', '无锡国联集团'],
