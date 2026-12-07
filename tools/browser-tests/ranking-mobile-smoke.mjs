@@ -85,6 +85,45 @@ try {
     }
   }
   await rosterPage.locator('#companySearch').fill('');
+  await rosterPage.locator('#editions').selectOption('2010');
+  await rosterPage.locator('#metric').selectOption('revenue');
+  const ranks2010 = await ranks();
+  assert.equal(ranks2010.length, 108);
+  assert.equal(ranks2010.filter(x => x !== '—').length, 106);
+  assert.deepEqual(ranks2010.slice(106), ['—', '—']);
+  await rosterPage.locator('#regionFilter').selectOption('上海');
+  for (const [manager, month] of [
+    ['上海东方证券资产管理有限公司', 7],
+    ['上海国泰君安证券资产管理有限公司', 10],
+  ]) {
+    await rosterPage.locator('#companySearch').fill(manager);
+    const lookupManager = resultRows.locator('tr').filter({
+      has: rosterPage.locator('.bank-name').filter({ hasText: manager }),
+    });
+    assert.equal(await lookupManager.count(), 1);
+    assert.equal(await lookupManager.locator('td').first().innerText(), '—');
+    assert.equal(await lookupManager.locator('td[data-metric="revenue"]').innerText(), '—');
+    await lookupManager.getByRole('button').click();
+    assert.match(await detail.locator('.detail-reference-notes').innerText(), new RegExp(`2010 年 ${month} 月开业，首年经营不足全年`));
+    await detail.getByRole('button', { name: '关闭详情' }).click();
+  }
+  await rosterPage.locator('#companySearch').fill('');
+  await rosterPage.locator('#editions').selectOption('2014');
+  await rosterPage.locator('#metric').selectOption('equity');
+  await rosterPage.locator('#companySearch').fill('大同证券');
+  const datong2014 = resultRows.locator('tr').filter({
+    has: rosterPage.locator('.bank-name').filter({ hasText: /^大同证券经纪有限责任公司$/ }),
+  });
+  assert.equal(await datong2014.count(), 1);
+  assert.equal(await datong2014.locator('td').first().innerText(), '97');
+  assert.equal(await datong2014.locator('td[data-metric="assets"]').textContent(), '46.32');
+  assert.equal(await datong2014.locator('td[data-metric="equity"]').textContent(), '8.76');
+  const exactDatong = await rosterPage.locator('#rankData').evaluate(el => {
+    const item = JSON.parse(el.textContent).rows.find(row => row.year === 2014 && row.id === 'issuer-7ce1329f13c64aee76bd7464');
+    return [item.revenue, item.profit, item.assets, item.equity];
+  });
+  assert.deepEqual(exactDatong, ['45113559245', '15712911211', '463215507733', '87587043897']);
+  await rosterPage.locator('#companySearch').fill('');
   await rosterPage.locator('#editions').selectOption('2011');
   const hongta2010 = await rosterPage.locator('#rankData').evaluate(el => {
     const item = JSON.parse(el.textContent).rows.find(x => x.year === 2010 && x.id === 'issuer-50686dbad40088069e8f4765');
