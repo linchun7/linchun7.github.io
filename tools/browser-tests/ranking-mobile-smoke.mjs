@@ -22,6 +22,26 @@ async function compact(region, count, label) {
   assert.equal(size.fields, count, `${label}: unexpected compact columns`);
 }
 try {
+  const ownershipPage = await browser.newPage();
+  await ownershipPage.goto(base + '/tools/broker_rank/');
+  await ownershipPage.waitForFunction(() => !document.querySelector('#editions').disabled);
+  for (const [company, owner, control] of [
+    ['华泰证券股份有限公司', '江苏国信集团', '江苏省国资委'],
+    ['中银国际证券股份有限公司', '中银国际控股', null],
+    ['招商证券资产管理有限公司', '招商证券', null],
+  ]) {
+    await ownershipPage.locator('#companySearch').fill(company);
+    await ownershipPage.getByRole('button', { name: company, exact: true }).click();
+    const dialog = ownershipPage.locator('#issuerDetail');
+    assert.ok((await dialog.innerText()).includes(owner));
+    assert.ok((await dialog.innerText()).includes('股权数据截至 2025-12-31'));
+    const controllerLabel = dialog.locator('dt').filter({ hasText: /^实际控制人$/ });
+    if (control) assert.ok((await dialog.locator('.detail-company-profile').innerText()).includes(control));
+    else assert.equal(await controllerLabel.count(), 0);
+    await dialog.getByRole('button', { name: '关闭详情' }).click();
+    await dialog.waitFor({ state: 'hidden' });
+  }
+  await ownershipPage.close();
   for (const [slug, yearId, searchId, metric, count] of specs) {
     const page = await browser.newPage({ viewport: { width: 320, height: 800 } });
     const errors = [];
