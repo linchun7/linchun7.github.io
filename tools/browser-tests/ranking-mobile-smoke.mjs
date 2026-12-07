@@ -523,7 +523,7 @@ try {
   const ownershipCoverage = await ownershipPage.locator('#rankData').evaluate(el => {
     const model = JSON.parse(el.textContent);
     const allowed = ['控股股东','主要股东','控股股东及实际控制人','全资股东','控股股东兼实际控制人'];
-    return [2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024].map(year => {
+    return [2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024].map(year => {
       const ranked = model.rows.filter(r => r.year === year);
       const identities = new Set(ranked.map(r => r.id));
       const missing = ranked.filter(({ id }) => {
@@ -536,6 +536,8 @@ try {
     });
   });
   assert.deepEqual(ownershipCoverage, [
+    { year: 2005, total: 82, unique: 82, covered: 75, missing: ["金通证券股份有限公司","海通证券股份有限公司","大通证券股份有限公司","国盛证券有限责任公司","联讯证券经纪有限责任公司","广发证券股份有限公司","申银万国证券股份有限公司"] },
+    { year: 2006, total: 91, unique: 91, covered: 86, missing: ["国海证券有限责任公司","恒泰证券有限责任公司","民生证券有限责任公司","东海证券有限责任公司","大同证券经纪有限责任公司"] },
     { year: 2007, total: 96, unique: 96, covered: 95, missing: ["大同证券经纪有限责任公司"] },
     { year: 2008, total: 104, unique: 104, covered: 102, missing: ["大同证券经纪有限责任公司","和兴证券经纪有限责任公司"] },
     { year: 2009, total: 105, unique: 105, covered: 104, missing: ["大同证券经纪有限责任公司"] },
@@ -732,7 +734,23 @@ try {
     [2010, '东海证券有限责任公司', '常州投资集团、巨凝集团有限公司、吉林昊融有色金属集团、江苏华西集团公司', null, '常州市巨凝建材', '主要股东'],
     [2010, '西部证券股份有限公司', '陕西省电力建设投资开发公司、陕西省电力公司、西部信托有限公司', null, '上海城投', '主要股东'],
     [2010, '大同证券经纪有限责任公司', null, null, '大同银星'],
-    [2006, '中信证券股份有限公司', null, null, '越秀资本系'],
+    [2005, '广发证券股份有限公司', null, null, null],
+    [2005, '申银万国证券股份有限公司', null, null, null],
+    [2005, '海通证券股份有限公司', null, null, null],
+    [2005, '联讯证券经纪有限责任公司', null, null, null],
+    [2005, '国盛证券有限责任公司', null, null, null],
+    [2005, '金通证券股份有限公司', null, null, null],
+    [2005, '大通证券股份有限公司', null, null, null],
+    [2006, '东海证券有限责任公司', null, null, null],
+    [2006, '国海证券有限责任公司', null, null, null],
+    [2006, '民生证券有限责任公司', null, null, null],
+    [2006, '恒泰证券有限责任公司', null, null, null],
+    [2006, '大同证券经纪有限责任公司', null, null, null],
+    [2005, '联合证券有限责任公司', '中国华闻投资控股、中国广东核电集团、中国国际航空', null, '华泰证券', '主要股东'],
+    [2006, '联合证券有限责任公司', '华泰证券有限责任公司', null, '中国华闻投资控股', '控股股东'],
+    [2006, '大通证券股份有限公司', '大连华信信托', null, '34.74%', '主要股东'],
+    [2005, '西安华弘证券经纪有限责任公司', '西安市财政局', null, '国家邮政局', '控股股东'],
+    [2006, '西安华弘证券经纪有限责任公司', '国家邮政局、北京邮政局、中国集邮总公司', null, '西安市财政局', '主要股东'],
     [2007, '北京高华证券有限责任公司', '北京德尚创业投资、北京厚丰创业投资、北京高望创业投资、联想控股', null, '高盛（亚洲）', '主要股东'],
     [2007, '华欧国际证券有限责任公司', '财富证券有限责任公司〔控股〕、里昂证券资本市场有限公司', null, '湖南财信', '主要股东'],
     [2007, '大同证券经纪有限责任公司', null, null, '大同银星'],
@@ -752,7 +770,7 @@ try {
     } else assert.equal(await asOf.count(), 0);
     if (excluded) assert.ok(!(await profile.innerText()).includes(excluded));
     if (role) assert.equal(await profile.getByText(role, { exact: true }).count(), 1);
-    if (owner && role && ((year >= 2007 && year <= 2020) || (year === 2022 && company === '九州证券股份有限公司'))) {
+    if (owner && role && ((year >= 2005 && year <= 2020) || (year === 2022 && company === '九州证券股份有限公司'))) {
       const shownOwner = await profile.locator('dt').filter({ hasText: new RegExp('^' + role + '$') })
         .evaluate(label => label.nextElementSibling.textContent);
       assert.ok(shownOwner.includes(owner), year + ' ' + company + ': ' + shownOwner);
