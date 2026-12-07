@@ -86,6 +86,11 @@ try {
   }
   await rosterPage.locator('#companySearch').fill('');
   await rosterPage.locator('#editions').selectOption('2011');
+  const hongta2010 = await rosterPage.locator('#rankData').evaluate(el => {
+    const item = JSON.parse(el.textContent).rows.find(x => x.year === 2010 && x.id === 'issuer-50686dbad40088069e8f4765');
+    return [item.revenue, item.profit, item.assets, item.equity];
+  });
+  assert.deepEqual(hongta2010, ['107508820378', '48434015643', '750046378485', '366500106285']);
   const exactCITIC = await rosterPage.locator('#rankData').evaluate(el => {
     const item = JSON.parse(el.textContent).rows.find(x => x.year === 2011 && x.id === 'citic-securities');
     return [item.revenue, item.profit, item.assets, item.equity];
