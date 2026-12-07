@@ -1,0 +1,98 @@
+import {createHash} from 'node:crypto';
+import {readFile, writeFile, mkdir} from 'node:fs/promises';
+import {fileURLToPath} from 'node:url';
+import {join} from 'node:path';
+
+const root=fileURLToPath(new URL('.',import.meta.url));
+const check=process.argv.includes('--check');
+const write=async (file,content)=>{
+  if(check){
+    const actual=await readFile(file,'utf8');
+    if(actual.replaceAll('\r\n','\n')!==content.replaceAll('\r\n','\n'))throw new Error('out of date: '+file);
+  }else await writeFile(file,content,'utf8');
+};
+const hash=doc=>createHash('sha256').update(doc).digest('hex').slice(0,16);
+const json=doc=>JSON.stringify(doc).replaceAll('<','\\u003c');
+const model=JSON.parse(await readFile(join(root,'_source','rank-data.json'),'utf8'));
+const metrics=['revenue','profit','assets','equity'];
+const normalized=s=>s.normalize('NFKC').toLowerCase().replace(/\s/g,'');
+const rank=(rows,k)=>{
+  const sorted=[...rows].sort((a,b)=>BigInt(a[k])>BigInt(b[k])?-1:BigInt(a[k])<BigInt(b[k])?1:a.id.localeCompare(b.id));
+  let r=0;
+  return sorted.map((x,i)=>{if(!i||x[k]!==sorted[i-1][k])r=i+1;return [x.id,r];});
+};
+const years=Object.keys(model.years).map(Number).sort((a,b)=>b-a);
+const year=years[0], rowMap=new Map(), refs=new Map(), identities=new Map(), aliasMap=new Map(), detailGroups=new Map();
+const append=(map,key,row)=>{const xs=map.get(key)??[]; xs.push(row); map.set(key,xs);};
+for(const row of model.rows)append(rowMap,row.year,row);
+for(const row of model.references)append(refs,row.year,row);
+for(const row of [...model.rows,...model.references]){
+  append(identities,row.id,row);
+  const aliases=aliasMap.get(row.id)??new Set();
+  aliases.add(normalized(row.name)); aliasMap.set(row.id,aliases);
+}
+for(const group of model.detailHistoryGroups??[]){
+  const groupAliases=new Set(group.flatMap(id=>[...(aliasMap.get(id)??[])]));
+  for(const id of group){detailGroups.set(id,group);aliasMap.set(id,groupAliases);}
+}
+const deltas=(y,all)=>{
+  const prior=y<=2021?[]:rowMap.get(y-1)??[];
+  const oldManager='issuer-0428b57ace6fd9086e72f9e3',newManager='issuer-758318b2e203c263f028bae7';
+  const key=id=>y===2025&&id===oldManager?newManager:id;
+  const oldMap=new Map(prior.map(x=>[key(x.id),x])),nowMap=new Map(all.map(x=>[key(x.id),x]));
+  const exceptions=/(国泰|海通证券|国联|民生证券|国盛证券|万和证券|恒泰证券|金融街证券)/;
+  const verified=id=>(y===2024&&id==='issuer-7f5b6f5cd0e9af760175daf1')||
+    (y===2025&&id===newManager&&oldMap.get(id)?.id===oldManager&&nowMap.get(id)?.id===newManager);
+  return Object.fromEntries(metrics.map(metric=>{
+    const match=x=>{
+      const id=key(x.id);
+      if(y===2023&&(id==='issuer-1613de7779845ee5a83fc6ed'||(metric==='profit'&&id==='issuer-30db92b3409bb29b4930104b')))return false;
+      return oldMap.has(id)&&nowMap.has(id)&&
+        (verified(id)||(!exceptions.test(x.name)&&!exceptions.test(oldMap.get(id).name)));
+    };
+    const oldRanks=new Map(rank(prior.filter(match),metric).map(([id,r])=>[key(id),r]));
+    return [metric,Object.fromEntries(rank(all.filter(match),metric).map(([id,r])=>[id,oldRanks.get(key(id))-r]))];
+  }));
+};
+const makeYear=y=>{
+  const rows=rowMap.get(y)??[],references=refs.get(y)??[];
+  const ids=new Set([...rows,...references].map(x=>x.id));
+  const aliases=Object.fromEntries([...ids].map(id=>[id,[...(aliasMap.get(id)??[]),...(model.profilesById[id]?.searchAliases??[]).map(normalized)]]));
+  const detailKeys=Object.fromEntries([...ids].filter(id=>detailGroups.get(id)?.[0]&&detailGroups.get(id)[0]!==id).map(id=>[id,detailGroups.get(id)[0]]));
+  return {year:y,rows,references,regions:y===model.regionYear?model.regionById:model.historicalRegions[y]??null,aliases,detailKeys,deltas:deltas(y,rows)};
+};
+const shardFor=id=>createHash('sha256').update(id).digest('hex')[0];
+const buckets=new Map();
+for(const id of identities.keys()){
+  const ids=detailGroups.get(id)??[id];
+  const key=ids[0], bucket=shardFor(key);
+  const data=buckets.get(bucket)??{};
+  if(Object.hasOwn(data,key))continue;
+  data[key]={
+    ids,
+    history:ids.flatMap(i=>identities.get(i)??[]).sort((a,b)=>b.year-a.year),
+    profiles:Object.fromEntries(ids.filter(i=>Object.hasOwn(model.profilesById,i)).map(i=>[i,model.profilesById[i]])),
+    events:Object.fromEntries(ids.filter(i=>Object.hasOwn(model.eventsById,i)).map(i=>[i,model.eventsById[i]]))
+  };
+  buckets.set(bucket,data);
+}
+if(!check)await mkdir(join(root,'data'),{recursive:true});
+async function asset(prefix,data){
+  const body=json(data);
+  const file=prefix+'-'+hash(body)+'.json';
+  await write(join(root,'data',file),body+'\n');
+  return file;
+}
+const yearFiles={},detailFiles={},detailBuckets={};
+for(const y of years.slice(1))yearFiles[y]=await asset('year-'+y,makeYear(y));
+for(const [key,data] of [...buckets].sort(([a],[b])=>a.localeCompare(b))){
+  detailFiles[key]=await asset('details-'+key,data);
+  for(const id of Object.keys(data))detailBuckets[id]=key;
+}
+const initial=makeYear(year);
+const body=json({year,initial,years:model.years,regionYear:model.regionYear,yearFiles,detailFiles,detailBuckets});
+const file=join(root,'index.html'), html=await readFile(file,'utf8');
+const pattern=/(<script type="application\/json" id="rankData">)[\s\S]*?(<\/script>)/;
+if(!pattern.test(html))throw new Error('Missing bootstrap');
+await write(file,html.replace(pattern,(_,a,b)=>a+body+b));
+console.log('Inline data: '+Buffer.byteLength(body)+' bytes; '+Object.keys(yearFiles).length+' historical years; '+Object.keys(detailFiles).length+' detail shards.');
