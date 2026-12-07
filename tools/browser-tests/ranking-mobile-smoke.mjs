@@ -101,6 +101,7 @@ try {
       has: rosterPage.locator('.bank-name').filter({ hasText: manager }),
     });
     assert.equal(await lookupManager.count(), 1);
+    assert.match(await rosterPage.locator('#resultStatus').innerText(), /找到 0 家有排名 · 1 家仅供查阅/);
     assert.equal(await lookupManager.locator('td').first().innerText(), '—');
     assert.equal(await lookupManager.locator('td[data-metric="revenue"]').innerText(), '—');
     await lookupManager.getByRole('button').click();
@@ -193,6 +194,18 @@ try {
   assert.ok(names2016.includes('万和证券股份有限公司'));
   assert.ok(!names2016.includes('华林证券有限责任公司'));
   assert.ok(!names2016.includes('万和证券有限责任公司'));
+  await rosterPage.locator('#editions').selectOption('2024');
+  await rosterPage.locator('#metric').selectOption('revenue');
+  const rowNamed = name => resultRows.locator('tr').filter({
+    has: rosterPage.getByText(name, { exact: true }).and(rosterPage.locator('.bank-name')),
+  });
+  assert.equal(await rowNamed('国泰君安证券股份有限公司').locator('.rank-delta').textContent(), '↑ 1');
+  assert.equal(await rowNamed('华泰证券股份有限公司').locator('.rank-delta').textContent(), '↓ 1');
+  await rosterPage.locator('#metric').selectOption('profit');
+  assert.equal(await rowNamed('国泰君安证券股份有限公司').locator('.rank-delta').textContent(), '↑ 4');
+  await rosterPage.locator('#editions').selectOption('2025');
+  await rosterPage.locator('#metric').selectOption('revenue');
+  assert.equal(await rowNamed('国泰海通证券股份有限公司').locator('.rank-delta').textContent(), '—');
   await rosterPage.close();
 } catch (error) {
   await browser.close();
