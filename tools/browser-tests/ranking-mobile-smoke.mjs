@@ -439,7 +439,7 @@ try {
   const ownershipCoverage = await ownershipPage.locator('#rankData').evaluate(el => {
     const model = JSON.parse(el.textContent);
     const allowed = ['控股股东','主要股东','控股股东及实际控制人','全资股东','控股股东兼实际控制人'];
-    return [2021, 2022, 2023, 2024].map(year => {
+    return [2019, 2020, 2021, 2022, 2023, 2024].map(year => {
       const ranked = model.rows.filter(r => r.year === year);
       const identities = new Set(ranked.map(r => r.id));
       const missing = ranked.filter(({ id }) => {
@@ -452,6 +452,8 @@ try {
     });
   });
   assert.deepEqual(ownershipCoverage, [
+    { year: 2019, total: 129, unique: 129, covered: 129, missing: [] },
+    { year: 2020, total: 131, unique: 131, covered: 131, missing: [] },
     { year: 2021, total: 139, unique: 139, covered: 139, missing: [] },
     { year: 2022, total: 140, unique: 140, covered: 139, missing: ['九州证券股份有限公司'] },
     { year: 2023, total: 143, unique: 143, covered: 143, missing: [] },
@@ -469,6 +471,18 @@ try {
     linked: true,
     groups: ['联合创业集团', '指南针']
   });
+  const limits2019 = await ownershipPage.locator('#rankData').evaluate(el => {
+    const model = JSON.parse(el.textContent);
+    return ['issuer-0428b57ace6fd9086e72f9e3', 'issuer-6f0d0df4d24d7f4fd564f1c4',
+      'issuer-a9926e6c345372b000b4edf4', 'issuer-e47045998edac93d49fc2132'].map(id =>
+        model.profilesById[id].ownershipByYear[2019]);
+  });
+  assert.deepEqual(limits2019.map(p => [p.role, p.group, p.controller]), [
+    ['控股股东', '国泰君安证券', undefined],
+    ['控股股东', '河南投资集团', undefined],
+    ['控股股东', '中国华融资产管理', undefined],
+    ['控股股东', '中泰证券', undefined],
+  ]);
   const aeronautical2008 = await ownershipPage.locator('#rankData').evaluate(el => {
     const peers = JSON.parse(el.textContent).rows.filter(r => r.year === 2008);
     const issuer = peers.find(r => r.id === 'issuer-b94ef16262c56748be2ba75a');
@@ -499,6 +513,18 @@ try {
   assert.equal(zheshang2008.id, 'issuer-a776592df20da30e76d4267f');
   assert.equal(zheshang2008.revenue, '76364233831');
   for (const [year, company, owner, control, excluded, role] of [
+    [2019, '中信证券股份有限公司', '中信有限', null, '中信金控', '主要股东'],
+    [2020, '中信证券股份有限公司', '中信有限', null, '中信金控', '主要股东'],
+    [2019, '中原证券股份有限公司', '河南投资集团', null, '河南省财政厅', '控股股东'],
+    [2020, '中原证券股份有限公司', '河南投资集团', '河南省财政厅', null, '控股股东'],
+    [2019, '国都证券股份有限公司', '中诚信托', null, '浙商证券', '主要股东'],
+    [2020, '平安证券股份有限公司', '平安信托', null, null, '控股股东'],
+    [2020, '上海证券有限责任公司', '国泰君安证券', '上海市国资委', '百联集团', '控股股东'],
+    [2021, '上海证券有限责任公司', '百联集团', null, '国泰君安证券', '控股股东'],
+    [2019, '高盛高华证券有限责任公司', '北京高华证券', null, '高盛集团', '控股股东'],
+    [2020, '高盛高华证券有限责任公司', '高盛集团有限公司', null, '北京高华证券', '控股股东'],
+    [2019, '摩根士丹利华鑫证券有限责任公司', '华鑫证券', null, null, '控股股东'],
+    [2020, '摩根士丹利华鑫证券有限责任公司', '摩根士丹利', null, null, '控股股东'],
     [2021, '中信证券股份有限公司', '中信有限', null, '中信金控', '主要股东'],
     [2022, '中信证券股份有限公司', '中信有限', null, '中信金控', '主要股东'],
     [2021, '招商证券股份有限公司', '深圳市招融投资控股', '招商局集团', '招商局金融控股', '控股股东'],
@@ -561,7 +587,7 @@ try {
     [2024, '民生证券股份有限公司', '国联证券', '无锡国联集团', '国联民生证券'],
     [2025, '民生证券股份有限公司', '国联民生证券', '无锡国联集团'],
     [2023, '长江证券股份有限公司', '新理益集团及国华人寿', null, '长江产业投资集团'],
-    [2020, '中信证券股份有限公司', null, null, '越秀资本系'],
+    [2018, '中信证券股份有限公司', null, null, '越秀资本系'],
   ]) {
     await ownershipPage.locator('#editions').selectOption(String(year));
     await ownershipPage.locator('#companySearch').fill(company);
@@ -575,6 +601,11 @@ try {
     } else assert.equal(await asOf.count(), 0);
     if (excluded) assert.ok(!(await profile.innerText()).includes(excluded));
     if (role) assert.equal(await profile.getByText(role, { exact: true }).count(), 1);
+    if (owner && role && (year === 2019 || year === 2020)) {
+      const shownOwner = await profile.locator('dt').filter({ hasText: new RegExp('^' + role + '$') })
+        .evaluate(label => label.nextElementSibling.textContent);
+      assert.ok(shownOwner.includes(owner), year + ' ' + company + ': ' + shownOwner);
+    }
     const controllerLabel = profile.locator('dt').filter({ hasText: /^实际控制人$/ });
     if (control) {
       assert.equal(await controllerLabel.count(), 1);
