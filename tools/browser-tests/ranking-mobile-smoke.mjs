@@ -81,6 +81,70 @@ try {
     assert.ok((await widths(fallback.locator('[data-rank-mobile]'))).fields > count);
     await fallback.close();
   }
+  const broker = await browser.newPage({ viewport: { width: 1365, height: 900 } });
+  const brokerErrors = [];
+  broker.on('pageerror', err => brokerErrors.push(err.message));
+  const brokerUrl = base + '/tools/broker_rank/';
+  const openBroker = async (url = brokerUrl) => {
+    await broker.goto(url);
+    await broker.waitForFunction(() => !document.querySelector('#editions').disabled);
+  };
+  const params = () => new URL(broker.url()).searchParams;
+  const read = id => broker.locator('#' + id).inputValue();
+  const header = key => broker.locator('button[data-sort="' + key + '"]');
+  const sortDirection = key => header(key).locator('..').getAttribute('aria-sort');
+  const tbody = broker.locator('#resultRows');
+  await openBroker();
+  const latest = await read('editions');
+  assert.equal(params().get('year'), latest);
+  assert.equal(await read('metric'), 'revenue');
+  assert.equal(await broker.locator('link[rel=canonical]').getAttribute('href'), 'https://www.linchun.com.cn/tools/broker_rank/');
+  assert.equal(await broker.getByRole('button', { name: '复制当前榜单链接' }).count(), 0);
+
+  await broker.locator('#editions').selectOption('2024');
+  await broker.locator('#metric').selectOption('profit');
+  await header('profit').click();
+  assert.equal(await sortDirection('profit'), 'ascending');
+  const visibleRows = await tbody.locator('tr .bank-name').allTextContents();
+  assert.ok(visibleRows.length > 10);
+  assert.match(await tbody.locator('tr').last().locator('td').first().innerText(), /^—$/);
+  assert.equal(params().get('year'), '2024');
+  assert.equal(params().get('metric'), 'profit');
+  assert.equal(params().get('dir'), 'asc');
+  const shared = broker.url();
+  await broker.locator('#companySearch').fill('不进入地址栏');
+  assert.equal(broker.url(), shared);
+  await openBroker(shared);
+  assert.equal(await read('companySearch'), '');
+  assert.equal(await sortDirection('profit'), 'ascending');
+  assert.deepEqual(await tbody.locator('tr .bank-name').allTextContents(), visibleRows);
+
+  const regional = await broker.locator('#regionFilter').evaluate(el => [...el.options].slice(3).map(o => o.value));
+  assert.ok(regional.length);
+  await broker.locator('#regionFilter').selectOption(regional[0]);
+  assert.equal(params().get('region'), regional[0]);
+  await header('name').click();
+  await header('name').click();
+  assert.equal(params().get('sort'), 'name');
+  assert.equal(params().get('dir'), 'desc');
+  await broker.setViewportSize({ width: 390, height: 844 });
+  await openBroker(broker.url());
+  assert.equal(await read('regionFilter'), regional[0]);
+  assert.equal(await sortDirection('name'), 'descending');
+  assert.equal(await broker.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), true);
+  await broker.locator('#regionFilter').selectOption('@desc');
+  assert.equal(params().get('regionOrder'), 'desc');
+  assert.equal(params().has('region'), false);
+  await openBroker(broker.url());
+  assert.equal(await read('regionFilter'), '@desc');
+
+  await openBroker(brokerUrl + '?year=1200&metric=constructor&sort=unknown&dir=bad&region=not-a-region');
+  assert.equal(await read('editions'), latest);
+  assert.equal(await read('metric'), 'revenue');
+  assert.equal(await read('regionFilter'), '');
+  assert.equal(await sortDirection('revenue'), 'descending');
+  assert.deepEqual(brokerErrors, []);
+  await broker.close();
   console.log('Mobile ranking tables pass at 320px, 390px and desktop: ' + specs.map(([name]) => name).join(', '));
 } finally {
   await browser.close();

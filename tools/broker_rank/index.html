@@ -390,6 +390,37 @@ function refreshRegionChoices(){
   const op=document.createElement('option');op.value=area;op.textContent=area;regionFilter.append(op);
  }
 }
+// Keep the shareable view in the address bar, without persisting the search box.
+const regionOrders={asc:'@asc',desc:'@desc'};
+const latestYear=ed.options[0].value;
+function restoreView(){
+ const params=new URLSearchParams(location.search), year=params.get('year');
+ ed.value=[...ed.options].some(o=>o.value===year)?year:latestYear;
+ const requestedMetric=params.get('metric');
+ metric=metrics.includes(requestedMetric)?requestedMetric:'revenue';
+ picker.value=metric;
+ const requestedSort=params.get('sort'), dir=params.get('dir');
+ view=requestedSort==='name'||requestedSort==='rank'?requestedSort:'metric';
+ asc=view==='metric'?dir==='asc':view==='name'?dir!=='desc':dir==='desc';
+ refreshRegionChoices();
+ const area=params.get('region'), regionOrder=params.get('regionOrder');
+ regionFilter.value=!regionsFor(Number(ed.value))?'':Object.hasOwn(regionOrders,regionOrder)?regionOrders[regionOrder]:
+  [...regionFilter.options].slice(3).some(o=>o.value===area)?area:'';
+}
+function updateShareAddress(){
+ const url=new URL(location.href), p=url.searchParams;
+ for(const key of ['year','metric','sort','dir','region','regionOrder'])p.delete(key);
+ p.set('year',ed.value);
+ if(metric!=='revenue')p.set('metric',metric);
+ if(view!=='metric')p.set('sort',view);
+ if(view==='metric'&&asc)p.set('dir','asc');
+ if((view==='name'&&!asc)||(view==='rank'&&asc))p.set('dir','desc');
+ const area=regionFilter.value;
+ if(!area.startsWith('@')){if(area)p.set('region',area);}
+ else p.set('regionOrder',area.slice(1));
+ if(url.href!==location.href)history.replaceState(history.state,'',url.href);
+}
+function renderSharedView(){render();updateShareAddress();}
 const options=[...document.querySelectorAll('[data-sort]')];
 const make=(tag,v,c)=>{let n=document.createElement(tag);if(v!==undefined)n.textContent=v;if(c)n.className=c;return n;};
 function sort(rows,key){return [...rows].sort((a,b)=>BigInt(a[key])>BigInt(b[key])?-1:BigInt(a[key])<BigInt(b[key])?1:a.id.localeCompare(b.id));}
@@ -612,10 +643,13 @@ options.forEach(b=>b.addEventListener('click',()=>{
  if(k==='name'){asc=view==='name'?!asc:true;view='name';}
  else if(k==='rank'){asc=view==='rank'?!asc:false;view='rank';}
  else{asc=view==='metric'&&metric===k?!asc:false;view='metric';metric=k;picker.value=k;}
- render();
+ renderSharedView();
 }));
-picker.addEventListener('change',()=>{if(regionFilter.value.startsWith('@'))regionFilter.value='';metric=picker.value;asc=false;view='metric';render();});
-ed.addEventListener('change',()=>{regionFilter.value='';refreshRegionChoices();render();});query.addEventListener('input',render);regionFilter.addEventListener('change',render);
-refreshRegionChoices();render();for(const e of [ed,picker,query,regionFilter,...options,$('rank-full-table')])e.disabled=false;
+picker.addEventListener('change',()=>{if(regionFilter.value.startsWith('@'))regionFilter.value='';metric=picker.value;asc=false;view='metric';renderSharedView();});
+ed.addEventListener('change',()=>{regionFilter.value='';refreshRegionChoices();renderSharedView();});
+query.addEventListener('input',render);
+regionFilter.addEventListener('change',renderSharedView);
+window.addEventListener('popstate',()=>{restoreView();renderSharedView();});
+restoreView();renderSharedView();for(const e of [ed,picker,query,regionFilter,...options,$('rank-full-table')])e.disabled=false;
 })();
 </script></body></html>
