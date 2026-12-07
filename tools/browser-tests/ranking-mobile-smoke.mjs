@@ -298,7 +298,7 @@ try {
   const top2024Missing = await ownershipPage.locator('#rankData').evaluate(el => {
     const model = JSON.parse(el.textContent);
     return model.rows.filter(r => r.year === 2024)
-      .sort((a, b) => b.revenue - a.revenue).slice(0, 25)
+      .sort((a, b) => b.revenue - a.revenue).slice(0, 30)
       .filter(r => {
         const profile = model.profilesById[r.id];
         const o = profile?.ownershipByYear?.[2024] ?? profile?.ownership;
@@ -309,7 +309,7 @@ try {
   const top2023Missing = await ownershipPage.locator('#rankData').evaluate(el => {
     const model = JSON.parse(el.textContent);
     return model.rows.filter(r => r.year === 2023)
-      .sort((a, b) => b.revenue - a.revenue).slice(0, 15)
+      .sort((a, b) => b.revenue - a.revenue).slice(0, 25)
       .filter(r => r.id !== 'issuer-74f85b559faece8e199f61d5')
       .filter(r => {
         const o = model.profilesById[r.id]?.ownershipByYear?.[2023];
@@ -338,6 +338,11 @@ try {
     [2023, '中国国际金融股份有限公司', '中央汇金', null, null, '控股股东'],
     [2024, '中国国际金融股份有限公司', '中央汇金', null, null, '控股股东及实际控制人'],
     [2023, '平安证券股份有限公司', '平安信托', '中国平安'],
+    [2024, '东兴证券股份有限公司', '中国东方资产', '财政部', '中央汇金'],
+    [2025, '东兴证券股份有限公司', '中国东方资产', '中央汇金', '财政部'],
+    [2024, '民生证券股份有限公司', '国联证券', '无锡国联集团', '国联民生证券'],
+    [2025, '民生证券股份有限公司', '国联民生证券', '无锡国联集团'],
+    [2023, '长江证券股份有限公司', '新理益集团及国华人寿', null, '长江产业投资集团'],
     [2022, '中信证券股份有限公司', null, null, '越秀资本系'],
   ]) {
     await ownershipPage.locator('#editions').selectOption(String(year));
