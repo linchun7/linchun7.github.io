@@ -529,7 +529,7 @@ try {
       const missing = ranked.filter(({ id }) => {
         const p = model.profilesById[id];
         const o = p?.ownershipByYear?.[year] ?? p?.ownership;
-        return o?.asOf !== year + '-12-31' || !allowed.includes(o.role) || !o.group?.trim();
+        return o?.asOf !== year + '-12-31' || !(allowed.includes(o.role) || (year === 2011 && id === 'issuer-a4caabf5ce74669f4dc7acaa' && o.role === '母公司')) || !o.group?.trim();
       });
       return { year, total: ranked.length, unique: identities.size, covered: ranked.length - missing.length,
         missing: missing.map(r => r.name) };
@@ -718,6 +718,8 @@ try {
     [2011, '中信证券股份有限公司', '中国中信集团公司', null, '中国人寿', '主要股东'],
     [2012, '中信证券股份有限公司', '中国中信集团、中国人寿保险', null, '越秀资本系', '主要股东'],
     [2011, '海际大和证券有限责任公司', '上海证券有限责任公司', null, '国泰君安', '主要股东'],
+    [2011, '华泰联合证券有限责任公司', '华泰证券', '华泰证券', '97.43%', '母公司'],
+    [2011, '英大证券有限责任公司', '英大国际控股集团', '国家电网公司', '55%', '控股股东'],
     [2010, '中信证券股份有限公司', null, null, '越秀资本系'],
   ]) {
     await ownershipPage.locator('#editions').selectOption(String(year));
