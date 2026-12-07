@@ -96,14 +96,38 @@ try {
     return [item.revenue, item.profit, item.assets, item.equity];
   });
   assert.deepEqual(exactCITIC, ['1479401128640', '736090991794', '11439040507304', '7377050938501']);
+  await rosterPage.locator('#metric').selectOption('revenue');
   const ranks2011 = await ranks();
-  assert.equal(ranks2011.filter(x => x !== '—').length, 107);
-  assert.equal(ranks2011.filter(x => x === '—').length, 4);
+  assert.equal(ranks2011.length, 111);
+  assert.equal(ranks2011.filter(x => x !== '—').length, 108);
+  assert.deepEqual(ranks2011.slice(108), ['—', '—', '—']);
+  const manager2011 = await rosterPage.locator('#rankData').evaluate(el => {
+    const data = JSON.parse(el.textContent);
+    const matching = x => x.year === 2011 && x.id === 'issuer-0428b57ace6fd9086e72f9e3';
+    return {
+      values: data.rows.filter(matching).map(x => [x.revenue, x.profit, x.assets, x.equity]),
+      lookupCount: data.references.filter(matching).length,
+    };
+  });
+  assert.deepEqual(manager2011, {
+    values: [['33919478600', '9200423300', '106441090800', '92407455300']],
+    lookupCount: 0,
+  });
   await rosterPage.locator('#companySearch').fill('上海国泰君安证券资产管理有限公司');
   const historicalManager = resultRows.locator('tr').filter({
     has: rosterPage.locator('.bank-name').filter({ hasText: /^上海国泰君安证券资产管理有限公司$/ }),
   });
-  assert.equal(await historicalManager.locator('td').first().innerText(), '—');
+  assert.equal(await historicalManager.count(), 1);
+  assert.equal(await historicalManager.locator('td').first().innerText(), '74');
+  assert.equal(await historicalManager.locator('td[data-metric="revenue"]').innerText(), '3.39');
+  await historicalManager.getByRole('button').click();
+  const historicalDetail = rosterPage.locator('#issuerDetail');
+  assert.match(await historicalDetail.locator('.detail-context').innerText(), /2011 年度/);
+  const activeManagerYear = historicalDetail.locator('.detail-active-year');
+  assert.equal(await activeManagerYear.count(), 1);
+  for (const [metric, shown] of Object.entries({ revenue: '3.39', profit: '0.92', assets: '10.64', equity: '9.24' })) {
+    assert.equal(await activeManagerYear.locator(`td[data-detail-metric="${metric}"]`).textContent(), shown);
+  }
   await rosterPage.close();
 } catch (error) {
   await browser.close();
