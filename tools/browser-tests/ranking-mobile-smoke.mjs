@@ -523,19 +523,21 @@ try {
   const ownershipCoverage = await ownershipPage.locator('#rankData').evaluate(el => {
     const model = JSON.parse(el.textContent);
     const allowed = ['控股股东','主要股东','控股股东及实际控制人','全资股东','控股股东兼实际控制人'];
-    return [2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024].map(year => {
+    return [2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024].map(year => {
       const ranked = model.rows.filter(r => r.year === year);
       const identities = new Set(ranked.map(r => r.id));
       const missing = ranked.filter(({ id }) => {
         const p = model.profilesById[id];
         const o = p?.ownershipByYear?.[year] ?? p?.ownership;
-        return o?.asOf !== year + '-12-31' || !(allowed.includes(o.role) || (year === 2011 && id === 'issuer-a4caabf5ce74669f4dc7acaa' && o.role === '母公司')) || !o.group?.trim();
+        return o?.asOf !== year + '-12-31' || !(allowed.includes(o.role) || ((year === 2010 || year === 2011) && id === 'issuer-a4caabf5ce74669f4dc7acaa' && o.role === '母公司')) || !o.group?.trim();
       });
       return { year, total: ranked.length, unique: identities.size, covered: ranked.length - missing.length,
         missing: missing.map(r => r.name) };
     });
   });
   assert.deepEqual(ownershipCoverage, [
+    { year: 2009, total: 105, unique: 105, covered: 104, missing: ["大同证券经纪有限责任公司"] },
+    { year: 2010, total: 106, unique: 106, covered: 103, missing: ["东海证券有限责任公司","西部证券股份有限公司","大同证券经纪有限责任公司"] },
     { year: 2011, total: 108, unique: 108, covered: 108, missing: [] },
     { year: 2012, total: 110, unique: 110, covered: 110, missing: [] },
     { year: 2013, total: 113, unique: 113, covered: 113, missing: [] },
@@ -720,7 +722,15 @@ try {
     [2011, '海际大和证券有限责任公司', '上海证券有限责任公司', null, '国泰君安', '主要股东'],
     [2011, '华泰联合证券有限责任公司', '华泰证券', '华泰证券', '97.43%', '母公司'],
     [2011, '英大证券有限责任公司', '英大国际控股集团', '国家电网公司', '55%', '控股股东'],
-    [2010, '中信证券股份有限公司', null, null, '越秀资本系'],
+    [2009, '东海证券有限责任公司', '巨凝集团有限公司', null, '常州市巨凝建材', '主要股东'],
+    [2009, '广发证券股份有限公司', '吉林敖东', null, '辽宁成大', '主要股东'],
+    [2010, '广发证券股份有限公司', '辽宁成大、吉林敖东、中山公用、香江集团', null, null, '主要股东'],
+    [2010, '华泰联合证券有限责任公司', '华泰证券', '华泰证券', '97.43%', '母公司'],
+    [2009, '大同证券经纪有限责任公司', null, null, '大同银星'],
+    [2010, '东海证券有限责任公司', null, null, '常州投资集团'],
+    [2010, '西部证券股份有限公司', null, null, '陕西省电力建设投资开发公司'],
+    [2010, '大同证券经纪有限责任公司', null, null, '大同银星'],
+    [2008, '中信证券股份有限公司', null, null, '越秀资本系'],
   ]) {
     await ownershipPage.locator('#editions').selectOption(String(year));
     await ownershipPage.locator('#companySearch').fill(company);
@@ -734,7 +744,7 @@ try {
     } else assert.equal(await asOf.count(), 0);
     if (excluded) assert.ok(!(await profile.innerText()).includes(excluded));
     if (role) assert.equal(await profile.getByText(role, { exact: true }).count(), 1);
-    if (owner && role && ((year >= 2011 && year <= 2020) || (year === 2022 && company === '九州证券股份有限公司'))) {
+    if (owner && role && ((year >= 2009 && year <= 2020) || (year === 2022 && company === '九州证券股份有限公司'))) {
       const shownOwner = await profile.locator('dt').filter({ hasText: new RegExp('^' + role + '$') })
         .evaluate(label => label.nextElementSibling.textContent);
       assert.ok(shownOwner.includes(owner), year + ' ' + company + ': ' + shownOwner);
