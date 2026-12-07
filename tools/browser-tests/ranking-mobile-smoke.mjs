@@ -1164,6 +1164,7 @@ try {
   const latest = await read('editions');
   assert.ok((await tbody.locator('.bank-name').count()) > 100, 'latest rows render immediately');
   assert.deepEqual(requests, [], 'default first paint must not request data shards');
+  assert.equal(await header('rank').locator('.rank-basis-label').textContent(), '\u6309\u8425\u4e1a\u6536\u5165');
   assert.equal(params().get('year'), latest);
   assert.equal(await read('metric'), 'revenue');
   assert.equal(await broker.locator('link[rel=canonical]').getAttribute('href'), 'https://www.linchun.com.cn/tools/broker_rank/');
@@ -1190,6 +1191,7 @@ try {
   assert.match(requests[0], /year-2024-/);
   assert.equal(await read('companySearch'), '');
   assert.equal(await sortDirection('profit'), 'ascending');
+  assert.equal(await header('rank').locator('.rank-basis-label').textContent(), '\u6309\u51c0\u5229\u6da6');
   assert.deepEqual(await tbody.locator('tr .bank-name').allTextContents(), visibleRows);
   await selectBrokerYear(broker, latest);
   await selectBrokerYear(broker, '2024');
@@ -1207,6 +1209,7 @@ try {
   await openBroker(broker.url());
   assert.equal(await read('regionFilter'), regional[0]);
   assert.equal(await sortDirection('name'), 'descending');
+  assert.equal(await header('rank').locator('.rank-basis-label').textContent(), '\u6309\u51c0\u5229\u6da6');
   assert.equal(await broker.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), true);
   await broker.locator('#regionFilter').selectOption('@desc');
   assert.equal(params().get('regionOrder'), 'desc');
