@@ -311,6 +311,33 @@ try {
     assert.equal(await rowNamed('上海国泰海通证券资产管理有限公司').locator('.rank-delta').textContent(), delta);
     assert.equal(await rowNamed('国泰海通证券股份有限公司').locator('.rank-delta').textContent(), '—');
   }
+  // Search-only aliases do not combine the two broker statements or include the absorbed company.
+  for (const [year, queryText, expectedName, absentName] of [
+    ['2024', '国泰海通证券股份有限公司', '国泰君安证券股份有限公司', '国泰海通证券股份有限公司'],
+    ['2025', '国泰君安证券股份有限公司', '国泰海通证券股份有限公司', '国泰君安证券股份有限公司'],
+  ]) {
+    await rosterPage.locator('#editions').selectOption(year);
+    await rosterPage.locator('#companySearch').fill(queryText);
+    assert.equal(await rowNamed(expectedName).count(), 1);
+    assert.equal(await rowNamed(absentName).count(), 0);
+    assert.equal(await rowNamed('海通证券股份有限公司').count(), 0);
+  }
+  await rosterPage.locator('#companySearch').fill('原海通');
+  assert.equal(await rowNamed('海通证券股份有限公司').count(), 1);
+  assert.equal(await rowNamed('海通证券股份有限公司').locator('td').first().innerText(), '—');
+  assert.equal(await rowNamed('国泰海通证券股份有限公司').count(), 0);
+
+  await rosterPage.locator('#editions').selectOption('2024');
+  await rosterPage.locator('#companySearch').fill('国盛证券有限责任公司');
+  await rowNamed('国盛证券有限责任公司').getByRole('button').click();
+  const oldGuoshengChanges = oldHaitongDetail.locator('.detail-important-changes');
+  assert.equal(await oldGuoshengChanges.getByText('注销：被国盛金控吸收合并后，完成注销登记。', { exact: true }).count(), 1);
+  assert.equal(await oldGuoshengChanges.getByText('2026-01-30', { exact: true }).count(), 1);
+  await oldHaitongDetail.getByRole('button', { name: '关闭详情' }).click();
+  await oldHaitongDetail.waitFor({ state: 'hidden' });
+  await rosterPage.locator('#editions').selectOption('2025');
+  assert.equal(await rowNamed('国盛证券股份有限公司').count(), 0);
+  await rosterPage.locator('#companySearch').fill('');
   const changedHistoryReferences = await rosterPage.locator('#rankData').evaluate(el => {
     return JSON.parse(el.textContent).references.filter(x => x.detailFinancials)
       .map(x => [x.id, x.year, x.detailFinancials, x.sourceNote]);
@@ -429,7 +456,8 @@ try {
       [2017, 'issuer-e7c5a0ff8f0ed401fd7a786d', 'equity'], [2018, 'csc-financial', 'equity'],
       [2018, 'issuer-dd871ed570854a0620536807', 'equity'], [2020, 'issuer-dd871ed570854a0620536807', 'assets'],
       [2021, 'issuer-b59df51f163c2f0899a7093b', 'equity'], [2021, 'issuer-56670b093303e7b0a0ca2b32', 'profit'],
-      [2024, 'issuer-ffeb358ad5bd81dbfe6b9548', 'revenue'], [2025, 'issuer-258961784b6eef7c94a17028', 'profit']]
+      [2024, 'issuer-ffeb358ad5bd81dbfe6b9548', 'revenue'], [2025, 'issuer-258961784b6eef7c94a17028', 'profit'],
+      [2025, 'issuer-f461ef95bae544d579ead76d', 'revenue']]
       .map(([year, id, metric]) => {
         const peers = rows.filter(row => row.year === year);
         const row = peers.find(item => item.id === id);
@@ -447,6 +475,7 @@ try {
     ['上海东方证券资产管理有限公司', '143792323648', 30],
     ['申万宏源证券承销保荐有限责任公司', '21481928646', 126],
     ['东莞证券股份有限公司', '122705037709', 35],
+    ['国新证券股份有限公司', '178397770087', 65],
   ]);
   await rosterPage.locator('#companySearch').fill('');
   for (const [year, metric, name, position] of [
@@ -465,6 +494,7 @@ try {
     [2024, 'revenue', '申万宏源证券承销保荐有限责任公司', '126'],
     [2025, 'profit', '上海证券有限责任公司', '34'],
     [2025, 'profit', '东莞证券股份有限公司', '35'],
+    [2025, 'revenue', '国新证券股份有限公司', '65'],
   ]) {
     await rosterPage.locator('#editions').selectOption(String(year));
     await rosterPage.locator('#metric').selectOption(metric);
