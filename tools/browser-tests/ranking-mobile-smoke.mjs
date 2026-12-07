@@ -358,20 +358,22 @@ try {
   // Historical ownership is limited to the row's issuer and selected financial year.
   const ownershipCoverage = await ownershipPage.locator('#rankData').evaluate(el => {
     const model = JSON.parse(el.textContent);
-    return [[2023, 65], [2024, 100]].map(([year, top]) => {
-      const list = model.rows.filter(r => r.year === year).sort((a, b) => b.revenue - a.revenue);
-      const hasSnapshot = ({ id }) => {
+    const allowed = ['控股股东','主要股东','控股股东及实际控制人','全资股东','控股股东兼实际控制人'];
+    return [2023, 2024].map(year => {
+      const ranked = model.rows.filter(r => r.year === year);
+      const identities = new Set(ranked.map(r => r.id));
+      const missing = ranked.filter(({ id }) => {
         const p = model.profilesById[id];
-        const ownership = p?.ownershipByYear?.[year] ?? p?.ownership;
-        return ownership?.asOf === year + '-12-31' && !!ownership.group?.trim();
-      };
-      return { year, total: list.length, covered: list.filter(hasSnapshot).length,
-        topMissing: list.slice(0, top).filter(r => !hasSnapshot(r)).map(r => r.name) };
+        const o = p?.ownershipByYear?.[year] ?? p?.ownership;
+        return o?.asOf !== year + '-12-31' || !allowed.includes(o.role) || !o.group?.trim();
+      });
+      return { year, total: ranked.length, unique: identities.size, covered: ranked.length - missing.length,
+        missing: missing.map(r => r.name) };
     });
   });
   assert.deepEqual(ownershipCoverage, [
-    { year: 2023, total: 143, covered: 66, topMissing: [] },
-    { year: 2024, total: 147, covered: 100, topMissing: [] },
+    { year: 2023, total: 143, unique: 143, covered: 143, missing: [] },
+    { year: 2024, total: 147, unique: 147, covered: 147, missing: [] },
   ]);
   const aeronautical2008 = await ownershipPage.locator('#rankData').evaluate(el => {
     const peers = JSON.parse(el.textContent).rows.filter(r => r.year === 2008);
@@ -433,7 +435,14 @@ try {
     [2025, '国都证券股份有限公司', '浙商证券', '浙江省交通投资集团', null, '控股股东'],
     [2023, '申港证券股份有限公司', '茂宸集团控股、裕承环球市场、上海长甲投资、中诚信投资集团', null, null, '主要股东'],
     [2023, '高盛（中国）证券有限责任公司', '高盛集团有限公司', null, '北京高望', '全资股东'],
-    [2023, '北京高华证券有限责任公司', null, null, '高盛集团有限公司'],
+    [2023, '北京高华证券有限责任公司', '北京厚丰、北京高望、北京德尚', null, '高盛集团有限公司', '主要股东'],
+    [2023, '德邦证券股份有限公司', '上海兴业投资发展', '郭广昌', '山东财金', '控股股东'],
+    [2024, '德邦证券股份有限公司', '山东财金', '山东财金', '郭广昌', '主要股东'],
+    [2023, '联储证券股份有限公司', '青岛全球财富中心开发建设', null, '青岛金家岭', '主要股东'],
+    [2024, '联储证券股份有限公司', '青岛金家岭', null, '青岛全球财富中心开发建设', '主要股东'],
+    [2023, '银泰证券有限责任公司', '国银金融租赁', null, '绵阳久盛', '控股股东'],
+    [2024, '银泰证券有限责任公司', '绵阳久盛', null, '国银金融租赁', '控股股东'],
+    [2024, '宏信证券有限责任公司', '四川信托', null, '蜀道', '控股股东'],
     [2023, '瑞银证券有限责任公司', '北京市国有资产经营', null, null, '控股股东'],
     [2024, '瑞银证券有限责任公司', '北京市国有资产经营', null, null, '控股股东'],
     [2025, '瑞银证券有限责任公司', '瑞士银行（UBS AG）', null, '北京市国有资产经营', '全资股东'],
