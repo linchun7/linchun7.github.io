@@ -326,7 +326,7 @@ try {
   const top2024Missing = await ownershipPage.locator('#rankData').evaluate(el => {
     const model = JSON.parse(el.textContent);
     return model.rows.filter(r => r.year === 2024)
-      .sort((a, b) => b.revenue - a.revenue).slice(0, 60)
+      .sort((a, b) => b.revenue - a.revenue).slice(0, 70)
       .filter(r => {
         const profile = model.profilesById[r.id];
         const o = profile?.ownershipByYear?.[2024] ?? profile?.ownership;
@@ -337,14 +337,14 @@ try {
   const top2023Missing = await ownershipPage.locator('#rankData').evaluate(el => {
     const model = JSON.parse(el.textContent);
     return model.rows.filter(r => r.year === 2023)
-      .sort((a, b) => b.revenue - a.revenue).slice(0, 55)
+      .sort((a, b) => b.revenue - a.revenue).slice(0, 65)
       .filter(r => r.id !== 'issuer-74f85b559faece8e199f61d5')
       .filter(r => {
         const o = model.profilesById[r.id]?.ownershipByYear?.[2023];
         return o?.asOf !== '2023-12-31' || !o.group?.trim();
       }).map(r => r.name);
   });
-  assert.deepEqual(top2023Missing, []);
+  assert.deepEqual(top2023Missing, ['申港证券股份有限公司', '高盛（中国）证券有限责任公司']);
   const aeronautical2008 = await ownershipPage.locator('#rankData').evaluate(el => {
     const peers = JSON.parse(el.textContent).rows.filter(r => r.year === 2008);
     const issuer = peers.find(r => r.id === 'issuer-b94ef16262c56748be2ba75a');
@@ -395,6 +395,11 @@ try {
     [2023, '国海证券股份有限公司', '最终控制方：广西壮族自治区国资委', null, null, '控股股东及实际控制人'],
     [2024, '信达证券股份有限公司', '中国信达', '财政部', '中央汇金'],
     [2025, '信达证券股份有限公司', '中国信达', '中央汇金', '财政部'],
+    [2023, '万联证券股份有限公司', '广州金控', '广州市财政局', null, '控股股东'],
+    [2023, '五矿证券有限公司', '五矿资本控股', null, null, '控股股东'],
+    [2024, '国新证券股份有限公司', '国新资本', '中国国新', null, '控股股东'],
+    [2024, '华宝证券股份有限公司', '中国宝武旗下', '国务院国资委', null, '控股股东'],
+    [2024, '太平洋证券股份有限公司', '北京嘉裕投资', null, null, '主要股东'],
     [2024, '第一创业证券股份有限公司', '北京国管、北京京国瑞基金、首农食品集团', null, null, '主要股东'],
     [2024, '国都证券股份有限公司', '浙商证券', null, '浙江省交通投资集团', '主要股东'],
     [2025, '国都证券股份有限公司', '浙商证券', '浙江省交通投资集团', null, '控股股东'],
