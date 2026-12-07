@@ -72,8 +72,25 @@ try {
   }
   await rosterPage.locator('#editions').selectOption('2008');
   const ranks2008 = await ranks();
-  assert.equal(ranks2008.filter(x => x !== '—').length, 103);
-  assert.ok(ranks2008.slice(103).every(x => x === '—'));
+  assert.equal(ranks2008.filter(x => x !== '—').length, 104);
+  assert.deepEqual(ranks2008.slice(104), ['—', '—', '—']);
+  const dx2008 = await rosterPage.locator('#rankData').evaluate(el => {
+    const data = JSON.parse(el.textContent);
+    const hasId = x => x.year === 2008 && x.id === 'issuer-a2ea93af56373e83ea996da2';
+    const found = data.rows.filter(hasId);
+    return { values: found.map(x => [x.revenue, x.profit, x.assets, x.equity]), lookup: data.references.filter(hasId).length };
+  });
+  assert.deepEqual(dx2008, { values: [['86928926026','41474361602','710075107056','208449993939']], lookup: 0 });
+  await rosterPage.locator('#metric').selectOption('revenue');
+  await rosterPage.locator('#companySearch').fill('东兴证券');
+  const dongxing = resultRows.locator('tr').filter({
+    has: rosterPage.getByText('东兴证券股份有限公司', { exact: true }).and(rosterPage.locator('.bank-name')),
+  });
+  assert.equal(await dongxing.count(), 1);
+  assert.equal(await dongxing.locator('td').first().innerText(), '36');
+  await dongxing.getByRole('button').click();
+  assert.match(await detail.locator('.detail-reference-notes').innerText(), /2008 年有全年审计数据，采用次年经审计的追溯调整数/);
+  await detail.getByRole('button', { name: '关闭详情' }).click();
   for (const name of ['信泰证券有限责任公司', '上海远东证券有限公司']) {
     await rosterPage.locator('#companySearch').fill(name);
     const lookupRow = resultRows.locator('tr').filter({
