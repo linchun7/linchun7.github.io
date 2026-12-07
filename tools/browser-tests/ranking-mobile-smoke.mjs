@@ -19,7 +19,14 @@ try {
   const ranks = () => resultRows.locator('tr td:first-child').allTextContents();
   let numbers = await ranks();
   const rankedCount = numbers.filter(text => text !== '—').length;
-  assert.ok(rankedCount >= 79);
+  assert.ok(rankedCount >= 81);
+  const exactFY05 = await rosterPage.locator('#rankData').evaluate(el => JSON.parse(el.textContent).rows
+    .filter(x => x.year === 2005 && ['众成证券经纪有限责任公司', '广州证券有限责任公司'].includes(x.name))
+    .map(x => [x.name, x.revenue, x.profit, x.assets, x.equity]));
+  assert.deepEqual(exactFY05.sort(), [
+    ['众成证券经纪有限责任公司', '2705436867', '-2231075072', '32230918561', '4392181354'],
+    ['广州证券有限责任公司', '-3835487085', '-1970651291', '133409650945', '42705132159'],
+  ].sort());
   assert.ok(numbers.slice(rankedCount).length >= 10);
   assert.ok(numbers.slice(rankedCount).every(x => x === '—'));
   await rosterPage.locator('button[data-sort="revenue"]').click();
@@ -61,6 +68,7 @@ try {
     ['华泰证券股份有限公司', '江苏国信集团', '江苏省国资委'],
     ['中银国际证券股份有限公司', '中银国际控股', null],
     ['招商证券资产管理有限公司', '招商证券', null],
+    ['天府证券有限责任公司', '四川天府信托', '蜀道投资集团'],
   ]) {
     await ownershipPage.locator('#companySearch').fill(company);
     await ownershipPage.getByRole('button', { name: company, exact: true }).click();
