@@ -427,7 +427,8 @@ try {
     const { rows } = JSON.parse(el.textContent);
     return [[2012, 'fy2013-sac-201404291714160', 'revenue'], [2013, 'issuer-3bd3dc60cc52da61f5fe5719', 'equity'],
       [2017, 'issuer-e7c5a0ff8f0ed401fd7a786d', 'equity'], [2018, 'csc-financial', 'equity'],
-      [2018, 'issuer-dd871ed570854a0620536807', 'equity'], [2020, 'issuer-dd871ed570854a0620536807', 'assets']]
+      [2018, 'issuer-dd871ed570854a0620536807', 'equity'], [2020, 'issuer-dd871ed570854a0620536807', 'assets'],
+      [2021, 'issuer-b59df51f163c2f0899a7093b', 'equity'],       [2021, 'issuer-56670b093303e7b0a0ca2b32', 'profit']]
       .map(([year, id, metric]) => {
         const peers = rows.filter(row => row.year === year);
         const row = peers.find(item => item.id === id);
@@ -441,6 +442,8 @@ try {
     ['中信建投证券股份有限公司', '4605485449960', 12],
     ['川财证券有限责任公司', '140542614827', 110],
     ['川财证券有限责任公司', '301408711216', 111],
+    ['网信证券有限责任公司', '-413262837297', 139],
+    ['上海东方证券资产管理有限公司', '143792323648', 30],
   ]);
   await rosterPage.locator('#companySearch').fill('');
   for (const [year, metric, name, position] of [
