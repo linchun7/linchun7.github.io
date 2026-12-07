@@ -11,6 +11,38 @@ const specs = [
   ['supermarket_rank', 'editions', 'companySearch', 'sales', 3],
   ['sichuan_private_rank', 'editions', 'companySearch', 'revenueWan', 3],
 ];
+try {
+  const rosterPage = await browser.newPage();
+  await rosterPage.goto(base + '/tools/broker_rank/');
+  await rosterPage.locator('#editions').selectOption('2005');
+  const resultRows = rosterPage.locator('#resultRows');
+  const ranks = () => resultRows.locator('tr td:first-child').allTextContents();
+  let numbers = await ranks();
+  const rankedCount = numbers.filter(text => text !== '—').length;
+  assert.ok(rankedCount >= 79);
+  assert.ok(numbers.slice(rankedCount).length >= 10);
+  assert.ok(numbers.slice(rankedCount).every(x => x === '—'));
+  await rosterPage.locator('button[data-sort="revenue"]').click();
+  numbers = await ranks();
+  assert.ok(numbers.slice(rankedCount).every(x => x === '—'));
+  await rosterPage.locator('#companySearch').fill('英大证券');
+  const historical = resultRows.getByRole('button', { name: '蔚深证券有限责任公司', exact: true });
+  await historical.click();
+  const detail = rosterPage.locator('#issuerDetail');
+  assert.match(await detail.innerText(), /2006 年更名为英大证券/);
+  await detail.getByRole('button', { name: '关闭详情' }).click();
+  await rosterPage.locator('#companySearch').fill('');
+  await rosterPage.locator('#regionFilter').selectOption('深圳');
+  assert.equal(new URL(rosterPage.url()).searchParams.get('region'), '深圳');
+  assert.ok((await resultRows.locator('.bank-name').allTextContents()).includes('蔚深证券有限责任公司'));
+  await rosterPage.locator('#editions').selectOption('2015');
+  await rosterPage.locator('#regionFilter').selectOption('乌鲁木齐');
+  assert.ok((await resultRows.locator('.bank-name').allTextContents()).includes('申万宏源证券承销保荐有限责任公司'));
+  await rosterPage.close();
+} catch (error) {
+  await browser.close();
+  throw error;
+}
 const widths = region => region.evaluate(element => ({
   table: element.scrollWidth - element.clientWidth,
   page: document.documentElement.scrollWidth - innerWidth,
