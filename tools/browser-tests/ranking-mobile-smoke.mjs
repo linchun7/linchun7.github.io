@@ -439,7 +439,7 @@ try {
   const ownershipCoverage = await ownershipPage.locator('#rankData').evaluate(el => {
     const model = JSON.parse(el.textContent);
     const allowed = ['控股股东','主要股东','控股股东及实际控制人','全资股东','控股股东兼实际控制人'];
-    return [2023, 2024].map(year => {
+    return [2021, 2022, 2023, 2024].map(year => {
       const ranked = model.rows.filter(r => r.year === year);
       const identities = new Set(ranked.map(r => r.id));
       const missing = ranked.filter(({ id }) => {
@@ -452,9 +452,23 @@ try {
     });
   });
   assert.deepEqual(ownershipCoverage, [
+    { year: 2021, total: 139, unique: 139, covered: 139, missing: [] },
+    { year: 2022, total: 140, unique: 140, covered: 139, missing: ['九州证券股份有限公司'] },
     { year: 2023, total: 143, unique: 143, covered: 143, missing: [] },
     { year: 2024, total: 147, unique: 147, covered: 147, missing: [] },
   ]);
+  assert.deepEqual(await ownershipPage.locator('#rankData').evaluate(el => {
+    const model = JSON.parse(el.textContent);
+    const ids = [2021, 2022].map(year =>
+      model.rows.find(row => row.year === year && row.name === '网信证券有限责任公司').id);
+    const linked = model.detailHistoryGroups.some(group => ids.every(id => group.includes(id)));
+    const groups = ids.map((id, index) => model.profilesById[id].ownershipByYear[2021 + index].group);
+    return { ids, linked, groups };
+  }), {
+    ids: ['issuer-b59df51f163c2f0899a7093b', 'issuer-30db92b3409bb29b4930104b'],
+    linked: true,
+    groups: ['联合创业集团', '指南针']
+  });
   const aeronautical2008 = await ownershipPage.locator('#rankData').evaluate(el => {
     const peers = JSON.parse(el.textContent).rows.filter(r => r.year === 2008);
     const issuer = peers.find(r => r.id === 'issuer-b94ef16262c56748be2ba75a');
@@ -485,6 +499,16 @@ try {
   assert.equal(zheshang2008.id, 'issuer-a776592df20da30e76d4267f');
   assert.equal(zheshang2008.revenue, '76364233831');
   for (const [year, company, owner, control, excluded, role] of [
+    [2021, '中信证券股份有限公司', '中信有限', null, '中信金控', '主要股东'],
+    [2022, '中信证券股份有限公司', '中信有限', null, '中信金控', '主要股东'],
+    [2021, '招商证券股份有限公司', '深圳市招融投资控股', '招商局集团', '招商局金融控股', '控股股东'],
+    [2022, '招商证券股份有限公司', '招商局金融控股', '招商局集团', '深圳市招融投资控股', '控股股东'],
+    [2021, '方正证券股份有限公司', '北大方正集团', '北京大学', '新方正集团', '控股股东'],
+    [2022, '方正证券股份有限公司', '新方正集团', '中国平安', '北大方正集团', '控股股东'],
+    [2021, '九州证券股份有限公司', '同创九鼎集团', null, '武汉开发投资', '控股股东'],
+    [2022, '九州证券股份有限公司', null, null, '武汉开发投资'],
+    [2021, '网信证券有限责任公司', '联合创业集团', null, '指南针', '控股股东'],
+    [2022, '网信证券有限责任公司', '指南针', null, '联合创业集团', '全资股东'],
     [2024, '中信证券股份有限公司', '越秀资本系', null, '19.84%'],
     [2025, '中信证券股份有限公司', '中信金控（19.84%）〔中信集团旗下〕、越秀资本系', null, '6.1%'],
     [2024, '华泰证券股份有限公司', '江苏国信集团、江苏交通控股', '江苏省国资委'],
@@ -537,7 +561,7 @@ try {
     [2024, '民生证券股份有限公司', '国联证券', '无锡国联集团', '国联民生证券'],
     [2025, '民生证券股份有限公司', '国联民生证券', '无锡国联集团'],
     [2023, '长江证券股份有限公司', '新理益集团及国华人寿', null, '长江产业投资集团'],
-    [2022, '中信证券股份有限公司', null, null, '越秀资本系'],
+    [2020, '中信证券股份有限公司', null, null, '越秀资本系'],
   ]) {
     await ownershipPage.locator('#editions').selectOption(String(year));
     await ownershipPage.locator('#companySearch').fill(company);
