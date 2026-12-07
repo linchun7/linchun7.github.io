@@ -377,6 +377,32 @@ try {
     ['620633818552', 13, true],
     ['739778609200', 2, true],
   ]);
+  const standaloneFinancialFixes = await rosterPage.locator('#rankData').evaluate(el => {
+    const { rows } = JSON.parse(el.textContent);
+    const corrections = [[2017,"issuer-99aac9eeea58e04c34b3932b","assets","4362856167871"],[2017,"issuer-99aac9eeea58e04c34b3932b","equity","1391529302346"],[2016,"issuer-3bd3dc60cc52da61f5fe5719","profit","240918365684"]];
+    const criteria = ['revenue', 'profit', 'assets', 'equity'];
+    return corrections.map(([year, id, metric, old]) => {
+      const peers = rows.filter(row => row.year === year);
+      const order = input => [...input].sort((a, b) => {
+        const left = BigInt(a[metric]), right = BigInt(b[metric]);
+        return left === right ? 0 : left > right ? -1 : 1;
+      }).map(row => row.id);
+      const current = order(peers);
+      const former = order(peers.map(row => row.id === id ? { ...row, [metric]: old } : row));
+      const displaced = former.filter((company, i) => company !== current[i]);
+      const moved = former.splice(former.indexOf(id), 1)[0];
+      former.splice(current.indexOf(id), 0, moved);
+      const row = peers.find(item => item.id === id);
+      return [row[metric], current.indexOf(id) + 1, displaced.length,
+        former.every((company, i) => company === current[i]),
+        criteria.map(field => row[field])];
+    });
+  });
+  assert.deepEqual(standaloneFinancialFixes, [
+    ['4144162731220', 38, 5, true, ['265114070539', '86286567954', '4144162731220', '1422448558640']],
+    ['1422448558640', 31, 2, true, ['265114070539', '86286567954', '4144162731220', '1422448558640']],
+    ['240918366684', 13, 0, true, ['620633818552', '240918366684', '10651366092485', '3053228681808']],
+  ]);
   for (const [year, query, display] of [
     [2013, '东莞证券股份有限公司', '东莞证券有限责任公司'],
     [2014, '东莞证券有限责任公司', '东莞证券股份有限公司'],
@@ -416,6 +442,9 @@ try {
     [2013, 'equity', '齐鲁证券有限公司', '18'],
     [2014, 'revenue', '齐鲁证券有限公司', '12'],
     [2014, 'profit', '浙江浙商证券资产管理有限公司', '87'],
+    [2016, 'profit', '中泰证券股份有限公司', '13'],
+    [2017, 'assets', '长城证券股份有限公司', '38'],
+    [2017, 'equity', '长城证券股份有限公司', '31'],
   ]) {
     await rosterPage.locator('#editions').selectOption(String(year));
     await rosterPage.locator('#metric').selectOption(metric);
