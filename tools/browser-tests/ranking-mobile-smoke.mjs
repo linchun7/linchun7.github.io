@@ -200,6 +200,15 @@ try {
   await rosterPage.locator('#regionFilter').selectOption('上海');
   assert.equal(await legacyHaitong.count(), 1);
   assert.equal(await legacyHaitong.locator('td').first().innerText(), '—');
+  await legacyHaitong.getByRole('button').click();
+  const oldHaitongDetail = rosterPage.locator('#issuerDetail');
+  const missingHaitongYear = oldHaitongDetail.locator('.detail-active-year');
+  assert.equal(await missingHaitongYear.count(), 1);
+  assert.match(await missingHaitongYear.locator('th').innerText(), /2024 年/);
+  assert.deepEqual(await missingHaitongYear.locator('td').allTextContents(), ['—', '—', '—', '—']);
+  assert.match(await oldHaitongDetail.locator('.detail-reference-notes').innerText(), /2024 年：尚未取得可核验的全年公司单体财务数据/);
+  assert.match(await oldHaitongDetail.locator('.detail-reference-notes').innerText(), /2025 年：原海通证券于2025年3月被国泰君安吸收合并/);
+  await oldHaitongDetail.getByRole('button', { name: '关闭详情' }).click();
   await rosterPage.locator('#regionFilter').selectOption('北京');
   assert.equal(await legacyHaitong.count(), 0);
   await rosterPage.locator('#regionFilter').selectOption('');
@@ -222,7 +231,11 @@ try {
   assert.equal(await rowNamed('国泰君安证券股份有限公司').locator('.rank-delta').textContent(), '↑ 4');
   await rosterPage.locator('#editions').selectOption('2025');
   await rosterPage.locator('#metric').selectOption('revenue');
-  assert.equal(await rowNamed('国泰海通证券股份有限公司').locator('.rank-delta').textContent(), '—');
+  for (const [metric, delta] of [['revenue','↑ 1'], ['profit','↓ 4'], ['assets','↓ 2'], ['equity','持平']]) {
+    await rosterPage.locator('#metric').selectOption(metric);
+    assert.equal(await rowNamed('上海国泰海通证券资产管理有限公司').locator('.rank-delta').textContent(), delta);
+    assert.equal(await rowNamed('国泰海通证券股份有限公司').locator('.rank-delta').textContent(), '—');
+  }
   await rosterPage.close();
 } catch (error) {
   await browser.close();
