@@ -309,7 +309,7 @@ try {
   const top2023Missing = await ownershipPage.locator('#rankData').evaluate(el => {
     const model = JSON.parse(el.textContent);
     return model.rows.filter(r => r.year === 2023)
-      .sort((a, b) => b.revenue - a.revenue).slice(0, 10)
+      .sort((a, b) => b.revenue - a.revenue).slice(0, 15)
       .filter(r => r.id !== 'issuer-74f85b559faece8e199f61d5')
       .filter(r => {
         const o = model.profilesById[r.id]?.ownershipByYear?.[2023];
@@ -317,7 +317,14 @@ try {
       }).map(r => r.name);
   });
   assert.deepEqual(top2023Missing, []);
-  for (const [year, company, owner, control, excluded] of [
+  const zheshang2008 = await ownershipPage.locator('#rankData').evaluate(el => {
+    const ranked = JSON.parse(el.textContent).rows.filter(r => r.year === 2008)
+      .sort((a, b) => b.revenue - a.revenue);
+    return ranked[41];
+  });
+  assert.equal(zheshang2008.id, 'issuer-a776592df20da30e76d4267f');
+  assert.equal(zheshang2008.revenue, '76364233831');
+  for (const [year, company, owner, control, excluded, role] of [
     [2024, '中信证券股份有限公司', '越秀资本系', null, '19.84%'],
     [2025, '中信证券股份有限公司', '中信金控（19.84%）〔中信集团旗下〕、越秀资本系', null, '6.1%'],
     [2024, '华泰证券股份有限公司', '江苏国信集团、江苏交通控股', '江苏省国资委'],
@@ -328,6 +335,9 @@ try {
     [2025, '财通证券股份有限公司', '浙江省创新投资集团', '浙江省财政厅', '浙江省金融控股有限公司'],
     [2023, '中信证券股份有限公司', '中信金控〔中信集团旗下〕、越秀资本系', null, '19.84%'],
     [2023, '中国银河证券股份有限公司', '中国银河金融控股', '中央汇金'],
+    [2023, '中国国际金融股份有限公司', '中央汇金', null, null, '控股股东'],
+    [2024, '中国国际金融股份有限公司', '中央汇金', null, null, '控股股东及实际控制人'],
+    [2023, '平安证券股份有限公司', '平安信托', '中国平安'],
     [2022, '中信证券股份有限公司', null, null, '越秀资本系'],
   ]) {
     await ownershipPage.locator('#editions').selectOption(String(year));
@@ -341,6 +351,7 @@ try {
       assert.ok((await profile.innerText()).includes(owner));
     } else assert.equal(await asOf.count(), 0);
     if (excluded) assert.ok(!(await profile.innerText()).includes(excluded));
+    if (role) assert.equal(await profile.getByText(role, { exact: true }).count(), 1);
     const controllerLabel = profile.locator('dt').filter({ hasText: /^实际控制人$/ });
     if (control) {
       assert.equal(await controllerLabel.count(), 1);
