@@ -27,7 +27,7 @@ try {
     ['众成证券经纪有限责任公司', '2705436867', '-2231075072', '32230918561', '4392181354'],
     ['广州证券有限责任公司', '-3835487085', '-1970651291', '133409650945', '42705132159'],
   ].sort());
-  assert.ok(numbers.slice(rankedCount).length >= 10);
+  assert.equal(numbers.slice(rankedCount).length, 34);
   assert.ok(numbers.slice(rankedCount).every(x => x === '—'));
   await rosterPage.locator('button[data-sort="revenue"]').click();
   numbers = await ranks();
@@ -64,11 +64,18 @@ try {
   const ownershipPage = await browser.newPage();
   await ownershipPage.goto(base + '/tools/broker_rank/');
   await ownershipPage.waitForFunction(() => !document.querySelector('#editions').disabled);
+  const incompleteOwners = await ownershipPage.locator('#rankData').evaluate(el => {
+    const model = JSON.parse(el.textContent);
+    return model.rows.filter(r => r.year === 2025 && !model.profilesById[r.id]?.ownership?.group).map(r => r.name);
+  });
+  assert.deepEqual(incompleteOwners, []);
   for (const [company, owner, control] of [
     ['华泰证券股份有限公司', '江苏国信集团', '江苏省国资委'],
     ['中银国际证券股份有限公司', '中银国际控股', null],
     ['招商证券资产管理有限公司', '招商证券', null],
     ['天府证券有限责任公司', '四川天府信托', '蜀道投资集团'],
+    ['申万宏源西部证券有限公司', '申万宏源证券', null],
+    ['德邦证券股份有限公司', '亚东兴业', '山东财金'],
   ]) {
     await ownershipPage.locator('#companySearch').fill(company);
     await ownershipPage.getByRole('button', { name: company, exact: true }).click();
