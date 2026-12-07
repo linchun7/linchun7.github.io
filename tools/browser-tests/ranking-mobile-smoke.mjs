@@ -299,7 +299,7 @@ try {
   const top2024Missing = await ownershipPage.locator('#rankData').evaluate(el => {
     const model = JSON.parse(el.textContent);
     return model.rows.filter(r => r.year === 2024)
-      .sort((a, b) => b.revenue - a.revenue).slice(0, 50)
+      .sort((a, b) => b.revenue - a.revenue).slice(0, 60)
       .filter(r => {
         const profile = model.profilesById[r.id];
         const o = profile?.ownershipByYear?.[2024] ?? profile?.ownership;
@@ -310,7 +310,7 @@ try {
   const top2023Missing = await ownershipPage.locator('#rankData').evaluate(el => {
     const model = JSON.parse(el.textContent);
     return model.rows.filter(r => r.year === 2023)
-      .sort((a, b) => b.revenue - a.revenue).slice(0, 50)
+      .sort((a, b) => b.revenue - a.revenue).slice(0, 55)
       .filter(r => r.id !== 'issuer-74f85b559faece8e199f61d5')
       .filter(r => {
         const o = model.profilesById[r.id]?.ownershipByYear?.[2023];
@@ -369,6 +369,10 @@ try {
     [2024, '信达证券股份有限公司', '中国信达', '财政部', '中央汇金'],
     [2025, '信达证券股份有限公司', '中国信达', '中央汇金', '财政部'],
     [2024, '第一创业证券股份有限公司', '北京国管、北京京国瑞基金、首农食品集团', null, null, '主要股东'],
+    [2024, '国都证券股份有限公司', '浙商证券', null, '浙江省交通投资集团', '主要股东'],
+    [2025, '国都证券股份有限公司', '浙商证券', '浙江省交通投资集团', null, '控股股东'],
+    [2024, '高盛（中国）证券有限责任公司', '高盛集团有限公司', null, '高盛（亚洲）'],
+    [2024, '上海国泰君安证券资产管理有限公司', '国泰君安证券', null, '国泰海通证券'],
     [2023, '天风证券股份有限公司', '湖北宏泰集团', '湖北省财政厅'],
     [2023, '信达证券股份有限公司', '中国信达资产管理', '财政部', '中央汇金'],
     [2024, '东莞证券股份有限公司', '锦龙股份、东莞控股、东莞金控集团、东莞金控资本', '东莞市国资委', '75.40%'],
