@@ -298,7 +298,7 @@ try {
   const top2024Missing = await ownershipPage.locator('#rankData').evaluate(el => {
     const model = JSON.parse(el.textContent);
     return model.rows.filter(r => r.year === 2024)
-      .sort((a, b) => b.revenue - a.revenue).slice(0, 15)
+      .sort((a, b) => b.revenue - a.revenue).slice(0, 25)
       .filter(r => {
         const profile = model.profilesById[r.id];
         const o = profile?.ownershipByYear?.[2024] ?? profile?.ownership;
@@ -311,6 +311,10 @@ try {
     [2025, '中信证券股份有限公司', '中信金控（19.84%）〔中信集团旗下〕、越秀资本系', null, '6.1%'],
     [2024, '华泰证券股份有限公司', '江苏国信集团、江苏交通控股', '江苏省国资委'],
     [2024, '国泰君安证券股份有限公司', '上海国有资产经营有限公司', '上海国际集团'],
+    [2024, '长江证券股份有限公司', '新理益集团、湖北能源、三峡资本', null, '长江产业投资集团'],
+    [2025, '长江证券股份有限公司', '长江产业投资集团、新理益集团', null, '湖北能源'],
+    [2024, '财通证券股份有限公司', '浙江省金融控股有限公司', '浙江省财政厅', '浙江省创新投资集团'],
+    [2025, '财通证券股份有限公司', '浙江省创新投资集团', '浙江省财政厅', '浙江省金融控股有限公司'],
     [2023, '中信证券股份有限公司', null, null, '越秀资本系'],
   ]) {
     await ownershipPage.locator('#editions').selectOption(String(year));
