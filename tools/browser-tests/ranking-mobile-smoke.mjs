@@ -11,6 +11,45 @@ const specs = [
   ['supermarket_rank', 'editions', 'companySearch', 'sales', 3],
   ['sichuan_private_rank', 'editions', 'companySearch', 'revenueWan', 3],
 ];
+try {
+  const rosterPage = await browser.newPage();
+  await rosterPage.goto(base + '/tools/broker_rank/');
+  await rosterPage.locator('#editions').selectOption('2005');
+  const resultRows = rosterPage.locator('#resultRows');
+  const ranks = () => resultRows.locator('tr td:first-child').allTextContents();
+  let numbers = await ranks();
+  const rankedCount = numbers.filter(text => text !== '—').length;
+  assert.ok(rankedCount >= 81);
+  const exactFY05 = await rosterPage.locator('#rankData').evaluate(el => JSON.parse(el.textContent).rows
+    .filter(x => x.year === 2005 && ['众成证券经纪有限责任公司', '广州证券有限责任公司'].includes(x.name))
+    .map(x => [x.name, x.revenue, x.profit, x.assets, x.equity]));
+  assert.deepEqual(exactFY05.sort(), [
+    ['众成证券经纪有限责任公司', '2705436867', '-2231075072', '32230918561', '4392181354'],
+    ['广州证券有限责任公司', '-3835487085', '-1970651291', '133409650945', '42705132159'],
+  ].sort());
+  assert.ok(numbers.slice(rankedCount).length >= 10);
+  assert.ok(numbers.slice(rankedCount).every(x => x === '—'));
+  await rosterPage.locator('button[data-sort="revenue"]').click();
+  numbers = await ranks();
+  assert.ok(numbers.slice(rankedCount).every(x => x === '—'));
+  await rosterPage.locator('#companySearch').fill('英大证券');
+  const historical = resultRows.getByRole('button', { name: '蔚深证券有限责任公司', exact: true });
+  await historical.click();
+  const detail = rosterPage.locator('#issuerDetail');
+  assert.match(await detail.innerText(), /2006 年更名为英大证券/);
+  await detail.getByRole('button', { name: '关闭详情' }).click();
+  await rosterPage.locator('#companySearch').fill('');
+  await rosterPage.locator('#regionFilter').selectOption('深圳');
+  assert.equal(new URL(rosterPage.url()).searchParams.get('region'), '深圳');
+  assert.ok((await resultRows.locator('.bank-name').allTextContents()).includes('蔚深证券有限责任公司'));
+  await rosterPage.locator('#editions').selectOption('2015');
+  await rosterPage.locator('#regionFilter').selectOption('乌鲁木齐');
+  assert.ok((await resultRows.locator('.bank-name').allTextContents()).includes('申万宏源证券承销保荐有限责任公司'));
+  await rosterPage.close();
+} catch (error) {
+  await browser.close();
+  throw error;
+}
 const widths = region => region.evaluate(element => ({
   table: element.scrollWidth - element.clientWidth,
   page: document.documentElement.scrollWidth - innerWidth,
@@ -29,6 +68,7 @@ try {
     ['华泰证券股份有限公司', '江苏国信集团', '江苏省国资委'],
     ['中银国际证券股份有限公司', '中银国际控股', null],
     ['招商证券资产管理有限公司', '招商证券', null],
+    ['天府证券有限责任公司', '四川天府信托', '蜀道投资集团'],
   ]) {
     await ownershipPage.locator('#companySearch').fill(company);
     await ownershipPage.getByRole('button', { name: company, exact: true }).click();
