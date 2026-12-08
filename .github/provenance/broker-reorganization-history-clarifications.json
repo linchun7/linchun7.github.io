@@ -1,0 +1,61 @@
+{
+  "scope": "Verified legal entity details only.",
+  "items": [
+    {
+      "id": "issuer-d75be32d330fc49db1dfc5d9",
+      "entity": "华鑫证券有限责任公司",
+      "sources": [
+        {
+          "url": "https://static.cninfo.com.cn/finalpage/2017-04-07/1203259094.PDF#page=138",
+          "attachment": "1203259094.PDF",
+          "physicalPages": [
+            137,
+            138,
+            139
+          ],
+          "basis": "最终在西安证券重组基础上新设；初期无锡合并方案未执行，非旧法人改名。"
+        }
+      ]
+    },
+    {
+      "id": "issuer-a3b6c4de1a5285649382ef57",
+      "entity": "山西证券股份有限公司",
+      "sources": [
+        {
+          "url": "https://static.cninfo.com.cn/finalpage/2014-04-22/63888075.PDF#page=93",
+          "attachment": "63888075.PDF",
+          "physicalPages": [
+            93
+          ],
+          "basis": "2013年11月收购格林期货，吸收合并主体是格林期货及大华期货。"
+        },
+        {
+          "url": "https://epaper.stcn.com/paper/zqsb/html/2014-07/31/content_598615.htm",
+          "basis": "发行人债募摘要“报告期内重大资产重组情况”确认2013年11月完成。"
+        }
+      ]
+    },
+    {
+      "id": "issuer-f461ef95bae544d579ead76d",
+      "entity": "国新证券股份有限公司",
+      "sources": [
+        {
+          "url": "https://static.sse.com.cn/disclosure/bond/announcement/company/c/new/2023-03-29/163373_20230329_4HX7.pdf#page=18",
+          "attachment": "163373_20230329_4HX7.pdf",
+          "physicalPages": [
+            18
+          ],
+          "basis": "2022-06-24完成股权交割，国新资本成为母公司；与7月更名分开。"
+        },
+        {
+          "url": "https://static.sse.com.cn/disclosure/bond/announcement/company/c/new/2022-06-27/163373_20220627_1_xmKg31LT.pdf#page=2",
+          "attachment": "163373_20220627_1_xmKg31LT.pdf",
+          "physicalPages": [
+            2
+          ],
+          "basis": "发行人同期公告确认完成交割、国新资本成为控股股东。"
+        }
+      ]
+    }
+  ]
+}

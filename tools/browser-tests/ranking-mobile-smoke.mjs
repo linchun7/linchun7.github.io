@@ -968,6 +968,18 @@ try {
       assert.equal(await branchTransfer.count(), 0);
       await close();
     }
+    await openBrokerFact(2025, "华鑫证券有限责任公司");
+    assert.equal(await detail.locator(".detail-profile-origin").textContent(), "在原西安证券重组基础上新设。2001 年 2 月获证监会批准，3 月在深圳登记成立。");
+    await close();
+    for (const [year, name, date, copy] of [[2013,"山西证券股份有限公司","2013-11","完成格林期货收购；格林期货吸收合并大华期货，更名为格林大华期货。"],[2025,"国新证券股份有限公司","2022-06","国新资本完成受让股权，成为控股股东。"]]) {
+      await openBrokerFact(year, name);
+      const milestone = detail.locator(".detail-important-changes").getByText(copy, { exact: true });
+      await milestone.waitFor();
+      assert.equal(await milestone.count(), 1);
+      assert.equal(await milestone.evaluate(el => el.previousElementSibling.textContent), date);
+      if (year === 2025) assert.equal(await detail.locator(".detail-important-changes").getByText("完成工商更名，由华融证券更为国新证券。", { exact: true }).count(), 1);
+      await close();
+    }
     const fields = await open(2014, '上海证券有限责任公司');
     assert.equal(fields['控股股东'], '国泰君安证券');
     const changes = detail.locator('.detail-important-changes');
