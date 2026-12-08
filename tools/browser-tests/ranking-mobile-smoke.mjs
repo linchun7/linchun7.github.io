@@ -1167,6 +1167,11 @@ try {
   await openBroker();
   const latest = await read('editions');
   assert.ok((await tbody.locator('.bank-name').count()) > 100, 'latest rows render immediately');
+  assert.equal(await broker.locator('h1').count(), 1);
+  assert.equal(await broker.locator('#workspaceTitle .app-brand').isVisible(), true);
+  const boardHeading = await broker.locator('#workspaceTitle').innerText();
+  assert.doesNotMatch(boardHeading, /\b20\d{2}\b/);
+  assert.doesNotMatch(await broker.locator('#resultStatus').innerText(), /\b20\d{2}\b/);
   assert.deepEqual(requests, [], 'default first paint must not request data shards');
   assert.equal(await header('rank').locator('.rank-basis-label').textContent(), '\u6309\u8425\u4e1a\u6536\u5165');
   assert.equal(params().get('year'), latest);
@@ -1222,6 +1227,10 @@ try {
   assert.equal(await sortDirection('name'), 'descending');
   assert.equal(await header('rank').locator('.rank-basis-label').textContent(), '\u6309\u51c0\u5229\u6da6');
   assert.equal(await broker.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), true);
+  assert.equal(await broker.locator('#workspaceTitle').innerText(), boardHeading);
+  assert.match(await broker.locator('#resultStatus').innerText(), /\d+/);
+  assert.doesNotMatch(await broker.locator('#resultStatus').innerText(), /\b2024\b/);
+  assert.equal(await read('editions'), '2024');
   const mobileBasis = header('rank').locator('.rank-basis-label');
   assert.equal(await mobileBasis.isVisible(), false, 'no duplicate rank basis in mobile compact');
   const fullTable = broker.locator('#rank-full-table');
