@@ -1,0 +1,8 @@
+{
+  "scope":"Three issuer-verified legal aliases for search only; annual entries and linked scope are unchanged.",
+  "searchAliases":[
+    {"id":"issuer-7a47d756b86e27021db4ca36","aliases":["福建兴业证券公司"],"url":"https://static.cninfo.com.cn/finalpage/2010-10-12/58511354.PDF#page=36","physicalPages":[15,36],"basis":"兴业证券招股说明书。1994 年批准组建同名公司，2000 年批复改制更名。"},
+    {"id":"issuer-365e936bf0c6a766cba367c0","aliases":["福建省华福证券公司"],"url":"https://static.sse.com.cn/disclosure/bond/announcement/company/c/new/2026-06-30/245577_20260630_42BK.pdf#page=27","physicalPages":[27],"basis":"华福证券募集说明书列明初名。"},
+    {"id":"issuer-98f1c0e8dbc20ff89114110a","aliases":["首创证券经纪有限责任公司"],"url":"https://static.cninfo.com.cn/finalpage/2026-03-21/1225022492.PDF#page=132","physicalPages":[132],"basis":"首创证券 2025 年年度报告列明旧名。"}
+  ]
+}

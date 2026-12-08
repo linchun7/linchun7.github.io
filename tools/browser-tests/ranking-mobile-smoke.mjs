@@ -23,6 +23,30 @@ const specs = [
   ['sichuan_private_rank', 'editions', 'companySearch', 'revenueWan', 3],
 ];
 try {
+  const limitedHistory = await browser.newPage();
+  try {
+    await limitedHistory.goto(base + '/tools/broker_rank/?year=2020');
+    await selectBrokerYear(limitedHistory, '2020');
+    await limitedHistory.evaluate(() => {
+      window.originalBrokerReplaceState = history.replaceState;
+      history.replaceState = () => {
+        throw new DOMException('Synthetic browser history limit', 'SecurityError');
+      };
+    });
+    const fetched = limitedHistory.waitForResponse(response => /year-2024-[a-f0-9]+\.json$/.test(response.url()), { timeout: 30000 });
+    await limitedHistory.locator('#editions').selectOption('2024');
+    assert.equal((await fetched).status(), 200);
+    await limitedHistory.waitForFunction(() => !document.querySelector('#editions').disabled);
+    assert.equal(await limitedHistory.locator('#editions').inputValue(), '2024');
+    assert.match(await limitedHistory.locator('#tableCaption').textContent(), /^2024 年券商榜/);
+    assert.equal(await limitedHistory.locator('#resultRows .bank-name').filter({hasText: /^华福证券有限责任公司$/}).count(), 1);
+    assert.equal(await limitedHistory.locator('.rank-load-status.year-load-error').count(), 0);
+    assert.equal(new URL(limitedHistory.url()).searchParams.get('year'), '2020');
+    await limitedHistory.evaluate(() => { history.replaceState = window.originalBrokerReplaceState; });
+    await selectBrokerYear(limitedHistory, '2023');
+  } finally {
+    await limitedHistory.close();
+  }
   const rosterPage = await browser.newPage();
   await rosterPage.goto(base + '/tools/broker_rank/');
   await selectBrokerYear(rosterPage, '2005');
@@ -487,6 +511,13 @@ try {
     [2005,"成都证券公司","国金证券有限责任公司"],
     [2005,"成都证券有限责任公司","国金证券有限责任公司"],
     [2005,"成都证券经纪有限责任公司","国金证券有限责任公司"],
+    [2005,"福建兴业证券公司","兴业证券股份有限公司"],
+    [2006,"福建兴业证券公司","兴业证券股份有限公司"],
+    [2025,"福建兴业证券公司","兴业证券股份有限公司"],
+    [2005,"福建省华福证券公司","广发华福证券有限责任公司"],
+    [2025,"福建省华福证券公司","华福证券股份有限公司"],
+    [2005,"首创证券经纪有限责任公司","首创证券有限责任公司"],
+    [2025,"首创证券经纪有限责任公司","首创证券股份有限公司"],
     [2023, '国证资管', '安信证券资产管理有限公司'],
     [2023, '安信资管', '安信证券资产管理有限公司'],
     [2024, '国证资管', '国投证券资产管理有限公司'],
@@ -502,6 +533,10 @@ try {
     await selectBrokerYear(rosterPage, String(year));
     await rosterPage.locator('#companySearch').fill(search);
     assert.equal(await rowNamed(name).count(), 1);
+    if (/^(福建兴业证券公司|福建省华福证券公司|首创证券经纪有限责任公司)$/.test(search)) {
+      assert.deepEqual(await resultRows.locator(".bank-name").allTextContents(), [name]);
+      if (search === "福建兴业证券公司" && year < 2007) assert.equal(await rowNamed(name).locator(".rank-value").textContent(), "—");
+    }
     if (/^(深圳国投证券有限公司|成都证券公司|成都证券有限责任公司|成都证券经纪有限责任公司)$/.test(search)) {
       assert.deepEqual(await resultRows.locator(".bank-name").allTextContents(), [name]);
     }
@@ -679,6 +714,8 @@ try {
     ['东莞证券股份有限公司', '122705037709', 35],
     ['国新证券股份有限公司', '178397770087', 65],
   ]);
+  // Independent rank matrix: give rapid History API updates a fresh document window.
+  await rosterPage.goto(base + '/tools/broker_rank/');
   await rosterPage.locator('#companySearch').fill('');
   for (const [year, metric, name, position] of [
     [2006, 'assets', '宏源证券股份有限公司', '18'],
