@@ -1,0 +1,63 @@
+{
+  "scope": "Verified brokerage histories only.",
+  "items": [
+    {
+      "id": "issuer-22ce2d7030a5de24317b6c12",
+      "entity": "第一创业证券股份有限公司",
+      "sources": [
+        {
+          "url": "https://static.cninfo.com.cn/finalpage/2016-04-28/1202261478.PDF#page=21",
+          "attachment": "1202261478.PDF",
+          "physicalPages": [
+            21
+          ],
+          "basis": "发行人招股书摘要：2002年4月核准增资扩股并更名。非工商完成日。"
+        },
+        {
+          "url": "https://static.cninfo.com.cn/finalpage/2023-04-29/1216683247.PDF#page=10",
+          "attachment": "1216683247.PDF",
+          "physicalPages": [
+            10
+          ],
+          "basis": "发行人2022年报沿革复核，与承销保荐子公司区分。"
+        }
+      ]
+    },
+    {
+      "id": "issuer-50686dbad40088069e8f4765",
+      "entity": "红塔证券股份有限公司",
+      "sources": [
+        {
+          "url": "https://static.sse.com.cn/bond/bridge2/disclosure/announcement/c/202409/047186_20240902_BE8E.pdf#page=18",
+          "attachment": "047186_20240902_BE8E.pdf",
+          "physicalPages": [
+            18
+          ],
+          "basis": "审计报表附注：三家信托机构的证券业务重组，不是吸收三家信托法人。"
+        },
+        {
+          "url": "https://static.sse.com.cn/bond/bridge2/disclosure/announcement/c/202409/047186_20240902_26SX.pdf#page=5",
+          "attachment": "047186_20240902_26SX.pdf",
+          "physicalPages": [
+            5
+          ],
+          "basis": "发行人募集说明书验证红塔集团等共同发起，不作为现控股关系。"
+        }
+      ]
+    },
+    {
+      "id": "issuer-1b90ac021571366aed53a83f",
+      "entity": "德邦证券股份有限公司",
+      "sources": [
+        {
+          "url": "https://www.tebon.com.cn/main/a/20260130/205278.html",
+          "basis": "发行人年度回顾：注册地址由上海迁至山东济南。"
+        },
+        {
+          "url": "https://www.thepaper.cn/newsDetail_forward_32972356",
+          "basis": "济南历下政务公开实录核实2025年11月；不外推具体日，不涉及资管子公司。"
+        }
+      ]
+    }
+  ]
+}
