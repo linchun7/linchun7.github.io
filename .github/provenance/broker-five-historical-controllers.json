@@ -1,0 +1,85 @@
+{
+  "scope": "Five supported year-end actual-controller fields only.",
+  "items": [
+    {
+      "id": "issuer-fccdcb2321a62bb746ff5472",
+      "year": 2014,
+      "entity": "南京证券股份有限公司",
+      "controller": "南京市国有资产投资管理控股（集团）",
+      "sources": [
+        {
+          "url": "https://www.sse.com.cn/disclosure/bond/announcement/company/c/3056534606321609.pdf#page=55",
+          "attachment": "3056534606321609.pdf",
+          "physicalPages": [
+            55
+          ],
+          "basis": "最近三年及一期（含2014年）实际控制人未发生变化；不据此推定2014年直接控股股东。"
+        }
+      ]
+    },
+    {
+      "id": "issuer-d02377c837d78cb9fb99b6ab",
+      "year": 2015,
+      "entity": "华安证券股份有限公司",
+      "controller": "安徽省国资委",
+      "sources": [
+        {
+          "url": "https://static.sse.com.cn/bond/bridge2/disclosure/announcement/c/201807/007456_20180719_1K9O.pdf#page=44",
+          "attachment": "007456_20180719_1K9O.pdf",
+          "physicalPages": [
+            44
+          ],
+          "basis": "发行人追溯实际控制人最近三年及一期未变化，涵盖2015年。"
+        }
+      ]
+    },
+    {
+      "id": "issuer-99aac9eeea58e04c34b3932b",
+      "year": 2015,
+      "entity": "长城证券股份有限公司",
+      "controller": "中国华能集团",
+      "sources": [
+        {
+          "url": "https://cgws.com/upload/20160429/201604291461916974613.pdf#page=13",
+          "attachment": "201604291461916974613.pdf",
+          "physicalPages": [
+            13
+          ],
+          "basis": "当期财务报表附注明确实际控制人为中国华能集团公司。"
+        }
+      ]
+    },
+    {
+      "id": "issuer-3bd3dc60cc52da61f5fe5719",
+      "year": 2017,
+      "entity": "中泰证券股份有限公司",
+      "controller": "山东省国资委",
+      "sources": [
+        {
+          "url": "https://static.sse.com.cn/bond/bridge2/disclosure/announcement/c/202009/014065_20200910_LEN0.pdf#page=28",
+          "attachment": "014065_20200910_LEN0.pdf",
+          "physicalPages": [
+            28
+          ],
+          "basis": "发行人追溯最近三年及一期实际控制人未变化，涵盖2017、2018年。"
+        }
+      ]
+    },
+    {
+      "id": "issuer-3bd3dc60cc52da61f5fe5719",
+      "year": 2018,
+      "entity": "中泰证券股份有限公司",
+      "controller": "山东省国资委",
+      "sources": [
+        {
+          "url": "https://static.sse.com.cn/bond/bridge2/disclosure/announcement/c/202009/014065_20200910_LEN0.pdf#page=28",
+          "attachment": "014065_20200910_LEN0.pdf",
+          "physicalPages": [
+            28
+          ],
+          "basis": "同份发行人募集说明书明确回溯覆盖2018年。"
+        }
+      ]
+    }
+  ]
+}
