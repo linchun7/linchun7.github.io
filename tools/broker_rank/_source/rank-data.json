@@ -2505,7 +2505,9 @@
     {"id":"issuer-0428b57ace6fd9086e72f9e3","year":2011,"name":"上海国泰君安证券资产管理有限公司","revenue":"33919478600","profit":"9200423300","assets":"106441090800","equity":"92407455300"},
     {"id":"issuer-a2ea93af56373e83ea996da2","year":2008,"name":"东兴证券股份有限公司","revenue":"86928926026","profit":"41474361602","assets":"710075107056","equity":"208449993939","sourceNote":"2007 年筹建期间已承接闽发证券的证券类资产。2008 年有全年审计数据，采用次年经审计的追溯调整数。"},
     {"id":"issuer-7ce1329f13c64aee76bd7464","name":"大同证券经纪有限责任公司","year":2006,"revenue":"10834900294","profit":"4248799876","assets":"131183225811","equity":"14035783075","sourceNote":"采用 2006 年原会计口径的全年单体数据。2007 年报告按新准则重述上年比较数；营业收入已按报告披露的差异调节表核对回原口径。"},
-    {"id":"issuer-f60f54517331b3c5d1a69ae7","year":2005,"name":"西安华弘证券经纪有限责任公司","revenue":"1270156331","profit":"-1880547441","assets":"15403814308","equity":"256280122","sourceNote":"2005 年数据取自 2006 年审计报告的公司报表比较数。"}
+    {"id":"issuer-f60f54517331b3c5d1a69ae7","year":2005,"name":"西安华弘证券经纪有限责任公司","revenue":"1270156331","profit":"-1880547441","assets":"15403814308","equity":"256280122","sourceNote":"2005 年数据取自 2006 年审计报告的公司报表比较数。"},
+    {"id":"issuer-historical-shanghai-far-east-securities","name":"上海远东证券有限公司","year":2007,"revenue":"108569270000","profit":"74288190000","assets":"349819340000","equity":"137463290000","sourceNote":"取自新时代证券 2008 年审计报告附注中的远东证券 2007 年比较数据，经立信审计。原披露精确至 100 元。"},
+    {"id":"issuer-historical-shanghai-far-east-securities","name":"上海远东证券有限公司","year":2008,"revenue":"-35508010000","profit":"-41534690000","assets":"273038920000","equity":"95928600000","sourceNote":"取自新时代证券 2008 年审计报告附注中的远东证券单列数据，经立信审计。原披露精确至 100 元。"}
   ],
   "references": [
     {"id":"issuer-f221ea038fca68909b290ecd","year":2025,"name":"中天国富证券有限公司","kind":"basis","revenue":"23490207138","profit":"-6102649817","assets":"354701693868","equity":"329360425622","sourceNote":"2025 年列示经审计的公司单体全年数据；公开文件未附编制基础说明，暂不参与排名。"},
@@ -2544,7 +2546,7 @@
     {"id":"issuer-9d20c46870f15a969741d5bc","year":2014,"name":"银河金汇证券资产管理有限公司","kind":"auditExcluded","reason":"该年度报告期不足全年。","period":"2014-04-25 至 2014-12-31"},
     {"id":"issuer-c30f97aec313b24979a4f7ab","year":2014,"name":"兴证证券资产管理有限公司","kind":"auditExcluded","reason":"该年度报告期不足全年。","period":"2014-06-09 至 2014-12-31"},
     {"id":"issuer-a434c7ae5145d34e1b2bc00f","year":2014,"name":"金通证券有限责任公司","kind":"auditExcluded","reason":"该年度报告期不足全年。","period":"2014-08-27 至 2014-12-31"},
-    {"id":"issuer-e47045998edac93d49fc2132","year":2014,"name":"齐鲁证券（上海）资产管理有限公司","kind":"auditExcluded","reason":"该年度报告期不足全年。","period":"2014-08-13 至 2014-12-31"},
+    {"id":"issuer-e47045998edac93d49fc2132","year":2014,"name":"齐鲁证券（上海）资产管理有限公司","kind":"auditExcluded","reason":"该年度报告期不足全年。","period":"2014-08-13 至 2014-12-31","detailFinancials":{"revenue":"3929190000","profit":"15740000","assets":"14067100000","equity":"10040150000"},"sourceNote":"2014 年 8 月成立，报告期不足全年，不参与排名。详情数字按已披露的审计数据列示。"},
     {"id":"issuer-b59df51f163c2f0899a7093b","year":2013,"name":"诚浩证券有限责任公司","kind":"auditExcluded","reason":"2013 年度财务报表相关数据经监管认定失实。"},
     {"id":"issuer-e97e6f61c6dc6a9bb240ef9f","year":2013,"name":"浙江浙商证券资产管理有限公司","kind":"auditExcluded","reason":"2013 年为设立首年，报告期不足全年。"},
     {"id":"issuer-b59df51f163c2f0899a7093b","year":2012,"name":"诚浩证券有限责任公司","kind":"auditExcluded","reason":"证监会认定该年度财务数据存在虚假记载，不参与排名。"},
@@ -2574,7 +2576,7 @@
     {"id":"issuer-b94ef16262c56748be2ba75a","year":2005,"name":"航空证券有限责任公司","kind":"auditExcluded","reason":"当年审计报告为保留意见，涉及预计负债等项目，暂不参与排名。"},
     {"id":"issuer-historical-fucheng-brokerage","year":2005,"name":"富成证券经纪有限公司","kind":"auditExcluded","reason":"当年审计报告为保留意见，涉及损益确认，暂不参与排名。"},
     {"id":"issuer-6e362f5bc3846fb1be26aef9","year":2005,"name":"爱建证券有限责任公司","kind":"auditExcluded","reason":"当年审计报告无法表示意见，暂不参与排名。"},
-    {"id":"issuer-74f85b559faece8e199f61d5","year":2025,"name":"海通证券股份有限公司","kind":"auditExcluded","reason":"原海通证券于2025年3月被国泰君安吸收合并，不具备独立法人的全年可比数据，不参与排名。","searchAliases":["原海通证券"]},
+    {"id":"issuer-74f85b559faece8e199f61d5","year":2025,"name":"海通证券股份有限公司","kind":"auditExcluded","reason":"2025 年 3 月 14 日完成吸收合并交割，原海通证券仅供查阅，不参与当年排名。","searchAliases":["原海通证券"]},
     {"id":"issuer-0c3781dc44877e9d649c27e2","year":2019,"name":"野村东方国际证券有限公司","kind":"auditExcluded","reason":"该年度报告期不足全年。","period":"2019-08-20 至 2019-12-31","detailFinancials":{"revenue":"5662173117","profit":"-5435048727","assets":"205168347465","equity":"194564951273"},"sourceNote":"首期财务期间为 2019 年 8 月 20 日至 12 月 31 日，不参与排名。"},
     {"id":"issuer-3967c6d9ac7ace3a6779ff9a","year":2019,"name":"摩根大通证券（中国）有限公司","kind":"auditExcluded","reason":"该年度报告期不足全年。","period":"2019-08-22 至 2019-12-31","detailFinancials":{"revenue":"247131221","profit":"-8589893612","assets":"79288283519","equity":"71410106388"},"sourceNote":"首期财务期间为 2019 年 8 月 22 日至 12 月 31 日，不参与排名。"},
     {"id":"issuer-b1469bad8de33f786a6aa356","year":2019,"name":"上海华信证券有限责任公司","kind":"auditExcluded","reason":"2019年11月被撤销证券业务许可，未获得可核验的当年财务数据，不参与排名。"},
@@ -2617,9 +2619,7 @@
     {"id":"issuer-7f5b6f5cd0e9af760175daf1","year":2006,"name":"国泰君安证券股份有限公司","kind":"unrankedCoverage","sourceNote":"见当年行业名录，尚未取得可比全年单体数据。"},
     {"id":"issuer-historical-shanghai-far-east-securities","year":2006,"name":"上海远东证券有限公司","kind":"unrankedCoverage","sourceNote":"见当年行业名录，尚未取得可比全年单体数据。"},
     {"id":"issuer-historical-taiyang-securities","year":2007,"name":"泰阳证券有限责任公司","kind":"unrankedCoverage","sourceNote":"见当年中国证券业协会统计，尚未取得可比全年单体数据。"},
-    {"id":"issuer-historical-shanghai-far-east-securities","year":2007,"name":"上海远东证券有限公司","kind":"unrankedCoverage","sourceNote":"见当年中国证券业协会统计，尚未取得可比全年单体数据。"},
     {"id":"issuer-historical-xintai-securities","name":"信泰证券有限责任公司","sourceNote":"2008 年末仍为独立公司，2009 年由华泰证券吸收合并。尚未取得可比的全年单体数据。","year":2008,"kind":"unrankedCoverage"},
-    {"id":"issuer-historical-shanghai-far-east-securities","name":"上海远东证券有限公司","sourceNote":"2008 年获准由新时代证券吸收合并，2009 年完成工商变更并注销。尚未取得可比的全年单体数据。","year":2008,"kind":"unrankedCoverage"},
     {"id":"issuer-56670b093303e7b0a0ca2b32","year":2010,"name":"上海东方证券资产管理有限公司","kind":"unrankedCoverage","sourceNote":"2010 年 7 月开业，首年经营不足全年，不参与排名。"},
     {"id":"issuer-0428b57ace6fd9086e72f9e3","year":2010,"name":"上海国泰君安证券资产管理有限公司","kind":"unrankedCoverage","sourceNote":"2010 年 10 月开业，首年经营不足全年，不参与排名。"},
     {"id":"issuer-74f85b559faece8e199f61d5","year":2024,"name":"海通证券股份有限公司","kind":"missingStandalone","searchAliases":["原海通证券"],"sourceNote":"尚未取得可核验的全年公司单体财务数据，仅供查阅，不参与排名。"}
@@ -5450,6 +5450,7 @@
     }
   },
   "eventsById": {
+    "issuer-682f5cf3617b19545e35d4fe": [{"date":"2025-12-31","type":"实际控制人变更","statement":"实际控制人由江西省交通运输厅变更为江西省国资委，控股股东仍为江西省交通投资集团。"}],
     "issuer-06c98a64b45c4afbf94b50ad": [
       {
         "date": "2023-09-18",
