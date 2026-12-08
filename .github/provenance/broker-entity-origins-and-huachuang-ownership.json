@@ -1,0 +1,95 @@
+{
+  "scope": "Legal-entity profiles only; no ranking or financial changes.",
+  "items": [
+    {
+      "id": "issuer-463b5cc7b699897ea4fe29c2",
+      "entity": "渤海证券",
+      "sources": [
+        {
+          "url": "https://static.sse.com.cn/stock/disclosure/announcement/c/202303/001490_20230301_MCZY.pdf#page=40",
+          "attachment": "001490_20230301_MCZY.pdf",
+          "physicalPages": [
+            40,
+            41
+          ],
+          "basis": "正式设立及改制"
+        },
+        {
+          "url": "https://static.sse.com.cn/disclosure/bond/announcement/company/c/3448789671770299.pdf#page=23",
+          "attachment": "3448789671770299.pdf",
+          "physicalPages": [
+            23
+          ],
+          "basis": "原天津证券与四家信托的证券营业部重组；不是四家信托公司整体合并"
+        }
+      ]
+    },
+    {
+      "id": "issuer-c133a39ce99919786f5787eb",
+      "entity": "华创证券",
+      "sources": [
+        {
+          "url": "https://static.sse.com.cn/bond/bridge2/disclosure/announcement/c/202007/013571_20200729_IS0R.pdf#page=34",
+          "attachment": "013571_20200729_IS0R.pdf",
+          "physicalPages": [
+            34
+          ],
+          "basis": "2019 年 9 月完成交易，成为华创阳安全资子公司"
+        },
+        {
+          "url": "https://static.sse.com.cn/bond/bridge/information/c/202202/2a03c72dd3444e4cb4bef5bc1c60eabf.pdf#page=24",
+          "attachment": "2a03c72dd3444e4cb4bef5bc1c60eabf.pdf",
+          "physicalPages": [
+            24
+          ],
+          "basis": "2019 年末股东表确认；9 月 6 日协议日期不当成交割日"
+        }
+      ]
+    },
+    {
+      "id": "guojin-securities",
+      "entity": "国金证券（存续主体）",
+      "sources": [
+        {
+          "url": "https://static.cninfo.com.cn/finalpage/2009-03-28/50688368.PDF#page=11",
+          "attachment": "50688368.PDF",
+          "physicalPages": [
+            11
+          ],
+          "basis": "成都建投吸收合并原国金并更名；成都证券属证券业务渊源"
+        },
+        {
+          "url": "https://static.sse.com.cn/disclosure/bond/announcement/company/c/new/2023-04-27/138566_20230427_DPT1.pdf#page=150",
+          "attachment": "138566_20230427_DPT1.pdf",
+          "physicalPages": [
+            150
+          ],
+          "basis": "存续主体原已在上交所上市，非 2008 年券商 IPO；旧国金记录不改"
+        }
+      ]
+    },
+    {
+      "id": "issuer-b69f9005d5b5acfaefbc458d",
+      "entity": "财信证券",
+      "sources": [
+        {
+          "url": "https://static.sse.com.cn/stock/disclosure/announcement/c/202303/001591_20230301_760V.pdf#page=36",
+          "attachment": "001591_20230301_760V.pdf",
+          "physicalPages": [
+            35,
+            36
+          ],
+          "basis": "实际设立文件，非预核准"
+        },
+        {
+          "url": "https://static.sse.com.cn/bond/bridge2/disclosure/announcement/c/202501/717a74_20250102_EL3J.pdf#page=182",
+          "attachment": "717a74_20250102_EL3J.pdf",
+          "physicalPages": [
+            182
+          ],
+          "basis": "2002 年由湖南信托、湖南国投共同发起，不作为现控制结构"
+        }
+      ]
+    }
+  ]
+}

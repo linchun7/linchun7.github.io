@@ -852,6 +852,22 @@ try {
       assert.equal(await detail.locator(".detail-important-changes").getByText("完成工商变更，成为国联证券全资子公司。", { exact: true }).count(), 0);
       await close();
     }
+    for (const [year, name, copy] of [[2025,"渤海证券股份有限公司","2001 年 5 月在天津设立，由原天津证券与四家信托机构的证券营业部重组而来，原名渤海证券有限责任公司；2008 年 7 月改制为股份公司。"],[2008,"国金证券股份有限公司","证券业务源自 1990 年成立的成都证券。已在上交所上市的成都建投于 2008 年吸收合并原国金证券后更为现名。"],[2025,"财信证券股份有限公司","2002 年 8 月由湖南信托与湖南国投共同发起设立，原名财富证券有限责任公司。"]]) {
+      await open(year, name);
+      assert.ok((await detail.locator(".detail-profile-origin").textContent()).includes(copy));
+      await close();
+    }
+    await open(2019, "华创证券有限责任公司");
+    const fullOwnership = detail.locator(".detail-important-changes").getByText("华创阳安完成收购剩余股权，华创证券成为其全资子公司。", { exact: true });
+    assert.equal(await fullOwnership.count(), 1);
+    assert.equal(await fullOwnership.evaluate(el => el.previousElementSibling.textContent), "2019-09");
+    await close();
+    await selectBrokerYear(evidencePage, 2007);
+    await evidencePage.locator("#companySearch").fill("国金证券");
+    await evidencePage.getByRole("button", { name: "国金证券有限责任公司", exact: true }).click();
+    assert.match(await detail.locator(".detail-profile-origin").textContent(), /2006 年更名为国金证券有限责任公司/);
+    assert.doesNotMatch(await detail.locator(".detail-profile-origin").textContent(), /已在上交所上市的成都建投/);
+    await close();
     const fields = await open(2014, '上海证券有限责任公司');
     assert.equal(fields['控股股东'], '国泰君安证券');
     const changes = detail.locator('.detail-important-changes');
