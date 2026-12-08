@@ -515,6 +515,7 @@ try {
     ["issuer-b94ef16262c56748be2ba75a",2005,"航空证券有限责任公司",{"revenue":"2462449570","profit":"-32118712352","assets":"60845232900","equity":"15553132720"},["0.25","−3.21","6.08","1.56"],"按当年原报告列示；国债诉讼相关预计负债存在审计保留，仅供查阅。"],
     ["issuer-historical-fucheng-brokerage",2005,"富成证券经纪有限公司",{"revenue":"2091599564","profit":"-17665623365","assets":"18541212497","equity":"-7563897658"},["0.21","−1.77","1.85","−0.76"],"按原报告口径列示；债务重组收益的会计处理存在审计保留，仅供查阅。"],
     ["issuer-56670b093303e7b0a0ca2b32",2010,"上海东方证券资产管理有限公司",{"profit":"1576054739","equity":"31576054739"},["—","0.16","—","3.16"],"2010 年 7 月开业，首年经营不足全年。净利润和净资产据东方证券同年审计附注列示，不参与排名。"],
+    ["issuer-0428b57ace6fd9086e72f9e3",2010,"上海国泰君安证券资产管理有限公司",{"profit":"6812630800","equity":"86812630800"},["—","0.68","—","8.68"],"2010 年 10 月开业，首年经营不足全年，不参与排名。净利润和净资产据母公司审计财务报表附注列示。"],
   ];
   for (const [id, year, , financials, , sourceNote] of supplementalReferences) {
     expectedHistoryReferences.push([id, year, financials, sourceNote]);
@@ -606,6 +607,44 @@ try {
     }
   } finally {
     await supplementalReferencePage.close();
+  }
+
+  const ownershipPage = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  try {
+    const detail = ownershipPage.locator('#issuerDetail[open]');
+    const openCompany = async name => {
+      await ownershipPage.locator('#companySearch').fill(name);
+      await ownershipPage.getByRole('button', { name, exact: true }).click();
+    };
+    await ownershipPage.goto(base + '/tools/broker_rank/?year=2014');
+    await selectBrokerYear(ownershipPage, 2014);
+    for (const [name, group, direct, controller] of [
+      ['国金证券股份有限公司', '长沙九芝堂集团、清华控股、涌金投资控股', '长沙九芝堂（集团）有限公司', '陈金霞'],
+      ['东吴证券股份有限公司', '苏州国际发展集团', '苏州国际发展集团', '苏州市国有资产监督管理委员会'],
+      ['西部证券股份有限公司', '陕西省电力建设投资开发公司、上海城投控股、西部信托', '陕西省电力建设投资开发公司', null],
+    ]) {
+      await openCompany(name);
+      const profile = detail.locator('.detail-company-profile');
+      await profile.getByText('股权数据截至 2014-12-31', { exact: true }).waitFor();
+      const fields = await profile.locator('dl').evaluateAll(lists => Object.fromEntries(
+        lists.flatMap(list => [...list.querySelectorAll('dt')].map(dt => [dt.textContent, dt.nextElementSibling.textContent]))
+      ));
+      assert.equal(fields['主要股东'], group);
+      assert.equal(fields['控股股东'], direct);
+      assert.equal(fields['实际控制人'] ?? null, controller);
+      await detail.getByRole('button', { name: '关闭详情' }).click();
+    }
+    await selectBrokerYear(ownershipPage, 2025);
+    await openCompany('国都证券股份有限公司');
+    const changes = detail.locator('.detail-important-changes');
+    const transfer = '浙商证券完成股份过户，成为第一大股东';
+    await changes.getByText(transfer, { exact: false }).waitFor();
+    const entries = await changes.locator('dd').allTextContents();
+    const board = entries.findIndex(entry => entry.includes('董事会换届后，浙商证券取得控制权'));
+    assert.ok(board >= 0 && entries.findIndex(entry => entry.includes(transfer)) > board);
+    assert.equal(entries.filter(entry => entry.includes(transfer)).length, 1);
+  } finally {
+    await ownershipPage.close();
   }
 
   for (const [year, search, name] of [
