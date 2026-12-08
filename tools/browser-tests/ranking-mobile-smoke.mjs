@@ -487,6 +487,13 @@ try {
     [2005,"成都证券公司","国金证券有限责任公司"],
     [2005,"成都证券有限责任公司","国金证券有限责任公司"],
     [2005,"成都证券经纪有限责任公司","国金证券有限责任公司"],
+    [2005,"福建兴业证券公司","兴业证券股份有限公司"],
+    [2006,"福建兴业证券公司","兴业证券股份有限公司"],
+    [2025,"福建兴业证券公司","兴业证券股份有限公司"],
+    [2005,"福建省华福证券公司","广发华福证券有限责任公司"],
+    [2025,"福建省华福证券公司","华福证券股份有限公司"],
+    [2005,"首创证券经纪有限责任公司","首创证券有限责任公司"],
+    [2025,"首创证券经纪有限责任公司","首创证券股份有限公司"],
     [2023, '国证资管', '安信证券资产管理有限公司'],
     [2023, '安信资管', '安信证券资产管理有限公司'],
     [2024, '国证资管', '国投证券资产管理有限公司'],
@@ -502,6 +509,10 @@ try {
     await selectBrokerYear(rosterPage, String(year));
     await rosterPage.locator('#companySearch').fill(search);
     assert.equal(await rowNamed(name).count(), 1);
+    if (/^(福建兴业证券公司|福建省华福证券公司|首创证券经纪有限责任公司)$/.test(search)) {
+      assert.deepEqual(await resultRows.locator(".bank-name").allTextContents(), [name]);
+      if (search === "福建兴业证券公司" && year < 2007) assert.equal(await rowNamed(name).locator(".rank-value").textContent(), "—");
+    }
     if (/^(深圳国投证券有限公司|成都证券公司|成都证券有限责任公司|成都证券经纪有限责任公司)$/.test(search)) {
       assert.deepEqual(await resultRows.locator(".bank-name").allTextContents(), [name]);
     }
