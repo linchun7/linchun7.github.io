@@ -884,6 +884,18 @@ try {
     assert.equal(await ethnicAcquisition.count(), 0);
     assert.match(await detail.locator(".detail-profile-origin").textContent(), /前身中国民族证券于 2002 年 4 月设立/);
     await close();
+    for (const [name, milestones] of [["万联证券股份有限公司",[["2002-11","获准更名为万联证券有限责任公司，业务范围比照综合类证券公司执行。"]]],["世纪证券有限责任公司",[["2019-03","前海金控与厦门国贸受让股权，完成工商变更。"]]],["华金证券股份有限公司",[["2014-11","获准由航天证券更名为华金证券有限责任公司。"],["2016-12","完成股份制改制，更名为华金证券股份有限公司。"]]]]) {
+      await selectBrokerYear(evidencePage, 2025);
+      await evidencePage.locator("#companySearch").fill(name);
+      await evidencePage.getByRole("button", { name, exact: true }).click();
+      for (const [date, copy] of milestones) {
+        const event = detail.locator(".detail-important-changes").getByText(copy, { exact: true });
+        await event.waitFor();
+        assert.equal(await event.count(), 1);
+        assert.equal(await event.evaluate(el => el.previousElementSibling.textContent), date);
+      }
+      await close();
+    }
     const fields = await open(2014, '上海证券有限责任公司');
     assert.equal(fields['控股股东'], '国泰君安证券');
     const changes = detail.locator('.detail-important-changes');
