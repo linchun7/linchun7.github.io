@@ -759,6 +759,26 @@ try {
       assert.equal(fields['实际控制人'], controller);
       await close();
     }
+    assert.equal((await open(2014, '财通证券股份有限公司'))['主要股东'], '浙江省金融控股、浙江天堂硅谷银嘉、杭州万丰锦源京新');
+    await close();
+    const everbright = await open(2012, '光大证券股份有限公司');
+    assert.equal(everbright['主要股东'], '中国光大（集团）总公司、中国光大控股');
+    assert.equal(everbright['实际控制人'], '国务院及财政部');
+    await close();
+    assert.equal((await open(2011, '光大证券股份有限公司'))['实际控制人'], '中国光大（集团）总公司');
+    await close();
+    for (const [year, name] of [[2008, '银泰证券经纪有限责任公司'], [2009, '银泰证券有限责任公司']]) {
+      await open(year, name);
+      assert.match(await detail.locator('.detail-profile-origin').textContent(), /2009 年 3 月，银泰证券经纪更名为银泰证券。/);
+      await close();
+    }
+    for (const [year, controller] of [[2019, undefined], [2020, '河南省财政厅']]) {
+      assert.equal((await open(year, '中原证券股份有限公司'))['实际控制人'], controller);
+      const event = detail.locator('.detail-important-changes').getByText('实控人由河南省发改委变更为河南省财政厅，控股股东不变。', { exact: true });
+      assert.equal(await event.count(), 1);
+      assert.equal(await event.evaluate(el => el.previousElementSibling.textContent), '2020-01-10');
+      await close();
+    }
     const fields = await open(2014, '上海证券有限责任公司');
     assert.equal(fields['控股股东'], '国泰君安证券');
     const changes = detail.locator('.detail-important-changes');
