@@ -1,0 +1,98 @@
+{
+  "scope": "Four provenance-supported history facts scoped to their legal entities only.",
+  "items": [
+    {
+      "id": "issuer-cd4a8a5020d24436cec72db7",
+      "year": 2025,
+      "entity": "国泰海通证券股份有限公司",
+      "sources": [
+        {
+          "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225046449.PDF#page=37",
+          "attachment": "1225046449.PDF",
+          "physicalPages": [
+            37
+          ],
+          "basis": "存续国泰君安原A/H上市，非被吸收海通上市。"
+        },
+        {
+          "url": "https://static.sse.com.cn/disclosure/bond/announcement/company/c/new/2025-08-30/242581_20250830_GCLU.pdf#page=117",
+          "attachment": "242581_20250830_GCLU.pdf",
+          "physicalPages": [
+            117
+          ],
+          "basis": "存续国泰君安原A/H上市，非被吸收海通上市。"
+        }
+      ]
+    },
+    {
+      "id": "issuer-8dfa7ce7d95df9af85313268",
+      "year": 2015,
+      "entity": "东海证券股份有限公司",
+      "sources": [
+        {
+          "url": "https://static.cninfo.com.cn/finalpage/2025-03-28/1222954667.PDF#page=5",
+          "attachment": "1222954667.PDF",
+          "physicalPages": [
+            5
+          ],
+          "basis": "全国股转系统挂牌，非证券交易所上市。"
+        },
+        {
+          "url": "https://static.cninfo.com.cn/finalpage/2015-09-10/1201573849.PDF#page=124",
+          "attachment": "1201573849.PDF",
+          "physicalPages": [
+            124
+          ],
+          "basis": "全国股转系统挂牌，非证券交易所上市。"
+        }
+      ]
+    },
+    {
+      "id": "issuer-fba6b4693aff3e0053441e69",
+      "year": 2017,
+      "entity": "华英证券有限责任公司",
+      "sources": [
+        {
+          "url": "https://static.cninfo.com.cn/finalpage/2020-07-20/1208047288.PDF#page=80",
+          "attachment": "1208047288.PDF",
+          "physicalPages": [
+            80
+          ],
+          "basis": "2017-09-22完成工商变更，合资子公司变国联证券全资；只归华英及同法人现名。"
+        },
+        {
+          "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2020/0720/2020072000093_c.pdf#page=81",
+          "attachment": "2020072000093_c.pdf",
+          "physicalPages": [
+            81
+          ],
+          "basis": "2017-09-22完成工商变更，合资子公司变国联证券全资；只归华英及同法人现名。"
+        }
+      ]
+    },
+    {
+      "id": "issuer-14faa8476649b0f17e602712",
+      "year": 2007,
+      "entity": "陕西开源证券经纪有限责任公司",
+      "sources": [
+        {
+          "url": "https://static.sse.com.cn/bond/bridge2/disclosure/announcement/c/202506/a31a32_20250622_NLRV.pdf#page=33",
+          "attachment": "a31a32_20250622_NLRV.pdf",
+          "physicalPages": [
+            32,
+            33
+          ],
+          "basis": "增资工商办结后的陕煤控股，非2012再次增资。"
+        },
+        {
+          "url": "https://static.sse.com.cn/bond/bridge/information/c/202304/1ebbcb0991b44dd1a5117d15336cf8b0.pdf#page=29",
+          "attachment": "1ebbcb0991b44dd1a5117d15336cf8b0.pdf",
+          "physicalPages": [
+            29
+          ],
+          "basis": "增资工商办结后的陕煤控股，非2012再次增资。"
+        }
+      ]
+    }
+  ]
+}

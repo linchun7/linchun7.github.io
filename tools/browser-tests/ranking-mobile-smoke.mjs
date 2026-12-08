@@ -835,6 +835,23 @@ try {
       assert.equal(await transfer.evaluate(el => el.previousElementSibling.textContent), date);
       await close();
     }
+    for (const [year, name, copy] of [[2025,"国泰海通证券股份有限公司","原国泰君安 1999 年成立，2015 年在上交所上市，2017 年在港交所上市；2025 年更名为国泰海通。"],[2015,"东海证券股份有限公司","前身常州市证券公司于1993年1月领取营业执照，2003年更名为东海证券。2015 年在新三板挂牌。"]]) {
+      await open(year, name);
+      assert.ok((await detail.locator(".detail-profile-origin").textContent()).includes(copy));
+      await close();
+    }
+    for (const [year, name, date, copy] of [[2017,"华英证券有限责任公司","2017-09","完成工商变更，成为国联证券全资子公司。"],[2025,"国联民生证券承销保荐有限公司","2017-09","完成工商变更，成为国联证券全资子公司。"],[2017,"开源证券股份有限公司","2007-06","完成增资扩股，陕煤集团成为控股股东。"]]) {
+      await open(year, name);
+      const event = detail.locator(".detail-important-changes").getByText(copy, { exact: true });
+      assert.equal(await event.count(), 1);
+      assert.equal(await event.evaluate(el => el.previousElementSibling.textContent), date);
+      await close();
+    }
+    for (const name of ["国联民生证券股份有限公司", "民生证券股份有限公司"]) {
+      await open(2025, name);
+      assert.equal(await detail.locator(".detail-important-changes").getByText("完成工商变更，成为国联证券全资子公司。", { exact: true }).count(), 0);
+      await close();
+    }
     const fields = await open(2014, '上海证券有限责任公司');
     assert.equal(fields['控股股东'], '国泰君安证券');
     const changes = detail.locator('.detail-important-changes');
