@@ -47,6 +47,27 @@ try {
   } finally {
     await limitedHistory.close();
   }
+  // Independent issuer lookup coverage, not part of the long ranking/History chain.
+  const formerNamePage = await browser.newPage();
+  try {
+    await formerNamePage.goto(base + '/tools/broker_rank/?year=2006');
+    for (const [year, query, annualName] of [
+      [2005,"江门证券公司","华林证券有限责任公司"],
+      [2005,"江门证券有限责任公司","华林证券有限责任公司"],
+      [2005,"无锡证券有限责任公司","国联证券有限责任公司"],
+      [2005,"陕西省开源证券公司","陕西开源证券经纪有限责任公司"],
+      [2025,"江门证券公司","华林证券股份有限公司"],
+      [2025,"江门证券有限责任公司","华林证券股份有限公司"],
+      [2025,"无锡证券有限责任公司","国联民生证券股份有限公司"],
+      [2025,"陕西省开源证券公司","开源证券股份有限公司"],
+    ]) {
+      await selectBrokerYear(formerNamePage, year);
+      await formerNamePage.locator('#companySearch').fill(query);
+      assert.deepEqual(await formerNamePage.locator('#resultRows .bank-name').allTextContents(), [annualName]);
+    }
+  } finally {
+    await formerNamePage.close();
+  }
   const rosterPage = await browser.newPage();
   await rosterPage.goto(base + '/tools/broker_rank/');
   await selectBrokerYear(rosterPage, '2005');

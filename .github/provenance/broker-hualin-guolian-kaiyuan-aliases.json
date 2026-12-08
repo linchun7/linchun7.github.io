@@ -1,0 +1,8 @@
+{
+  "scope":"Four former legal names are searchable on their three own issuer IDs only.",
+  "searchAliases":[
+    {"id":"issuer-7cf82aea02c07a14ed381bda","aliases":["江门证券公司","江门证券有限责任公司"],"url":"https://static.cninfo.com.cn/finalpage/2018-12-17/1205672624.PDF#page=31","physicalPages":[31]},
+    {"id":"guolian-securities","aliases":["无锡证券有限责任公司"],"url":"https://static.cninfo.com.cn/finalpage/2020-07-20/1208047288.PDF#page=35","physicalPages":[35],"corroboration":"https://static.cninfo.com.cn/finalpage/2026-03-28/1225046913.PDF#page=13"},
+    {"id":"issuer-14faa8476649b0f17e602712","aliases":["陕西省开源证券公司"],"url":"https://static.sse.com.cn/bond/bridge2/disclosure/announcement/c/202103/016360_20210311_E2OA.pdf#page=9","physicalPages":[9],"corroboration":"https://static.sse.com.cn/bond/bridge2/disclosure/announcement/c/202508/a31a32_20250807_O9KB.pdf#page=11"}
+  ]
+}
