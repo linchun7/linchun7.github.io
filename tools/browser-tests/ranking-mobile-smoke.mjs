@@ -1226,20 +1226,33 @@ try {
   const retryPage = await browser.newPage();
   let failYearOnce = true;
   let failedYearCount = 0;
+  let releaseYear;
+  const yearResponseGate = new Promise(resolve => { releaseYear = resolve; });
   await retryPage.route(/\/data\/year-2005-[0-9a-f]{16}\.json$/, async route => {
     failedYearCount++;
     if (failYearOnce) { failYearOnce = false; await route.abort('failed'); }
-    else await route.continue();
+    else { await yearResponseGate; await route.continue(); }
   });
   await retryPage.goto(brokerUrl);
   await retryPage.waitForFunction(() => !document.querySelector('#editions').disabled);
   const priorNames = await retryPage.locator('#resultRows .bank-name').allTextContents();
+  const tableTop = () => retryPage.locator('.enterprise-table').evaluate(table => table.getBoundingClientRect().top);
+  const initialTableTop = await tableTop();
   await retryPage.locator('#editions').selectOption('2005');
   await retryPage.locator('.rank-load-status', { hasText: /暂未加载 2005 年榜单/ }).waitFor();
   assert.equal(await retryPage.locator('#editions').inputValue(), latest);
   assert.equal(new URL(retryPage.url()).searchParams.get('year'), latest);
   assert.deepEqual(await retryPage.locator('#resultRows .bank-name').allTextContents(), priorNames);
-  await selectBrokerYear(retryPage, '2005');
+  await retryPage.locator('#editions').selectOption('2005');
+  try {
+    await retryPage.waitForFunction(() => document.querySelector('#results').getAttribute('aria-busy') === 'true');
+    assert.ok(Math.abs((await tableTop()) - initialTableTop) <= 1, 'waiting for a year must not push the table down');
+    assert.deepEqual(await retryPage.locator('#resultRows .bank-name').allTextContents(), priorNames);
+    assert.equal(await retryPage.locator('#editions').isDisabled(), true);
+  } finally {
+    releaseYear();
+  }
+  await retryPage.waitForFunction(() => !document.querySelector('#editions').disabled && document.querySelector('#editions').value === '2005');
   assert.equal(failedYearCount, 2);
   assert.equal(await retryPage.locator('#resultRows .bank-name').count(), 116);
   let detailRequests = 0;
