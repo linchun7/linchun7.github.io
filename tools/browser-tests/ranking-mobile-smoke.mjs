@@ -896,6 +896,38 @@ try {
       }
       await close();
     }
+    const openBrokerFact = async (year, name) => {
+      await selectBrokerYear(evidencePage, year);
+      await evidencePage.locator("#companySearch").fill(name);
+      await evidencePage.getByRole("button", { name, exact: true }).click();
+    };
+    for (const [year, name, date, copy] of [[2021,"高盛高华证券有限责任公司","2021-11","完成股权变更登记，成为高盛集团全资子公司。"],[2025,"高盛（中国）证券有限责任公司","2021-11","完成股权变更登记，成为高盛集团全资子公司。"],[2020,"摩根士丹利华鑫证券有限责任公司","2020-04","完成股权变更，摩根士丹利成为控股股东。"],[2025,"摩根士丹利证券（中国）有限公司","2020-04","完成股权变更，摩根士丹利成为控股股东。"]]) {
+      await openBrokerFact(year, name);
+      const milestone = detail.locator(".detail-important-changes").getByText(copy, { exact: true });
+      await milestone.waitFor();
+      assert.equal(await milestone.count(), 1);
+      assert.equal(await milestone.evaluate(el => el.previousElementSibling.textContent), date);
+      if (year === 2025 && name.startsWith("摩根士丹利")) {
+        const owner = detail.locator(".detail-company-profile dt").filter({ hasText: /^控股股东$/ });
+        assert.deepEqual(await owner.evaluate(el => [el.nextElementSibling.firstChild.textContent, el.nextElementSibling.querySelector("small")?.textContent]), ["摩根士丹利", "其他主要股东：华鑫证券"]);
+      }
+      await close();
+    }
+    for (const [name, excluded] of [["北京高华证券有限责任公司","完成股权变更登记，成为高盛集团全资子公司。"],["摩根大通证券（中国）有限公司","完成股权变更，摩根士丹利成为控股股东。"]]) {
+      await openBrokerFact(2025, name);
+      await detail.locator(".detail-company-profile").waitFor();
+      assert.equal(await detail.locator(".detail-important-changes").getByText(excluded, { exact: true }).count(), 0);
+      await close();
+    }
+    await openBrokerFact(2025, "野村东方国际证券有限公司");
+    assert.equal(await detail.locator(".detail-profile-origin").textContent(), "由野村控股、东方国际集团与上海黄浦投控合资设立，2019 年 8 月 20 日在上海登记并领取营业执照。");
+    await close();
+    for (const [year, name] of [[2025, "东方证券股份有限公司"], [2017, "东方花旗证券有限公司"]]) {
+      await openBrokerFact(year, name);
+      await detail.locator(".detail-company-profile").waitFor();
+      assert.doesNotMatch(await detail.innerText(), /东方国际集团与上海黄浦投控合资设立/);
+      await close();
+    }
     const fields = await open(2014, '上海证券有限责任公司');
     assert.equal(fields['控股股东'], '国泰君安证券');
     const changes = detail.locator('.detail-important-changes');
