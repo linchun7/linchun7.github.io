@@ -362,6 +362,13 @@ try {
     assert.equal(await rowNamed(expectedName).count(), 1);
     assert.equal(await rowNamed(absentName).count(), 0);
     assert.equal(await rowNamed('海通证券股份有限公司').count(), 0);
+    if (year === '2024') {
+      await rowNamed(expectedName).getByRole('button').click();
+      const renamedDetail = rosterPage.locator('#issuerDetail[open]');
+      await renamedDetail.waitFor();
+      assert.equal(await renamedDetail.locator('.detail-overview .detail-selected-alias').innerText(), '当年名称：国泰君安证券股份有限公司');
+      await renamedDetail.getByRole('button', { name: '关闭详情' }).click();
+    }
   }
   await rosterPage.locator('#companySearch').fill('原海通');
   assert.equal(await rowNamed('海通证券股份有限公司').count(), 1);
@@ -912,7 +919,7 @@ try {
   assert.deepEqual(await detailSections(mobileProfile), ['公司信息', '重要变更', '成立与沿革', '历年财务']);
   const financials = mobileProfile.locator('.detail-financials');
   assert.equal(await mobileProfile.locator('.detail-overview .detail-context').innerText(), '2006 年度');
-  assert.match(await mobileProfile.locator('.detail-overview .detail-selected-alias').innerText(), /^当年名称：国元证券有限责任公司$/);
+  assert.equal(await mobileProfile.locator('.detail-overview .detail-selected-alias').count(), 0);
   assert.equal(await mobileProfile.evaluate(dialog => dialog.scrollWidth <= dialog.clientWidth + 1), true, 'long detail content should wrap without horizontal dialog scrolling');
   await financials.getByLabel('查看指标').selectOption('assets');
   assert.equal(await financials.locator('.detail-table-wrap').getAttribute('data-mobile-metric'), 'assets');
