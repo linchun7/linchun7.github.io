@@ -1,0 +1,97 @@
+{
+  "scope": "Four dated identity details only; no ranking, financials, ownership or alias changes.",
+  "items": [
+    {
+      "id": "issuer-8b21f83b9cd0887c79e69bc1",
+      "entity": "申港证券股份有限公司",
+      "sources": [
+        {
+          "url": "https://www.shgsec.com/main/aboutus/companyprofile/companyprofile/index.shtml",
+          "basis": "发行人公司简介明确2016年3月14日获批，国内首家根据CEPA协议设立的合资多牌照证券公司。"
+        },
+        {
+          "url": "https://static.sse.com.cn/disclosure/bond/announcement/asset/c/2020-12-22/4060344531095531695857293.pdf#page=109",
+          "attachment": "4060344531095531695857293.pdf",
+          "physicalPages": [
+            109
+          ],
+          "basis": "原件列证监许可〔2016〕503号，设立获准与取得经营许可不同。"
+        },
+        {
+          "url": "https://www.csrc.gov.cn/csrc/c100029/c1000203/content.shtml",
+          "basis": "证监会2016年3月18日发布，限定CEPA框架下首家两地合资多牌照证券公司。"
+        }
+      ]
+    },
+    {
+      "id": "issuer-a4caabf5ce74669f4dc7acaa",
+      "entity": "华泰联合证券有限责任公司",
+      "sources": [
+        {
+          "url": "https://static.cninfo.com.cn/finalpage/2012-04-21/60873976.PDF#page=135",
+          "attachment": "60873976.PDF",
+          "physicalPages": [
+            135
+          ],
+          "basis": "母公司2011年报，2011-09-05核准收购77家营业部，非吸收合并法人。"
+        },
+        {
+          "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2016/0330/ltn20160330061_c.pdf#page=7",
+          "attachment": "ltn20160330061_c.pdf",
+          "physicalPages": [
+            7
+          ],
+          "basis": "港交所披露的华泰2015年报复核营业部及业务范围。"
+        }
+      ]
+    },
+    {
+      "id": "issuer-8054508066acf563a6ad4006",
+      "entity": "东亚前海证券有限责任公司",
+      "sources": [
+        {
+          "url": "https://www.csrc.gov.cn/csrc/c101841/c1022650/content.shtml",
+          "basis": "设立批复明载CEPA补充协议十，不推断港方控股。"
+        },
+        {
+          "url": "https://www.csrc.gov.cn/csrc/c100029/c1000143/content.shtml",
+          "basis": "同期发布确认东亚前海是内地与香港合资多牌照券商，不称首家。"
+        },
+        {
+          "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2018/0403/ltn201804031738.pdf#page=11",
+          "attachment": "ltn201804031738.pdf",
+          "physicalPages": [
+            11
+          ],
+          "basis": "东亚银行2017年报复核2017前海合资券商获准设立。"
+        }
+      ]
+    },
+    {
+      "id": "issuer-7ada1ff06b7a14f5993ec1eb",
+      "entity": "大和证券（中国）有限责任公司",
+      "sources": [
+        {
+          "url": "https://jrj.beijing.gov.cn/jrgzdt/202106/t20210611_2411179.html",
+          "basis": "2020年8月核准、12月18日登记；限定北京、日资控股、新设。"
+        },
+        {
+          "url": "https://www.nse.or.jp/listing/search/files/140120210611446980.pdf#page=1",
+          "attachment": "140120210611446980.pdf",
+          "physicalPages": [
+            1
+          ],
+          "basis": "母公司交易所披露，明确北京首家新设外资控股券商。"
+        },
+        {
+          "url": "https://english.beijing.gov.cn/investinginbeijing/WhyBeijing/Environment/inv_reports/202306/P020230627680623019543.pdf#page=5",
+          "attachment": "P020230627680623019543.pdf",
+          "physicalPages": [
+            5
+          ],
+          "basis": "北京市官方报告独立复核，不是全国首家。"
+        }
+      ]
+    }
+  ]
+}
