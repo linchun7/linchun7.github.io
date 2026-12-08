@@ -1692,8 +1692,8 @@ try {
     [2023, '银泰证券有限责任公司', '国银金融租赁', null, '绵阳久盛', '控股股东'],
     [2024, '银泰证券有限责任公司', '绵阳久盛', null, '国银金融租赁', '控股股东'],
     [2024, '宏信证券有限责任公司', '四川信托', null, '蜀道', '控股股东'],
-    [2023, '瑞银证券有限责任公司', '北京市国有资产经营', null, null, '控股股东'],
-    [2024, '瑞银证券有限责任公司', '北京市国有资产经营', null, null, '控股股东'],
+    [2023, '瑞银证券有限责任公司', '瑞士银行有限公司', '瑞银集团（UBS Group AG）', null, '控股股东'],
+    [2024, '瑞银证券有限责任公司', '瑞士银行有限公司', '瑞银集团（UBS Group AG）', null, '控股股东'],
     [2025, '瑞银证券有限责任公司', '瑞士银行（UBS AG）', null, '北京市国有资产经营', '全资股东'],
     [2024, '国开证券股份有限公司', '国家开发银行', null, null, '控股股东及实际控制人'],
     [2024, '高盛（中国）证券有限责任公司', '高盛集团有限公司', null, '高盛（亚洲）'],
@@ -1773,6 +1773,28 @@ try {
     } else assert.equal(await controllerLabel.count(), 0);
     await dialog.getByRole('button', { name: '关闭详情' }).click();
     await dialog.waitFor({ state: 'hidden' });
+  }
+  for (const [year, role, owner, controller, other] of [
+    [2022, '控股股东', '瑞士银行', '瑞银集团', null],
+    [2023, '控股股东', '瑞士银行有限公司', '瑞银集团（UBS Group AG）', '其他主要股东：北京市国有资产经营'],
+    [2024, '控股股东', '瑞士银行有限公司', '瑞银集团（UBS Group AG）', '其他主要股东：北京市国有资产经营'],
+    [2025, '全资股东', '瑞士银行（UBS AG）', null, null],
+  ]) {
+    await selectBrokerYear(ownershipPage, year);
+    await ownershipPage.locator('#companySearch').fill('瑞银证券');
+    await ownershipPage.getByRole('button', { name: '瑞银证券有限责任公司', exact: true }).click();
+    const ubs = ownershipPage.locator('#issuerDetail[open] .detail-company-profile');
+    await ubs.getByText('股权数据截至 ' + year + '-12-31', { exact: true }).waitFor();
+    const ownerTerm = ubs.locator('dt').filter({ hasText: new RegExp('^' + role + '$') });
+    assert.equal(await ownerTerm.count(), 1);
+    assert.deepEqual(await ownerTerm.evaluate(dt => {
+      const value = dt.nextElementSibling;
+      return [value.firstChild.textContent, value.querySelector('small')?.textContent ?? null];
+    }), [owner, other]);
+    const controllerTerm = ubs.locator('dt').filter({ hasText: /^实际控制人$/ });
+    assert.equal(await controllerTerm.count(), controller ? 1 : 0);
+    if (controller) assert.equal(await controllerTerm.evaluate(dt => dt.nextElementSibling.textContent), controller);
+    await ownershipPage.locator('#issuerDetail[open]').getByRole('button', { name: '关闭详情' }).click();
   }
   await ownershipPage.close();
   for (const [slug, yearId, searchId, metric, count] of specs) {
