@@ -588,7 +588,13 @@ function updateShareAddress(){
  const area=regionFilter.value;
  if(!area.startsWith('@')){if(area)p.set('region',area);}
  else p.set('regionOrder',area.slice(1));
- if(url.href!==location.href)history.replaceState(history.state,'',url.href);
+ if(url.href!==location.href){
+  try{history.replaceState(history.state,'',url.href);}
+  catch(error){
+   // WebKit can temporarily rate-limit address updates; the rendered selection is still valid.
+   if(!(error instanceof DOMException)||error.name!=='SecurityError')throw error;
+  }
+ }
 }
 function renderSharedView(){render();updateShareAddress();}
 const options=[...document.querySelectorAll('[data-sort]')];

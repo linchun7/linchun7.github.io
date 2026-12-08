@@ -8,57 +8,12 @@ const browser = await engine.launch();
 const brokerData = JSON.parse(readFileSync(new URL('../broker_rank/_source/rank-data.json', import.meta.url), 'utf8'));
 const inspectBrokerData = read => read(brokerData);
 const brokerDataRequest = /\/tools\/broker_rank\/data\/(?:year-[0-9]{4}|details-[0-9a-f]+)-[0-9a-f]{16}\.json(?:\?|$)/;
-const yearSwitchNetwork = new WeakMap();
-const watchYearSwitch = async page => {
-  const events = [];
-  yearSwitchNetwork.set(page, events);
-  const record = (kind, url, detail) => {
-    if (!brokerDataRequest.test(url)) return;
-    events.push({ kind, url, detail });
-    if (events.length > 32) events.shift();
-  };
-  page.on('request', request => record('request', request.url()));
-  page.on('response', response => record('response', response.url(), response.status()));
-  page.on('requestfailed', request => record('failed', request.url(), request.failure()?.errorText));
-  await page.addInitScript(() => {
-    const nativeReplaceState = history.replaceState;
-    const trace = { count: 0, exceptions: [] };
-    window.__brokerHistoryDiagnostic = trace;
-    history.replaceState = function (...args) {
-      trace.count += 1;
-      try {
-        return Reflect.apply(nativeReplaceState, this, args);
-      } catch (error) {
-        trace.exceptions.push({ name: error.name, message: error.message });
-        if (trace.exceptions.length > 8) trace.exceptions.shift();
-        throw error;
-      }
-    };
-  });
-};
 const selectBrokerYear = async (page, year) => {
   const value = String(year);
-  let selectedAfterAction;
-  try {
-    selectedAfterAction = await page.locator('#editions').selectOption(value);
-    await page.waitForFunction(year =>
-      !document.querySelector('#editions').disabled &&
-      new URL(location.href).searchParams.get('year') === year, value);
-  } catch (error) {
-    const observed = await page.evaluate(() => {
-      const select = document.querySelector('#editions');
-      return {
-        selected: select?.value, disabled: select?.disabled,
-        url: location.href, loadStatus: document.querySelector('.rank-load-status')?.textContent,
-        caption: document.querySelector('#tableCaption')?.textContent,
-        history: window.__brokerHistoryDiagnostic,
-      };
-    }).catch(err => ({ diagnosticError: String(err) }));
-    console.error('Broker year-switch diagnostic:', JSON.stringify({
-      target: value, selectedAfterAction, ...observed, network: yearSwitchNetwork.get(page),
-    }));
-    throw error;
-  }
+  await page.locator('#editions').selectOption(value);
+  await page.waitForFunction(year =>
+    !document.querySelector('#editions').disabled &&
+    new URL(location.href).searchParams.get('year') === year, value);
 };
 const specs = [
   ['bank_rank', 'yearSelect', 'bankSearch', 'coreTier1Capital', 3],
@@ -68,8 +23,31 @@ const specs = [
   ['sichuan_private_rank', 'editions', 'companySearch', 'revenueWan', 3],
 ];
 try {
+  const limitedHistory = await browser.newPage();
+  try {
+    await limitedHistory.goto(base + '/tools/broker_rank/?year=2020');
+    await selectBrokerYear(limitedHistory, '2020');
+    await limitedHistory.evaluate(() => {
+      window.originalBrokerReplaceState = history.replaceState;
+      history.replaceState = () => {
+        throw new DOMException('Synthetic browser history limit', 'SecurityError');
+      };
+    });
+    const fetched = limitedHistory.waitForResponse(response => /year-2024-[a-f0-9]+\.json$/.test(response.url()), { timeout: 30000 });
+    await limitedHistory.locator('#editions').selectOption('2024');
+    assert.equal((await fetched).status(), 200);
+    await limitedHistory.waitForFunction(() => !document.querySelector('#editions').disabled);
+    assert.equal(await limitedHistory.locator('#editions').inputValue(), '2024');
+    assert.match(await limitedHistory.locator('#tableCaption').textContent(), /^2024 年券商榜/);
+    assert.equal(await limitedHistory.locator('#resultRows .bank-name').filter({hasText: /^华福证券有限责任公司$/}).count(), 1);
+    assert.equal(await limitedHistory.locator('.rank-load-status.year-load-error').count(), 0);
+    assert.equal(new URL(limitedHistory.url()).searchParams.get('year'), '2020');
+    await limitedHistory.evaluate(() => { history.replaceState = window.originalBrokerReplaceState; });
+    await selectBrokerYear(limitedHistory, '2023');
+  } finally {
+    await limitedHistory.close();
+  }
   const rosterPage = await browser.newPage();
-  await watchYearSwitch(rosterPage);
   await rosterPage.goto(base + '/tools/broker_rank/');
   await selectBrokerYear(rosterPage, '2005');
   const resultRows = rosterPage.locator('#resultRows');
@@ -736,6 +714,8 @@ try {
     ['东莞证券股份有限公司', '122705037709', 35],
     ['国新证券股份有限公司', '178397770087', 65],
   ]);
+  // Independent rank matrix: give rapid History API updates a fresh document window.
+  await rosterPage.goto(base + '/tools/broker_rank/');
   await rosterPage.locator('#companySearch').fill('');
   for (const [year, metric, name, position] of [
     [2006, 'assets', '宏源证券股份有限公司', '18'],
