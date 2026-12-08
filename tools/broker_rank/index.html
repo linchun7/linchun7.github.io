@@ -446,8 +446,9 @@ if('ResizeObserver' in window){const observer=new ResizeObserver(updateStickyOff
 window.addEventListener('resize',updateStickyOffset);
 window.addEventListener('scroll',updateRankTop,{passive:true});
 rankTop.addEventListener('click',()=>{
+ window.scrollTo(0,0);
  $('workspaceTitle').focus({preventScroll:true});
- window.scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+ updateRankTop();
 });
 let yearData=model.initial,yearRequest=0,detailRequest=0,detailPending=false;
 const yearCache=new Map([[yearData.year,yearData]]),detailCache=new Map();

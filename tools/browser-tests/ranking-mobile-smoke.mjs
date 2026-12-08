@@ -1194,8 +1194,12 @@ try {
     assert.ok(await broker.evaluate(({ x, y, width, height }) =>
       Boolean(document.elementFromPoint(x + width / 2, y + height / 2)?.closest('#rankTop')), rect),
     'sticky return button stays above the table and filters');
-    await topButton.focus();
-    await broker.keyboard.press('Enter');
+    if (compact) await topButton.click();
+    else {
+      await topButton.evaluate(el => el.focus({preventScroll:true}));
+      assert.equal(await broker.evaluate(() => document.activeElement.id), 'rankTop');
+      await broker.keyboard.press('Enter');
+    }
     await broker.waitForFunction(() => window.scrollY < 2);
     await topButton.waitFor({ state: 'hidden' });
     assert.equal(await broker.evaluate(() => document.activeElement.id), 'workspaceTitle');
