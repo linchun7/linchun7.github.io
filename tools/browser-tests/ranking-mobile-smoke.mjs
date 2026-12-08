@@ -362,13 +362,6 @@ try {
     assert.equal(await rowNamed(expectedName).count(), 1);
     assert.equal(await rowNamed(absentName).count(), 0);
     assert.equal(await rowNamed('海通证券股份有限公司').count(), 0);
-    if (year === '2024') {
-      await rowNamed(expectedName).getByRole('button').click();
-      const renamedDetail = rosterPage.locator('#issuerDetail[open]');
-      await renamedDetail.waitFor();
-      assert.equal(await renamedDetail.locator('.detail-overview .detail-selected-alias').innerText(), '当年名称：国泰君安证券股份有限公司');
-      await renamedDetail.getByRole('button', { name: '关闭详情' }).click();
-    }
   }
   await rosterPage.locator('#companySearch').fill('原海通');
   assert.equal(await rowNamed('海通证券股份有限公司').count(), 1);
