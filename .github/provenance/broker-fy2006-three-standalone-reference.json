@@ -1,0 +1,74 @@
+{
+  "items": [
+    {
+      "id": "issuer-7f5b6f5cd0e9af760175daf1",
+      "year": 2006,
+      "entity": "国泰君安证券股份有限公司",
+      "source": "https://jg.sac.net.cn/financePublicityPub",
+      "attachment": "oldAtc_dqbg/OLD_ATT_0/20130726090050377.pdf",
+      "sha256": "317f88de482c013698a6566ecaa76f27ab6ec58a5692f113ec61367010ae6d0f",
+      "physicalPages": [
+        3,
+        4,
+        10,
+        11,
+        12,
+        16,
+        17
+      ],
+      "nativePrecisionCNY": 1,
+      "amountsCents": {
+        "revenue": "384795640100",
+        "profit": "120819893400",
+        "assets": "3828925386400",
+        "equity": "406870373900"
+      },
+      "scope": "普华永道中天审字（2008）第21868号无保留意见只对 FY2007。FY2006 母公司比较项按企业会计准则第38号和解释第1号调整，不混用原口径监管排名或将净资本当净资产。"
+    },
+    {
+      "id": "issuer-historical-northeast-limited",
+      "year": 2006,
+      "entity": "东北证券有限责任公司",
+      "source": "https://stock.tianyancha.com/an/c4b8e2ae6d471b229c173f17584ed2a6.PDF",
+      "sha256": "061ce722a0df7f08a6ce9512a473ff4b58a36278192ae32560694cc8bc0e91b3",
+      "physicalPages": [
+        6,
+        45,
+        46,
+        47
+      ],
+      "nativePrecisionCNY": 0.01,
+      "amountsCents": {
+        "revenue": "43473225437",
+        "profit": "8610768944",
+        "assets": "567052673353",
+        "equity": "59964552736"
+      },
+      "scope": "同一发行人 FY07 年报摘要，p6 明确原东北有限是会计购买方，过去比较报表承接原东北有限，不采壳公司备考数。资料不是 FY2006 独立签章意见。"
+    },
+    {
+      "id": "issuer-7a47d756b86e27021db4ca36",
+      "year": 2006,
+      "entity": "兴业证券股份有限公司",
+      "source": "https://jg.sac.net.cn/financePublicityPub",
+      "attachment": "oldAtc_dqbg/OLD_ATT_0/20130726090051580.pdf",
+      "sha256": "2dffa7e5655e74b2e4fca816c626ef961d4fd964e4bf693fe9a83e636a13d68f",
+      "physicalPages": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        10
+      ],
+      "nativePrecisionCNY": 0.01,
+      "amountsCents": {
+        "revenue": "86669561392",
+        "profit": "22632733884",
+        "assets": "726161470772",
+        "equity": "88443843058"
+      },
+      "scope": "FY2007 年度财务报告 pp3–4 无保留意见不作 FY2006 独立意见；pp5–7 最右 FY2006 母公司列，p10 母公司股东权益变动表显示年初因会计政策调整 117298845.81 元，期初调整后884438430.58。文件指纹取 E 原始有效档案，不取现代归档的一字节占位。"
+    }
+  ]
+}
