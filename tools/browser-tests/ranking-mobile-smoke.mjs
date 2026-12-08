@@ -1011,7 +1011,7 @@ try {
     [2023, '天风证券股份有限公司', '湖北宏泰集团', '湖北省财政厅'],
     [2023, '信达证券股份有限公司', '中国信达资产管理', '财政部', '中央汇金'],
     [2024, '东莞证券股份有限公司', '锦龙股份、东莞控股、东莞金控集团、东莞金控资本', '东莞市国资委', '75.40%'],
-    [2025, '东莞证券股份有限公司', '东莞市投控集团', '东莞市国资委', '锦龙股份'],
+    [2025, '东莞证券股份有限公司', '东莞市投控集团、东莞控股、锦龙股份、东莞市投控资本', '东莞市国资委', '75.40%', '主要股东'],
     [2024, '东北证券股份有限公司', '亚泰集团、吉林省信托', null, '30.81%', '主要股东'],
     [2024, '民生证券股份有限公司', '国联证券', '无锡国联集团', '国联民生证券'],
     [2025, '民生证券股份有限公司', '国联民生证券', '无锡国联集团'],
@@ -1064,7 +1064,7 @@ try {
       assert.equal(await asOf.innerText(), '股权数据截至 ' + year + '-12-31');
       assert.ok((await profile.innerText()).includes(owner));
     } else assert.equal(await asOf.count(), 0);
-    if (excluded) assert.ok(!(await profile.innerText()).includes(excluded));
+    if (excluded) assert.ok(!(await profile.innerText()).includes(excluded), year + ' ' + company + ': unexpected profile text ' + excluded);
     if (role) assert.equal(await profile.getByText(role, { exact: true }).count(), 1);
     if (owner && role && ((year >= 2005 && year <= 2020) || (year === 2022 && company === '九州证券股份有限公司'))) {
       const shownOwner = await profile.locator('dt').filter({ hasText: new RegExp('^' + role + '$') })
