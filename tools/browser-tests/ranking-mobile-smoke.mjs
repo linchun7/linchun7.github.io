@@ -1200,6 +1200,13 @@ try {
   await selectBrokerYear(broker, latest);
   await selectBrokerYear(broker, '2024');
   assert.equal(requests.length, 1, 'revisiting an already loaded year uses the in-page cache');
+  const metricFill = metric => tbody.locator('td[data-metric="' + metric + '"]').first().evaluate(cell => getComputedStyle(cell).backgroundColor);
+  await header('rank').click();
+  assert.equal(await sortDirection('rank'), 'ascending');
+  assert.equal(await sortDirection('profit'), null);
+  assert.equal(await broker.locator('thead th[aria-sort]').count(), 1);
+  assert.equal(await metricFill('profit'), 'rgb(245, 250, 255)');
+  assert.notEqual(await metricFill('assets'), 'rgb(245, 250, 255)');
 
   const regional = await broker.locator('#regionFilter').evaluate(el => [...el.options].slice(3).map(o => o.value));
   assert.ok(regional.length);
@@ -1215,7 +1222,14 @@ try {
   assert.equal(await sortDirection('name'), 'descending');
   assert.equal(await header('rank').locator('.rank-basis-label').textContent(), '\u6309\u51c0\u5229\u6da6');
   assert.equal(await broker.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), true);
-  assert.equal(await header('rank').locator('.rank-basis-label').evaluate(node => getComputedStyle(node).fontSize), '10px');
+  const mobileBasis = header('rank').locator('.rank-basis-label');
+  assert.equal(await mobileBasis.isVisible(), false, 'no duplicate rank basis in mobile compact');
+  const fullTable = broker.locator('#rank-full-table');
+  await fullTable.check();
+  assert.equal(await mobileBasis.isVisible(), false, 'no duplicate rank basis in mobile full mode');
+  await header('rank').click();
+  assert.notEqual(await metricFill('profit'), 'rgb(245, 250, 255)', 'desktop metric highlight must not appear on mobile');
+  await fullTable.uncheck();
   await broker.locator('#regionFilter').selectOption('@desc');
   assert.equal(params().get('regionOrder'), 'desc');
   assert.equal(params().has('region'), false);
@@ -1240,13 +1254,7 @@ try {
   });
   await retryPage.goto(brokerUrl);
   await retryPage.waitForFunction(() => !document.querySelector('#editions').disabled);
-  assert.equal(await retryPage.locator('.rank-basis-label').evaluate(label => {
-    const range = new Range();
-    range.selectNodeContents(label);
-    const text = range.getBoundingClientRect();
-    const cell = label.closest('th').getBoundingClientRect();
-    return text.left >= cell.left - 1 && text.right <= cell.right + 1;
-  }), true, 'the mobile ranking label must fit its own column');
+  assert.equal(await retryPage.locator('.rank-basis-label').isVisible(), false);
   const priorNames = await retryPage.locator('#resultRows .bank-name').allTextContents();
   const tableTop = () => retryPage.locator('.enterprise-table').evaluate(table => table.getBoundingClientRect().top);
   const initialTableTop = await tableTop();
