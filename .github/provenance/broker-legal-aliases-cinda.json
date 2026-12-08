@@ -1,0 +1,15 @@
+{
+  "scope": "Historical company-name search and report attribution only; no changes to published names, ranks or financial values.",
+  "aliases": [
+    {"issuerId":"issuer-dceacb4ac5b18388da245f5a","names":["四川省天风证券经纪有限责任公司","四川省天风证券有限责任公司"],"source":"天风证券 2019 年年度报告（巨潮），PDF 第 4 页","url":"https://static.cninfo.com.cn/finalpage/2020-04-28/1207648493.PDF#page=4"},
+    {"issuerId":"issuer-eec964d1c9f8e71e2fb2d087","names":["厦门证券公司"],"source":"长城国瑞证券 2022 年度公开披露报告（发行人原文件，东方财富镜像），PDF 第 7 页","url":"https://np-snotice.eastmoney.com/pdf/H2_AN202304281586094082_1.pdf#page=7","corroboration":"https://static.cninfo.com.cn/finalpage/2016-01-05/1201887373.PDF#page=4"},
+    {"issuerId":"cms-securities","names":["招银证券公司","国通证券有限责任公司","国通证券股份有限公司"],"source":"招商证券财务报表附注（巨潮），PDF 第 23–24 页","url":"https://static.cninfo.com.cn/finalpage/2025-03-28/1222929487.PDF#page=23"}
+  ],
+  "reference": {
+    "issuerId":"issuer-f86f7350a3525d4db0a71d23","year":2007,"ranking":"auditExcluded (unchanged)",
+    "url":"https://jg.sac.net.cn/financePublicityPub",
+    "comparison":{"attachment":"oldAtc_dqbg/OLD_ATT_0/20130726090210518.pdf","physicalPages":[5,6,7],"sha256":"642c8f2478b2c2194c05b4fc9d0ae7c43e0b4ccd09a4d4b54291eb22c19134e5","basis":"2008 年年报中列示的 2007 年单体比较数据"},
+    "opening":{"attachment":"oldAtc_dqbg/OLD_ATT_0/20130726090058143.pdf","physicalPages":[13,14],"sha256":"62ca875a9be844e76bb5236f65b721408fe22baf6a710e5b11176e6a4d1502de","basis":"2007 年 9 月获批开业；不推断损益表精确起日"},
+    "retainedCents":{"revenue":"43239746249","profit":"42350374734","assets":"1067067418288","equity":"193450374734"}
+  }
+}
