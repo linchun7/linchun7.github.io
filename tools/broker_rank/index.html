@@ -228,6 +228,9 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 
 html,body,.app-header { background:#fff }
 .broker-rank .filters {grid-template-columns:112px 128px minmax(180px,1fr);width:min(530px,100%)}
+.broker-rank .workspace-heading .app-brand{display:inline-flex;gap:9px}
+.broker-rank .workspace-heading .brand-mark{width:28px;height:28px;flex-basis:28px}
+.broker-rank .workspace-heading .brand-mark svg{width:16px;height:16px}
 .broker-rank .year-field {width:100%}.broker-rank .metric-field select {padding-inline:12px}
 .broker-rank #results[aria-busy="true"] .year-field .field-control::after{
  content:"";position:absolute;inset-block-start:6px;inset-inline-end:7px;
@@ -248,9 +251,9 @@ html,body,.app-header { background:#fff }
 .broker-rank button[data-sort="rank"]{position:relative;padding-bottom:17px}
 .broker-rank .rank-basis-label{position:absolute;bottom:4px;left:0;right:0;color:#24466b;font-size:11px;font-weight:600;line-height:1;text-align:center;pointer-events:none}
 @media(min-width:681px){
- .broker-rank .rank-order-active .enterprise-table th.is-metric{background:#edf5ff;color:#24466b}
- .broker-rank .rank-order-active .enterprise-table td.is-metric{background:#f5faff;box-shadow:inset 1px 0 #e3eef9,inset -1px 0 #e3eef9}
- .broker-rank .rank-order-active .enterprise-table tbody tr:hover td.is-metric{background:#edf6ff}
+ .broker-rank .metric-order-active .enterprise-table th.is-metric:not([aria-sort]){background:#edf5ff;color:#24466b}
+ .broker-rank .metric-order-active .enterprise-table td.is-metric{background:#f5faff;box-shadow:inset 1px 0 #e3eef9,inset -1px 0 #e3eef9}
+ .broker-rank .metric-order-active .enterprise-table tbody tr:hover td.is-metric{background:#edf6ff}
 }
 .broker-rank .bank-name{white-space:normal;overflow-wrap:anywhere}
 .broker-rank .rank-mobile-mode{display:none}
@@ -384,8 +387,8 @@ th:not([aria-sort]) [data-dir="both"],th[aria-sort=ascending] [data-dir="up"],th
 
 .detail-profile-origin{margin:0 0 5px;font-size:13px;line-height:1.5}.detail-profile-asof{margin:8px 0 0;color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}
 </style></head><body class="enterprise-ranking chain broker-rank">
-<a class="skip-link" href="#results">跳到榜单</a><header class="app-header"><div class="app-header-inner"><a class="app-brand" href="./" aria-label="中国证券公司业绩榜首页"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 20h18M5 17V9m5 8V5m5 12v-5m5 5V3"/></svg></span><span class="brand-copy"><strong>中国证券公司业绩榜</strong></span></a></div></header>
-<main class="page-main"><section class="workspace" id="results" aria-labelledby="workspaceTitle"><div class="workspace-toolbar"><div class="workspace-heading"><h1 id="workspaceTitle">2025 年中国证券公司业绩榜</h1><p role="status" id="resultStatus">2025 年度 · 149 / 151 家 · 按营业收入排名</p></div>
+<a class="skip-link" href="#results">跳到榜单</a>
+<main class="page-main"><section class="workspace" id="results" aria-labelledby="workspaceTitle"><div class="workspace-toolbar"><div class="workspace-heading"><h1 id="workspaceTitle"><a class="app-brand" href="./"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 20h18M5 17V9m5 8V5m5 12v-5m5 5V3"/></svg></span><span class="brand-copy"><strong>中国证券公司业绩榜</strong></span></a></h1><p role="status" id="resultStatus">149 / 151 家 · 按营业收入排名</p></div>
 <div class="filters"><label class="filter-field year-field"><span class="filter-label">财务年度</span><span class="field-control"><select id="editions" disabled><option value="2025">2025 年度</option><option value="2024">2024 年度</option><option value="2023">2023 年度</option><option value="2022">2022 年度</option><option value="2021">2021 年度</option><option value="2020">2020 年度</option><option value="2019">2019 年度</option><option value="2018">2018 年度</option><option value="2017">2017 年度</option><option value="2016">2016 年度</option><option value="2015">2015 年度</option><option value="2014">2014 年度</option><option value="2013">2013 年度</option><option value="2012">2012 年度</option><option value="2011">2011 年度</option><option value="2010">2010 年度</option><option value="2009">2009 年度</option><option value="2008">2008 年度</option><option value="2007">2007 年度</option><option value="2006">2006 年度</option><option value="2005">2005 年度</option></select></span></label><label class="filter-field metric-field"><span class="filter-label">排名指标</span><span class="field-control"><select id="metric" disabled><option value="revenue">营业收入</option><option value="profit">净利润</option><option value="assets">总资产</option><option value="equity">净资产</option></select></span></label><label class="filter-field region-field" id="regionField" hidden><span class="filter-label">地区</span><span class="field-control"><select id="regionFilter" disabled><option value="">全部地区</option><option value="@asc">按地区正序</option><option value="@desc">按地区倒序</option></select></span></label><label class="filter-field search-field"><span class="filter-label">搜索券商</span><span class="field-control"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="companySearch" type="search" placeholder="搜索券商名称" autocomplete="off" maxlength="80" disabled></span></label></div></div>
 <div class="rank-mobile-bar"><span>单位：亿元</span><label class="rank-mobile-mode"><input type="checkbox" id="rank-full-table" disabled>完整表格</label></div>
 <div id="referenceRows" class="detail-only-references" hidden></div>
@@ -709,7 +712,7 @@ function render(){
  refList.hidden=!refNodes.length;refList.replaceChildren(...refNodes);
  if(!display.length&&!referenceRows.length){const tr=make('tr'),td=make('td',refNodes.length?'没有符合排名条件的记录':'没有匹配的券商');td.colSpan=7;tr.append(td);f.append(tr);}
  tbody.replaceChildren(f);
- result.classList.toggle('rank-order-active',!sortRegion&&view==='rank');
+ result.classList.toggle('metric-order-active',!sortRegion&&(view==='rank'||view==='metric'));
  for(const b of options){
   const th=b.parentElement,key=b.dataset.sort;
   th.classList.toggle('is-metric',key===metric);th.removeAttribute('aria-sort');
@@ -718,10 +721,9 @@ function render(){
   else if(view==='rank'&&key==='rank')th.setAttribute('aria-sort',asc?'descending':'ascending');
   else if(view==='metric'&&key===metric)th.setAttribute('aria-sort',asc?'ascending':'descending');
  }
- $('workspaceTitle').textContent=y+' 年中国证券公司业绩榜';
  const filtered=Boolean(q||(choice&&!sortRegion));
  const summaryIncludesLookup=y===2016||y===2017||y===2018||y===2020;
- const summary=((y===2005||y===2006||y===2007||y===2008||y===2009||y===2010||y===2011||y===2012||y===2013||y===2014||y===2015)?y+' 年度 · 已核实 '+all.length+' 家参与排名 · 非全行业排名 · 按'+names[metric]+'排名':(y===2016||y===2017||y===2018||y===2020)?y+' 年度 · '+all.length+' / '+model.years[y].roster+' 家参与排名（仅限已核验可比数据）· '+(model.years[y].roster-all.length)+' 家未纳入排名 · 按'+names[metric]+'排名':y===2019?y+' 年度 · '+all.length+' 家已核验可比数据参与排名 · 按'+names[metric]+'排名':y+' 年度 · '+all.length+' 家按'+names[metric]+'排名');
+ const summary=((y===2005||y===2006||y===2007||y===2008||y===2009||y===2010||y===2011||y===2012||y===2013||y===2014||y===2015)?'已核实 '+all.length+' 家参与排名 · 非全行业排名 · 按'+names[metric]+'排名':(y===2016||y===2017||y===2018||y===2020)?''+all.length+' / '+model.years[y].roster+' 家参与排名（仅限已核验可比数据）· '+(model.years[y].roster-all.length)+' 家未纳入排名 · 按'+names[metric]+'排名':y===2019?''+all.length+' 家已核验可比数据参与排名 · 按'+names[metric]+'排名':''+all.length+' 家按'+names[metric]+'排名');
  const visibleLookup=referenceRows.length;
  $('resultStatus').textContent=summary
   +(filtered?' · 找到 '+display.length+' 家有排名':'')
