@@ -1,0 +1,105 @@
+{
+  "scope": "Three historical reference-only details and the official shortened name of Shanghai Orient Securities Asset Management. Ranking eligibility remains unchanged.",
+  "unit": "CNY cents",
+  "items": [
+    {
+      "id": "issuer-b94ef16262c56748be2ba75a",
+      "year": 2005,
+      "entity": "航空证券有限责任公司",
+      "amountsCents": {
+        "revenue": "2462449570",
+        "profit": "-32118712352",
+        "assets": "60845232900",
+        "equity": "15553132720"
+      },
+      "sources": [
+        {
+          "url": "https://jg.sac.net.cn/financePublicityPub",
+          "attachment": "oldAtc_dqbg/OLD_ATT_0/20130726085916690.doc",
+          "originalTitle": "航空证券2005年报.doc",
+          "sha256": "38a4ad3db3f15839ac540d110c6709bb90a8037226867287bf9096e0ef21ae43",
+          "embeddedAuditSectionPages": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "basis": "岳总审字[2006]第A621号，审计意见1–2、资产负债表3–4、利润及利润分配表5；OLE DOC内嵌审计材料页，不是PDF物理页。"
+        }
+      ],
+      "scope": "FY2005同一法人签章原报。国债诉讼预计负债的合理性涉及实质审计保留；持续经营另列强调。同一公司FY2006债务重组没有追溯更正FY2005。"
+    },
+    {
+      "id": "issuer-historical-fucheng-brokerage",
+      "year": 2005,
+      "entity": "富成证券经纪有限公司",
+      "amountsCents": {
+        "revenue": "2091599564",
+        "profit": "-17665623365",
+        "assets": "18541212497",
+        "equity": "-7563897658"
+      },
+      "sources": [
+        {
+          "url": "https://jg.sac.net.cn/financePublicityPub",
+          "attachment": "oldAtc_dqbg/OLD_ATT_0/20130726085916252.doc",
+          "originalTitle": "0490富成证券.doc",
+          "sha256": "fd4cbe2598d8a862735bef1c8463133525a78e45d8988575fc74e1dbc6b58f38",
+          "basis": "沪众会字(2006)第YA0490号，审计原意见及附注17–19；OLE DOC，不标虚构的PDF物理页。"
+        },
+        {
+          "url": "https://jg.sac.net.cn/financePublicityPub",
+          "attachment": "oldAtc_dqbg/OLD_ATT_0/20130726085928580.pdf",
+          "originalTitle": "06年审计报告.pdf",
+          "sha256": "ad4677e0efe594cd0c2e5dc9cbfae054d98a5f43b042a9fd7ab97bd54c5921d6",
+          "physicalPages": [
+            3,
+            4,
+            9
+          ],
+          "basis": "同一法人2006年审计报告；p3期初资产、净资产，p4上年营收、净利润，p9未见期初追溯更正。"
+        }
+      ],
+      "scope": "房产抵债收益进营业外收入，审计指出税费后应记资本公积。后续审计报表比较栏复列原口径，并非更正；不自行调整为税后数或使用净资本。"
+    },
+    {
+      "id": "issuer-56670b093303e7b0a0ca2b32",
+      "year": 2010,
+      "entity": "上海东方证券资产管理有限公司",
+      "amountsCents": {
+        "profit": "1576054739",
+        "equity": "31576054739"
+      },
+      "sources": [
+        {
+          "url": "https://jg.sac.net.cn/financePublicityPub",
+          "attachment": "20130726090537502.pdf",
+          "originalTitle": "东方证券2010年审计报告",
+          "physicalPages": [
+            41
+          ],
+          "printedNotesPages": [
+            29
+          ],
+          "basis": "东方证券同年经审母公司报告附注按子公司名称列示净利润和期末净资产。"
+        }
+      ],
+      "scope": "公司2010年7月开业，经营不足全年；两项非子公司独立签章报表。没有同口径营收和总资产，不填值。"
+    }
+  ],
+  "searchAliases": [
+    {
+      "id": "issuer-56670b093303e7b0a0ca2b32",
+      "aliases": [
+        "东证资管"
+      ],
+      "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225042338.PDF#page=76",
+      "attachment": "1225042338.PDF",
+      "physicalPages": [
+        76
+      ],
+      "basis": "发行人集团2025年可持续发展报告明确列出简称；不映射东方证券股份有限公司或东证融汇资产管理。"
+    }
+  ]
+}

@@ -512,12 +512,79 @@ try {
     ["issuer-historical-taiyang-securities",2007,"泰阳证券有限责任公司",{"revenue":"234596690000","assets":"979243230000"},["23.46","—","97.92","—"],"营业收入和总资产据方正证券招股说明书列示；净利润和净资产暂缺，不参与排名。"],
     ["issuer-b8c788c18381491e48bad14e",2015,"申万宏源西部证券有限公司",{"revenue":"332826939107","profit":"178127707954","assets":"2323820259048","equity":"298127707954"},["33.28","17.81","232.38","29.81"],"首期财务期间为 2015 年 1 月 20 日（营业执照签发日）至 12 月 31 日，不参与排名。"],
     ["issuer-b59df51f163c2f0899a7093b",2020,"网信证券有限责任公司",{"revenue":"5169167420","profit":"-6117924378","assets":"70507386760","equity":"-362667203270"},["0.52","−0.61","7.05","−36.27"],"财务数据采用后续审计披露的更正数；审计报告为保留意见，仅供查阅。"],
+    ["issuer-b94ef16262c56748be2ba75a",2005,"航空证券有限责任公司",{"revenue":"2462449570","profit":"-32118712352","assets":"60845232900","equity":"15553132720"},["0.25","−3.21","6.08","1.56"],"按当年原报告列示；国债诉讼相关预计负债存在审计保留，仅供查阅。"],
+    ["issuer-historical-fucheng-brokerage",2005,"富成证券经纪有限公司",{"revenue":"2091599564","profit":"-17665623365","assets":"18541212497","equity":"-7563897658"},["0.21","−1.77","1.85","−0.76"],"按原报告口径列示；债务重组收益的会计处理存在审计保留，仅供查阅。"],
+    ["issuer-56670b093303e7b0a0ca2b32",2010,"上海东方证券资产管理有限公司",{"profit":"1576054739","equity":"31576054739"},["—","0.16","—","3.16"],"2010 年 7 月开业，首年经营不足全年。净利润和净资产据东方证券同年审计附注列示，不参与排名。"],
   ];
   for (const [id, year, , financials, , sourceNote] of supplementalReferences) {
     expectedHistoryReferences.push([id, year, financials, sourceNote]);
   }
   const compareReference = (a, b) => (a[1] - b[1]) || a[0].localeCompare(b[0]);
   assert.deepEqual(changedHistoryReferences.sort(compareReference), expectedHistoryReferences.sort(compareReference));
+
+  const amountPrecisionPage = await browser.newPage({ viewport: { width: 320, height: 780 } });
+  try {
+    await amountPrecisionPage.goto(base + '/tools/broker_rank/?year=2014&metric=profit&sort=rank');
+    await selectBrokerYear(amountPrecisionPage, '2014');
+    const smallLoss = '摩根士丹利华鑫证券有限责任公司';
+    await amountPrecisionPage.locator('#companySearch').fill(smallLoss);
+    const company = amountPrecisionPage.getByRole('button', { name: smallLoss, exact: true });
+    const row = amountPrecisionPage.locator('#resultRows tr').filter({ has: company });
+    assert.equal(await row.locator('.rank-value').innerText(), '110');
+    const amount = row.locator('td[data-metric=profit]');
+    assert.equal(await amount.innerText(), '−0.0047');
+    assert.ok(await amount.evaluate(el => {
+      const text = document.createRange();
+      text.selectNodeContents(el);
+      const cell = el.getBoundingClientRect(), ink = text.getBoundingClientRect();
+      return text.getClientRects().length === 1 && ink.left >= cell.left && ink.right <= cell.right;
+    }));
+    await company.click();
+    const dialog = amountPrecisionPage.locator('#issuerDetail[open]');
+    await dialog.waitFor();
+    assert.equal(await dialog.locator('.detail-active-year td[data-detail-metric=profit]').innerText(), '−0.0047');
+    await dialog.getByRole('button', { name: '关闭详情' }).click();
+    await selectBrokerYear(amountPrecisionPage, '2024');
+    await amountPrecisionPage.locator('#companySearch').fill('金通证券有限责任公司');
+    assert.equal(await amountPrecisionPage.locator('#resultRows td[data-metric=profit]').innerText(), '0.0023');
+    for (const year of ['2009', '2010', '2025']) {
+      await selectBrokerYear(amountPrecisionPage, year);
+      await amountPrecisionPage.locator('#companySearch').fill('东证资管');
+      const names = await amountPrecisionPage.locator('#resultRows .bank-name').allTextContents();
+      assert.deepEqual(names, year === '2009' ? [] : ['上海东方证券资产管理有限公司']);
+    }
+  } finally {
+    await amountPrecisionPage.close();
+  }
+
+  const syntheticPrecision = await browser.newPage();
+  try {
+    const samples = [
+      [['0', '-1', '1', '50000000'], ['0.00', '−0.0000000001', '0.0000000001', '0.01']],
+      [['499999', '-499999', '500000', '-500000'], ['0.00005', '−0.00005', '0.0001', '−0.0001']],
+      [['49999999', '-49999999', '-50000000', '100207829179'], ['0.0050', '−0.0050', '−0.01', '10.02']],
+    ];
+    const columns = ['revenue', 'profit', 'assets', 'equity'];
+    const names = ['Synthetic Amount AA', 'Synthetic Amount BB', 'Synthetic Amount CC'];
+    await syntheticPrecision.route(/\/data\/year-2014-[0-9a-f]{16}\.json$/, async route => {
+      const response = await route.fetch();
+      const data = await response.json();
+      for (const [i, [input]] of samples.entries()) {
+        const row = data.rows[i];
+        Object.assign(row, Object.fromEntries(columns.map((column, j) => [column, input[j]])), { name: names[i] });
+        data.aliases[row.id] = [names[i].toLowerCase().replace(/\s/g, '')];
+      }
+      await route.fulfill({ response, json: data });
+    });
+    await syntheticPrecision.goto(base + '/tools/broker_rank/?year=2014');
+    await selectBrokerYear(syntheticPrecision, '2014');
+    for (const [i, [, expected]] of samples.entries()) {
+      await syntheticPrecision.locator('#companySearch').fill(names[i]);
+      assert.deepEqual(await syntheticPrecision.locator('#resultRows td[data-metric]').allTextContents(), expected);
+    }
+  } finally {
+    await syntheticPrecision.close();
+  }
 
   const supplementalReferencePage = await browser.newPage();
   try {
@@ -1009,7 +1076,7 @@ try {
   await qiluPartial.getByRole('button').click();
   await rosterPage.locator('#issuerDetail[open]').waitFor();
   assert.match(await detail.locator('.detail-reference-notes').innerText(), /2014 年 8 月成立，报告期不足全年，不参与排名/);
-  assert.deepEqual(await detail.locator('.detail-active-year td[data-detail-metric]').allTextContents(), ['0.39', '0.00', '1.41', '1.00']);
+  assert.deepEqual(await detail.locator('.detail-active-year td[data-detail-metric]').allTextContents(), ['0.39', '0.0016', '1.41', '1.00']);
   await detail.getByRole('button', { name: '关闭详情' }).click();
 
   await setBrokerView(2025, '国盛证券股份有限公司');
