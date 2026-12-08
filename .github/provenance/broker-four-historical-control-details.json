@@ -1,0 +1,90 @@
+{
+  "scope": "Four broker company profile updates only; no accounting values or ranking revised.",
+  "items": [
+    {
+      "id": "issuer-a2ea93af56373e83ea996da2",
+      "year": 2015,
+      "entity": "东兴证券股份有限公司",
+      "sources": [
+        {
+          "url": "https://static.cninfo.com.cn/finalpage/2016-03-05/1202024665.PDF#page=59",
+          "attachment": "1202024665.PDF",
+          "physicalPages": [
+            59
+          ],
+          "basis": "当年年报在实际控制人项列财政部，控股股东中国东方资产管理公司原值保留。"
+        }
+      ]
+    },
+    {
+      "id": "csc-financial",
+      "year": 2010,
+      "entity": "中信建投证券有限责任公司",
+      "sources": [
+        {
+          "url": "https://static.cninfo.com.cn/finalpage/2010-11-18/58677337.PDF#page=1",
+          "attachment": "58677337.PDF",
+          "physicalPages": [
+            1
+          ],
+          "basis": "中信证券公告确认2010年11月15日已交割、持股由60%降至15%并不再并表，不是仅有核准。"
+        },
+        {
+          "url": "https://static.sse.com.cn/bond/bridge2/disclosure/announcement/c/202506/dee67d_20250604_8G7W.pdf#page=15",
+          "attachment": "dee67d_20250604_8G7W.pdf",
+          "physicalPages": [
+            15
+          ],
+          "basis": "中信建投发行人沿革确认同年股权转让。不增2011事件，不改年度股东或财务。"
+        }
+      ]
+    },
+    {
+      "id": "issuer-1f030d5209b3e5b719c82c47",
+      "year": 2014,
+      "entity": "西南证券股份有限公司",
+      "sources": [
+        {
+          "url": "https://static.cninfo.com.cn/finalpage/2015-04-28/1200921911.PDF#page=2",
+          "attachment": "1200921911.PDF",
+          "physicalPages": [
+            2
+          ],
+          "basis": "当年年末股权控制图：重庆市国资委经重庆渝富资产经营管理集团控制西南证券。"
+        },
+        {
+          "url": "https://static.cninfo.com.cn/finalpage/2015-07-21/1201324534.PDF#page=35",
+          "attachment": "1201324534.PDF",
+          "physicalPages": [
+            35
+          ],
+          "basis": "随后正式募集说明书以相同股权链分别明确控股股东与实际控制人，不引用期后数值。"
+        }
+      ]
+    },
+    {
+      "id": "issuer-c3d00c1e5c5afb22e1cf6909",
+      "year": 2014,
+      "entity": "国元证券股份有限公司",
+      "sources": [
+        {
+          "url": "https://static.cninfo.com.cn/finalpage/2015-03-17/1200707168.PDF#page=84",
+          "attachment": "1200707168.PDF",
+          "physicalPages": [
+            84,
+            85
+          ],
+          "basis": "当年年报独立表分别列安徽国元控股（集团）有限责任公司为控股股东、安徽省国资委为实际控制人。"
+        },
+        {
+          "url": "https://static.cninfo.com.cn/finalpage/2015-03-17/1200707159.PDF#page=4",
+          "attachment": "1200707159.PDF",
+          "physicalPages": [
+            4
+          ],
+          "basis": "同年年报摘要控制链复核，不改主要股东。"
+        }
+      ]
+    }
+  ]
+}
