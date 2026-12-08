@@ -1,0 +1,236 @@
+{
+  "schema_version": 1,
+  "baseline_commit": "22064e94a56d53cbdd7121808e972eeafad4e29e",
+  "scope": "Canonical data-only brokerage profile batch. No generated assets.",
+  "fy2025_records": [
+    {
+      "fact_id": "galaxy-listing",
+      "entity_ids": [
+        "china-galaxy"
+      ],
+      "canonical_field": "profilesById.*.origin",
+      "effective_dates": [
+        "2013-05-22",
+        "2017-01-23"
+      ],
+      "fact": "中国银河分别在港交所、上交所上市。",
+      "sources": [
+        {
+          "document": "2025年度可持续发展暨ESG报告",
+          "issuer": "中国银河证券",
+          "disclosure_date": "2026-03-31",
+          "pdf_page": 6,
+          "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225051760.PDF#page=6",
+          "locator": "公司概况／上市情况"
+        }
+      ]
+    },
+    {
+      "fact_id": "csc-h-share-transfer",
+      "entity_ids": [
+        "csc-financial"
+      ],
+      "canonical_field": "profilesById.*.history[2025-03]",
+      "effective_dates": [
+        "2025-03"
+      ],
+      "fact": "中信金控受让镜湖控股所持中信建投H股。",
+      "sources": [
+        {
+          "document": "2025年半年度报告摘要",
+          "issuer": "中信建投证券",
+          "disclosure_date": "2025-08-29",
+          "pdf_page": 5,
+          "url": "https://static.cninfo.com.cn/finalpage/2025-08-29/1224609437.PDF#page=5",
+          "locator": "股东持股情况注3，转让351,647,000股"
+        }
+      ]
+    },
+    {
+      "fact_id": "ping-an-renaming",
+      "entity_ids": [
+        "ping-an-securities"
+      ],
+      "canonical_field": "profilesById.*.origin",
+      "effective_dates": [
+        "1996-07-18",
+        "2016-09"
+      ],
+      "fact": "原名平安证券有限责任公司，改制为股份有限公司后更为现名。",
+      "sources": [
+        {
+          "document": "2021年度财务报表及审计报告",
+          "issuer": "平安证券",
+          "disclosure_date": "2022-04-28",
+          "pdf_page": 22,
+          "url": "https://static.cninfo.com.cn/finalpage/2022-04-28/1213198071.pdf#page=22",
+          "locator": "财务报表附注 公司基本情况，核实改制月份"
+        },
+        {
+          "document": "2025年度财务报表及审计报告",
+          "issuer": "平安证券",
+          "disclosure_date": "2026-04-29",
+          "pdf_page": 23,
+          "url": "https://static.sse.com.cn/disclosure/bond/announcement/company/c/new/2026-04-29/243884_20260429_PYHP.pdf#page=23",
+          "locator": "财务报表附注 公司基本情况"
+        }
+      ]
+    },
+    {
+      "fact_id": "changjiang-shareholder-transfer",
+      "entity_ids": [
+        "issuer-cee434b6fb2803e346fe3985"
+      ],
+      "canonical_field": "profilesById.*.history[2025-08-06]",
+      "effective_dates": [
+        "2025-08-06"
+      ],
+      "fact": "长江产投受让湖北能源、三峡资本持股后成为第一大股东，仍无控股股东或实际控制人。",
+      "sources": [
+        {
+          "document": "2025年年度报告摘要",
+          "issuer": "长江证券",
+          "disclosure_date": "2026-04-28",
+          "pdf_page": 30,
+          "url": "https://disc.static.szse.cn/disc/disk03/finalpage/2026-04-28/280b088d-9834-4902-97f3-894008b3f009.PDF#page=30",
+          "locator": "三、重要事项；直接持股17.41%，合计支配28.22%表决权"
+        }
+      ]
+    },
+    {
+      "fact_id": "cicc-wealth-controller",
+      "entity_ids": [
+        "issuer-d142ac244a62d3d9a5a30280"
+      ],
+      "canonical_field": "profilesById.*.ownership.controller",
+      "effective_dates": [
+        "2025-12-31"
+      ],
+      "fact": "中金公司为全资股东，中央汇金为实际控制人。",
+      "sources": [
+        {
+          "document": "公司债券年度报告（2025年）",
+          "issuer": "中金财富证券",
+          "disclosure_date": "2026-04-29",
+          "pdf_page": 7,
+          "url": "https://static.sse.com.cn/disclosure/bond/announcement/company/c/new/2026-04-29/115202_20260429_NZIN.pdf#page=7",
+          "locator": "控股链图"
+        },
+        {
+          "document": "公司债券发行主承销商核查意见",
+          "issuer": "主承销商",
+          "disclosure_date": "2025-12-04",
+          "pdf_page": 179,
+          "url": "https://static.sse.com.cn/bond/bridge2/disclosure/announcement/c/202512/329252_20251204_AMYB.pdf#page=179",
+          "locator": "三、发行人控股股东及实际控制人"
+        }
+      ]
+    },
+    {
+      "fact_id": "western-guorong-control",
+      "entity_ids": [
+        "issuer-dbdfab7fb8bd15ad0840347d",
+        "issuer-e69b17240219945151921bd1"
+      ],
+      "canonical_field": "profilesById.*.history[2025-09-11]",
+      "effective_dates": [
+        "2025-09-11"
+      ],
+      "fact": "西部证券受让国融证券股份过户并成为控股股东；不等同主体吸收合并。",
+      "sources": [
+        {
+          "document": "关于受让国融证券股份完成过户登记的公告",
+          "issuer": "西部证券",
+          "disclosure_date": "2025-09-12",
+          "pdf_page": 1,
+          "url": "https://static.cninfo.com.cn/finalpage/2025-09-12/1224652493.PDF#page=1",
+          "locator": "过户日及实际持股64.5961%"
+        },
+        {
+          "document": "2025年度董事会工作报告",
+          "issuer": "西部证券",
+          "disclosure_date": "2026-04-02",
+          "pdf_page": 12,
+          "url": "https://disc.static.szse.cn/download/disc/disk03/finalpage/2026-04-02/77873030-31c5-479d-8afa-395cc02e6097.PDF#page=12",
+          "locator": "国融证券股权交易完成、成为控股股东"
+        }
+      ]
+    },
+    {
+      "fact_id": "dongguan-shareholder",
+      "entity_ids": [
+        "issuer-258961784b6eef7c94a17028"
+      ],
+      "canonical_field": "profilesById.*.ownership.group",
+      "effective_dates": [
+        "2025-12-31"
+      ],
+      "fact": "主要股东补列锦龙股份；东莞市国资委仍为实控人。",
+      "sources": [
+        {
+          "document": "2025年度财务报表及审计报告",
+          "issuer": "东莞证券",
+          "disclosure_date": "2026-03-30",
+          "pdf_page": 119,
+          "url": "https://static.cninfo.com.cn/finalpage/2026-03-30/1225054526.PDF#page=119",
+          "locator": "附注 十 关联方及其交易；锦龙股份直接持股20%，不含于国资股东75.40%",
+          "printed_page": 110
+        }
+      ]
+    }
+  ],
+  "fangzheng_fy2022_2023": {
+    "issuer_id": "issuer-9bf8dc8da71bbbfd3abf65f3",
+    "issuer": "方正证券股份有限公司",
+    "base": "22064e94a56d53cbdd7121808e972eeafad4e29e",
+    "field": "profilesById.*.ownershipByYear",
+    "changes": [
+      {
+        "as_of": "2022-12-31",
+        "previous_controller": "中国平安",
+        "proposed": {
+          "role": "控股股东",
+          "group": "新方正集团（中国平安间接控股）",
+          "controller": null
+        },
+        "source": {
+          "title": "方正证券2022年度报告（上交所债券披露版）",
+          "disclosure_date": "2023-04-26",
+          "url": "https://www.sse.com.cn/disclosure/bond/announcement/company/c/new/2023-04-26/115142_20230426_84JJ.pdf#page=90",
+          "pdf_page": 90
+        },
+        "locator": "控股股东及实际控制人情况（二）：中国平安通过新方正集团间接控制公司；公司无实际控制人。"
+      },
+      {
+        "as_of": "2023-12-31",
+        "previous_controller": "中国平安保险集团",
+        "proposed": {
+          "role": "控股股东",
+          "group": "新方正集团（中国平安间接控股）",
+          "controller": null
+        },
+        "source": {
+          "title": "方正证券2023年度报告",
+          "disclosure_date": "2024-03-20",
+          "url": "https://static.cninfo.com.cn/finalpage/2024-03-20/1219348116.PDF#page=97",
+          "pdf_page": 97,
+          "printed_page": 96
+        },
+        "locator": "控股股东及实际控制人情况（二）：中国平安通过新方正集团间接控制公司；公司无实际控制人。"
+      }
+    ],
+    "transaction": {
+      "effective_date": "2022-12-23",
+      "direct_share_pct": 28.71,
+      "url": "https://dataclouds.cninfo.com.cn/shgonggao/2023/2023-02-28/73c0861eb69511ed80aefa163e26e5de.pdf#page=12",
+      "locator": "年度报告摘要 · 重要事项（1），股份过户完成。"
+    },
+    "regulatory_approval": {
+      "dated": "2022-12-19",
+      "ref": "证监许可〔2022〕3157号",
+      "url": "https://www.csrc.gov.cn/csrc/c101846/c6924264/content.shtml",
+      "note": "该批复在新方正（北京）依法成为新方正控股的控股股东后，核准中国平安成为方正证券等的实际控制人；表格按方正证券对应年末自披露口径，将中国平安记为间接控制，不填入实际控制人字段。保留两类披露备核，不改写批复。"
+    },
+    "scope": "仅两个年度。补丁表示 controller 键移除；此证据注的 null 表示不在前台显示。2021、2024、2025 及财务/排名字段不变。"
+  }
+}
