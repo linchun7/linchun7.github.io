@@ -1,0 +1,81 @@
+{
+  "scope": "Four verified historical company-profile updates only. No annual roster, ranking, financial, region, or search changes.",
+  "items": [
+    {
+      "id": "issuer-3324fa914890c420b059b02a",
+      "year": 2014,
+      "entity": "财通证券股份有限公司",
+      "sources": [
+        {
+          "url": "https://static.sse.com.cn/bond/bridge2/disclosure/announcement/c/201508/000429_20150807_8EM8.pdf#page=53",
+          "attachment": "000429_20150807_8EM8.pdf",
+          "physicalPages": [
+            53
+          ],
+          "basis": "发行人募集说明书验资及股权表列浙江天堂硅谷银嘉创业投资合伙企业（有限合伙），仅订正名称错字。"
+        }
+      ]
+    },
+    {
+      "id": "everbright-securities",
+      "year": 2012,
+      "entity": "光大证券股份有限公司",
+      "sources": [
+        {
+          "url": "https://static.cninfo.com.cn/finalpage/2013-03-27/62279047.PDF#page=44",
+          "attachment": "62279047.PDF",
+          "physicalPages": [
+            44
+          ],
+          "basis": "发行人年报列国务院及财政部为实际控制人。"
+        }
+      ]
+    },
+    {
+      "id": "issuer-7c2f2c8ab3704c082b7c204e",
+      "year": 2009,
+      "entity": "银泰证券有限责任公司",
+      "sources": [
+        {
+          "url": "https://www.ytzq.com/upload/2019/05/07/20190507092906333.pdf#page=4",
+          "attachment": "20190507092906333.pdf",
+          "physicalPages": [
+            4
+          ],
+          "basis": "发行人年报记载2009年3月从银泰证券经纪更名。"
+        },
+        {
+          "url": "https://wap.ytzq.com/upload/2026/04/28/20260428165511406.pdf#page=10",
+          "attachment": "20260428165511406.pdf",
+          "physicalPages": [
+            10
+          ],
+          "basis": "发行人最新年报再次记载同一法人更名。"
+        }
+      ]
+    },
+    {
+      "id": "issuer-6f0d0df4d24d7f4fd564f1c4",
+      "year": 2020,
+      "entity": "中原证券股份有限公司",
+      "sources": [
+        {
+          "url": "https://static.cninfo.com.cn/finalpage/2021-03-31/1209490226.PDF#page=77",
+          "attachment": "1209490226.PDF",
+          "physicalPages": [
+            77
+          ],
+          "basis": "发行人年报记载2020年1月10日实际控制人变更及控股股东不变。"
+        },
+        {
+          "url": "https://static.sse.com.cn/disclosure/bond/announcement/company/c/2021-04-27/416912173799509428366229.pdf#page=77",
+          "attachment": "416912173799509428366229.pdf",
+          "physicalPages": [
+            77
+          ],
+          "basis": "上交所发行人披露版本，与年报记载一致。"
+        }
+      ]
+    }
+  ]
+}
