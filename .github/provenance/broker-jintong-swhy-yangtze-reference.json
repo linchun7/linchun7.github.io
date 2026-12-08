@@ -1,0 +1,68 @@
+{
+  "items": [
+    {
+      "id": "issuer-a434c7ae5145d34e1b2bc00f",
+      "year": 2014,
+      "entity": "金通证券有限责任公司",
+      "source": "https://jg.sac.net.cn/financePublicityPub",
+      "attachment": "2015-04-27/dqbg/201504271056420.pdf",
+      "sha256": "1e489c6d6dd7171e40a2a4c34715a4efd7005c7bc0470f7c21aa42e390e08266",
+      "physicalPages": [
+        10,
+        11,
+        12,
+        13
+      ],
+      "nativePrecisionCNY": 0.01,
+      "amountsCents": {
+        "revenue": "186823304",
+        "profit": "-92300740",
+        "assets": "9940052847",
+        "equity": "9907699260"
+      },
+      "scope": "安永华明（2015）审字第60469435_A04号；2015-03-23签章无保留，8月27日成立至12月31日，同名新设独立法人，从中信证券（浙江）分立，非该存续法人。"
+    },
+    {
+      "id": "issuer-a6c87062c411a4b41bfe2e06",
+      "year": 2015,
+      "entity": "申万宏源证券有限公司",
+      "source": "https://jg.sac.net.cn/financePublicityPub",
+      "attachment": "2016-04-28/dqbg/201604281405050.pdf",
+      "sha256": "5dcf814c133eda4c01122ed1bed4b739dbeed4bc82969fb8a5d6e5627d1b2bb0",
+      "physicalPages": [
+        20,
+        21,
+        26,
+        27,
+        30
+      ],
+      "nativePrecisionCNY": 0.01,
+      "amountsCents": {
+        "revenue": "2333896468538",
+        "profit": "1004615300968",
+        "assets": "27679331112716",
+        "equity": "4679015018462"
+      },
+      "scope": "毕马威华振审字第1601198号；2016-04-25签章无保留。取申万宏源证券有限公司母公司报表，非其合并值、非上市申万宏源集团、非两个子公司单体，首期 1月16日至12月31日。"
+    },
+    {
+      "id": "issuer-cee434b6fb2803e346fe3985",
+      "year": 2007,
+      "entity": "长江证券股份有限公司",
+      "source": "https://static.cninfo.com.cn/finalpage/2009-03-10/49988789.PDF",
+      "physicalPages": [
+        82,
+        83,
+        87
+      ],
+      "nativePrecisionCNY": 0.01,
+      "amountsCents": {
+        "revenue": "487639616193",
+        "profit": "235882676315",
+        "assets": "2458232211046",
+        "equity": "547595900076"
+      },
+      "scope": "源 FY07 SAC 20130726090010143，SHA256 c3bf32a4e33c1d0beb48b6898594d7f22d689fb640462f289088181767020902，p88审计、pp89–90单体资产24995563659.07、净资产5889200549.37、营业收入4876396161.93、净利润2358826763.15。FY08年报§9(1)明确将取得不构成业务的上市公司重分类为权益交易；比较栏资产及净资产各减少413241548.61，营收及净利不变。保持2007年吸收合并导致不可比的既有说明和位置。"
+    }
+  ]
+}
