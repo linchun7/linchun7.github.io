@@ -1,0 +1,59 @@
+{
+  "items": [
+    {
+      "id": "issuer-40251a99cd179d0fa367ccd6",
+      "year": 2005,
+      "entity": "蔚深证券有限责任公司",
+      "source": "https://jg.sac.net.cn/financePublicityPub",
+      "attachment": "oldAtc_dqbg/OLD_ATT_0/20130726085939174.pdf",
+      "sha256": "b204ec20903c8b3e5acce7f473ecd7e6c3782768d8c31826140146d30521d962",
+      "physicalPages": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "nativePrecisionCNY": 0.01,
+      "amountsCents": {
+        "revenue": "5733958582",
+        "profit": "-10438810333",
+        "assets": "50287377536",
+        "equity": "-46387665524"
+      },
+      "scope": "英大（原蔚深）2006 年报：p5 期初 A/E，p6 上年 R/N；审计意见限 FY06；保留参考，不作 FY05 独立审计或首年不足全年表述。"
+    },
+    {
+      "id": "issuer-7a47d756b86e27021db4ca36",
+      "year": 2006,
+      "scope": "仅同步旧后台不参排原因，数值与前台来源说明不改。",
+      "priorEvidence": ".github/provenance/broker-fy2006-three-standalone-reference.json"
+    },
+    {
+      "ids": [
+        "issuer-4b7f26a45b1af07480f929cb",
+        "issuer-824c63f3c2ae61b1c187e1fe"
+      ],
+      "searchAliases": [
+        "国证资管",
+        "安信资管"
+      ],
+      "sourceByAlias": {
+        "国证资管": "https://www.sse.com.cn/disclosure/bond/announcement/company/c/new/2025-04-29/241836_20250429_06KE.pdf#page=5",
+        "安信资管": "https://static.cninfo.com.cn/finalpage/2023-04-27/1216639944.pdf#page=5"
+      },
+      "continuitySource": "https://paper.cnstock.com/html/2024-12/12/content_2005038.htm"
+    },
+    {
+      "id": "issuer-e69b17240219945151921bd1",
+      "searchAliases": [
+        "内蒙古日信证券经纪有限责任公司"
+      ],
+      "source": "https://edu.grzq.com/upload/20250425/20250425171136583.pdf#page=4",
+      "physicalPages": [
+        4,
+        5
+      ],
+      "scope": "原正式名称，仅扩充查询，不改变历年名称及身份。"
+    }
+  ]
+}

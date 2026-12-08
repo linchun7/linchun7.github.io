@@ -2571,7 +2571,7 @@
     {"id":"issuer-7c2f2c8ab3704c082b7c204e","year":2006,"name":"银泰证券经纪有限责任公司","kind":"auditExcluded","reason":"公司于2006年9月成立，首年不参与排名。","detailFinancials":{"revenue":"2325796819","profit":"219406356","assets":"103665102611","equity":"12219406356"},"sourceNote":"2006 年 9 月成立，首年数据含承接的 11 家证券营业部，不参与排名。"},
     {"id":"sdic-securities","year":2006,"name":"安信证券股份有限公司","kind":"auditExcluded","reason":"公司于2006年8月成立，首年不参与排名。","detailFinancials":{"revenue":"37888568981","profit":"8046941048","assets":"1468145376991","equity":"159046941048"},"sourceNote":"2006 年 8 月成立，首期数据不足全年，不参与排名。"},
     {"id":"issuer-9bf8dc8da71bbbfd3abf65f3","year":2006,"name":"方正证券有限责任公司","kind":"auditExcluded","reason":"当年审计报告为保留意见，涉及负债等项目，暂不参与排名。"},
-    {"id":"issuer-7a47d756b86e27021db4ca36","year":2006,"name":"兴业证券股份有限公司","kind":"auditExcluded","reason":"当期单体财务数据尚待核实，暂不参与排名。","detailFinancials":{"revenue":"86669561392","profit":"22632733884","assets":"726161470772","equity":"88443843058"},"sourceNote":"数据取自 2007 年年报调整后的 2006 年单体比较栏，与本榜 2006 年原口径不同，不参与排名。"},
+    {"id":"issuer-7a47d756b86e27021db4ca36","year":2006,"name":"兴业证券股份有限公司","kind":"auditExcluded","reason":"次年年报调整后的单体比较数据与本榜当年口径不同，不参与排名。","detailFinancials":{"revenue":"86669561392","profit":"22632733884","assets":"726161470772","equity":"88443843058"},"sourceNote":"数据取自 2007 年年报调整后的 2006 年单体比较栏，与本榜 2006 年原口径不同，不参与排名。"},
     {"id":"issuer-d10a17931a7cd23d0fef443b","year":2006,"name":"世纪证券有限责任公司","kind":"auditExcluded","reason":"当年审计报告为保留意见，涉及资产等项目，暂不参与排名。"},
     {"id":"issuer-b94ef16262c56748be2ba75a","year":2005,"name":"航空证券有限责任公司","kind":"auditExcluded","reason":"当年审计报告为保留意见，涉及预计负债等项目，暂不参与排名。"},
     {"id":"issuer-historical-fucheng-brokerage","year":2005,"name":"富成证券经纪有限公司","kind":"auditExcluded","reason":"当年审计报告为保留意见，涉及损益确认，暂不参与排名。"},
@@ -2588,7 +2588,7 @@
     {"id":"issuer-historical-beijing-securities-2005","year":2005,"name":"北京证券有限责任公司","kind":"unrankedCoverage","sourceNote":"原北京证券，与现同名公司是不同法人。暂未核实全年可比数据。"},
     {"id":"issuer-historical-tianhe-brokerage","year":2005,"name":"天和证券经纪有限公司","kind":"unrankedCoverage","sourceNote":"2005 年仍为独立公司，次年由财通证券吸收合并。暂未核实全年可比数据。"},
     {"id":"issuer-7a47d756b86e27021db4ca36","year":2005,"name":"兴业证券股份有限公司","kind":"unrankedCoverage","sourceNote":"列于当年名册，暂未核实全年可比数据。"},
-    {"id":"issuer-40251a99cd179d0fa367ccd6","year":2005,"name":"蔚深证券有限责任公司","kind":"unrankedCoverage","sourceNote":"2006 年更名为英大证券。暂未核实 2005 年全年可比数据。"},
+    {"id":"issuer-40251a99cd179d0fa367ccd6","year":2005,"name":"蔚深证券有限责任公司","kind":"unrankedCoverage","sourceNote":"2006 年更名为英大证券。2005 年数据取自次年年报的单体比较栏，仅供查阅，不参与排名。","detailFinancials":{"revenue":"5733958582","profit":"-10438810333","assets":"50287377536","equity":"-46387665524"}},
     {"id":"issuer-historical-guangfa-north-brokerage","year":2005,"name":"广发北方证券经纪有限责任公司","kind":"unrankedCoverage","sourceNote":"当年为独立法人，与广发证券分列。暂未核实全年可比数据。"},
     {"id":"issuer-historical-galaxy-old-limited","year":2005,"name":"中国银河证券有限责任公司","kind":"unrankedCoverage","sourceNote":"次年报告所列比较数据与同期披露尚未完全核对，本年度不参与排名。"},
     {"id":"issuer-historical-zhongguancun-securities","year":2005,"name":"中关村证券股份有限公司","kind":"unrankedCoverage","sourceNote":"列于当年名册，尚未取得可比全年单体数据。"},
@@ -10596,6 +10596,7 @@
       }
     },
     "issuer-4b7f26a45b1af07480f929cb": {
+      "searchAliases": ["国证资管","安信资管"],
       "origin": "2020-01-16 在深圳成立，原名安信证券资产管理有限公司。",
       "history": [
         {
@@ -11952,6 +11953,7 @@
       }
     },
     "issuer-e69b17240219945151921bd1": {
+      "searchAliases": ["内蒙古日信证券经纪有限责任公司"],
       "history": [
         {
           "date": "2025-09-11",
@@ -19323,6 +19325,7 @@
       }
     },
     "issuer-824c63f3c2ae61b1c187e1fe": {
+      "searchAliases": ["国证资管","安信资管"],
       "ownershipByYear": {
         "2021": {
           "asOf": "2021-12-31",

@@ -451,10 +451,16 @@ try {
     ["issuer-historical-northeast-limited",2006,{"revenue":"43473225437","profit":"8610768944","assets":"567052673353","equity":"59964552736"},"数据取自 2007 年年报中归属原东北证券有限责任公司的 2006 年单体比较栏。原公司后来被锦州六陆吸收合并，和更名后的东北证券股份有限公司分列，本条不参与排名。"],
     ["issuer-7a47d756b86e27021db4ca36",2006,{"revenue":"86669561392","profit":"22632733884","assets":"726161470772","equity":"88443843058"},"数据取自 2007 年年报调整后的 2006 年单体比较栏，与本榜 2006 年原口径不同，不参与排名。"],
   );
+  expectedHistoryReferences.push(["issuer-40251a99cd179d0fa367ccd6",2005,{"revenue":"5733958582","profit":"-10438810333","assets":"50287377536","equity":"-46387665524"},"2006 年更名为英大证券。2005 年数据取自次年年报的单体比较栏，仅供查阅，不参与排名。"]);
   const compareReference = (a, b) => (a[1] - b[1]) || a[0].localeCompare(b[0]);
   assert.deepEqual(changedHistoryReferences.sort(compareReference), expectedHistoryReferences.sort(compareReference));
 
   for (const [year, search, name] of [
+    [2023, '国证资管', '安信证券资产管理有限公司'],
+    [2023, '安信资管', '安信证券资产管理有限公司'],
+    [2024, '国证资管', '国投证券资产管理有限公司'],
+    [2024, '安信资管', '国投证券资产管理有限公司'],
+    [2024, '内蒙古日信证券经纪有限责任公司', '国融证券股份有限公司'],
     [2005, '川财证券有限责任公司', '川财证券经纪有限公司'],
     [2011, '川财证券有限责任公司', '川财证券经纪有限公司'],
     [2013, '川财证券经纪有限公司', '川财证券有限责任公司'],
