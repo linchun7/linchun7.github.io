@@ -655,7 +655,11 @@ function showDetails(row,btn,{ids:detailIds,history,profiles,events:officialEven
   };
   const notes=make('ul',undefined,'detail-reference-notes');
   for(const x of history.filter(x=>x.kind||x.sourceNote)){
-   const note=x.sourceNote||((x.period?x.period+'。':'')+((x.kind==='auditExcluded'?x.reason:text[x.kind])??'不参与排名。'));
+   let note=x.sourceNote||((x.period?x.period+'。':'')+((x.kind==='auditExcluded'?x.reason:text[x.kind])??'不参与排名。'));
+   // A restatement or source note does not replace the substantive merger exclusion.
+   if(x.kind==='auditExcluded'&&x.reason?.includes('财务口径与其他公司不可比')&&x.sourceNote&&!x.sourceNote.includes(x.reason.replace(/[。！？]$/,''))){
+    note=x.reason+' '+x.sourceNote;
+   }
    notes.append(make('li',x.year+' 年：'+note));
   }
   financials.append(notes);
