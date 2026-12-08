@@ -1,0 +1,97 @@
+{
+  "scope": "Three issuer listing milestones and one material control acquisition only.",
+  "items": [
+    {
+      "id": "issuer-ca1323c5c90c24a85280c9f9",
+      "year": 2016,
+      "entity": "东方证券股份有限公司",
+      "sources": [
+        {
+          "url": "https://static.cninfo.com.cn/finalpage/2024-03-28/1219444330.PDF#page=180",
+          "attachment": "1219444330.PDF",
+          "physicalPages": [
+            180
+          ],
+          "basis": "发行人年报财务附注列沪港两个上市日期。"
+        },
+        {
+          "url": "https://static.cninfo.com.cn/finalpage/2018-07-06/1205127424.PDF#page=4",
+          "attachment": "1205127424.PDF",
+          "physicalPages": [
+            4
+          ],
+          "basis": "独立披露或同年报另一章节交叉核对。"
+        }
+      ]
+    },
+    {
+      "id": "cms-securities",
+      "year": 2016,
+      "entity": "招商证券股份有限公司",
+      "sources": [
+        {
+          "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0328/2024032805354_c.pdf#page=7",
+          "attachment": "2024032805354_c.pdf",
+          "physicalPages": [
+            7
+          ],
+          "basis": "香港联交所披露的发行人年报同时列沪港上市年份。"
+        },
+        {
+          "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2018/0131/ltn20180131842_c.pdf#page=6",
+          "attachment": "ltn20180131842_c.pdf",
+          "physicalPages": [
+            6
+          ],
+          "basis": "独立披露或同年报另一章节交叉核对。"
+        }
+      ]
+    },
+    {
+      "id": "issuer-7a47d756b86e27021db4ca36",
+      "year": 2010,
+      "entity": "兴业证券股份有限公司",
+      "sources": [
+        {
+          "url": "https://static.cninfo.com.cn/finalpage/2011-03-01/59059952.PDF#page=27",
+          "attachment": "59059952.PDF",
+          "physicalPages": [
+            27
+          ],
+          "basis": "发行人上市当年年报明确上交所上市。"
+        },
+        {
+          "url": "https://static.cninfo.com.cn/finalpage/2011-03-01/59059952.PDF#page=77",
+          "attachment": "59059952.PDF",
+          "physicalPages": [
+            77
+          ],
+          "basis": "独立披露或同年报另一章节交叉核对。"
+        }
+      ]
+    },
+    {
+      "id": "issuer-c133a39ce99919786f5787eb",
+      "year": 2016,
+      "entity": "华创证券有限责任公司",
+      "sources": [
+        {
+          "url": "https://static.cninfo.com.cn/finalpage/2016-09-14/1202700966.PDF#page=8",
+          "attachment": "1202700966.PDF",
+          "physicalPages": [
+            8
+          ],
+          "basis": "同期重组实施公告确认股权过户；发行人后来募集书交叉确认控股关系。"
+        },
+        {
+          "url": "https://static.sse.com.cn/disclosure/bond/announcement/company/c/new/2022-07-22/137575_20220722_3_IR3vEQSi.pdf#page=38",
+          "attachment": "137575_20220722_3_IR3vEQSi.pdf",
+          "physicalPages": [
+            38
+          ],
+          "basis": "独立披露或同年报另一章节交叉核对。"
+        }
+      ]
+    }
+  ]
+}
