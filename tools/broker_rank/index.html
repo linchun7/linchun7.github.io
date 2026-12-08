@@ -263,6 +263,9 @@ th:not([aria-sort]) [data-dir="both"],th[aria-sort=ascending] [data-dir="up"],th
 .detail-sort-icon svg{width:14px;height:14px;stroke-width:2.25}
 @media(max-width:680px){
  .broker-rank #results:not(:has(#rank-full-table:checked)) th button svg[data-sort-icon]{width:11px;height:11px;flex-basis:11px}
+ .broker-rank #results.metric-order-active:has(#rank-full-table:checked) .enterprise-table th.is-metric:not([aria-sort]){background:#edf5ff;color:#24466b}
+ .broker-rank #results.metric-order-active:has(#rank-full-table:checked) .enterprise-table td.is-metric{background:#f5faff;box-shadow:inset 1px 0 #e3eef9,inset -1px 0 #e3eef9}
+ .broker-rank #results.metric-order-active:has(#rank-full-table:checked) .enterprise-table tbody tr:hover td.is-metric{background:#edf6ff}
 }
 .broker-dialog-header .broker-close{-webkit-appearance:none;appearance:none;color:#263b52;-webkit-text-fill-color:#263b52;cursor:pointer}
 .broker-dialog-header .broker-close::before{content:none}
@@ -378,8 +381,8 @@ th:not([aria-sort]) [data-dir="both"],th[aria-sort=ascending] [data-dir="up"],th
 .detail-reference-notes{padding-inline-start:1.25rem;line-height:1.65}
 
 .detail-company-profile dl{gap:5px 12px}
-.detail-profile-events-title{font-size:13px;margin:10px 0 5px;font-weight:650}
-.detail-company-profile .detail-event-list dt{font-variant-numeric:tabular-nums}
+.detail-company-history .detail-event-list dt{font-variant-numeric:tabular-nums}
+.detail-financials{margin-top:16px}
 
 .detail-profile-origin{margin:0 0 5px;font-size:13px;line-height:1.5}.detail-profile-asof{margin:8px 0 0;color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}
 /* Follow the document scroll; preserve native horizontal scrolling only when needed. */
@@ -610,12 +613,14 @@ function showDetails(row,btn,{ids:detailIds,history,profiles,events:officialEven
  const summary=make('p','当前查看：'+row.year+' 年度','detail-context');
  fr.append(summary);
  if(row.name!==history[0].name)fr.append(make('p','本次点开的年度使用：'+row.name,'detail-selected-alias'));
+ const financials=make('section',undefined,'detail-financials');
+ financials.setAttribute('aria-label','历年财务');
  const detailPicker=make('label',undefined,'detail-metric-picker');
  detailPicker.append(make('span','查看指标'));
  const choice=make('select');choice.setAttribute('aria-label','查看指标');
  for(const k of metrics){const op=make('option',names[k]);op.value=k;choice.append(op);}
  const all=make('option','全部指标');all.value='all';choice.append(all);
- choice.value=metric;detailPicker.append(choice);fr.append(detailPicker);
+ choice.value=metric;detailPicker.append(choice);financials.append(detailPicker);
  const frame=make('div',undefined,'detail-table-wrap');
  frame.tabIndex=0;frame.dataset.mobileMetric=metric;frame.setAttribute('role','region');frame.setAttribute('aria-label','历年财务表格');
  choice.addEventListener('change',()=>{frame.dataset.mobileMetric=choice.value;frame.scrollLeft=0;});
@@ -641,7 +646,7 @@ function showDetails(row,btn,{ids:detailIds,history,profiles,events:officialEven
   body.replaceChildren(...rows);
  }
  yearSort.addEventListener('click',()=>{descending=!descending;fillHistory();});
- fillHistory();table.append(body);frame.append(table);fr.append(frame);
+ fillHistory();table.append(body);frame.append(table);financials.append(frame);
  if(history.some(x=>x.kind||x.sourceNote)){
   const text={
    basis:'已披露财务数据，编制口径尚未核实，暂不参与排名。',
@@ -653,7 +658,7 @@ function showDetails(row,btn,{ids:detailIds,history,profiles,events:officialEven
    const note=x.sourceNote||((x.period?x.period+'。':'')+((x.kind==='auditExcluded'?x.reason:text[x.kind])??'不参与排名。'));
    notes.append(make('li',x.year+' 年：'+note));
   }
-  fr.append(notes);
+  financials.append(notes);
  }
  const namesByYear=new Map();
  for(const x of history){
@@ -688,19 +693,8 @@ function showDetails(row,btn,{ids:detailIds,history,profiles,events:officialEven
  const registeredEvents=detailIds.flatMap(id=>officialEvents[id]??[]).map(x=>({date:x.date,text:x.type+'：'+x.statement}));
  const events=[...new Map([...historyProfiles.flatMap(item=>item.history??[]),...registeredEvents].map(event=>[JSON.stringify([event.date,event.text.trim()]),event])).values()]
   .sort((a,b)=>b.date.localeCompare(a.date));
- if(row.year===2024&&row.name==='海通证券股份有限公司')events.unshift({date:'2024 年',text:'已核实的全年数据为合并口径，暂不参与单体排名。'});
- const oldNames=[...namesByYear].filter(([n])=>n!==history[0].name);
- if(origin||oldNames.length){
-  profile.append(make('h4','成立与沿革','detail-profile-events-title'));
-  if(origin)profile.append(make('p',origin,'detail-profile-origin'));
-  if(oldNames.length){
-   const list=make('dl',undefined,'detail-event-list');
-   for(const [name,years] of oldNames)list.append(make('dt',labelYears(years)),make('dd','曾用名：'+name));
-   profile.append(list);
-  }
- }
  if(o)profile.append(make('p','股权数据截至 '+o.asOf,'detail-profile-asof'));
- if(region||o||origin||oldNames.length)fr.append(profile);
+ if(region||o)fr.append(profile);
  if(events.length){
   const changes=make('section',undefined,'detail-aliases detail-important-changes');
   changes.append(make('h3','重要变更'));
@@ -708,7 +702,20 @@ function showDetails(row,btn,{ids:detailIds,history,profiles,events:officialEven
   for(const item of events)list.append(make('dt',item.date),make('dd',item.text));
   changes.append(list);fr.append(changes);
  }
- $('issuerRows').replaceChildren(fr);dialog.showModal();
+ const oldNames=[...namesByYear].filter(([n])=>n!==history[0].name);
+ if(origin||oldNames.length){
+  const companyHistory=make('section',undefined,'detail-aliases detail-company-history');
+  companyHistory.append(make('h3','成立与沿革'));
+  if(origin)companyHistory.append(make('p',origin,'detail-profile-origin'));
+  if(oldNames.length){
+   const list=make('dl',undefined,'detail-event-list');
+   for(const [name,years] of oldNames)list.append(make('dt',labelYears(years)),make('dd','曾用名：'+name));
+   companyHistory.append(list);
+  }
+  fr.append(companyHistory);
+ }
+ fr.append(financials);
+ $('issuerRows').replaceChildren(fr);dialog.showModal();dialog.scrollTop=0;
 }
 dialog.addEventListener('close',()=>opener?.focus());
 function render(){
