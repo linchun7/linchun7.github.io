@@ -1,0 +1,97 @@
+{
+  "scope": "Four origin-only verified listing records.",
+  "items": [
+    {
+      "id": "issuer-619c4f6f4c33ab0e64d4fb84",
+      "year": 2014,
+      "entity": "国信证券股份有限公司",
+      "sources": [
+        {
+          "url": "https://static.cninfo.com.cn/finalpage/2014-12-26/1200496633.PDF#page=20",
+          "attachment": "1200496633.PDF",
+          "physicalPages": [
+            20
+          ],
+          "basis": "发行人原始披露列上市日期及交易所。"
+        },
+        {
+          "url": "https://disc.static.szse.cn/disc/disk01/finalpage/2014-12-29/d8cccbb6-69a4-4874-9347-c9a325066989.PDF#page=1",
+          "attachment": "d8cccbb6-69a4-4874-9347-c9a325066989.PDF",
+          "physicalPages": [
+            1
+          ],
+          "basis": "发行人原始披露列上市日期及交易所。"
+        }
+      ]
+    },
+    {
+      "id": "csc-financial",
+      "year": 2018,
+      "entity": "中信建投证券股份有限公司",
+      "sources": [
+        {
+          "url": "https://static.cninfo.com.cn/finalpage/2019-03-19/1205913991.PDF#page=11",
+          "attachment": "1205913991.PDF",
+          "physicalPages": [
+            11
+          ],
+          "basis": "发行人原始披露列上市日期及交易所。"
+        },
+        {
+          "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2018/0913/ltn20180913536_c.pdf#page=129",
+          "attachment": "ltn20180913536_c.pdf",
+          "physicalPages": [
+            129
+          ],
+          "basis": "发行人原始披露列上市日期及交易所。"
+        }
+      ]
+    },
+    {
+      "id": "issuer-f86f7350a3525d4db0a71d23",
+      "year": 2023,
+      "entity": "信达证券股份有限公司",
+      "sources": [
+        {
+          "url": "https://static.cninfo.com.cn/finalpage/2023-01-31/1215725945.PDF#page=2",
+          "attachment": "1215725945.PDF",
+          "physicalPages": [
+            2
+          ],
+          "basis": "发行人原始披露列上市日期及交易所。"
+        },
+        {
+          "url": "https://static.cninfo.com.cn/finalpage/2024-06-08/1220302475.PDF#page=5",
+          "attachment": "1220302475.PDF",
+          "physicalPages": [
+            5
+          ],
+          "basis": "发行人原始披露列上市日期及交易所。"
+        }
+      ]
+    },
+    {
+      "id": "issuer-d02377c837d78cb9fb99b6ab",
+      "year": 2016,
+      "entity": "华安证券股份有限公司",
+      "sources": [
+        {
+          "url": "https://static.cninfo.com.cn/finalpage/2018-04-12/1204616337.PDF#page=3",
+          "attachment": "1204616337.PDF",
+          "physicalPages": [
+            3
+          ],
+          "basis": "发行人原始披露列上市日期及交易所。"
+        },
+        {
+          "url": "https://static.sse.com.cn/bond/bridge2/disclosure/announcement/c/202111/018602_20211126_ALDS.pdf#page=9",
+          "attachment": "018602_20211126_ALDS.pdf",
+          "physicalPages": [
+            9
+          ],
+          "basis": "发行人原始披露列上市日期及交易所。"
+        }
+      ]
+    }
+  ]
+}
