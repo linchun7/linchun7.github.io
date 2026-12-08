@@ -1,0 +1,71 @@
+{
+  "scope": "Five supported year-end controlling roles only.",
+  "items": [
+    {
+      "id": "issuer-1f030d5209b3e5b719c82c47",
+      "year": 2017,
+      "entity": "西南证券股份有限公司",
+      "controller": "重庆市国资委",
+      "sources": [
+        {
+          "url": "https://pdf.dfcfw.com/pdf/H2_AN201803301115304822_1.pdf#page=51",
+          "attachment": "H2_AN201803301115304822_1.pdf",
+          "printedPages": [
+            50,
+            51,
+            52
+          ],
+          "basis": "发行人同期年报印刷50–52页列控制关系。"
+        }
+      ]
+    },
+    {
+      "id": "issuer-dbdfab7fb8bd15ad0840347d",
+      "year": 2016,
+      "entity": "西部证券股份有限公司",
+      "controller": "陕西能源集团（有限）公司",
+      "sources": [
+        {
+          "url": "https://static.cninfo.com.cn/finalpage/2017-04-26/1203385225.PDF#page=75",
+          "attachment": "1203385225.PDF",
+          "physicalPages": [
+            75
+          ],
+          "basis": "同期原报两张独立角色表（印刷74页）。"
+        }
+      ]
+    },
+    {
+      "id": "huatai-securities",
+      "year": 2017,
+      "entity": "华泰证券股份有限公司",
+      "controller": "江苏省国资委",
+      "sources": [
+        {
+          "url": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=4163605&stockid=601688",
+          "attachment": "vCB_AllBulletinDetail.php?id=4163605&stockid=601688",
+          "printedPages": [
+            109
+          ],
+          "basis": "同期原报印刷109页实际控制人专表。"
+        }
+      ]
+    },
+    {
+      "id": "issuer-99aac9eeea58e04c34b3932b",
+      "year": 2016,
+      "entity": "长城证券股份有限公司",
+      "controller": "中国华能集团",
+      "sources": [
+        {
+          "url": "https://pdf.dfcfw.com/pdf/H2_AN202003121376168004_1.pdf#page=93",
+          "attachment": "H2_AN202003121376168004_1.pdf",
+          "physicalPages": [
+            93
+          ],
+          "basis": "同期审计报告母公司及最终控制方附注。"
+        }
+      ]
+    }
+  ]
+}
