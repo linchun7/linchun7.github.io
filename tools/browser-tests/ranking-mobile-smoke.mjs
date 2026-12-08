@@ -951,6 +951,23 @@ try {
     await detail.locator(".detail-company-profile").waitFor();
     assert.equal(await debonMove.count(), 0);
     await close();
+    for (const [year, name, copy] of [[2025,"申港证券股份有限公司","2016 年 3 月获批，为首家按 CEPA 设立的合资多牌照券商；4 月在上海自贸区完成登记，10 月开业。"],[2025,"东亚前海证券有限责任公司","按 CEPA 补充协议十设立，为内地与香港合资多牌照券商。2017 年 6 月获批，8 月在深圳前海成立，12 月开业。"],[2025,"大和证券（中国）有限责任公司","2020 年 8 月获准设立，为北京首家新设外资控股券商；12 月 18 日取得营业执照。"]]) {
+      await openBrokerFact(year, name);
+      assert.equal(await detail.locator(".detail-profile-origin").textContent(), copy);
+      await close();
+    }
+    await openBrokerFact(2011, "华泰联合证券有限责任公司");
+    const branchTransfer = detail.locator(".detail-important-changes").getByText("母公司华泰证券获准收购华泰联合证券的 77 家证券营业部。", { exact: true });
+    await branchTransfer.waitFor();
+    assert.equal(await branchTransfer.count(), 1);
+    assert.equal(await branchTransfer.evaluate(el => el.previousElementSibling.textContent), "2011-09");
+    await close();
+    for (const name of ["华泰证券股份有限公司", "华泰证券（上海）资产管理有限公司"]) {
+      await openBrokerFact(2025, name);
+      await detail.locator(".detail-company-profile").waitFor();
+      assert.equal(await branchTransfer.count(), 0);
+      await close();
+    }
     const fields = await open(2014, '上海证券有限责任公司');
     assert.equal(fields['控股股东'], '国泰君安证券');
     const changes = detail.locator('.detail-important-changes');
