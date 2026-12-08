@@ -1,0 +1,114 @@
+{
+  "scope": "Four legal-name search aliases, FY2012 Guosen ownership roles, and three historical reference-only financial disclosures. No ranked row, metric, roster, region or rank is changed.",
+  "searchAliases": [
+    {
+      "id": "issuer-e7c5a0ff8f0ed401fd7a786d",
+      "aliases": [
+        "上海久联证券经纪有限责任公司"
+      ],
+      "url": "https://www.huajinsc.cn/upload/20240426/20240426165624540.pdf#page=4",
+      "attachment": "华金证券股份有限公司2023年年度报告",
+      "physicalPages": [
+        4
+      ],
+      "basis": "原名与证监机构字〔2000〕198号开业批复，属同一主体。"
+    },
+    {
+      "id": "issuer-ce9ef7057831704c7e5744c2",
+      "aliases": [
+        "万联证券经纪有限责任公司"
+      ],
+      "url": "https://static.sse.com.cn/disclosure/bond/announcement/company/c/new/2026-04-29/244129_20260429_13OG.pdf#page=17",
+      "attachment": "万联证券股份有限公司2025年度财务报表附注",
+      "physicalPages": [
+        17
+      ],
+      "basis": "公司基本情况列2001年原名及2002年更名。"
+    },
+    {
+      "id": "huatai-securities",
+      "aliases": [
+        "江苏证券股份有限公司",
+        "江苏证券有限责任公司"
+      ],
+      "url": "https://static.sse.com.cn/disclosure/bond/announcement/company/c/new/2024-08-13/240158_20240813_ILOD.pdf#page=27",
+      "attachment": "240158_20240813_ILOD.pdf",
+      "physicalPages": [
+        27
+      ],
+      "basis": "发行人历史沿革：股份公司与1997年拟改为有限责任公司的沿革。江苏东方证券股份有限公司不作为普通搜索别名，以免命中独立的东方证券。"
+    }
+  ],
+  "ownership": [
+    {
+      "id": "issuer-619c4f6f4c33ab0e64d4fb84",
+      "year": 2012,
+      "asOf": "2012-12-31",
+      "url": "https://jg.sac.net.cn/financePublicityPub",
+      "attachment": "20130726091147565.pdf",
+      "physicalPages": [
+        117
+      ],
+      "printedPages": [
+        115
+      ],
+      "basis": "经审计财务报表附注「本公司的母公司情况」：深投控持股及表决权均40%，为控股股东；深圳市国资委为最终控制方。保留既有三家主要股东；不推至FY2013。"
+    }
+  ],
+  "items": [
+    {
+      "id": "issuer-b8c788c18381491e48bad14e",
+      "year": 2015,
+      "source": "https://jg.sac.net.cn/financePublicityPub",
+      "attachment": "2016-04-29/dqbg/201604291617290.pdf",
+      "physicalPages": [
+        32,
+        33,
+        34,
+        35,
+        36
+      ],
+      "amountsCents": {
+        "revenue": "332826939107",
+        "profit": "178127707954",
+        "assets": "2323820259048",
+        "equity": "298127707954"
+      },
+      "scope": "毕马威华振审字第1601200号；首期自营业执照签发日2015-01-20至12-31，详情列示，不参与排名。"
+    },
+    {
+      "id": "issuer-b59df51f163c2f0899a7093b",
+      "year": 2020,
+      "url": "https://static.cninfo.com.cn/finalpage/2022-03-17/1212593830.PDF#page=7",
+      "attachment": "1212593830.PDF",
+      "physicalPages": [
+        7,
+        8,
+        9,
+        38
+      ],
+      "amountsCents": {
+        "revenue": "5169167420",
+        "profit": "-6117924378",
+        "assets": "70507386760",
+        "equity": "-362667203270"
+      },
+      "scope": "后续审计披露更正报表；物理第38页说明差错更正。保留意见，仅供查阅。"
+    },
+    {
+      "id": "issuer-historical-taiyang-securities",
+      "year": 2007,
+      "attachment": "方正证券股份有限公司首次公开发行A股股票招股说明书（东财文件编号 H2_AN201203020004883029_1.pdf）",
+      "issuerDocumentMirror": "https://pdf.dfcfw.com/pdf/H2_AN201203020004883029_1.pdf#page=69",
+      "physicalPages": [
+        68,
+        69
+      ],
+      "amountsCents": {
+        "revenue": "234596690000",
+        "assets": "979243230000"
+      },
+      "scope": "发行人正式招股书所列泰阳2007年收入总额和资产总额，原精度万元两位小数。净利润和净资产不推算，不参与排名。仅登记正式原件定位，当前复核链接为该披露的镜像。"
+    }
+  ]
+}
