@@ -392,9 +392,8 @@ try {
     const merger = '公司当年完成吸收合并，财务口径与其他公司不可比。';
     assert.equal(await dialog.locator('.detail-reference-notes li').getByText('2007 年：'+merger+' '+sourceNote, { exact: true }).count(), 1);
     assert.equal(await dialog.locator('.detail-company-profile').getByText(merger, { exact: false }).count(), 0);
-    const notesBeforeProfile = await dialog.evaluate(el =>
-      Boolean(el.querySelector('.detail-reference-notes').compareDocumentPosition(el.querySelector('.detail-company-profile')) & Node.DOCUMENT_POSITION_FOLLOWING));
-    assert.ok(notesBeforeProfile);
+    assert.equal(await dialog.locator('.detail-financials .detail-reference-notes').count(), 1);
+    assert.equal(await dialog.locator('.detail-important-changes').getByText(merger, { exact: false }).count(), 0);
     await dialog.getByRole('button', { name: '关闭详情' }).click();
   }
   await rosterPage.locator('#companySearch').fill('');
