@@ -1168,24 +1168,26 @@ try {
   const metricFill = metric => tbody.locator('td[data-metric="' + metric + '"]').first().evaluate(cell => getComputedStyle(cell).backgroundColor);
   await openBroker();
   const topButton = broker.locator('#rankTop');
-  async function assertStickyNavigation(mobile = false) {
+  async function assertStickyNavigation(compact = false, stickyColumns = true) {
     await broker.emulateMedia({ reducedMotion: 'reduce' });
     const sharedView = broker.url();
-    const inset = () => broker.evaluate((mobile) => {
-      const bar = document.querySelector(mobile ? '.rank-title' : '.workspace-toolbar').getBoundingClientRect();
+    const inset = () => broker.evaluate((compact) => {
+      const bar = document.querySelector(compact ? '.rank-title' : '.workspace-toolbar').getBoundingClientRect();
       const head = document.querySelector('.enterprise-table thead th').getBoundingClientRect();
       return [bar.top, bar.bottom, bar.height, head.top, window.scrollY, document.querySelector('.filters').getBoundingClientRect().bottom];
-    }, mobile);
+    }, compact);
     assert.equal(await topButton.isVisible(), false, 'return button is not shown at top');
     await broker.evaluate(() => window.scrollTo(0, 710));
     await topButton.waitFor({ state: 'visible' });
     const [barTop, barBottom, height, headerTop, scrollY, filtersBottom] = await inset();
     assert.ok(scrollY >= 700, 'main document scrolls, not a nested table');
     assert.ok(Math.abs(barTop) <= 1, 'title remains at viewport top');
-    assert.ok(Math.abs(headerTop - barBottom) <= 1, 'column header sits below the title without overlap');
-    if (mobile) {
-      assert.ok(height <= 58, 'only the compact title remains sticky on a phone');
-      assert.ok(filtersBottom <= 0, 'mobile filters scroll with the page');
+    if (stickyColumns) assert.ok(Math.abs(headerTop - barBottom) <= 1, 'column header sits below the title without overlap');
+    else assert.ok(headerTop < barTop, 'narrow horizontally scrolling header does not cover any data rows');
+    assert.ok(await broker.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'no page-wide horizontal overflow');
+    if (compact) {
+      assert.ok(height <= 58, 'only the compact title remains sticky on narrower screens');
+      assert.ok(filtersBottom <= 0, 'compact filters scroll with the page');
     }
     const rect = await topButton.boundingBox();
     assert.ok(rect.width >= 44 && rect.height >= 44);
@@ -1198,6 +1200,11 @@ try {
   }
   const latest = await read('editions');
   await assertStickyNavigation();
+  await broker.setViewportSize({ width: 821, height: 844 });
+  await assertStickyNavigation(true, false);
+  await broker.setViewportSize({ width: 900, height: 844 });
+  await assertStickyNavigation(true);
+  await broker.setViewportSize({ width: 1280, height: 900 });
   assert.equal(await header('rank').locator('.rank-basis-label').count(), 0);
   assert.ok((await tbody.locator('.bank-name').count()) > 100, 'latest rows render immediately');
   assert.equal(await broker.locator('h1').count(), 1);
