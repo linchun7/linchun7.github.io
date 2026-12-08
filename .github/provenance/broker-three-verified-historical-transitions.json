@@ -1,0 +1,63 @@
+{
+  "scope": "Three legal-entity detail profiles only.",
+  "items": [
+    {
+      "id": "issuer-ce9ef7057831704c7e5744c2",
+      "entity": "万联证券",
+      "sources": [
+        {
+          "url": "https://static.sse.com.cn/bond/bridge2/disclosure/announcement/c/202604/8c62e8_20260427_VI9X.pdf#page=17",
+          "attachment": "8c62e8_20260427_VI9X.pdf",
+          "physicalPages": [
+            17
+          ],
+          "basis": "2002-11-29为更名及业务范围核准，不是工商登记。"
+        }
+      ]
+    },
+    {
+      "id": "issuer-d10a17931a7cd23d0fef443b",
+      "entity": "世纪证券",
+      "sources": [
+        {
+          "url": "https://static.cninfo.com.cn/finalpage/2019-05-17/1206277644.PDF#page=10",
+          "attachment": "1206277644.PDF",
+          "physicalPages": [
+            10
+          ],
+          "basis": "厦门国贸受让世纪证券股权，与另案收购国贸金控分开。"
+        },
+        {
+          "url": "https://static.cninfo.com.cn/finalpage/2020-05-30/1207876042.PDF#page=22",
+          "attachment": "1207876042.PDF",
+          "physicalPages": [
+            22
+          ],
+          "basis": "2019年3月完成所涉股权工商变更，不判定实际控制。"
+        }
+      ]
+    },
+    {
+      "id": "issuer-e7c5a0ff8f0ed401fd7a786d",
+      "entity": "华金证券",
+      "sources": [
+        {
+          "url": "https://static.sse.com.cn/bond/bridge2/disclosure/announcement/c/202303/025572_20230315_RBIY.pdf#page=33",
+          "attachment": "025572_20230315_RBIY.pdf",
+          "physicalPages": [
+            33
+          ],
+          "basis": "2014-11-25核准更名。"
+        },
+        {
+          "url": "https://static.sse.com.cn/bond/bridge2/disclosure/announcement/c/202306/025572_20230607_ETH4.pdf#page=16",
+          "attachment": "025572_20230607_ETH4.pdf",
+          "physicalPages": [
+            16
+          ],
+          "basis": "2016-12-27完成股份制改制工商变更。"
+        }
+      ]
+    }
+  ]
+}
