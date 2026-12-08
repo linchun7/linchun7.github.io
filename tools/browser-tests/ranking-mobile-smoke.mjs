@@ -1240,6 +1240,13 @@ try {
   });
   await retryPage.goto(brokerUrl);
   await retryPage.waitForFunction(() => !document.querySelector('#editions').disabled);
+  assert.equal(await retryPage.locator('.rank-basis-label').evaluate(label => {
+    const range = new Range();
+    range.selectNodeContents(label);
+    const text = range.getBoundingClientRect();
+    const cell = label.closest('th').getBoundingClientRect();
+    return text.left >= cell.left - 1 && text.right <= cell.right + 1;
+  }), true, 'the mobile ranking label must fit its own column');
   const priorNames = await retryPage.locator('#resultRows .bank-name').allTextContents();
   const tableTop = () => retryPage.locator('.enterprise-table').evaluate(table => table.getBoundingClientRect().top);
   const initialTableTop = await tableTop();
