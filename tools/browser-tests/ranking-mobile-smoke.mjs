@@ -1197,7 +1197,7 @@ try {
     await topButton.focus();
     await broker.keyboard.press('Enter');
     await broker.waitForFunction(() => window.scrollY < 2);
-    assert.equal(await topButton.isVisible(), false);
+    await topButton.waitFor({ state: 'hidden' });
     assert.equal(await broker.evaluate(() => document.activeElement.id), 'workspaceTitle');
     assert.equal(broker.url(), sharedView, 'back to top does not alter ranking state');
   }
