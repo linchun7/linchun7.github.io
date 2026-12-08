@@ -796,6 +796,17 @@ try {
       assert.equal(await event.evaluate(el => el.previousElementSibling.textContent), '2020-01-10');
       await close();
     }
+    for (const [year, name, date, text] of [[2019,"西部证券股份有限公司","2019-08","股权划转完成，陕西投资集团成为控股股东，实际控制人不变。"],[2019,"国海证券股份有限公司","2019-07","广西投资集团获核准成为公司实际控制人。"],[2020,"恒泰证券股份有限公司","2020-03","天风证券完成首批股份过户，成为主要股东。"]]) {
+      await open(year, name);
+      const event = detail.locator(".detail-important-changes").getByText(text, { exact: true });
+      assert.equal(await event.count(), 1);
+      assert.equal(await event.evaluate(el => el.previousElementSibling.textContent), date);
+      await close();
+    }
+    await open(2018, "天风证券股份有限公司");
+    assert.match(await detail.locator(".detail-profile-origin").textContent(), /2018 年 10 月，在上交所上市。/);
+    assert.equal(await detail.locator(".detail-important-changes").getByText(/在上交所上市/).count(), 0);
+    await close();
     const fields = await open(2014, '上海证券有限责任公司');
     assert.equal(fields['控股股东'], '国泰君安证券');
     const changes = detail.locator('.detail-important-changes');

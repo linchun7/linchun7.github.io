@@ -1,0 +1,75 @@
+{
+  "scope": "Four sourced historical milestones only; no financial-year, rank, or ownership fields changed.",
+  "items": [
+    {
+      "id": "issuer-dbdfab7fb8bd15ad0840347d",
+      "year": 2019,
+      "entity": "西部证券股份有限公司",
+      "sources": [
+        {
+          "url": "https://disc.static.szse.cn/download/disc/disk02/finalpage/2019-08-28/2cf6ecb4-cbf7-484f-86ba-591b35c4a6b5.PDF#page=4",
+          "attachment": "2cf6ecb4-cbf7-484f-86ba-591b35c4a6b5.PDF",
+          "physicalPages": [
+            4
+          ],
+          "basis": "报告区分公告日与过户；明确控股股东切换，实控不变。"
+        }
+      ]
+    },
+    {
+      "id": "issuer-5dd67570559f84b208a04f0c",
+      "year": 2019,
+      "entity": "国海证券股份有限公司",
+      "sources": [
+        {
+          "url": "https://static.cninfo.com.cn/finalpage/2020-03-28/1207419567.PDF#page=115",
+          "attachment": "1207419567.PDF",
+          "physicalPages": [
+            115,
+            116,
+            138
+          ],
+          "basis": "同期年报明确实控资格获核准，不作为交割日期。"
+        }
+      ]
+    },
+    {
+      "id": "issuer-ab852f4e07fa4f1b61b421e4",
+      "year": 2020,
+      "entity": "恒泰证券股份有限公司",
+      "sources": [
+        {
+          "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2020/0506/2020050601408_c.pdf#page=32",
+          "attachment": "2020050601408_c.pdf",
+          "physicalPages": [
+            32
+          ],
+          "basis": "发行人上年债券年报期后事项载首批过户与主要股东资格；不是2019签约，也非取得控制。"
+        },
+        {
+          "url": "https://static.sse.com.cn/bond/bridge2/disclosure/announcement/c/202007/013698_20200721_HXZ8.pdf#page=64",
+          "attachment": "013698_20200721_HXZ8.pdf",
+          "physicalPages": [
+            64
+          ],
+          "basis": "受让方披露首批及后续过户，明确不涉及控制权。"
+        }
+      ]
+    },
+    {
+      "id": "issuer-dceacb4ac5b18388da245f5a",
+      "year": 2018,
+      "entity": "天风证券股份有限公司",
+      "sources": [
+        {
+          "url": "https://static.cninfo.com.cn/finalpage/2020-04-28/1207648493.PDF#page=122",
+          "attachment": "1207648493.PDF",
+          "physicalPages": [
+            122
+          ],
+          "basis": "发行人年报披露2018年10月19日上交所上市。"
+        }
+      ]
+    }
+  ]
+}
