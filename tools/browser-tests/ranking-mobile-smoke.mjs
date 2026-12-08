@@ -1168,7 +1168,7 @@ try {
   const metricFill = metric => tbody.locator('td[data-metric="' + metric + '"]').first().evaluate(cell => getComputedStyle(cell).backgroundColor);
   await openBroker();
   const topButton = broker.locator('#rankTop');
-  async function assertStickyNavigation(compact = false, stickyColumns = true) {
+  async function assertStickyNavigation(compact = false, stickyColumns = true, rightGutter = false) {
     await broker.emulateMedia({ reducedMotion: 'reduce' });
     const sharedView = broker.url();
     const inset = () => broker.evaluate((compact) => {
@@ -1177,10 +1177,10 @@ try {
       return [bar.top, bar.bottom, bar.height, head.top, window.scrollY, document.querySelector('.filters').getBoundingClientRect().bottom];
     }, compact);
     assert.equal(await topButton.isVisible(), false, 'return button is not shown at top');
-    await broker.evaluate(() => window.scrollTo(0, 710));
+    await broker.evaluate(() => window.scrollTo(0, innerHeight + 80));
     await topButton.waitFor({ state: 'visible' });
     const [barTop, barBottom, height, headerTop, scrollY, filtersBottom] = await inset();
-    assert.ok(scrollY >= 700, 'main document scrolls, not a nested table');
+    assert.ok(scrollY >= 844, 'main document scrolls past the first viewport');
     assert.ok(Math.abs(barTop) <= 1, 'title remains at viewport top');
     if (stickyColumns) assert.ok(Math.abs(headerTop - barBottom) <= 1, 'column header sits below the title without overlap');
     else assert.ok(headerTop < barTop, 'narrow horizontally scrolling header does not cover any data rows');
@@ -1191,6 +1191,15 @@ try {
     }
     const rect = await topButton.boundingBox();
     assert.ok(rect.width >= 44 && rect.height >= 44);
+    assert.equal(await broker.locator('#workspaceTitle').locator('#rankTop').count(), 0);
+    assert.ok(rect.y >= 650, 'return button is near the bottom, not in the title');
+    if (rightGutter) {
+      const table = await broker.locator('.enterprise-table').boundingBox();
+      assert.ok(rect.x >= table.x + table.width - 1, 'wide desktop places the control outside the table');
+    } else {
+      const issuer = await header('name').boundingBox();
+      assert.ok(rect.x + rect.width <= issuer.x + 1, 'narrow layouts keep issuer actions and metrics uncovered');
+    }
     assert.ok(await broker.evaluate(({ x, y, width, height }) =>
       Boolean(document.elementFromPoint(x + width / 2, y + height / 2)?.closest('#rankTop')), rect),
     'sticky return button stays above the table and filters');
@@ -1207,6 +1216,10 @@ try {
   }
   const latest = await read('editions');
   await assertStickyNavigation();
+  await broker.setViewportSize({ width: 1440, height: 900 });
+  await assertStickyNavigation(false, true, true);
+  await broker.setViewportSize({ width: 320, height: 820 });
+  await assertStickyNavigation(true);
   await broker.setViewportSize({ width: 821, height: 844 });
   await assertStickyNavigation(true, false);
   for (const width of [900, 950]) {
@@ -1288,9 +1301,23 @@ try {
   await fullTable.check();
   assert.ok(await fullScroll.evaluate(el => el.scrollWidth > el.clientWidth), 'mobile full mode still scrolls horizontally');
   await fullTable.uncheck();
-  const mobileRow = tbody.locator('.bank-history-button').nth(12);
-  await mobileRow.click();
+  await broker.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+  await topButton.waitFor({ state: 'visible' });
+  await broker.waitForFunction(() =>
+    document.querySelector('#rankTop').getBoundingClientRect().bottom <=
+    document.querySelector('.workspace-footer').getBoundingClientRect().top - 7);
+  await topButton.click();
+  await broker.evaluate(() => window.scrollTo(0, innerHeight + 80));
+  await topButton.waitFor({ state: 'visible' });
+  const visibleIssuer = await tbody.locator('.bank-history-button').evaluateAll(buttons =>
+    buttons.findIndex(button => {
+      const box = button.getBoundingClientRect();
+      return box.top > 145 && box.bottom < innerHeight / 2;
+    }));
+  assert.ok(visibleIssuer >= 0);
+  await tbody.locator('.bank-history-button').nth(visibleIssuer).click();
   await broker.locator('#issuerDetail[open]').waitFor();
+  await topButton.waitFor({ state: 'hidden' });
   assert.equal(await broker.locator('#issuerDetail').evaluate(el => el.matches(':modal')), true, 'drawer remains above sticky navigation');
   await broker.locator('#issuerDetail button[type=submit]').click();
   const mobileOriginalView = new URL(shared);
