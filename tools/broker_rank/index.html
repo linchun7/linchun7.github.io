@@ -235,12 +235,18 @@ html,body,.app-header { background:#fff }
  visibility:hidden;pointer-events:none;animation:rank-year-activity 0s 200ms forwards;
 }
 @keyframes rank-year-activity{to{visibility:visible}}
+.rank-load-status.year-load-error{
+ position:fixed;z-index:5;inset-inline:12px;inset-block-end:max(12px,env(safe-area-inset-bottom));
+ width:fit-content;max-width:calc(100% - 24px);margin:0 auto;padding:8px 12px;
+ color:var(--ink);background:var(--surface);border:1px solid var(--line-strong);
+ border-radius:6px;box-shadow:var(--shadow);pointer-events:none;
+}
 .broker-rank .enterprise-table :is(th,td):nth-child(n+3){width:132px}
 .broker-rank .enterprise-table :is(th,td):last-child{width:89px;text-align:center}
 .broker-rank .enterprise-table th:nth-child(2){padding:10px 12px}
 .broker-rank .enterprise-table th button{white-space:nowrap}
 .broker-rank button[data-sort="rank"]{position:relative;padding-bottom:17px}
-.broker-rank .rank-basis-label{position:absolute;bottom:4px;left:0;right:0;color:#415c76;font-size:9px;line-height:1;text-align:center;pointer-events:none}
+.broker-rank .rank-basis-label{position:absolute;bottom:4px;left:0;right:0;color:#24466b;font-size:11px;font-weight:600;line-height:1;text-align:center;pointer-events:none}
 .broker-rank .bank-name{white-space:normal;overflow-wrap:anywhere}
 .broker-rank .rank-mobile-mode{display:none}
 .broker-rank .broker-notes{margin-top:0}
@@ -311,6 +317,7 @@ th:not([aria-sort]) [data-dir="both"],th[aria-sort=ascending] [data-dir="up"],th
 @media(max-width:680px){
  .broker-rank #results:not(:has(#rank-full-table:checked)) .enterprise-table :is(th,td):first-child{width:50px}
  .broker-rank .enterprise-table th:first-child button{gap:3px}
+ .broker-rank .rank-basis-label{font-size:10px}
 }
 
 .detail-year-sort{display:inline-flex;gap:4px;align-items:center;padding:0;color:inherit;font:inherit;background:none;border:0;white-space:nowrap}
@@ -386,7 +393,7 @@ th:not([aria-sort]) [data-dir="both"],th[aria-sort=ascending] [data-dir="up"],th
 const $=id=>document.getElementById(id), model=JSON.parse($('rankData').textContent);
 const names={revenue:'营业收入',profit:'净利润',assets:'总资产',equity:'净资产'}, metrics=Object.keys(names);
 const ed=$('editions'), picker=$('metric'), query=$('companySearch'), tbody=$('resultRows'), result=$('results'), dialog=$('issuerDetail');
-const regionField=$('regionField'),regionFilter=$('regionFilter');
+const regionField=$('regionField'),regionFilter=$('regionFilter'),rankBasisLabel=$('rankBasisLabel');
 let yearData=model.initial,yearRequest=0,detailRequest=0,detailPending=false;
 const yearCache=new Map([[yearData.year,yearData]]),detailCache=new Map();
 const statusLine=document.createElement('p');statusLine.setAttribute('role','status');statusLine.hidden=true;
@@ -394,16 +401,52 @@ statusLine.className='rank-load-status';
 result.querySelector('.workspace-heading').append(statusLine);
 const loadingLine=document.createElement('p');loadingLine.setAttribute('role','status');
 loadingLine.className='visually-hidden';result.before(loadingLine);
-function announce(message=''){statusLine.textContent=message;statusLine.hidden=!message;}
-function load(cache,key,file){
+function announce(message='',yearError=false){
+ statusLine.classList.toggle('year-load-error',yearError);statusLine.hidden=!message;statusLine.textContent=message;
+}
+function load(cache,key,file,options){
  if(cache.has(key))return Promise.resolve(cache.get(key));
  if(typeof file!=='string'||!/^[a-z0-9-]+\.json$/.test(file))return Promise.reject(new Error('Missing data file'));
- const next=fetch('./data/'+file).then(response=>{
+ const next=fetch('./data/'+file,options).then(response=>{
   if(!response.ok)throw new Error('Unable to load data');
   return response.json();
- }).catch(error=>{cache.delete(key);throw error;});
+ }).catch(error=>{if(cache.get(key)===next)cache.delete(key);throw error;});
  cache.set(key,next);
  return next;
+}
+let pendingPrefetch, adjacentBudget=3;
+function canPrefetch(){
+ const connection=navigator.connection;
+ return document.visibilityState==='visible'&&!connection?.saveData
+  &&!['slow-2g','2g','3g'].includes(connection?.effectiveType)
+  &&!(connection?.downlink>0&&connection.downlink<1)
+  &&!(connection?.rtt>400);
+}
+function scheduleAdjacentYears(candidates,request=yearRequest,afterSwitch=false){
+ const eligible=()=>request===yearRequest&&canPrefetch()&&(!afterSwitch||adjacentBudget>0);
+ if(!eligible())return;
+ const next=()=>candidates.find(year=>model.yearFiles[year]&&!yearCache.has(year));
+ if(next()===undefined)return;
+ const warm=()=>{
+  if(!eligible()||pendingPrefetch)return;
+  const target=next();
+  if(target===undefined)return;
+  if(afterSwitch)adjacentBudget--;
+  const job={target,controller:new AbortController()};
+  pendingPrefetch=job;
+  load(yearCache,target,model.yearFiles[target],{signal:job.controller.signal,priority:'low'})
+   .catch(()=>{}).finally(()=>{
+    if(pendingPrefetch!==job)return;
+    pendingPrefetch=undefined;
+    if(afterSwitch)scheduleAdjacentYears(candidates.filter(year=>year!==target),request,true);
+   });
+ };
+ // Let first paint and early interaction finish before requesting any shard.
+ requestAnimationFrame(()=>requestAnimationFrame(()=>setTimeout(()=>{
+  if(!eligible())return;
+  if(typeof requestIdleCallback==='function')requestIdleCallback(warm,{timeout:2000});
+  else warm();
+ },600)));
 }
 const regionsFor=year=>year===yearData.year?yearData.regions:null;
 const regionOf=(id,year)=>regionsFor(year)?.[id]??'';
@@ -698,6 +741,10 @@ async function activateYear(value,fromAddress){
  const target=Number(value), request=++yearRequest;
  ++detailRequest;detailPending=false;
  const previous=yearData.year;
+ if(pendingPrefetch){
+  const {target:warming,controller}=pendingPrefetch;
+  pendingPrefetch=undefined;yearCache.delete(warming);controller.abort();
+ }
  if(target!==previous){setBusy(true);announce();loadingLine.textContent='正在加载 '+target+' 年榜单…';}
  try{
   const next=target===previous?yearData:await load(yearCache,target,model.yearFiles[target]);
@@ -709,11 +756,16 @@ async function activateYear(value,fromAddress){
   if(fromAddress)restoreView();
   else{ed.value=String(target);regionFilter.value='';refreshRegionChoices();}
   renderSharedView();announce();
+  if(!fromAddress&&target!==previous&&target!==model.initial.year){
+   const step=Math.sign(target-previous);
+   scheduleAdjacentYears([target+step,target-step],request,true);
+  }
  }catch{
   if(request!==yearRequest)return;
   ed.value=String(previous);
   if(!tbody.childElementCount){restoreView();render();}
-  announce('暂未加载 '+target+' 年榜单。可重新选择该年份重试。');
+  setBusy(false);
+  announce('暂未加载 '+target+' 年榜单。可重新选择该年份重试。',true);
  }finally{
   if(request===yearRequest){setBusy(false);loadingLine.textContent='';}
  }
@@ -722,6 +774,7 @@ ed.addEventListener('change',()=>activateYear(ed.value,false));
 query.addEventListener('input',render);
 regionFilter.addEventListener('change',renderSharedView);
 window.addEventListener('popstate',()=>activateYear(requestedYear(),true));
-activateYear(requestedYear(),true);
+const initialYear=requestedYear();
+activateYear(initialYear,true).then(()=>{if(Number(initialYear)===model.initial.year&&yearRequest===1)scheduleAdjacentYears([model.initial.year-1]);});
 })();
 </script></body></html>
