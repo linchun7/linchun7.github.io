@@ -482,6 +482,11 @@ try {
     [2025,"黄河证券有限责任公司","民生证券股份有限公司"],
     [2005, "江苏省证券公司", "华泰证券有限责任公司"],
     [2025, "江苏省证券公司", "华泰证券股份有限公司"],
+    [2005,"深圳国投证券有限公司","国信证券有限责任公司"],
+    [2025,"深圳国投证券有限公司","国信证券股份有限公司"],
+    [2005,"成都证券公司","国金证券有限责任公司"],
+    [2005,"成都证券有限责任公司","国金证券有限责任公司"],
+    [2005,"成都证券经纪有限责任公司","国金证券有限责任公司"],
     [2023, '国证资管', '安信证券资产管理有限公司'],
     [2023, '安信资管', '安信证券资产管理有限公司'],
     [2024, '国证资管', '国投证券资产管理有限公司'],
@@ -497,6 +502,9 @@ try {
     await selectBrokerYear(rosterPage, String(year));
     await rosterPage.locator('#companySearch').fill(search);
     assert.equal(await rowNamed(name).count(), 1);
+    if (/^(深圳国投证券有限公司|成都证券公司|成都证券有限责任公司|成都证券经纪有限责任公司)$/.test(search)) {
+      assert.deepEqual(await resultRows.locator(".bank-name").allTextContents(), [name]);
+    }
     if (search === "江苏省证券公司") {
       assert.deepEqual(await resultRows.locator(".bank-name").allTextContents(), [name]);
     }
@@ -504,6 +512,17 @@ try {
       assert.equal(await resultRows.getByRole("button", {name: /国联民生|承销保荐/}).count(), 0);
     }
   }
+  await selectBrokerYear(rosterPage, '2008');
+  for (const former of ["成都证券公司","成都证券有限责任公司","成都证券经纪有限责任公司"]) {
+    await rosterPage.locator('#companySearch').fill(former);
+    assert.equal(await rowNamed('国金证券股份有限公司').count(), 0);
+  }
+  const xiangcai2017 = inspectBrokerData(dataModel => {
+    const rows = dataModel.rows.filter(row => row.year === 2017);
+    const row = rows.find(r => r.id === 'issuer-a901968dbaab96fb86e5d02b');
+    return [row, ...['revenue', 'profit', 'assets', 'equity'].map(k => 1 + rows.filter(peer => BigInt(peer[k]) > BigInt(row[k])).length)];
+  });
+  assert.deepEqual(xiangcai2017, [{"id":"issuer-a901968dbaab96fb86e5d02b","year":2017,"name":"湘财证券股份有限公司","revenue":"135800643609","profit":"41989165125","assets":"2404227450324","equity":"808817464005","sourceNote":"按 2018 年年报列示的 2017 年单体比较数据。"}, 59, 57, 58, 61]);
   const guoyuan2013 = inspectBrokerData(dataModel => {
     const rows = dataModel.rows.filter(row => row.year === 2013);
     const row = rows.find(r => r.id === 'issuer-c3d00c1e5c5afb22e1cf6909');
