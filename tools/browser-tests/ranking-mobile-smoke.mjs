@@ -445,6 +445,11 @@ try {
     ["issuer-74f85b559faece8e199f61d5",2007,{"revenue":"1047070308539","profit":"535332567447","assets":"9457301562143","equity":"3649194172686"},"详情列示重组后主体 2007 年报的母公司数据，不参与排名。"],
     ["issuer-3bb26d5641f690d1047242c5",2011,{"revenue":"7968320121","profit":"-3759040927","assets":"80558262925","equity":"76258406673"},"数据取自公司 2012 年度财务报表的 2011 年比较栏；首年不足全年，不参与排名。"],
   );
+  expectedHistoryReferences.push(
+    ["issuer-7f5b6f5cd0e9af760175daf1",2006,{"revenue":"384795640100","profit":"120819893400","assets":"3828925386400","equity":"406870373900"},"数据取自 2007 年年报按新会计准则调整后的 2006 年单体比较栏，与本榜 2006 年原口径不同，不参与排名。"],
+    ["issuer-historical-northeast-limited",2006,{"revenue":"43473225437","profit":"8610768944","assets":"567052673353","equity":"59964552736"},"数据取自 2007 年年报中归属原东北证券有限责任公司的 2006 年单体比较栏。原公司后来被锦州六陆吸收合并，和更名后的东北证券股份有限公司分列，本条不参与排名。"],
+    ["issuer-7a47d756b86e27021db4ca36",2006,{"revenue":"86669561392","profit":"22632733884","assets":"726161470772","equity":"88443843058"},"数据取自 2007 年年报调整后的 2006 年单体比较栏，与本榜 2006 年原口径不同，不参与排名。"],
+  );
   const compareReference = (a, b) => (a[1] - b[1]) || a[0].localeCompare(b[0]);
   assert.deepEqual(changedHistoryReferences.sort(compareReference), expectedHistoryReferences.sort(compareReference));
 
