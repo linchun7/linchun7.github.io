@@ -1144,6 +1144,10 @@ try {
     await fallback.close();
   }
   const broker = await browser.newPage({ viewport: { width: 1365, height: 900 } });
+  // Keep the original on-demand request counts separate from speculative loading.
+  await broker.addInitScript(() => {
+    Object.defineProperty(navigator, 'connection', { value: { saveData: true } });
+  });
   const brokerErrors = [];
   const requests = [];
   broker.on('request', request => {
@@ -1196,6 +1200,13 @@ try {
   await selectBrokerYear(broker, latest);
   await selectBrokerYear(broker, '2024');
   assert.equal(requests.length, 1, 'revisiting an already loaded year uses the in-page cache');
+  const metricFill = metric => tbody.locator('td[data-metric="' + metric + '"]').first().evaluate(cell => getComputedStyle(cell).backgroundColor);
+  await header('rank').click();
+  assert.equal(await sortDirection('rank'), 'ascending');
+  assert.equal(await sortDirection('profit'), null);
+  assert.equal(await broker.locator('thead th[aria-sort]').count(), 1);
+  assert.equal(await metricFill('profit'), 'rgb(245, 250, 255)');
+  assert.notEqual(await metricFill('assets'), 'rgb(245, 250, 255)');
 
   const regional = await broker.locator('#regionFilter').evaluate(el => [...el.options].slice(3).map(o => o.value));
   assert.ok(regional.length);
@@ -1211,6 +1222,14 @@ try {
   assert.equal(await sortDirection('name'), 'descending');
   assert.equal(await header('rank').locator('.rank-basis-label').textContent(), '\u6309\u51c0\u5229\u6da6');
   assert.equal(await broker.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), true);
+  const mobileBasis = header('rank').locator('.rank-basis-label');
+  assert.equal(await mobileBasis.isVisible(), false, 'no duplicate rank basis in mobile compact');
+  const fullTable = broker.locator('#rank-full-table');
+  await fullTable.check();
+  assert.equal(await mobileBasis.isVisible(), false, 'no duplicate rank basis in mobile full mode');
+  await header('rank').click();
+  assert.notEqual(await metricFill('profit'), 'rgb(245, 250, 255)', 'desktop metric highlight must not appear on mobile');
+  await fullTable.uncheck();
   await broker.locator('#regionFilter').selectOption('@desc');
   assert.equal(params().get('regionOrder'), 'desc');
   assert.equal(params().has('region'), false);
@@ -1223,7 +1242,7 @@ try {
   assert.equal(await read('regionFilter'), '');
   assert.equal(await sortDirection('revenue'), 'descending');
   // A failed shard must leave the previously committed year visible and permit a retry.
-  const retryPage = await browser.newPage();
+  const retryPage = await browser.newPage({ viewport: { width: 390, height: 844 } });
   let failYearOnce = true;
   let failedYearCount = 0;
   let releaseYear;
@@ -1235,17 +1254,26 @@ try {
   });
   await retryPage.goto(brokerUrl);
   await retryPage.waitForFunction(() => !document.querySelector('#editions').disabled);
+  assert.equal(await retryPage.locator('.rank-basis-label').isVisible(), false);
   const priorNames = await retryPage.locator('#resultRows .bank-name').allTextContents();
   const tableTop = () => retryPage.locator('.enterprise-table').evaluate(table => table.getBoundingClientRect().top);
   const initialTableTop = await tableTop();
   await retryPage.locator('#editions').selectOption('2005');
   await retryPage.locator('.rank-load-status', { hasText: /暂未加载 2005 年榜单/ }).waitFor();
+  assert.ok(Math.abs((await tableTop()) - initialTableTop) <= 1, 'a year error must not push the table down');
+  assert.equal(await retryPage.locator('.rank-load-status').evaluate(el => getComputedStyle(el).pointerEvents), 'none');
   assert.equal(await retryPage.locator('#editions').inputValue(), latest);
   assert.equal(new URL(retryPage.url()).searchParams.get('year'), latest);
   assert.deepEqual(await retryPage.locator('#resultRows .bank-name').allTextContents(), priorNames);
   await retryPage.locator('#editions').selectOption('2005');
   try {
     await retryPage.waitForFunction(() => document.querySelector('#results').getAttribute('aria-busy') === 'true');
+    await retryPage.waitForFunction(() => {
+      const control = document.querySelector('#results .year-field .field-control');
+      if (!control) return false;
+      const activity = getComputedStyle(control, '::after');
+      return activity.content !== 'none' && activity.visibility === 'visible';
+    });
     assert.ok(Math.abs((await tableTop()) - initialTableTop) <= 1, 'waiting for a year must not push the table down');
     assert.deepEqual(await retryPage.locator('#resultRows .bank-name').allTextContents(), priorNames);
     assert.equal(await retryPage.locator('#editions').isDisabled(), true);
@@ -1253,6 +1281,17 @@ try {
     releaseYear();
   }
   await retryPage.waitForFunction(() => !document.querySelector('#editions').disabled && document.querySelector('#editions').value === '2005');
+  // Historic coverage copy may wrap. Compare the committed year with a direct link to the same view.
+  const settledLayout = page => page.locator('.enterprise-table').evaluate(table => table.getBoundingClientRect().top + scrollY);
+  const directEdition = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  try {
+    await directEdition.goto(brokerUrl + '?year=2005');
+    await directEdition.waitForFunction(() => !document.querySelector('#editions').disabled && document.querySelector('#editions').value === '2005');
+    assert.equal(await retryPage.locator('#resultStatus').textContent(), await directEdition.locator('#resultStatus').textContent());
+    assert.ok(Math.abs((await settledLayout(retryPage)) - (await settledLayout(directEdition))) <= 1, 'after switching, match the normal layout of the selected year');
+  } finally {
+    await directEdition.close();
+  }
   assert.equal(failedYearCount, 2);
   assert.equal(await retryPage.locator('#resultRows .bank-name').count(), 116);
   let detailRequests = 0;
@@ -1270,6 +1309,91 @@ try {
   assert.equal(detailRequests, 2);
   assert.ok(await retryPage.locator('#issuerDetail .detail-active-year').count());
   await retryPage.close();
+
+  for (const connection of [{ effectiveType: '4g' }, { effectiveType: '4g', stall: true }, { saveData: true }, { effectiveType: '3g' }]) {
+    const warmPage = await browser.newPage();
+    const constrained = connection.saveData || connection.effectiveType === '3g';
+    if (constrained) await warmPage.clock.install();
+    await warmPage.addInitScript(connection => {
+      Object.defineProperty(navigator, 'connection', { value: connection });
+      window.requestIdleCallback = callback => { window.runRankingIdle = callback; };
+      if (connection.stall) {
+        const fetchPage = window.fetch;
+        window.fetch = (url, options) => {
+          if (options?.priority !== 'low') return fetchPage(url, options);
+          return new Promise((_, reject) => options.signal.addEventListener('abort', () => {
+            window.rankingPrefetchAborted = true;
+            reject(new DOMException('Aborted', 'AbortError'));
+          }, { once: true }));
+        };
+      }
+    }, connection);
+    const warmRequests = [];
+    warmPage.on('request', request => {
+      if (brokerDataRequest.test(request.url())) warmRequests.push(request.url());
+    });
+    await warmPage.goto(brokerUrl);
+    await warmPage.waitForFunction(() => !document.querySelector('#editions').disabled);
+    assert.equal(warmRequests.length, 0, 'first usable rows request no shards');
+    if (connection.stall) {
+      await warmPage.waitForFunction(() => typeof window.runRankingIdle === 'function');
+      await warmPage.evaluate(() => window.runRankingIdle());
+      await selectBrokerYear(warmPage, latest - 1);
+      assert.equal(await warmPage.evaluate(() => window.rankingPrefetchAborted), true);
+      assert.equal(warmRequests.length, 1, 'explicit selection replaces stalled speculation');
+    } else if (!constrained) {
+      await warmPage.waitForFunction(() => typeof window.runRankingIdle === 'function');
+      const adjacent = latest - 1;
+      const responseReady = warmPage.waitForResponse(response => response.url().includes('/year-' + adjacent + '-'));
+      await warmPage.evaluate(() => window.runRankingIdle());
+      const response = await responseReady;
+      assert.equal(response.ok(), true);
+      await response.finished();
+      // The fetch's body parser and cache-completion microtask run before selection.
+      await warmPage.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+      await selectBrokerYear(warmPage, adjacent);
+      assert.equal(warmRequests.length, 1, 'completed idle fetch supplies the explicitly selected year');
+    } else {
+      await warmPage.clock.runFor(3000);
+      assert.equal(await warmPage.evaluate(() => typeof window.runRankingIdle), 'undefined');
+      assert.deepEqual(warmRequests, [], 'constrained connections schedule no speculation');
+    }
+    await warmPage.close();
+  }
+
+  // Entering through a historical link does not start speculative traversal.
+  const neighborPage = await browser.newPage();
+  await neighborPage.addInitScript(() => {
+    Object.defineProperty(navigator, 'connection', { value: { effectiveType: '4g' } });
+    window.rankingIdleQueue = [];
+    window.requestIdleCallback = callback => window.rankingIdleQueue.push(callback);
+  });
+  const neighborRequests = [];
+  neighborPage.on('request', request => {
+    const match = request.url().match(/\/year-(\d{4})-/);
+    if (match) neighborRequests.push(Number(match[1]));
+  });
+  await neighborPage.goto(brokerUrl + '?year=2008');
+  await neighborPage.waitForFunction(() => !document.querySelector('#editions').disabled);
+  await neighborPage.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(resolve, 650)))));
+  assert.deepEqual(neighborRequests, [2008]);
+  assert.equal(await neighborPage.evaluate(() => window.rankingIdleQueue.length), 0);
+  const warmNeighbor = async year => {
+    await neighborPage.waitForFunction(() => window.rankingIdleQueue.length > 0);
+    const response = neighborPage.waitForResponse(res => res.url().includes('/year-' + year + '-'));
+    await neighborPage.evaluate(() => window.rankingIdleQueue.shift()());
+    await (await response).finished();
+    await neighborPage.waitForFunction(() => !document.querySelector('#editions').disabled);
+  };
+  await selectBrokerYear(neighborPage, 2018);
+  await warmNeighbor(2019); // Browse in the direction of travel first.
+  await warmNeighbor(2017);
+  await selectBrokerYear(neighborPage, 2019); // Prefetched neighbor is reused.
+  await warmNeighbor(2020);
+  await neighborPage.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(resolve, 650)))));
+  assert.deepEqual(neighborRequests, [2008, 2018, 2019, 2017, 2020]);
+  assert.equal(await neighborPage.evaluate(() => window.rankingIdleQueue.length), 0, 'historical speculation stops at three requests');
+  await neighborPage.close();
 
   assert.deepEqual(brokerErrors, []);
   await broker.close();
