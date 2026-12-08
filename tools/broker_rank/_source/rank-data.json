@@ -2562,7 +2562,7 @@
     {"id":"issuer-74f85b559faece8e199f61d5","year":2007,"name":"海通证券股份有限公司","kind":"auditExcluded","reason":"公司当年完成吸收合并，财务口径与其他公司不可比。","detailFinancials":{"revenue":"1047070308539","profit":"535332567447","assets":"9457301562143","equity":"3649194172686"},"sourceNote":"详情列示重组后主体 2007 年报的母公司数据，不参与排名。"},
     {"id":"issuer-cee434b6fb2803e346fe3985","year":2007,"name":"长江证券股份有限公司","kind":"auditExcluded","reason":"公司当年完成吸收合并，财务口径与其他公司不可比。","detailFinancials":{"revenue":"487639616193","profit":"235882676315","assets":"2458232211046","equity":"547595900076"},"sourceNote":"资产、净资产采用 2008 年年报追溯调整后的 2007 年单体数据；营业收入、净利润未调整。"},
     {"id":"issuer-c3d00c1e5c5afb22e1cf6909","year":2007,"name":"国元证券股份有限公司","kind":"auditExcluded","reason":"公司当年完成吸收合并，财务口径与其他公司不可比。","detailFinancials":{"revenue":"400212172260","profit":"224959122482","assets":"1860089334988","equity":"514405194489"},"sourceNote":"2007 年完成吸收合并，详情列示重组后主体年报的母公司数据，不参与排名。"},
-    {"id":"issuer-f86f7350a3525d4db0a71d23","year":2007,"name":"信达证券股份有限公司","kind":"auditExcluded","reason":"公司于2007年开业，首年不参与排名。","detailFinancials":{"revenue":"43239746249","profit":"42350374734","assets":"1067067418288","equity":"193450374734"},"sourceNote":"2007 年 9 月开业，非全年数据，不参与排名。"},
+    {"id":"issuer-f86f7350a3525d4db0a71d23","year":2007,"name":"信达证券股份有限公司","kind":"auditExcluded","reason":"公司于2007年开业，首年不参与排名。","detailFinancials":{"revenue":"43239746249","profit":"42350374734","assets":"1067067418288","equity":"193450374734"},"sourceNote":"2007 年 9 月获批开业。此处采用 2008 年年报列示的 2007 年单体比较数据，不参与排名。"},
     {"id":"issuer-a2f42240d96a6aa769cb660e","year":2007,"name":"东北证券股份有限公司","kind":"auditExcluded","reason":"公司当年完成吸收合并，财务口径与其他公司不可比。","detailFinancials":{"revenue":"252411636753","profit":"111310129429","assets":"1308585063263","equity":"193260756397"},"sourceNote":"采用 2008 年年报追溯调整后的 2007 年单体数据；营业收入未调整。"},
     {"id":"issuer-a9926e6c345372b000b4edf4","year":2007,"name":"华融证券股份有限公司","kind":"auditExcluded","reason":"公司于2007年9月成立，首年不参与排名。","detailFinancials":{"revenue":"32313912305","profit":"11353712242","assets":"526673108061","equity":"166476202961"},"sourceNote":"2007 年 9 月开业，数据未覆盖全年经营，不参与排名。"},
     {"id":"issuer-00f373a35bd29c20de859a8d","year":2006,"name":"江海证券经纪有限责任公司","kind":"auditExcluded","reason":"该年度报告仅覆盖6月至12月，不参与全年排名。","detailFinancials":{"revenue":"12207454222","profit":"1277152163","assets":"280524525557","equity":"33354654752"},"sourceNote":"2006 年审计损益仅覆盖 6 月至 12 月，不参与全年排名。"},
@@ -6808,6 +6808,7 @@
       }
     },
     "cms-securities": {
+      "searchAliases": ["招银证券公司","国通证券有限责任公司","国通证券股份有限公司"],
       "origin": "前身为招商银行证券业务部，1993 年登记为企业法人。后称招银证券、国通证券，2002 年更为现名。",
       "ownership": {
         "asOf": "2025-12-31",
@@ -10273,6 +10274,7 @@
       }
     },
     "issuer-eec964d1c9f8e71e2fb2d087": {
+      "searchAliases": ["厦门证券公司"],
       "origin": "1988 年成立，前身为厦门证券；2015 年 1 月更名为长城国瑞证券。",
       "history": [
         {
@@ -17123,6 +17125,7 @@
       }
     },
     "issuer-dceacb4ac5b18388da245f5a": {
+      "searchAliases": ["四川省天风证券经纪有限责任公司","四川省天风证券有限责任公司"],
       "history": [
         {
           "date": "2025-12-27",
