@@ -1,0 +1,19 @@
+{
+  "scope":"FY2008 Everbright standalone tax adjustment and historical search aliases only",
+  "revision":{
+    "id":"everbright-securities","year":2008,"unit":"CNY cents",
+    "before":{"profit":"121944019681","equity":"1033123640603"},
+    "after":{"profit":"113036881963","equity":"1024216502885"},
+    "retained":{"revenue":"307851767796","assets":"3216320289116"},
+    "ranks":{"profit":12,"equity":7},
+    "sources":[
+      {"url":"https://static.cninfo.com.cn/finalpage/2011-04-23/59325071.PDF#page=120","physicalPage":120,"basis":"财务报表附注第三十二节，批准增加 2008 年所得税费用人民币 89,071,377.18 元，据此推导单体净利润。"},
+      {"url":"https://static.cninfo.com.cn/finalpage/2011-04-23/59325071.PDF#page=97","physicalPage":97,"basis":"母公司权益变动表直接列示调整后 2009 年年初净资产，即 2008 年年末净资产。"},
+      {"url":"https://static.cninfo.com.cn/finalpage/2010-03-23/57717380.PDF#page=89","physicalPage":89,"basis":"2009 年报披露原始 2008 年单体净利润比较数。"}
+    ]
+  },
+  "searchAliases":[
+    {"id":"issuer-fd0eb85a540527da839ca0f0","aliases":["苏州证券公司","苏州证券有限责任公司"],"url":"https://static.cninfo.com.cn/finalpage/2011-12-09/60303014.PDF#page=23","physicalPage":23},
+    {"id":"issuer-8dfa7ce7d95df9af85313268","aliases":["常州市证券公司","常州证券有限责任公司"],"url":"https://static.sse.com.cn/disclosure/bond/announcement/company/c/new/2025-03-28/115520_20250328_KU4B.pdf#page=8","physicalPage":8}
+  ]
+}
