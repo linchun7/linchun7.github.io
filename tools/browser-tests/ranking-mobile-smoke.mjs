@@ -68,6 +68,17 @@ try {
   } finally {
     await formerNamePage.close();
   }
+  const datongSearch = await browser.newPage();
+  try {
+    await datongSearch.goto(base + '/tools/broker_rank/?year=2006');
+    for (const [year, query, name] of [[2005,"晋冀内蒙古地盟市大同证券公司","大同证券经纪有限责任公司"],[2005,"大同证券公司","大同证券经纪有限责任公司"],[2025,"晋冀内蒙古地盟市大同证券公司","大同证券有限责任公司"],[2025,"大同证券公司","大同证券有限责任公司"]]) {
+      await selectBrokerYear(datongSearch, year);
+      await datongSearch.locator('#companySearch').fill(query);
+      assert.deepEqual(await datongSearch.locator('#resultRows .bank-name').allTextContents(), [name]);
+    }
+  } finally {
+    await datongSearch.close();
+  }
   const rosterPage = await browser.newPage();
   await rosterPage.goto(base + '/tools/broker_rank/');
   await selectBrokerYear(rosterPage, '2005');
@@ -573,6 +584,12 @@ try {
     await rosterPage.locator('#companySearch').fill(former);
     assert.equal(await rowNamed('国金证券股份有限公司').count(), 0);
   }
+  const xiangcai2016 = inspectBrokerData(dataModel => {
+    const rows = dataModel.rows.filter(r => r.year === 2016);
+    const row = rows.find(r => r.id === 'issuer-a901968dbaab96fb86e5d02b');
+    return [row, ...['assets', 'equity'].map(k => 1 + rows.filter(r => BigInt(r[k]) > BigInt(row[k])).length)];
+  });
+  assert.deepEqual(xiangcai2016, [{"id":"issuer-a901968dbaab96fb86e5d02b","year":2016,"name":"湘财证券股份有限公司","revenue":"151559612677","profit":"46530086500","assets":"2543824405310","equity":"593488458510","sourceNote":"依据 2018 年年报披露的调整额计算 2016 年单体总资产；净资产采用年报列示的调整后期初数。"}, 55, 65]);
   const xiangcai2017 = inspectBrokerData(dataModel => {
     const rows = dataModel.rows.filter(row => row.year === 2017);
     const row = rows.find(r => r.id === 'issuer-a901968dbaab96fb86e5d02b');
