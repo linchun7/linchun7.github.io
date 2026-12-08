@@ -1,0 +1,84 @@
+{
+  "scope": "FY2006 三家保留意见原报的同法人单体财务，仅详情供查阅。原排除理由、参评状态和主表不变。",
+  "unit": "CNY cents",
+  "items": [
+    {
+      "id": "issuer-d10a17931a7cd23d0fef443b",
+      "year": 2006,
+      "entity": "世纪证券有限责任公司",
+      "amountsCents": {
+        "revenue": "14305398792",
+        "profit": "-1505117052",
+        "assets": "145594773923",
+        "equity": "-18615754479"
+      },
+      "sources": [
+        {
+          "url": "https://jg.sac.net.cn/financePublicityPub",
+          "attachment": "oldAtc_dqbg/OLD_ATT_0/20130726085928268.pdf",
+          "originalTitle": "世纪证券有限责任公司2006年度审计报告.pdf",
+          "sha256": "7feb0c1881929631f63f6c15d2fc3a1bff9e70cbc50bbbba34cad7a4d0e9422e",
+          "physicalPages": [
+            3,
+            4,
+            5,
+            6
+          ],
+          "basis": "中审审字〔2007〕7039号；物理页 3–4 审计保留及长期挂账资产，4–5 资产负债表，6 利润表。"
+        }
+      ]
+    },
+    {
+      "id": "issuer-9bf8dc8da71bbbfd3abf65f3",
+      "year": 2006,
+      "entity": "方正证券有限责任公司",
+      "amountsCents": {
+        "revenue": "44435172522",
+        "profit": "25218056449",
+        "assets": "404553954707",
+        "equity": "63756548770"
+      },
+      "sources": [
+        {
+          "url": "https://jg.sac.net.cn/financePublicityPub",
+          "attachment": "oldAtc_dqbg/OLD_ATT_0/20130726085946549.pdf",
+          "originalTitle": "方正证券审计报告.pdf",
+          "sha256": "8fbe1fe7ca2ef032a7dec50d3560486a18d5926d660c954622ac35ec32477d6e",
+          "physicalPages": [
+            3,
+            4,
+            5
+          ],
+          "basis": "物理页 3 行政罚没款计提保留、4 资产负债表、5 利润表。以原报的有限责任公司名称为准，不使用协会目录中后来的股份有限公司名。"
+        }
+      ]
+    },
+    {
+      "id": "issuer-historical-galaxy-old-limited",
+      "year": 2006,
+      "entity": "中国银河证券有限责任公司",
+      "amountsCents": {
+        "revenue": "342933839157",
+        "profit": "163280498334",
+        "assets": "4320215159093",
+        "equity": "-614594090467"
+      },
+      "sources": [
+        {
+          "url": "https://jg.sac.net.cn/financePublicityPub",
+          "attachment": "oldAtc_dqbg/OLD_ATT_0/20130726085955096.pdf",
+          "originalTitle": "银河--中审会计师事务所有限公司3.pdf",
+          "sha256": "351138eaf8a3084ada4c891eaccc4538b034e93dcb5ae73b3bace48c7a397b02",
+          "physicalPages": [
+            4,
+            7,
+            8,
+            9,
+            10
+          ],
+          "basis": "中审审字〔2007〕7116-1号；物理页 4 审计保留、7–8 资产负债表、9–10 利润表。不使用7117-2号专项或2007年新设银河主体。"
+        }
+      ]
+    }
+  ]
+}
