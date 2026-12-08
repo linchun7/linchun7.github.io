@@ -1,0 +1,93 @@
+{
+  "scope": "Five issuer profiles only; annual ranking, financials, regions, aliases and subsidiary profile unchanged.",
+  "items": [
+    {
+      "id": "gf-securities",
+      "entity": "广发证券",
+      "sources": [
+        {
+          "url": "https://static.cninfo.com.cn/finalpage/2016-03-19/1202058936.PDF#page=117",
+          "attachment": "1202058936.PDF",
+          "physicalPages": [
+            13,
+            117
+          ],
+          "basis": "2015年4月10日H股首次上市，不把超额配售当上市日"
+        }
+      ]
+    },
+    {
+      "id": "huatai-securities",
+      "entity": "华泰证券",
+      "sources": [
+        {
+          "url": "https://static.cninfo.com.cn/finalpage/2015-07-14/1201286832.PDF#page=4",
+          "attachment": "1201286832.PDF",
+          "physicalPages": [
+            4
+          ],
+          "basis": "2010年2月26日上交所、2015年6月1日港交所"
+        },
+        {
+          "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2018/0425/ltn20180425948_c.pdf#page=11",
+          "attachment": "ltn20180425948_c.pdf",
+          "physicalPages": [
+            11
+          ],
+          "basis": "发行人年报复核沪港上市时点"
+        }
+      ]
+    },
+    {
+      "id": "issuer-fd0eb85a540527da839ca0f0",
+      "entity": "东吴证券",
+      "sources": [
+        {
+          "url": "https://money.finance.sina.com.cn/corp/view/vISSUE_RaiseExplanationDetail.php?id=808009&stockid=601555",
+          "basis": "发行人招股意向书第五节记载2002年4月12日更名后领取执照；2001年12月为核准"
+        },
+        {
+          "url": "https://www.sse.com.cn/disclosure/listedinfo/announcement/c/new/2024-08-24/601555_20240824_AG26.pdf#page=60",
+          "attachment": "601555_20240824_AG26.pdf",
+          "physicalPages": [
+            60
+          ],
+          "basis": "发行人半年报披露苏州证券更名东吴证券"
+        }
+      ]
+    },
+    {
+      "id": "issuer-9bf8dc8da71bbbfd3abf65f3",
+      "entity": "方正证券",
+      "sources": [
+        {
+          "url": "https://static.cninfo.com.cn/finalpage/2015-04-30/1200948957.PDF#page=50",
+          "attachment": "1200948957.PDF",
+          "physicalPages": [
+            9,
+            50
+          ],
+          "basis": "2014年8月购买民族证券全部股权；不属于吸收合并"
+        },
+        {
+          "url": "https://epaper.stcn.com/paper/zqsb/html/2014-08/12/content_601489.htm",
+          "basis": "发行人收购实施报告第二节：民族证券股权2014年8月5日过户，成为全资子公司；非方正自身登记日"
+        }
+      ]
+    },
+    {
+      "id": "ping-an-securities",
+      "entity": "平安证券",
+      "sources": [
+        {
+          "url": "https://static.cninfo.com.cn/finalpage/2022-04-28/1213198071.pdf#page=22",
+          "attachment": "1213198071.pdf",
+          "physicalPages": [
+            22
+          ],
+          "basis": "1996年7月平安信托发起注册；不是现控制关系"
+        }
+      ]
+    }
+  ]
+}

@@ -868,6 +868,22 @@ try {
     assert.match(await detail.locator(".detail-profile-origin").textContent(), /2006 年更名为国金证券有限责任公司/);
     assert.doesNotMatch(await detail.locator(".detail-profile-origin").textContent(), /已在上交所上市的成都建投/);
     await close();
+    for (const [year, name, copy] of [[2025,"广发证券股份有限公司","1991 年成立，1999 年获准成为国内首批综合类证券公司之一。2010 年，延边公路换股吸收合并原广发证券，广发证券在深交所上市。2015 年在港交所上市。"],[2025,"华泰证券股份有限公司","前身江苏省证券公司于 1991 年开业，1999 年更名为华泰证券。2010 年在上交所上市，2015 年在港交所上市。2019 年发行沪伦通首只全球存托凭证（GDR），在伦交所挂牌。"],[2015,"东吴证券股份有限公司","前身苏州证券公司于 1993 年 4 月登记成立，2002 年 4 月完成更名登记，改称东吴证券。2011 年 12 月在上交所上市。"],[2015,"平安证券有限责任公司","前身为 1991 年成立的平安保险证券业务部。1996 年 7 月由平安信托发起设立，原名平安证券有限责任公司；2016 年 9 月改制并更为现名。"]]) {
+      await selectBrokerYear(evidencePage, year);
+      await evidencePage.locator("#companySearch").fill(name);
+      await evidencePage.getByRole("button", { name, exact: true }).click();
+      assert.ok((await detail.locator(".detail-profile-origin").textContent()).includes(copy));
+      await close();
+    }
+    await open(2014, "方正证券股份有限公司");
+    const ethnicAcquisition = detail.locator(".detail-important-changes").getByText("完成对民族证券的收购，民族证券成为其全资子公司。", { exact: true });
+    assert.equal(await ethnicAcquisition.count(), 1);
+    assert.equal(await ethnicAcquisition.evaluate(el => el.previousElementSibling.textContent), "2014-08");
+    await close();
+    await open(2015, "中国民族证券有限责任公司");
+    assert.equal(await ethnicAcquisition.count(), 0);
+    assert.match(await detail.locator(".detail-profile-origin").textContent(), /前身中国民族证券于 2002 年 4 月设立/);
+    await close();
     const fields = await open(2014, '上海证券有限责任公司');
     assert.equal(fields['控股股东'], '国泰君安证券');
     const changes = detail.locator('.detail-important-changes');
