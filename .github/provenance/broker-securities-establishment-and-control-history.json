@@ -1,0 +1,58 @@
+{
+  "scope": "Verified historical detail entries only; no ranking, finances, aliases or annual figures modified.",
+  "items": [
+    {
+      "id": "issuer-9c568436ced822ff4095d28d",
+      "entity": "长江证券承销保荐有限公司",
+      "sources": [
+        {
+          "url": "https://static.cninfo.com.cn/finalpage/2007-12-08/35874346.PDF#page=24",
+          "physicalPages": [
+            24
+          ],
+          "basis": "2007-02-15 股权转让工商变更完成，由合资变为长江证券全资子公司；非长江证券本身吸收合并。"
+        },
+        {
+          "url": "https://static.cninfo.com.cn/finalpage/2009-03-10/49988789.PDF#page=49",
+          "physicalPages": [
+            49
+          ],
+          "basis": "长江证券年报附注确认相同交割及全资持有关系。"
+        }
+      ]
+    },
+    {
+      "id": "issuer-20c9b6f6c82ed4623e43e010",
+      "entity": "金元证券股份有限公司",
+      "sources": [
+        {
+          "url": "https://www.sse.com.cn/disclosure/bond/announcement/company/c/2867982397422898.pdf#page=43",
+          "physicalPages": [
+            43
+          ],
+          "basis": "重组对象为两家信托公司的证券营业部，并非两家信托公司法人。"
+        }
+      ]
+    },
+    {
+      "id": "issuer-06c98a64b45c4afbf94b50ad",
+      "entity": "华源证券股份有限公司",
+      "sources": [
+        {
+          "url": "https://static.sse.com.cn/disclosure/bond/announcement/company/c/new/2025-09-10/243747_20250910_NPP7.pdf#page=71",
+          "physicalPages": [
+            71
+          ],
+          "basis": "收购方说明 2022-12-12 获批、2023-01-19 完成工商变更；武汉开发投资直接受让股份，武汉金融控股集团为实际控制人。"
+        },
+        {
+          "url": "https://www.jzsec.com/upload/20240508/20240508163402284.pdf#page=22",
+          "physicalPages": [
+            22
+          ],
+          "basis": "华源年报交叉确认股权交割和实际控制人；不混同 2023 年 9 月更名。"
+        }
+      ]
+    }
+  ]
+}

@@ -980,6 +980,23 @@ try {
       if (year === 2025) assert.equal(await detail.locator(".detail-important-changes").getByText("完成工商更名，由华融证券更为国新证券。", { exact: true }).count(), 1);
       await close();
     }
+    await openBrokerFact(2025, '金元证券股份有限公司');
+    assert.equal(await detail.locator('.detail-profile-origin').textContent(), '2002 年 8 月由原海南省国际信托投资公司与海口市信托投资公司的证券营业部重组设立，2007 年 8 月整体改制为股份有限公司。');
+    await close();
+    await openBrokerFact(2007, '长江证券承销保荐有限公司');
+    const adviserChange = detail.locator('.detail-important-changes').getByText('更名：长江巴黎百富勤证券有限责任公司更名为长江证券承销保荐有限公司；长江证券完成受让法国巴黎银行所持股权，公司成为长江证券全资子公司。', { exact: true });
+    await adviserChange.waitFor();
+    assert.equal(await adviserChange.count(), 1);
+    assert.equal(await adviserChange.evaluate(el => el.previousElementSibling.textContent), '2007-02-15');
+    await close();
+    await openBrokerFact(2025, '华源证券股份有限公司');
+    const huayuanChanges = detail.locator('.detail-important-changes');
+    const huayuanOwnership = huayuanChanges.getByText('股权变更：股权转让完成工商变更，武汉金融控股集团成为实际控制人。',{ exact: true });
+    await huayuanOwnership.waitFor();
+    assert.equal(await huayuanOwnership.count(), 1);
+    assert.equal(await huayuanOwnership.evaluate(el => el.previousElementSibling.textContent), '2023-01-19');
+    assert.equal(await huayuanChanges.getByText('更名：九州证券更名为华源证券，法人主体不变。',{ exact: true }).count(), 1);
+    await close();
     const fields = await open(2014, '上海证券有限责任公司');
     assert.equal(fields['控股股东'], '国泰君安证券');
     const changes = detail.locator('.detail-important-changes');
