@@ -384,7 +384,27 @@ th:not([aria-sort]) [data-dir="both"],th[aria-sort=ascending] [data-dir="up"],th
 .detail-company-history .detail-event-list dt{font-variant-numeric:tabular-nums}
 .detail-financials{margin-top:16px}
 
-.detail-profile-origin{margin:0 0 5px;font-size:13px;line-height:1.5}.detail-profile-asof{margin:8px 0 0;color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}
+.detail-profile-origin{margin:0;font-size:14px;line-height:1.65;overflow-wrap:anywhere}
+.detail-profile-asof{margin:8px 0 0;color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}
+/* Give each kind of detail a consistent rhythm without adding cards or changing their order. */
+.detail-overview{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:12px;row-gap:3px;margin:0 0 4px}
+.detail-overview .detail-context,.detail-overview .detail-selected-alias{margin:0;font-size:13px}
+.detail-overview .detail-context{color:var(--ink-soft);font-weight:650;white-space:nowrap}
+.detail-company-profile,.detail-important-changes,.detail-company-history{margin-top:14px;padding-top:12px}
+.detail-aliases h3{margin-bottom:8px;font-weight:720;color:var(--ink)}
+.detail-company-profile dl,.detail-aliases .detail-event-list{grid-template-columns:90px minmax(0,1fr);align-items:start;gap:7px 12px;line-height:1.55}
+.detail-event-list dt{font-variant-numeric:tabular-nums}
+.detail-profile-origin+.detail-event-list{margin-top:8px}
+.detail-financials{margin-top:16px;border-top:1px solid var(--line);padding-top:12px}
+.detail-reference-heading{margin:12px 0 5px;font-size:12px;line-height:1.45;font-weight:700;color:var(--ink-soft)}
+.detail-financials .detail-reference-notes{margin:0;padding:5px 10px;list-style:none;background:var(--surface-soft);border-radius:6px;font-size:13px;overflow-wrap:anywhere}
+.detail-reference-notes li{padding:5px 0}
+.detail-reference-notes li+li{border-top:1px solid var(--line)}
+@media(max-width:590px){
+ .detail-overview{display:grid;gap:3px}
+ .detail-company-profile dl,.detail-aliases .detail-event-list{grid-template-columns:78px minmax(0,1fr);column-gap:8px}
+ .detail-aliases h3{margin-bottom:7px}
+}
 /* Follow the document scroll; preserve native horizontal scrolling only when needed. */
 .broker-rank .workspace{overflow:visible}
 .broker-rank .workspace-toolbar{position:sticky;top:0;z-index:4;min-height:0;padding:8px 16px;gap:16px;border-radius:7px 7px 0 0}
@@ -610,9 +630,10 @@ function showDetails(row,btn,{ids:detailIds,history,profiles,events:officialEven
  opener=btn;
  $('issuerTitle').textContent=history[0].name;
  const fr=document.createDocumentFragment();
- const summary=make('p','当前查看：'+row.year+' 年度','detail-context');
- fr.append(summary);
- if(row.name!==history[0].name)fr.append(make('p','本次点开的年度使用：'+row.name,'detail-selected-alias'));
+ const overview=make('div',undefined,'detail-overview');
+ overview.append(make('p',row.year+' 年度','detail-context'));
+ if(row.name!==history[0].name)overview.append(make('p','当年名称：'+row.name,'detail-selected-alias'));
+ fr.append(overview);
  const financials=make('section',undefined,'detail-financials');
  financials.setAttribute('aria-label','历年财务');
  const detailPicker=make('label',undefined,'detail-metric-picker');
@@ -662,7 +683,11 @@ function showDetails(row,btn,{ids:detailIds,history,profiles,events:officialEven
    }
    notes.append(make('li',x.year+' 年：'+note));
   }
-  financials.append(notes);
+  const noteHeading=make('p','数据说明','detail-reference-heading');
+  noteHeading.id='issuerFinancialNotes';
+  notes.setAttribute('role','list');
+  notes.setAttribute('aria-labelledby',noteHeading.id);
+  financials.append(noteHeading,notes);
  }
  const namesByYear=new Map();
  for(const x of history){

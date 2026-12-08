@@ -393,6 +393,7 @@ try {
     assert.equal(await dialog.locator('.detail-reference-notes li').getByText('2007 年：'+merger+' '+sourceNote, { exact: true }).count(), 1);
     assert.equal(await dialog.locator('.detail-company-profile').getByText(merger, { exact: false }).count(), 0);
     assert.equal(await dialog.locator('.detail-financials .detail-reference-notes').count(), 1);
+    assert.equal(await dialog.getByRole('list', { name: '数据说明' }).count(), 1);
     assert.equal(await dialog.locator('.detail-important-changes').getByText(merger, { exact: false }).count(), 0);
     await dialog.getByRole('button', { name: '关闭详情' }).click();
   }
@@ -910,6 +911,9 @@ try {
   await mobileProfile.waitFor();
   assert.deepEqual(await detailSections(mobileProfile), ['公司信息', '重要变更', '成立与沿革', '历年财务']);
   const financials = mobileProfile.locator('.detail-financials');
+  assert.equal(await mobileProfile.locator('.detail-overview .detail-context').innerText(), '2006 年度');
+  assert.equal(await mobileProfile.locator('.detail-overview .detail-selected-alias').count(), 0);
+  assert.equal(await mobileProfile.evaluate(dialog => dialog.scrollWidth <= dialog.clientWidth + 1), true, 'long detail content should wrap without horizontal dialog scrolling');
   await financials.getByLabel('查看指标').selectOption('assets');
   assert.equal(await financials.locator('.detail-table-wrap').getAttribute('data-mobile-metric'), 'assets');
   await financials.getByRole('button', { name: '财务年度' }).click();
