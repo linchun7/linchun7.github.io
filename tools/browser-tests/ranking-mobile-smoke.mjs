@@ -1,9 +1,20 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { chromium, firefox, webkit } from 'playwright';
 
 const base = (process.env.BASE_URL || 'http://127.0.0.1:4173').replace(/\/$/, '');
 const engine = { chromium, firefox, webkit }[process.env.PLAYWRIGHT_BROWSER || 'chromium'];
 const browser = await engine.launch();
+const brokerData = JSON.parse(readFileSync(new URL('../broker_rank/_source/rank-data.json', import.meta.url), 'utf8'));
+const inspectBrokerData = read => read(brokerData);
+const brokerDataRequest = /\/tools\/broker_rank\/data\/(?:year-[0-9]{4}|details-[0-9a-f]+)-[0-9a-f]{16}\.json(?:\?|$)/;
+const selectBrokerYear = async (page, year) => {
+  const value = String(year);
+  await page.locator('#editions').selectOption(value);
+  await page.waitForFunction(year =>
+    !document.querySelector('#editions').disabled &&
+    new URL(location.href).searchParams.get('year') === year, value);
+};
 const specs = [
   ['bank_rank', 'yearSelect', 'bankSearch', 'coreTier1Capital', 3],
   ['hospital_rank', 'yearSelect', 'hospitalSearch', '排名', 2],
@@ -14,20 +25,54 @@ const specs = [
 try {
   const rosterPage = await browser.newPage();
   await rosterPage.goto(base + '/tools/broker_rank/');
-  await rosterPage.locator('#editions').selectOption('2005');
+  await selectBrokerYear(rosterPage, '2005');
   const resultRows = rosterPage.locator('#resultRows');
   const ranks = () => resultRows.locator('tr td:first-child').allTextContents();
   let numbers = await ranks();
   const rankedCount = numbers.filter(text => text !== '—').length;
-  assert.ok(rankedCount >= 81);
-  const exactFY05 = await rosterPage.locator('#rankData').evaluate(el => JSON.parse(el.textContent).rows
-    .filter(x => x.year === 2005 && ['众成证券经纪有限责任公司', '广州证券有限责任公司'].includes(x.name))
+  assert.equal(rankedCount, 82);
+  const exactFY05 = inspectBrokerData(dataModel => dataModel.rows
+    .filter(x => x.year === 2005 && ['众成证券经纪有限公司', '广州证券有限责任公司'].includes(x.name))
     .map(x => [x.name, x.revenue, x.profit, x.assets, x.equity]));
   assert.deepEqual(exactFY05.sort(), [
-    ['众成证券经纪有限责任公司', '2705436867', '-2231075072', '32230918561', '4392181354'],
+    ['众成证券经纪有限公司', '2705436867', '-2231075072', '32230918561', '4392181354'],
     ['广州证券有限责任公司', '-3835487085', '-1970651291', '133409650945', '42705132159'],
   ].sort());
-  assert.equal(numbers.slice(rankedCount).length, 35);
+  assert.equal(numbers.length, 116);
+  assert.equal(numbers.slice(rankedCount).length, 34);
+  const xianhuahong2005 = inspectBrokerData(dataModel => {
+    const model = dataModel;
+    const idMatches = row => row.year === 2005 && row.id === 'issuer-f60f54517331b3c5d1a69ae7';
+    return {
+      values: model.rows.filter(idMatches).map(x => [x.revenue, x.profit, x.assets, x.equity]),
+      lookup: model.references.filter(idMatches).length,
+      full: model.years[2005].full,
+      industry: model.years[2005].industry,
+    };
+  });
+  assert.deepEqual(xianhuahong2005, {
+    values: [['1270156331', '-1880547441', '15403814308', '256280122']],
+    lookup: 0, full: 82, industry: 116,
+  });
+  await rosterPage.locator('#regionFilter').selectOption('陕西');
+  const huahong = resultRows.locator('tr').filter({
+    has: rosterPage.locator('.bank-name').filter({ hasText: /^西安华弘证券经纪有限责任公司$/ }),
+  });
+  for (const [k, rank] of [['revenue','65'], ['profit','40'], ['assets','79'], ['equity','72']]) {
+    await rosterPage.locator('#metric').selectOption(k);
+    await rosterPage.locator('#companySearch').fill(k === 'revenue' ? '西安华弘' : '中邮');
+    assert.equal(await huahong.count(), 1);
+    assert.equal(await huahong.locator('td').first().innerText(), rank);
+    assert.equal(await huahong.locator('.rank-delta').textContent(), '—');
+  }
+  await huahong.getByRole('button').click();
+  await rosterPage.locator('#issuerDetail[open]').waitFor();
+  const huahongDetail = rosterPage.locator('#issuerDetail');
+  assert.match(await huahongDetail.locator('.detail-reference-notes').innerText(), /2005 年数据取自 2006 年审计报告的公司报表比较数/);
+  await huahongDetail.getByRole('button', { name: '关闭详情' }).click();
+  await rosterPage.locator('#companySearch').fill('');
+  await rosterPage.locator('#regionFilter').selectOption('');
+  await rosterPage.locator('#metric').selectOption('revenue');
   assert.ok(numbers.slice(rankedCount).every(x => x === '—'));
   await rosterPage.locator('button[data-sort="revenue"]').click();
   numbers = await ranks();
@@ -43,6 +88,7 @@ try {
   await rosterPage.locator('#companySearch').fill('英大证券');
   const historical = resultRows.getByRole('button', { name: '蔚深证券有限责任公司', exact: true });
   await historical.click();
+  await rosterPage.locator('#issuerDetail[open]').waitFor();
   const detail = rosterPage.locator('#issuerDetail');
   assert.match(await detail.innerText(), /2006 年更名为英大证券/);
   await detail.getByRole('button', { name: '关闭详情' }).click();
@@ -50,14 +96,14 @@ try {
   await rosterPage.locator('#regionFilter').selectOption('深圳');
   assert.equal(new URL(rosterPage.url()).searchParams.get('region'), '深圳');
   assert.ok((await resultRows.locator('.bank-name').allTextContents()).includes('蔚深证券有限责任公司'));
-  await rosterPage.locator('#editions').selectOption('2015');
+  await selectBrokerYear(rosterPage, '2015');
   await rosterPage.locator('#regionFilter').selectOption('乌鲁木齐');
   assert.ok((await resultRows.locator('.bank-name').allTextContents()).includes('申万宏源证券承销保荐有限责任公司'));
   for (const [year, ranked, total, lookup] of [
     ['2006', 91, 104, '国泰君安证券股份有限公司'],
-    ['2007', 96, 106, '上海远东证券有限公司'],
+    ['2007', 97, 106, '信泰证券有限责任公司'],
   ]) {
-    await rosterPage.locator('#editions').selectOption(year);
+    await selectBrokerYear(rosterPage, year);
     await rosterPage.locator('#regionFilter').selectOption('');
     const displayedRanks = await ranks();
     assert.equal(displayedRanks.length, total);
@@ -70,7 +116,7 @@ try {
     assert.equal(await lookupRow.locator('td').first().innerText(), '—');
     await rosterPage.locator('#companySearch').fill('');
   }
-  await rosterPage.locator('#editions').selectOption('2006');
+  await selectBrokerYear(rosterPage, '2006');
   await rosterPage.locator('#metric').selectOption('revenue');
   await rosterPage.locator('#companySearch').fill('大同证券');
   const datong2006 = resultRows.locator('tr').filter({
@@ -78,19 +124,70 @@ try {
   });
   assert.equal(await datong2006.count(), 1);
   assert.equal(await datong2006.locator('td').first().innerText(), '71');
-  const dx2006 = await rosterPage.locator('#rankData').evaluate(el => {
-    const data = JSON.parse(el.textContent);
+  const dx2006 = inspectBrokerData(dataModel => {
+    const data = dataModel;
     const same = x => x.year === 2006 && x.id === 'issuer-7ce1329f13c64aee76bd7464';
     return { values: data.rows.filter(same).map(x => [x.revenue, x.profit, x.assets, x.equity]), lookup: data.references.filter(same).length };
   });
   assert.deepEqual(dx2006, { values: [['10834900294', '4248799876', '131183225811', '14035783075']], lookup: 0 });
   await rosterPage.locator('#companySearch').fill('');
-  await rosterPage.locator('#editions').selectOption('2008');
+  await selectBrokerYear(rosterPage, '2008');
   const ranks2008 = await ranks();
-  assert.equal(ranks2008.filter(x => x !== '—').length, 104);
-  assert.deepEqual(ranks2008.slice(104), ['—', '—', '—']);
-  const dx2008 = await rosterPage.locator('#rankData').evaluate(el => {
-    const data = JSON.parse(el.textContent);
+  assert.equal(ranks2008.filter(x => x !== '—').length, 105);
+  assert.deepEqual(ranks2008.slice(105), ['—', '—']);
+  const restatements2008 = inspectBrokerData(dataModel => {
+    const peers = dataModel.rows.filter(r => r.year === 2008);
+    const metrics = ['revenue', 'profit', 'assets', 'equity'];
+    return [
+      'issuer-f60f54517331b3c5d1a69ae7',
+      'issuer-62807069f7a616426338533a',
+      'issuer-7ce1329f13c64aee76bd7464',
+    ].map(id => {
+      const row = peers.find(r => r.id === id);
+      return {
+        values: metrics.map(key => row[key]),
+        ranks: metrics.map(key => 1 + peers.filter(r => BigInt(r[key]) > BigInt(row[key])).length),
+      };
+    });
+  });
+  assert.deepEqual(restatements2008, [
+    { values: ['8570990786', '3204110318', '118124248343', '58588424505'], ranks: [90, 80, 91, 83] },
+    { values: ['2100761511', '-1166356662', '31268981457', '9855577409'], ranks: [98, 96, 104, 105] },
+    { values: ['28298209380', '10274311306', '196172255807', '33900186750'], ranks: [71, 59, 85, 92] },
+  ]);
+  await rosterPage.locator('#metric').selectOption('profit');
+  for (const [name, rank] of [['西安华弘证券经纪有限责任公司', '80'], ['万联证券有限责任公司', '79']]) {
+    const row = resultRows.locator('tr').filter({
+      has: rosterPage.getByText(name, { exact: true }).and(rosterPage.locator('.bank-name')),
+    });
+    assert.equal(await row.locator('td').first().innerText(), rank);
+  }
+  const farEast2007And2008 = inspectBrokerData(dataModel => {
+    const id = 'issuer-historical-shanghai-far-east-securities';
+    const metrics = ['revenue', 'profit', 'assets', 'equity'];
+    return {
+      references: dataModel.references.filter(r => r.id === id).map(r => r.year).sort(),
+      ranked: [2007, 2008].map(year => {
+        const peers = dataModel.rows.filter(r => r.year === year);
+        const row = peers.find(r => r.id === id);
+        return {
+          name: row.name,
+          region: dataModel.historicalRegions[year][id],
+          values: metrics.map(key => row[key]),
+          ranks: metrics.map(key => 1 + peers.filter(r => BigInt(r[key]) > BigInt(row[key])).length),
+        };
+      }),
+    };
+  });
+  assert.deepEqual(farEast2007And2008, {
+    references: [2005, 2006],
+    ranked: [
+      { name: '上海远东证券有限公司', region: '上海', values: ['108569270000', '74288190000', '349819340000', '137463290000'], ranks: [58, 42, 72, 49] },
+      { name: '上海远东证券有限公司', region: '上海', values: ['-35508010000', '-41534690000', '273038920000', '95928600000'], ranks: [103, 103, 80, 73] },
+    ],
+  });
+  const dx2008 = inspectBrokerData(dataModel => {
+    const data = dataModel;
     const hasId = x => x.year === 2008 && x.id === 'issuer-a2ea93af56373e83ea996da2';
     const found = data.rows.filter(hasId);
     return { values: found.map(x => [x.revenue, x.profit, x.assets, x.equity]), lookup: data.references.filter(hasId).length };
@@ -104,9 +201,10 @@ try {
   assert.equal(await dongxing.count(), 1);
   assert.equal(await dongxing.locator('td').first().innerText(), '36');
   await dongxing.getByRole('button').click();
+  await rosterPage.locator('#issuerDetail[open]').waitFor();
   assert.match(await detail.locator('.detail-reference-notes').innerText(), /2008 年有全年审计数据，采用次年经审计的追溯调整数/);
   await detail.getByRole('button', { name: '关闭详情' }).click();
-  for (const name of ['信泰证券有限责任公司', '上海远东证券有限公司']) {
+  for (const name of ['信泰证券有限责任公司']) {
     await rosterPage.locator('#companySearch').fill(name);
     const lookupRow = resultRows.locator('tr').filter({
       has: rosterPage.locator('.bank-name').filter({ hasText: name }),
@@ -117,7 +215,7 @@ try {
     }
   }
   await rosterPage.locator('#companySearch').fill('');
-  await rosterPage.locator('#editions').selectOption('2010');
+  await selectBrokerYear(rosterPage, '2010');
   await rosterPage.locator('#metric').selectOption('revenue');
   const ranks2010 = await ranks();
   assert.equal(ranks2010.length, 108);
@@ -137,11 +235,12 @@ try {
     assert.equal(await lookupManager.locator('td').first().innerText(), '—');
     assert.equal(await lookupManager.locator('td[data-metric="revenue"]').innerText(), '—');
     await lookupManager.getByRole('button').click();
+    await rosterPage.locator('#issuerDetail[open]').waitFor();
     assert.match(await detail.locator('.detail-reference-notes').innerText(), new RegExp(`2010 年 ${month} 月开业，首年经营不足全年`));
     await detail.getByRole('button', { name: '关闭详情' }).click();
   }
   await rosterPage.locator('#companySearch').fill('');
-  await rosterPage.locator('#editions').selectOption('2014');
+  await selectBrokerYear(rosterPage, '2014');
   await rosterPage.locator('#metric').selectOption('equity');
   await rosterPage.locator('#companySearch').fill('大同证券');
   const datong2014 = resultRows.locator('tr').filter({
@@ -151,20 +250,20 @@ try {
   assert.equal(await datong2014.locator('td').first().innerText(), '97');
   assert.equal(await datong2014.locator('td[data-metric="assets"]').textContent(), '46.32');
   assert.equal(await datong2014.locator('td[data-metric="equity"]').textContent(), '8.76');
-  const exactDatong = await rosterPage.locator('#rankData').evaluate(el => {
-    const item = JSON.parse(el.textContent).rows.find(row => row.year === 2014 && row.id === 'issuer-7ce1329f13c64aee76bd7464');
+  const exactDatong = inspectBrokerData(dataModel => {
+    const item = dataModel.rows.find(row => row.year === 2014 && row.id === 'issuer-7ce1329f13c64aee76bd7464');
     return [item.revenue, item.profit, item.assets, item.equity];
   });
   assert.deepEqual(exactDatong, ['45113559245', '15712911211', '463215507733', '87587043897']);
   await rosterPage.locator('#companySearch').fill('');
-  await rosterPage.locator('#editions').selectOption('2011');
-  const hongta2010 = await rosterPage.locator('#rankData').evaluate(el => {
-    const item = JSON.parse(el.textContent).rows.find(x => x.year === 2010 && x.id === 'issuer-50686dbad40088069e8f4765');
+  await selectBrokerYear(rosterPage, '2011');
+  const hongta2010 = inspectBrokerData(dataModel => {
+    const item = dataModel.rows.find(x => x.year === 2010 && x.id === 'issuer-50686dbad40088069e8f4765');
     return [item.revenue, item.profit, item.assets, item.equity];
   });
   assert.deepEqual(hongta2010, ['107508820378', '48434015643', '750046378485', '366500106285']);
-  const exactCITIC = await rosterPage.locator('#rankData').evaluate(el => {
-    const item = JSON.parse(el.textContent).rows.find(x => x.year === 2011 && x.id === 'citic-securities');
+  const exactCITIC = inspectBrokerData(dataModel => {
+    const item = dataModel.rows.find(x => x.year === 2011 && x.id === 'citic-securities');
     return [item.revenue, item.profit, item.assets, item.equity];
   });
   assert.deepEqual(exactCITIC, ['1479401128640', '736090991794', '11439040507304', '7377050938501']);
@@ -173,8 +272,8 @@ try {
   assert.equal(ranks2011.length, 111);
   assert.equal(ranks2011.filter(x => x !== '—').length, 108);
   assert.deepEqual(ranks2011.slice(108), ['—', '—', '—']);
-  const manager2011 = await rosterPage.locator('#rankData').evaluate(el => {
-    const data = JSON.parse(el.textContent);
+  const manager2011 = inspectBrokerData(dataModel => {
+    const data = dataModel;
     const matching = x => x.year === 2011 && x.id === 'issuer-0428b57ace6fd9086e72f9e3';
     return {
       values: data.rows.filter(matching).map(x => [x.revenue, x.profit, x.assets, x.equity]),
@@ -193,6 +292,7 @@ try {
   assert.equal(await historicalManager.locator('td').first().innerText(), '74');
   assert.equal(await historicalManager.locator('td[data-metric="revenue"]').innerText(), '3.39');
   await historicalManager.getByRole('button').click();
+  await rosterPage.locator('#issuerDetail[open]').waitFor();
   const historicalDetail = rosterPage.locator('#issuerDetail');
   assert.match(await historicalDetail.locator('.detail-context').innerText(), /2011 年度/);
   const activeManagerYear = historicalDetail.locator('.detail-active-year');
@@ -201,13 +301,13 @@ try {
     assert.equal(await activeManagerYear.locator(`td[data-detail-metric="${metric}"]`).textContent(), shown);
   }
   await historicalDetail.getByRole('button', { name: '关闭详情' }).click();
-  const aijian2015 = await rosterPage.locator('#rankData').evaluate(el => {
-    const x = JSON.parse(el.textContent).rows.find(row => row.year === 2015 && row.id === 'issuer-6e362f5bc3846fb1be26aef9');
+  const aijian2015 = inspectBrokerData(dataModel => {
+    const x = dataModel.rows.find(row => row.year === 2015 && row.id === 'issuer-6e362f5bc3846fb1be26aef9');
     return { values: [x.revenue, x.profit, x.assets, x.equity], note: x.sourceNote };
   });
   assert.deepEqual(aijian2015.values, ['54392749506', '17573424779', '635414135978', '134187784879']);
   assert.match(aijian2015.note, /前期差错更正/);
-  await rosterPage.locator('#editions').selectOption('2024');
+  await selectBrokerYear(rosterPage, '2024');
   await rosterPage.locator('#companySearch').fill('原海通证券');
   const legacyHaitong = resultRows.locator('tr').filter({
     has: rosterPage.locator('.bank-name').filter({ hasText: /^原海通证券$/ }),
@@ -216,26 +316,27 @@ try {
   assert.equal(await legacyHaitong.count(), 1);
   assert.equal(await legacyHaitong.locator('td').first().innerText(), '—');
   await legacyHaitong.getByRole('button').click();
+  await rosterPage.locator('#issuerDetail[open]').waitFor();
   const oldHaitongDetail = rosterPage.locator('#issuerDetail');
   const missingHaitongYear = oldHaitongDetail.locator('.detail-active-year');
   assert.equal(await missingHaitongYear.count(), 1);
   assert.match(await missingHaitongYear.locator('th').innerText(), /2024 年/);
   assert.deepEqual(await missingHaitongYear.locator('td').allTextContents(), ['—', '—', '—', '—']);
   assert.match(await oldHaitongDetail.locator('.detail-reference-notes').innerText(), /2024 年：尚未取得可核验的全年公司单体财务数据/);
-  assert.match(await oldHaitongDetail.locator('.detail-reference-notes').innerText(), /2025 年：原海通证券于2025年3月被国泰君安吸收合并/);
+  assert.match(await oldHaitongDetail.locator('.detail-reference-notes').innerText(), /2025 年：2025 年 3 月 14 日完成吸收合并交割，原海通证券仅供查阅/);
   await oldHaitongDetail.getByRole('button', { name: '关闭详情' }).click();
   await rosterPage.locator('#regionFilter').selectOption('北京');
   assert.equal(await legacyHaitong.count(), 0);
   await rosterPage.locator('#regionFilter').selectOption('');
   assert.equal(await legacyHaitong.count(), 1);
   await rosterPage.locator('#companySearch').fill('');
-  await rosterPage.locator('#editions').selectOption('2016');
+  await selectBrokerYear(rosterPage, '2016');
   const names2016 = await resultRows.locator('.bank-name').allTextContents();
   assert.ok(names2016.includes('华林证券股份有限公司'));
   assert.ok(names2016.includes('万和证券股份有限公司'));
   assert.ok(!names2016.includes('华林证券有限责任公司'));
   assert.ok(!names2016.includes('万和证券有限责任公司'));
-  await rosterPage.locator('#editions').selectOption('2024');
+  await selectBrokerYear(rosterPage, '2024');
   await rosterPage.locator('#metric').selectOption('revenue');
   const rowNamed = name => resultRows.locator('tr').filter({
     has: rosterPage.getByText(name, { exact: true }).and(rosterPage.locator('.bank-name')),
@@ -244,13 +345,440 @@ try {
   assert.equal(await rowNamed('华泰证券股份有限公司').locator('.rank-delta').textContent(), '↓ 1');
   await rosterPage.locator('#metric').selectOption('profit');
   assert.equal(await rowNamed('国泰君安证券股份有限公司').locator('.rank-delta').textContent(), '↑ 4');
-  await rosterPage.locator('#editions').selectOption('2025');
+  await selectBrokerYear(rosterPage, '2025');
   await rosterPage.locator('#metric').selectOption('revenue');
   for (const [metric, delta] of [['revenue','↑ 1'], ['profit','↓ 4'], ['assets','↓ 2'], ['equity','持平']]) {
     await rosterPage.locator('#metric').selectOption(metric);
     assert.equal(await rowNamed('上海国泰海通证券资产管理有限公司').locator('.rank-delta').textContent(), delta);
     assert.equal(await rowNamed('国泰海通证券股份有限公司').locator('.rank-delta').textContent(), '—');
   }
+  // Search-only aliases do not combine the two broker statements or include the absorbed company.
+  for (const [year, queryText, expectedName, absentName] of [
+    ['2024', '国泰海通证券股份有限公司', '国泰君安证券股份有限公司', '国泰海通证券股份有限公司'],
+    ['2025', '国泰君安证券股份有限公司', '国泰海通证券股份有限公司', '国泰君安证券股份有限公司'],
+  ]) {
+    await selectBrokerYear(rosterPage, year);
+    await rosterPage.locator('#companySearch').fill(queryText);
+    assert.equal(await rowNamed(expectedName).count(), 1);
+    assert.equal(await rowNamed(absentName).count(), 0);
+    assert.equal(await rowNamed('海通证券股份有限公司').count(), 0);
+  }
+  await rosterPage.locator('#companySearch').fill('原海通');
+  assert.equal(await rowNamed('海通证券股份有限公司').count(), 1);
+  assert.equal(await rowNamed('海通证券股份有限公司').locator('td').first().innerText(), '—');
+  assert.equal(await rowNamed('国泰海通证券股份有限公司').count(), 0);
+
+  await selectBrokerYear(rosterPage, '2024');
+  await rosterPage.locator('#companySearch').fill('国盛证券有限责任公司');
+  await rowNamed('国盛证券有限责任公司').getByRole('button').click();
+  await rosterPage.locator('#issuerDetail[open]').waitFor();
+  const oldGuoshengChanges = oldHaitongDetail.locator('.detail-important-changes');
+  assert.equal(await oldGuoshengChanges.getByText('注销：被国盛金控吸收合并后，完成注销登记。', { exact: true }).count(), 1);
+  assert.equal(await oldGuoshengChanges.getByText('2026-01-30', { exact: true }).count(), 1);
+  await oldHaitongDetail.getByRole('button', { name: '关闭详情' }).click();
+  await oldHaitongDetail.waitFor({ state: 'hidden' });
+  await selectBrokerYear(rosterPage, '2025');
+  assert.equal(await rowNamed('国盛证券股份有限公司').count(), 0);
+  await rosterPage.locator('#companySearch').fill('');
+  const changedHistoryReferences = inspectBrokerData(dataModel => {
+    return dataModel.references.filter(x => x.detailFinancials)
+      .map(x => [x.id, x.year, x.detailFinancials, x.sourceNote]);
+  });
+  const expectedHistoryReferences = [["issuer-b59df51f163c2f0899a7093b",2019,{"revenue":"15532773845","profit":"-129168137484","assets":"261124417869","equity":"-351628260233"},"审计报告对持续经营相关披露出具保留意见，财务数据仅供查阅。"],["issuer-a9926e6c345372b000b4edf4",2007,{"revenue":"32313912305","profit":"11353712242","assets":"526673108061","equity":"166476202961"},"2007 年 9 月开业，数据未覆盖全年经营，不参与排名。"],["issuer-f86f7350a3525d4db0a71d23",2007,{"revenue":"43239746249","profit":"42350374734","assets":"1067067418288","equity":"193450374734"},"2007 年 9 月开业，非全年数据，不参与排名。"],["issuer-9fff24fdf4052a9b3eb4ab4f",2009,{"revenue":"12316657400","profit":"2056116300","assets":"112913087200","equity":"102056116300"},"首期财务期间为 2009 年 4 月 10 日至 12 月 31 日，不参与排名。"],["issuer-2a28a912970415ab094d8c90",2020,{"revenue":"3564292224","profit":"1314985608","assets":"54313470994","equity":"51314985608"},"2020 年 8 月新设，数据未覆盖全年经营，不参与排名。"],["issuer-e65cbd10b6e1fda21f07eec3",2020,{"revenue":"780630043","profit":"515634975","assets":"100791472266","equity":"100515634975"},"首期财务期间为 2020 年 8 月 17 日至 12 月 31 日，不参与排名。"],["issuer-5597bcfda7a164a95a4d9db8",2020,{"revenue":"236806523","profit":"-516648699","assets":"19639296207","equity":"19483351301"},"首期财务期间为 2020 年 4 月 2 日至 12 月 31 日，不参与排名。"],["issuer-e538b0b394a4fd810cb072a5",2016,{"revenue":"4485974892","profit":"1380777474","assets":"24369012360","equity":"21389770091"},"首期财务期间为 2016 年 5 月 18 日至 12 月 31 日，不参与排名。"],["issuer-8b21f83b9cd0887c79e69bc1",2016,{"revenue":"6274850518","profit":"-3332724057","assets":"351890651732","equity":"346667275943"},"首期财务期间为 2016 年 4 月 8 日至 12 月 31 日，不参与排名。"],["issuer-0fe017e447a0e3db13247ad5",2016,{"revenue":"3663529712","profit":"-4950041893","assets":"100139857186","equity":"95049958107"},"首期财务期间为 2016 年 8 月 19 日至 12 月 31 日，不参与排名。"],["issuer-5b3e8b7d8735dde7b3ec8904",2017,{"revenue":"1950335839","profit":"-17691749498","assets":"176139701163","equity":"162308250502"},"首期财务期间为 2017 年 8 月 28 日至 12 月 31 日，不参与排名。"],["issuer-8054508066acf563a6ad4006",2017,{"revenue":"2339241481","profit":"-4467729010","assets":"149084448815","equity":"145532270990"},"首期财务期间为 2017 年 8 月 9 日至 12 月 31 日，不参与排名。"],["issuer-0c3781dc44877e9d649c27e2",2019,{"revenue":"5662173117","profit":"-5435048727","assets":"205168347465","equity":"194564951273"},"首期财务期间为 2019 年 8 月 20 日至 12 月 31 日，不参与排名。"],["issuer-3967c6d9ac7ace3a6779ff9a",2019,{"revenue":"247131221","profit":"-8589893612","assets":"79288283519","equity":"71410106388"},"首期财务期间为 2019 年 8 月 22 日至 12 月 31 日，不参与排名。"],["issuer-824c63f3c2ae61b1c187e1fe",2020,{"revenue":"38133400000","profit":"11729520000","assets":"141597840000","equity":"111729520000"},"2020 年 1 月新设，未覆盖全年。数据取自母公司公开披露的子公司摘要，仅供查阅。"],["issuer-85bb52b7b200b6d3371f2f57",2020,{"revenue":"1739108787","profit":"-1947795001","assets":"120624186591","equity":"118052204999"},"首期财务期间为 2020 年 6 月 18 日至 12 月 31 日，不参与排名。"],["issuer-44e9d09aa83e2843ec28c823",2020,{"revenue":"8773555650","profit":"-9058056722","assets":"248073353323","equity":"190941943278"},"首期财务期间为 2020 年 3 月 16 日至 12 月 31 日，不参与排名。"],["sdic-securities",2006,{"revenue":"37888568981","profit":"8046941048","assets":"1468145376991","equity":"159046941048"},"2006 年 8 月成立，首期数据不足全年，不参与排名。"],["issuer-4b4f492e23e5d6c54d376d18",2006,{"assets":"158474069571","equity":"149000000000"},"2006 年 12 月 11 日至 12 月 31 日尚未开始经营，报告未披露营收和净利润，不参与排名。"],["issuer-00f373a35bd29c20de859a8d",2006,{"revenue":"12207454222","profit":"1277152163","assets":"280524525557","equity":"33354654752"},"2006 年审计损益仅覆盖 6 月至 12 月，不参与全年排名。"]];
+  expectedHistoryReferences.push(["issuer-e47045998edac93d49fc2132",2014,{"revenue":"3929190000","profit":"15740000","assets":"14067100000","equity":"10040150000"},"2014 年 8 月成立，报告期不足全年，不参与排名。详情数字按已披露的审计数据列示。"]);
+  const compareReference = (a, b) => (a[1] - b[1]) || a[0].localeCompare(b[0]);
+  assert.deepEqual(changedHistoryReferences.sort(compareReference), expectedHistoryReferences.sort(compareReference));
+
+  for (const [year, search, name] of [
+    [2005, '川财证券有限责任公司', '川财证券经纪有限公司'],
+    [2011, '川财证券有限责任公司', '川财证券经纪有限公司'],
+    [2013, '川财证券经纪有限公司', '川财证券有限责任公司'],
+    [2008, '联储', '众成证券经纪有限公司'],
+    [2006, '国联证券', '国联证券有限责任公司'],
+    [2015, '大同证券经纪有限责任公司', '大同证券有限责任公司'],
+  ]) {
+    await selectBrokerYear(rosterPage, String(year));
+    await rosterPage.locator('#companySearch').fill(search);
+    assert.equal(await rowNamed(name).count(), 1);
+  }
+  // Exact signed annual-report corrections; published places remain unchanged.
+  const corrections2014 = inspectBrokerData(dataModel => {
+    const peers = dataModel.rows.filter(row => row.year === 2014);
+    return [
+      ['issuer-3bd3dc60cc52da61f5fe5719', 'revenue', '513376405527'],
+      ['issuer-e97e6f61c6dc6a9bb240ef9f', 'profit', '11374009426'],
+    ].map(([id, metric, previous]) => {
+      const row = peers.find(item => item.id === id);
+      const order = rows => [...rows].sort((a, b) => {
+        const l = BigInt(a[metric]), r = BigInt(b[metric]);
+        return l === r ? 0 : l > r ? -1 : 1;
+      }).map(item => item.id);
+      const currentOrder = order(peers);
+      const previousOrder = order(peers.map(item => item.id === id ? { ...item, [metric]: previous } : item));
+      return [row.name, row[metric], currentOrder.indexOf(id) + 1,
+        currentOrder.every((item, index) => item === previousOrder[index])];
+    });
+  });
+  assert.deepEqual(corrections2014, [
+    ['齐鲁证券有限公司', '513376405627', 12, true],
+    ['浙江浙商证券资产管理有限公司', '11378009426', 87, true],
+  ]);
+
+  const oldestStandaloneCorrections = inspectBrokerData(dataModel => {
+    const { rows } = dataModel;
+    const rank = (group, row, metric, value) =>
+      1 + group.filter(peer => peer.id !== row.id && BigInt(peer[metric]) > BigInt(value)).length;
+    const samples = [
+      [2006, 'fy2013-sac-201404281620300', 'assets', '762037322098'],
+      [2007, 'issuer-2ca805c92d88b955cf3a21c8', 'assets', '1366771849100'],
+      [2007, 'issuer-2ca805c92d88b955cf3a21c8', 'equity', '291746012700'],
+    ];
+    return samples.map(([year, id, metric, previous]) => {
+      const group = rows.filter(row => row.year === year);
+      const row = group.find(row => row.id === id);
+      return [group.length, row[metric], rank(group, row, metric, previous),
+        rank(group, row, metric, row[metric]), row.revenue, row.profit, row.equity];
+    });
+  });
+  assert.deepEqual(oldestStandaloneCorrections, [
+    [91, '760181587175', 18, 18, '55917762497', '22790405805', '351881456945'],
+    [97, '2413709905800', 26, 14, '496324006800', '122910813400', '250324618800'],
+    [97, '250324618800', 22, 27, '496324006800', '122910813400', '250324618800'],
+  ]);
+  const additionalSignedCorrections = inspectBrokerData(dataModel => {
+    const { rows } = dataModel;
+    return [
+      [2014, 'issuer-970e7118df29b835ab76b223', 'equity', '78418475134'],
+      [2016, 'issuer-3bd3dc60cc52da61f5fe5719', 'revenue', '620633818582'],
+      [2016, 'issuer-7f5b6f5cd0e9af760175daf1', 'profit', '738778609200'],
+    ].map(([year, id, metric, before]) => {
+      const group = rows.filter(row => row.year === year);
+      const order = peers => [...peers].sort((a, b) => {
+        const left = BigInt(a[metric]), right = BigInt(b[metric]);
+        return left === right ? 0 : left > right ? -1 : 1;
+      }).map(row => row.id);
+      const actual = order(group);
+      const previous = order(group.map(row => row.id === id ? { ...row, [metric]: before } : row));
+      return [group.find(row => row.id === id)[metric], actual.indexOf(id) + 1,
+        actual.every((other, index) => other === previous[index])];
+    });
+  });
+  assert.deepEqual(additionalSignedCorrections, [
+    ['78418477134', 101, true],
+    ['620633818552', 13, true],
+    ['739778609200', 2, true],
+  ]);
+  const standaloneFinancialFixes = inspectBrokerData(dataModel => {
+    const { rows } = dataModel;
+    const corrections = [[2017,"issuer-99aac9eeea58e04c34b3932b","assets","4362856167871"],[2017,"issuer-99aac9eeea58e04c34b3932b","equity","1391529302346"],[2016,"issuer-3bd3dc60cc52da61f5fe5719","profit","240918365684"]];
+    const criteria = ['revenue', 'profit', 'assets', 'equity'];
+    return corrections.map(([year, id, metric, old]) => {
+      const peers = rows.filter(row => row.year === year);
+      const order = input => [...input].sort((a, b) => {
+        const left = BigInt(a[metric]), right = BigInt(b[metric]);
+        return left === right ? 0 : left > right ? -1 : 1;
+      }).map(row => row.id);
+      const current = order(peers);
+      const former = order(peers.map(row => row.id === id ? { ...row, [metric]: old } : row));
+      const displaced = former.filter((company, i) => company !== current[i]);
+      const moved = former.splice(former.indexOf(id), 1)[0];
+      former.splice(current.indexOf(id), 0, moved);
+      const row = peers.find(item => item.id === id);
+      return [row[metric], current.indexOf(id) + 1, displaced.length,
+        former.every((company, i) => company === current[i]),
+        criteria.map(field => row[field])];
+    });
+  });
+  assert.deepEqual(standaloneFinancialFixes, [
+    ['4144162731220', 38, 5, true, ['265114070539', '86286567954', '4144162731220', '1422448558640']],
+    ['1422448558640', 31, 2, true, ['265114070539', '86286567954', '4144162731220', '1422448558640']],
+    ['240918366684', 13, 0, true, ['620633818552', '240918366684', '10651366092485', '3053228681808']],
+  ]);
+  for (const [year, query, display] of [
+    [2013, '东莞证券股份有限公司', '东莞证券有限责任公司'],
+    [2014, '东莞证券有限责任公司', '东莞证券股份有限公司'],
+  ]) {
+    await selectBrokerYear(rosterPage, String(year));
+    await rosterPage.locator('#companySearch').fill(query);
+    assert.equal(await rowNamed(display).count(), 1);
+  }
+  await selectBrokerYear(rosterPage, '2014');
+  await rosterPage.locator('#companySearch').fill('恒泰长财证券有限责任公司');
+  await rowNamed('恒泰长财证券有限责任公司').getByRole('button').click();
+  await rosterPage.locator('#issuerDetail[open]').waitFor();
+  const hengtaiChanges = detail.locator('.detail-important-changes');
+  const hengtaiSwap = hengtaiChanges.locator('dt').filter({ hasText: /^2014$/ });
+  assert.equal(await hengtaiSwap.count(), 1);
+  assert.equal(await hengtaiSwap.evaluate(node => node.nextElementSibling.textContent),
+    '完成与恒泰证券的业务及资产置换，转出证券经纪业务，承接投资银行业务。');
+  assert.equal(await hengtaiChanges.getByText('恒泰证券完成全资收购。', { exact: true }).count(), 1);
+  await detail.getByRole('button', { name: '关闭详情' }).click();
+  await detail.waitFor({ state: 'hidden' });
+
+  const correctedHistoricalFinancials = inspectBrokerData(dataModel => {
+    const { rows } = dataModel;
+    return [[2012, 'fy2013-sac-201404291714160', 'revenue'], [2013, 'issuer-3bd3dc60cc52da61f5fe5719', 'equity'],
+      [2017, 'issuer-e7c5a0ff8f0ed401fd7a786d', 'equity'], [2018, 'csc-financial', 'equity'],
+      [2018, 'issuer-dd871ed570854a0620536807', 'equity'], [2020, 'issuer-dd871ed570854a0620536807', 'assets'],
+      [2021, 'issuer-b59df51f163c2f0899a7093b', 'equity'], [2021, 'issuer-56670b093303e7b0a0ca2b32', 'profit'],
+      [2024, 'issuer-ffeb358ad5bd81dbfe6b9548', 'revenue'], [2025, 'issuer-258961784b6eef7c94a17028', 'profit'],
+      [2025, 'issuer-f461ef95bae544d579ead76d', 'revenue']]
+      .map(([year, id, metric]) => {
+        const peers = rows.filter(row => row.year === year);
+        const row = peers.find(item => item.id === id);
+        return [row.name, row[metric], 1 + peers.filter(item => BigInt(item[metric]) > BigInt(row[metric])).length];
+      });
+  });
+  assert.deepEqual(correctedHistoricalFinancials, [
+    ['华龙证券有限责任公司', '60698485360', 60],
+    ['齐鲁证券有限公司', '1158516854587', 18],
+    ['华金证券股份有限公司', '390714914280', 87],
+    ['中信建投证券股份有限公司', '4605485449960', 12],
+    ['川财证券有限责任公司', '140542614827', 110],
+    ['川财证券有限责任公司', '301408711216', 111],
+    ['网信证券有限责任公司', '-413262837297', 139],
+    ['上海东方证券资产管理有限公司', '143792323648', 30],
+    ['申万宏源证券承销保荐有限责任公司', '21481928646', 126],
+    ['东莞证券股份有限公司', '122705037709', 35],
+    ['国新证券股份有限公司', '178397770087', 65],
+  ]);
+  await rosterPage.locator('#companySearch').fill('');
+  for (const [year, metric, name, position] of [
+    [2006, 'assets', '宏源证券股份有限公司', '18'],
+    [2007, 'assets', '中国国际金融有限公司', '14'],
+    [2007, 'equity', '中国国际金融有限公司', '27'],
+    [2012, 'revenue', '华龙证券有限责任公司', '60'],
+    [2013, 'equity', '齐鲁证券有限公司', '18'],
+    [2014, 'revenue', '齐鲁证券有限公司', '12'],
+    [2014, 'profit', '浙江浙商证券资产管理有限公司', '87'],
+    [2016, 'profit', '中泰证券股份有限公司', '13'],
+    [2017, 'assets', '长城证券股份有限公司', '38'],
+    [2017, 'equity', '长城证券股份有限公司', '31'],
+    [2017, 'equity', '首创证券有限责任公司', '86'],
+    [2017, 'equity', '华金证券股份有限公司', '87'],
+    [2018, 'equity', '中信建投证券股份有限公司', '12'],
+    [2018, 'equity', '川财证券有限责任公司', '110'],
+    [2020, 'assets', '川财证券有限责任公司', '111'],
+    [2024, 'revenue', '申万宏源证券承销保荐有限责任公司', '126'],
+    [2025, 'profit', '上海证券有限责任公司', '34'],
+    [2025, 'profit', '东莞证券股份有限公司', '35'],
+    [2025, 'revenue', '国新证券股份有限公司', '65'],
+  ]) {
+    await selectBrokerYear(rosterPage, String(year));
+    await rosterPage.locator('#metric').selectOption(metric);
+    assert.equal(await rowNamed(name).locator('td').first().innerText(), position);
+  }
+  await rosterPage.locator('#metric').selectOption('revenue');
+  for (const [year, search, name] of [
+    [2018, '粤开证券股份有限公司', '联讯证券股份有限公司'],
+    [2019, '联讯证券股份有限公司', '粤开证券股份有限公司'],
+  ]) {
+    await selectBrokerYear(rosterPage, String(year));
+    await rosterPage.locator('#companySearch').fill(search);
+    await rowNamed(name).getByRole('button').click();
+    await rosterPage.locator('#issuerDetail[open]').waitFor();
+    const changes = detail.locator('.detail-important-changes');
+    const eventLabel = changes.locator('dt').filter({ hasText: /^2019-12-04$/ });
+    assert.equal(await eventLabel.count(), 1);
+    assert.equal(await eventLabel.evaluate(node => node.nextElementSibling.textContent), '联讯证券更名为粤开证券。');
+    assert.equal(await changes.getByText('完成工商更名，由联讯证券更为粤开证券。', { exact: true }).count(), 0);
+    await detail.getByRole('button', { name: '关闭详情' }).click();
+    await detail.waitFor({ state: 'hidden' });
+  }
+  // A later company name must open the same legal entity in older annual rows.
+  for (const [year, search, name, origin, events] of [
+    [2008,"广发证券股份有限公司","广发证券股份有限公司","1991 年成立，1999 年获准成为国内首批综合类证券公司之一。2010 年，延边公路换股吸收合并原广发证券，广发证券在深交所上市。",[["2009-01-06","迁址"]]],
+    [2025,"申万宏源证券有限公司","申万宏源证券有限公司","2015 年 1 月在上海成立，承接申银万国与宏源证券的证券业务。前身之一宏源信托于 1994 年在深交所上市，2000 年改组为宏源证券。",[["2015-01","申银万国吸收合并宏源证券后更名为申万宏源集团。"]]],
+    [2025,"招商证券股份有限公司","招商证券股份有限公司","前身为招商银行证券业务部，1993 年登记为企业法人。后称招银证券、国通证券，2002 年更为现名。",[]],
+    [2025,"国信证券股份有限公司","国信证券股份有限公司","前身深圳国投证券于 1994 年 6 月领取营业执照，1997 年更名为国信证券，2008 年改制为股份有限公司。",[["2025-08-26","万和证券"]]],
+    [2025,"华泰证券股份有限公司","华泰证券股份有限公司","前身江苏省证券公司于 1991 年开业，1999 年更名为华泰证券，后在沪港上市。2019 年发行沪伦通首只全球存托凭证（GDR），在伦交所挂牌。",[]],
+    [2014,"华林证券股份有限公司","华林证券有限责任公司","前身为1988年设立的江门证券。2003年更名为华林证券，2016年改制为股份公司。2019 年 1 月在深交所上市。",[["2014-04-14","注册地址由深圳迁至北京。"],["2015-08-13","注册地址由北京迁至拉萨。"]]],
+    [2008,"方正证券股份有限公司","方正证券有限责任公司","前身为 1994 年成立的浙江证券有限责任公司，2003 年更名为方正证券。",[["2008","吸收合并泰阳证券。"],["2008-03","注册地由浙江杭州迁至湖南长沙"],["2011-08-10","在上交所上市"]]],
+    [2008,"中泰证券股份有限公司","齐鲁证券有限公司","2001 年 5 月成立，前身为齐鲁证券经纪；2015 年 9 月改制并更名为中泰证券；2020 年 6 月在上交所上市。",[["2007","齐鲁证券承接天同证券经纪业务及相关资产。"]]],
+    [2008,"中信建投证券股份有限公司","中信建投证券有限责任公司","2005 年 11 月 2 日由中信证券与中国建银共同出资设立，受让华夏证券的证券业务及相关资产。",[]],
+    [2025,"兴业证券股份有限公司","兴业证券股份有限公司","沿革始于 1991 年开业的福建兴业银行证券业务部，2000 年脱钩改制为兴业证券股份有限公司。",[]],
+  ]) {
+    await selectBrokerYear(rosterPage, String(year));
+    await rosterPage.locator('#companySearch').fill(search);
+    await rowNamed(name).getByRole('button').click();
+    await rosterPage.locator('#issuerDetail[open]').waitFor();
+    assert.equal(await detail.locator('.detail-profile-origin').innerText(), origin);
+    for (const [date, text] of events) {
+      const statements = await detail.locator('.detail-important-changes dt').evaluateAll(
+        (labels, expectedDate) => labels.filter(label => label.textContent === expectedDate)
+          .map(label => label.nextElementSibling.textContent), date);
+      assert.equal(statements.filter(value => value.includes(text)).length, 1, name + ': ' + date + ' ' + text);
+    }
+    await detail.getByRole('button', { name: '关闭详情' }).click();
+    await detail.waitFor({ state: 'hidden' });
+  }
+  await rosterPage.locator('#companySearch').fill('');
+  for (const [year, counts] of [
+    [2006, /91 家参与排名、13 家未参与排名/],
+    [2014, /112 家参与排名、8 家未参与排名（含 1 家全年单体数据待核验）/],
+    [2015, /统计年末 125 家，年报附表列名 124 家.*119 家参与排名、6 家未参与排名/],
+  ]) {
+    await selectBrokerYear(rosterPage, String(year));
+    assert.match(await rosterPage.locator('#datasetNotes').innerText(), counts);
+  }
+  for (const [year, search, name, detailValues, note] of [
+    [2006, '瑞银', '瑞银证券有限责任公司', ['—','—','15.85','14.90'], /未披露营收和净利润/],
+    [2019, '麦高', '网信证券有限责任公司', ['1.55','−12.92','26.11','−35.16'], /持续经营相关披露出具保留意见/],
+    [2020, '安信证券资产管理', '安信证券资产管理有限公司', ['3.81','1.17','14.16','11.17'], /母公司公开披露的子公司摘要/],
+    [2020, '天风（上海）', '天风（上海）证券资产管理有限公司', ['0.36','0.13','5.43','5.13'], /新设，数据未覆盖全年经营/],
+    [2018, '上海华信', '上海华信证券有限责任公司', ['—','—','—','—'], null],
+  ]) {
+    await selectBrokerYear(rosterPage, String(year));
+    await rosterPage.locator('#companySearch').fill(search);
+    const result = rowNamed(name);
+    assert.equal(await result.locator('td').first().innerText(), '—');
+    assert.deepEqual(await result.locator('td[data-metric]').allTextContents(), ['—','—','—','—']);
+    await result.getByRole('button').click();
+    await rosterPage.locator('#issuerDetail[open]').waitFor();
+    const current = detail.locator('.detail-active-year');
+    assert.deepEqual(await current.locator('td[data-detail-metric]').allTextContents(), detailValues);
+    if (note) assert.match(await detail.locator('.detail-reference-notes').innerText(), note);
+    await detail.getByRole('button', { name: '关闭详情' }).click();
+  }
+  await rosterPage.locator('#companySearch').fill('');
+  await selectBrokerYear(rosterPage, '2023');
+  const metricKeys = ['revenue','profit','assets','equity'];
+  const deltas = [
+    ['东海证券股份有限公司', ['↓ 40','↓ 42','↓ 7','↓ 3']],
+    ['中山证券有限责任公司', ['↑ 7','↑ 2','↓ 3','↓ 3']],
+    ['华金证券股份有限公司', ['↓ 11','↓ 16','↓ 3','↓ 4']],
+    ['大同证券有限责任公司', ['↓ 5','↑ 6','持平','↑ 3']],
+    ['宏信证券有限责任公司', ['↑ 5','↑ 14','持平','持平']],
+    ['中信证券股份有限公司', ['持平','持平','持平','持平']],
+    ['北京高华证券有限责任公司', ['—','—','—','—']],
+    ['麦高证券有限责任公司', ['↑ 11','—','↑ 7','持平']],
+  ];
+  for (const [i, metric] of metricKeys.entries()) {
+    await rosterPage.locator('#metric').selectOption(metric);
+    assert.equal((await resultRows.locator('.rank-delta').allTextContents()).filter(v => v !== '—').length, i === 1 ? 126 : 127);
+    for (const [name, expected] of deltas) assert.equal(await rowNamed(name).locator('.rank-delta').textContent(), expected[i], name + ' ' + metric);
+  }
+  for (const [year, name, note] of [
+    [2023, '北京高华证券有限责任公司', /证券经纪等相关业务迁至高盛高华.*独立法人/],
+    [2023, '高盛（中国）证券有限责任公司', /承接北京高华迁移的证券经纪等业务/],
+    [2023, '麦高证券有限责任公司', /一次性收益，2023 年净利润名次不与上年比较/],
+    [2006, '天风证券经纪有限责任公司', /2006 年 11 月更名为天风证券经纪有限责任公司/],
+    [2009, '财通证券有限责任公司', /财通证券经纪有限责任公司更名为财通证券有限责任公司/],
+    [2007, '长江证券承销保荐有限公司', /长江巴黎百富勤证券有限责任公司更名为长江证券承销保荐有限公司/],
+  ]) {
+    await selectBrokerYear(rosterPage, String(year));
+    await rosterPage.locator('#companySearch').fill(name);
+    await rowNamed(name).getByRole('button').click();
+    await rosterPage.locator('#issuerDetail[open]').waitFor();
+    const important = detail.locator('.detail-important-changes');
+    assert.equal(await important.getByText(note).count(), 1);
+    await detail.getByRole('button', { name: '关闭详情' }).click();
+  }
+  const expectedShortRoster = [
+    [2021, '星展证券（中国）有限公司', '2021-01-14'],
+    [2023, '渣打证券（中国）有限公司', '2023-05-05'],
+    [2023, '万联证券资产管理（广东）有限公司', '2023-02-01'],
+    [2023, '中信证券资产管理有限公司', '2023-03-01'],
+    [2024, '法巴证券（中国）有限公司', '2024-07-16'],
+    [2024, '华福证券资产管理有限公司', '2024-03 至 2024-12'],
+  ];
+  const setBrokerView = async (year, q = '', region = '') => {
+    await selectBrokerYear(rosterPage, String(year));
+    await rosterPage.locator('#regionFilter').selectOption(region);
+    await rosterPage.locator('#companySearch').fill(q);
+  };
+  const getBrokerCounts = async () => {
+    const values = await ranks(); // Empty-state colspan is not a company row.
+    return [values.filter(v => /^\d+$/.test(v)).length,
+      values.filter(v => v === '—').length];
+  };
+  for (const [year, ranked, lookup] of [
+    [2020, 131, 7], [2021, 139, 1], [2022, 140, 0], [2023, 143, 3], [2024, 147, 3], [2025, 149, 2]
+  ]) {
+    await setBrokerView(year);
+    for (const metric of ['revenue', 'profit', 'assets', 'equity']) {
+      await rosterPage.locator('#metric').selectOption(metric);
+      assert.deepEqual(await getBrokerCounts(), [ranked, lookup]);
+      await rosterPage.locator('button[data-sort="' + metric + '"]').click();
+      const sorted = await ranks();
+      assert.ok(sorted.slice(ranked).every(text => text === '—'), year + ' ' + metric);
+    }
+  }
+  for (const [year, region, q, counts] of [
+    [2021, '上海', '', [30, 1]], [2023, '北京', '', [18, 2]], [2023, '广东', '', [6, 1]],
+    [2023, '北京', '渣打', [0, 1]], [2023, '广东', '渣打', [0, 0]],
+    [2024, '上海', '', [32, 2]], [2024, '福建', '', [3, 1]]
+  ]) {
+    await setBrokerView(year, q, region);
+    assert.deepEqual(await getBrokerCounts(), counts, year + ' ' + region + ' ' + q);
+    assert.match(await rosterPage.locator('#resultStatus').innerText(), new RegExp('找到 ' + counts[0] + ' 家有排名'));
+  }
+  await setBrokerView(2020);
+  assert.doesNotMatch(await rosterPage.locator('#resultStatus').innerText(), /7 家仅供查阅/);
+  await setBrokerView(2024, '', '@asc');
+  assert.doesNotMatch(await rosterPage.locator('#resultStatus').innerText(), /找到/);
+  for (const [year, name, period] of expectedShortRoster) {
+    await setBrokerView(year, name);
+    const match = rowNamed(name);
+    assert.equal(await match.count(), 1);
+    assert.deepEqual(await match.locator('td[data-metric]').allTextContents(), ['—','—','—','—']);
+    assert.equal(await match.locator('.rank-delta').innerText(), '—');
+    assert.equal(await rosterPage.locator('#referenceRows .detail-reference-link').count(), 0);
+    assert.match(await rosterPage.locator('#resultStatus').innerText(), /找到 0 家有排名 · 1 家仅供查阅/);
+    await match.getByRole('button').click();
+    await rosterPage.locator('#issuerDetail[open]').waitFor();
+    assert.ok((await detail.locator('.detail-reference-notes').innerText()).includes(period));
+    const shownAmounts = await detail.locator('.detail-active-year td[data-detail-metric]').allTextContents();
+    assert.equal(shownAmounts.length, 4);
+    assert.ok(shownAmounts.every(x => x !== '—' && x.trim()));
+    await detail.getByRole('button', { name: '关闭详情' }).click();
+  }
+  for (const [year, query, name, expect, exclude] of [
+    [2005, '天元', '天元证券经纪有限责任公司', /证监会批准江海证券吸收合并天元证券经纪/, /更名为九州|更名为天源/],
+    [2005, '天源', '三江源证券经纪有限公司', /更名为九州证券有限公司/, /批准吸收合并天元/],
+    [2006, '江海证券', '江海证券经纪有限责任公司', /获证监会批准吸收合并天元证券经纪/, /曾用名：天元/],
+    [2005, '中国银河', '中国银河证券有限责任公司', /后更名为中国银河投资管理有限公司/, /2007 年 1 月 26 日新设/],
+    [2007, '中国银河', '中国银河证券股份有限公司', /2007 年 1 月 26 日新设/, /后更名为中国银河投资管理有限公司/],
+    [2014, '中信证券（浙江）', '中信证券（浙江）有限责任公司', /2014 年分立新设金通证券/, null],
+    [2015, '金通证券', '金通证券有限责任公司', /2014 年 8 月 27 日由中信证券（浙江）分立设立/, /2015 年 9 月并入/],
+    [2024, '长城证券资产管理', '长城证券资产管理有限公司', /2025-04[\s\S]*正式开展资产管理业务/, null],
+    [2011, '信达证券', '信达证券股份有限公司', /2012 年报追溯更正 2011 年部分收入及商誉/, /第 47 名/],
+    [2025, '万和证券', '万和证券股份有限公司', /比较数与 2024 年原报不同/, /前期差错/],
+    [2025, '中天国富', '中天国富证券有限公司', /公开文件未附编制基础说明/, null]
+  ]) {
+    await setBrokerView(year, query);
+    await rowNamed(name).getByRole('button').click();
+    await rosterPage.locator('#issuerDetail[open]').waitFor();
+    const msg = await detail.innerText();
+    assert.match(msg, expect);
+    if (exclude) assert.doesNotMatch(msg, exclude);
+    await detail.getByRole('button', { name: '关闭详情' }).click();
+  }
+  await setBrokerView(2014, '齐鲁证券（上海）资产管理');
+  const qiluPartial = rowNamed('齐鲁证券（上海）资产管理有限公司');
+  assert.deepEqual(await qiluPartial.locator('td[data-metric]').allTextContents(), ['—', '—', '—', '—']);
+  assert.equal(await qiluPartial.locator('.rank-value').innerText(), '—');
+  await qiluPartial.getByRole('button').click();
+  await rosterPage.locator('#issuerDetail[open]').waitFor();
+  assert.match(await detail.locator('.detail-reference-notes').innerText(), /2014 年 8 月成立，报告期不足全年，不参与排名/);
+  assert.deepEqual(await detail.locator('.detail-active-year td[data-detail-metric]').allTextContents(), ['0.39', '0.00', '1.41', '1.00']);
+  await detail.getByRole('button', { name: '关闭详情' }).click();
+
+  await setBrokerView(2025, '国盛证券股份有限公司');
+  await rowNamed('国盛证券股份有限公司').getByRole('button').click();
+  await rosterPage.locator('#issuerDetail[open]').waitFor();
+  const guoshengController = detail.locator('.detail-important-changes');
+  assert.equal(await guoshengController.getByText('2025-12-31', { exact: true }).count(), 1);
+  assert.match(await guoshengController.innerText(), /实际控制人由江西省交通运输厅变更为江西省国资委/);
+  await detail.getByRole('button', { name: '关闭详情' }).click();
+
+  await setBrokerView(2025, '国泰海通证券资产管理');
+  await rowNamed('上海国泰海通证券资产管理有限公司').getByRole('button').click();
+  await rosterPage.locator('#issuerDetail[open]').waitFor();
+  const dates = await detail.locator('.detail-important-changes dt').allTextContents();
+  assert.equal(dates.filter(x => x === '2025-07-25').length, 1);
+  assert.equal(dates.filter(x => x === '2026-04-30').length, 1);
+  await detail.getByRole('button', { name: '关闭详情' }).click();
   await rosterPage.close();
 } catch (error) {
   await browser.close();
@@ -270,8 +798,71 @@ try {
   const ownershipPage = await browser.newPage();
   await ownershipPage.goto(base + '/tools/broker_rank/');
   await ownershipPage.waitForFunction(() => !document.querySelector('#editions').disabled);
-  const incompleteOwners = await ownershipPage.locator('#rankData').evaluate(el => {
-    const model = JSON.parse(el.textContent);
+  assert.equal(await ownershipPage.locator('[id="rankData"]').count(), 1);
+
+  // Archived company details retain original issuer boundaries and same-year ownership.
+  function detailSections(detail) {
+    return detail.locator('#issuerRows > section').evaluateAll(sections => sections.map(section =>
+      section.querySelector('h3, caption')?.textContent.split(' · ')[0]));
+  }
+  const archivedProfileCases = [
+    ['2006', '国元证券有限责任公司', /2001 年成立/, /由北京化二吸收合并/],
+    ['2005', '中国科技证券有限责任公司', /2002 年获准筹建/, /部分证券经纪业务由安信证券受让/],
+    ['2008', '上海远东证券有限公司', null, /新时代证券吸收合并完成工商变更/],
+  ];
+  for (const [year, company, origin, event] of archivedProfileCases) {
+    await selectBrokerYear(ownershipPage, year);
+    await ownershipPage.locator('#companySearch').fill(company);
+    await ownershipPage.getByRole('button', { name: company, exact: true }).click();
+    await ownershipPage.locator('#issuerDetail[open]').waitFor();
+    const detail = ownershipPage.locator('#issuerDetail');
+    if (origin) assert.match(await detail.locator('.detail-profile-origin').innerText(), origin);
+    else assert.equal(await detail.locator('.detail-profile-origin').count(), 0);
+    assert.equal(await detail.locator('.detail-important-changes dd').filter({ hasText: event }).count(), 1);
+    if (year === '2006') {
+      assert.deepEqual(await detailSections(detail), ['公司信息', '重要变更', '成立与沿革', '历年财务']);
+      assert.equal(await detail.locator('.detail-financials .detail-metric-picker').isVisible(), false);
+    }
+    if (year === '2008') assert.deepEqual(await detailSections(detail), ['公司信息', '重要变更', '历年财务']);
+    if (year === '2008') {
+      const scope = await detail.locator('.detail-reference-notes').innerText();
+      assert.match(scope, /2007 年：.*2007 年比较数据，经立信审计。原披露精确至 100 元/);
+      assert.match(scope, /2008 年：.*单列数据，经立信审计。原披露精确至 100 元/);
+    }
+    await detail.getByRole('button', { name: '关闭详情' }).click();
+  }
+  await ownershipPage.setViewportSize({ width: 390, height: 844 });
+  await selectBrokerYear(ownershipPage, '2006');
+  await ownershipPage.locator('#companySearch').fill('国元证券有限责任公司');
+  const profileOpener = ownershipPage.getByRole('button', { name: '国元证券有限责任公司', exact: true });
+  await profileOpener.click();
+  const mobileProfile = ownershipPage.locator('#issuerDetail[open]');
+  await mobileProfile.waitFor();
+  assert.deepEqual(await detailSections(mobileProfile), ['公司信息', '重要变更', '成立与沿革', '历年财务']);
+  const financials = mobileProfile.locator('.detail-financials');
+  await financials.getByLabel('查看指标').selectOption('assets');
+  assert.equal(await financials.locator('.detail-table-wrap').getAttribute('data-mobile-metric'), 'assets');
+  await financials.getByRole('button', { name: '财务年度' }).click();
+  assert.equal(await financials.getByRole('columnheader', { name: '财务年度' }).getAttribute('aria-sort'), 'ascending');
+  await mobileProfile.getByRole('button', { name: '关闭详情' }).click();
+  assert.equal(await profileOpener.evaluate(button => document.activeElement === button), true);
+  await ownershipPage.setViewportSize({ width: 1280, height: 720 });
+  await selectBrokerYear(ownershipPage, '2025');
+  await ownershipPage.locator('#companySearch').fill('中天国富');
+  const zhongtianRef = ownershipPage.locator('tr').filter({
+    has: ownershipPage.getByRole('button', { name: '中天国富证券有限公司', exact: true }),
+  });
+  assert.equal(await zhongtianRef.locator('td').first().innerText(), '—');
+  await zhongtianRef.getByRole('button').click();
+  await ownershipPage.locator('#issuerDetail[open]').waitFor();
+  const zhongtianDetail = ownershipPage.locator('#issuerDetail');
+  assert.match(await zhongtianDetail.innerText(), /中天金融集团/);
+  assert.match(await zhongtianDetail.innerText(), /2025-12-31/);
+  assert.doesNotMatch(await zhongtianDetail.innerText(), /实际控制人|94\.92%/);
+  await zhongtianDetail.getByRole('button', { name: '关闭详情' }).click();
+  await ownershipPage.locator('#companySearch').fill('');
+  const incompleteOwners = inspectBrokerData(dataModel => {
+    const model = dataModel;
     return model.rows.filter(r => r.year === 2025 && !model.profilesById[r.id]?.ownership?.group).map(r => r.name);
   });
   assert.deepEqual(incompleteOwners, []);
@@ -285,12 +876,284 @@ try {
   ]) {
     await ownershipPage.locator('#companySearch').fill(company);
     await ownershipPage.getByRole('button', { name: company, exact: true }).click();
+    await ownershipPage.locator('#issuerDetail[open]').waitFor();
     const dialog = ownershipPage.locator('#issuerDetail');
     assert.ok((await dialog.innerText()).includes(owner));
     assert.ok((await dialog.innerText()).includes('股权数据截至 2025-12-31'));
     const controllerLabel = dialog.locator('dt').filter({ hasText: /^实际控制人$/ });
     if (control) assert.ok((await dialog.locator('.detail-company-profile').innerText()).includes(control));
     else assert.equal(await controllerLabel.count(), 0);
+    await dialog.getByRole('button', { name: '关闭详情' }).click();
+    await dialog.waitFor({ state: 'hidden' });
+  }
+  // Historical ownership is limited to the row's issuer and selected financial year.
+  const ownershipCoverage = inspectBrokerData(dataModel => {
+    const model = dataModel;
+    const allowed = ['控股股东','主要股东','控股股东及实际控制人','全资股东','控股股东兼实际控制人'];
+    return [2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024].map(year => {
+      const ranked = model.rows.filter(r => r.year === year);
+      const identities = new Set(ranked.map(r => r.id));
+      const missing = ranked.filter(({ id }) => {
+        const p = model.profilesById[id];
+        const o = p?.ownershipByYear?.[year] ?? p?.ownership;
+        return o?.asOf !== year + '-12-31' || !(allowed.includes(o.role) || ((year === 2010 || year === 2011) && id === 'issuer-a4caabf5ce74669f4dc7acaa' && o.role === '母公司')) || !o.group?.trim();
+      });
+      return { year, total: ranked.length, unique: identities.size, covered: ranked.length - missing.length,
+        missing: missing.map(r => r.name) };
+    });
+  });
+  assert.deepEqual(ownershipCoverage, [
+    { year: 2005, total: 82, unique: 82, covered: 80, missing: ["金通证券股份有限公司","大通证券股份有限公司"] },
+    { year: 2006, total: 91, unique: 91, covered: 90, missing: ["大同证券经纪有限责任公司"] },
+    { year: 2007, total: 97, unique: 97, covered: 95, missing: ["大同证券经纪有限责任公司","上海远东证券有限公司"] },
+    { year: 2008, total: 105, unique: 105, covered: 103, missing: ["大同证券经纪有限责任公司","上海远东证券有限公司"] },
+    { year: 2009, total: 105, unique: 105, covered: 104, missing: ["大同证券经纪有限责任公司"] },
+    { year: 2010, total: 106, unique: 106, covered: 105, missing: ["大同证券经纪有限责任公司"] },
+    { year: 2011, total: 108, unique: 108, covered: 108, missing: [] },
+    { year: 2012, total: 110, unique: 110, covered: 110, missing: [] },
+    { year: 2013, total: 113, unique: 113, covered: 113, missing: [] },
+    { year: 2014, total: 112, unique: 112, covered: 112, missing: [] },
+    { year: 2015, total: 119, unique: 119, covered: 119, missing: [] },
+    { year: 2016, total: 125, unique: 125, covered: 125, missing: [] },
+    { year: 2017, total: 127, unique: 127, covered: 127, missing: [] },
+    { year: 2018, total: 130, unique: 130, covered: 130, missing: [] },
+    { year: 2019, total: 129, unique: 129, covered: 129, missing: [] },
+    { year: 2020, total: 131, unique: 131, covered: 131, missing: [] },
+    { year: 2021, total: 139, unique: 139, covered: 139, missing: [] },
+    { year: 2022, total: 140, unique: 140, covered: 140, missing: [] },
+    { year: 2023, total: 143, unique: 143, covered: 143, missing: [] },
+    { year: 2024, total: 147, unique: 147, covered: 147, missing: [] },
+  ]);
+  assert.deepEqual(inspectBrokerData(dataModel => {
+    const model = dataModel;
+    const ids = [2021, 2022].map(year =>
+      model.rows.find(row => row.year === year && row.name === '网信证券有限责任公司').id);
+    const linked = model.detailHistoryGroups.some(group => ids.every(id => group.includes(id)));
+    const groups = ids.map((id, index) => model.profilesById[id].ownershipByYear[2021 + index].group);
+    return { ids, linked, groups };
+  }), {
+    ids: ['issuer-b59df51f163c2f0899a7093b', 'issuer-30db92b3409bb29b4930104b'],
+    linked: true,
+    groups: ['联合创业集团', '指南针']
+  });
+  const limits2019 = inspectBrokerData(dataModel => {
+    const model = dataModel;
+    return ['issuer-0428b57ace6fd9086e72f9e3', 'issuer-6f0d0df4d24d7f4fd564f1c4',
+      'issuer-a9926e6c345372b000b4edf4', 'issuer-e47045998edac93d49fc2132'].map(id =>
+        model.profilesById[id].ownershipByYear[2019]);
+  });
+  assert.deepEqual(limits2019.map(p => [p.role, p.group, p.controller]), [
+    ['控股股东', '国泰君安证券', undefined],
+    ['控股股东', '河南投资集团', undefined],
+    ['控股股东', '中国华融资产管理', undefined],
+    ['控股股东', '中泰证券', undefined],
+  ]);
+  assert.deepEqual(inspectBrokerData(dataModel => {
+    const model = dataModel;
+    return [2015, 2016].map(year => {
+      const { id } = model.rows.find(row => row.year === year && row.name === '瑞信方正证券有限责任公司');
+      const owner = model.profilesById[id].ownershipByYear[year];
+      return [id, owner.role, owner.group, owner.controller];
+    });
+  }), [
+    ['issuer-9cc21fd50ebb5d595e796508', '主要股东', '方正证券、瑞士信贷', undefined],
+    ['fy2018-csrc-076', '控股股东', '方正证券', undefined]
+  ]);
+  const aeronautical2008 = inspectBrokerData(dataModel => {
+    const peers = dataModel.rows.filter(r => r.year === 2008);
+    const issuer = peers.find(r => r.id === 'issuer-b94ef16262c56748be2ba75a');
+    const metrics = ['revenue', 'profit', 'assets', 'equity'];
+    return {
+      name: issuer.name,
+      values: metrics.map(key => issuer[key]),
+      ranks: metrics.map(key => 1 + peers.filter(row => BigInt(row[key]) > BigInt(issuer[key])).length)
+    };
+  });
+  assert.deepEqual(aeronautical2008, {
+    name: '航空证券有限责任公司',
+    values: ['12696853068', '-1323677447', '162756117114', '38695711087'],
+    ranks: [84, 97, 87, 90]
+  });
+  const debangNetAssets2008 = inspectBrokerData(dataModel => {
+    const ranked = dataModel.rows.filter(r => r.year === 2008)
+      .sort((a, b) => b.equity - a.equity);
+    return ranked[54];
+  });
+  assert.equal(debangNetAssets2008.id, 'issuer-1b90ac021571366aed53a83f');
+  assert.equal(debangNetAssets2008.equity, '166323246014');
+  const zheshang2008 = inspectBrokerData(dataModel => {
+    const ranked = dataModel.rows.filter(r => r.year === 2008)
+      .sort((a, b) => b.revenue - a.revenue);
+    return ranked[41];
+  });
+  assert.equal(zheshang2008.id, 'issuer-a776592df20da30e76d4267f');
+  assert.equal(zheshang2008.revenue, '76364233831');
+  for (const [year, company, owner, control, excluded, role] of [
+    [2013, '中信证券股份有限公司', '中信股份〔中信集团旗下〕、中国人寿保险', null, null, '主要股东'],
+    [2014, '中信证券股份有限公司', '中信有限、中国人寿保险', null, null, '主要股东'],
+    [2013, '上海证券有限责任公司', '上海国际集团', null, null, '控股股东'],
+    [2014, '上海证券有限责任公司', '国泰君安证券', null, null, '控股股东'],
+    [2013, '西藏同信证券股份有限公司', '郑州宇通集团', null, null, '控股股东'],
+    [2014, '西藏同信证券股份有限公司', '郑州宇通集团', null, null, '控股股东'],
+    [2013, '中国民族证券有限责任公司', '北京政泉控股', null, null, '控股股东'],
+    [2014, '国泰君安证券股份有限公司', '上海国有资产经营有限公司、上海国际集团、深圳市投资控股', null, null, '主要股东'],
+    [2015, '中信证券股份有限公司', '中信有限', null, '中信股份', '主要股东'],
+    [2016, '中信证券股份有限公司', '中信有限', null, '中信股份', '主要股东'],
+    [2015, '中国中投证券有限责任公司', '中央汇金', null, null, '全资股东'],
+    [2016, '中国中投证券有限责任公司', '中央汇金', null, null, '全资股东'],
+    [2017, '中国中投证券有限责任公司', '中金公司', null, null, '全资股东'],
+    [2015, '平安证券有限责任公司', '平安信托', null, null, '控股股东'],
+    [2016, '平安证券股份有限公司', '平安信托', null, null, '控股股东'],
+    [2015, '瑞信方正证券有限责任公司', '方正证券、瑞士信贷', null, null, '主要股东'],
+    [2016, '瑞信方正证券有限责任公司', '方正证券', null, null, '控股股东'],
+    [2016, '海际证券有限责任公司', '贵阳金融控股', null, null, '控股股东'],
+    [2017, '中信证券股份有限公司', '中信股份', null, '中信金控', '主要股东'],
+    [2018, '中信证券股份有限公司', '中信有限', null, '中信股份', '主要股东'],
+    [2017, '申港证券股份有限公司', '茂宸集团控股有限公司、民众证券有限公司', null, null, '主要股东'],
+    [2017, '中天国富证券有限公司', '贵阳金融控股有限公司', null, null, '控股股东'],
+    [2018, '中天国富证券有限公司', '中天金融集团', null, null, '控股股东'],
+    [2018, '招商证券股份有限公司', '深圳市招融投资控股有限公司', '招商局集团', '深圳市招商投资控股有限公司', '控股股东'],
+    [2020, '招商证券股份有限公司', '深圳市招融投资控股有限公司', '招商局集团', '深圳市招商投资控股有限公司', '控股股东'],
+    [2019, '中信证券股份有限公司', '中信有限', null, '中信金控', '主要股东'],
+    [2020, '中信证券股份有限公司', '中信有限', null, '中信金控', '主要股东'],
+    [2019, '中原证券股份有限公司', '河南投资集团', null, '河南省财政厅', '控股股东'],
+    [2020, '中原证券股份有限公司', '河南投资集团', '河南省财政厅', null, '控股股东'],
+    [2019, '国都证券股份有限公司', '中诚信托', null, '浙商证券', '主要股东'],
+    [2020, '平安证券股份有限公司', '平安信托', null, null, '控股股东'],
+    [2020, '上海证券有限责任公司', '国泰君安证券', '上海市国资委', '百联集团', '控股股东'],
+    [2021, '上海证券有限责任公司', '百联集团', null, '国泰君安证券', '控股股东'],
+    [2019, '高盛高华证券有限责任公司', '北京高华证券', null, '高盛集团', '控股股东'],
+    [2020, '高盛高华证券有限责任公司', '高盛集团有限公司', null, '北京高华证券', '控股股东'],
+    [2019, '摩根士丹利华鑫证券有限责任公司', '华鑫证券', null, null, '控股股东'],
+    [2020, '摩根士丹利华鑫证券有限责任公司', '摩根士丹利', null, null, '控股股东'],
+    [2021, '中信证券股份有限公司', '中信有限', null, '中信金控', '主要股东'],
+    [2022, '中信证券股份有限公司', '中信有限', null, '中信金控', '主要股东'],
+    [2021, '招商证券股份有限公司', '深圳市招融投资控股', '招商局集团', '招商局金融控股', '控股股东'],
+    [2022, '招商证券股份有限公司', '招商局金融控股', '招商局集团', '深圳市招融投资控股', '控股股东'],
+    [2021, '方正证券股份有限公司', '北大方正集团', '北京大学', '新方正集团', '控股股东'],
+    [2022, '方正证券股份有限公司', '新方正集团（中国平安间接控股）', null, '北大方正集团', '控股股东'],
+    [2023, '方正证券股份有限公司', '新方正集团（中国平安间接控股）', null, '北大方正集团', '控股股东'],
+    [2021, '九州证券股份有限公司', '同创九鼎集团', null, '武汉开发投资', '控股股东'],
+    [2022, '九州证券股份有限公司', '同创九鼎投资管理集团股份有限公司', null, '武汉开发投资', '控股股东'],
+    [2021, '网信证券有限责任公司', '联合创业集团', null, '指南针', '控股股东'],
+    [2022, '网信证券有限责任公司', '指南针', null, '联合创业集团', '全资股东'],
+    [2024, '中信证券股份有限公司', '越秀资本系', null, '19.84%'],
+    [2025, '中信证券股份有限公司', '中信金控（19.84%）〔中信集团旗下〕、越秀资本系', null, '6.1%'],
+    [2024, '华泰证券股份有限公司', '江苏国信集团、江苏交通控股', '江苏省国资委'],
+    [2024, '国泰君安证券股份有限公司', '上海国有资产经营有限公司', '上海国际集团'],
+    [2024, '长江证券股份有限公司', '新理益集团、湖北能源、三峡资本', null, '长江产业投资集团'],
+    [2025, '长江证券股份有限公司', '长江产业投资集团、新理益集团', null, '湖北能源'],
+    [2024, '财通证券股份有限公司', '浙江省金融控股有限公司', '浙江省财政厅', '浙江省创新投资集团'],
+    [2025, '财通证券股份有限公司', '浙江省创新投资集团', '浙江省财政厅', '浙江省金融控股有限公司'],
+    [2023, '中信证券股份有限公司', '中信金控〔中信集团旗下〕、越秀资本系', null, '19.84%'],
+    [2023, '中国银河证券股份有限公司', '中国银河金融控股', '中央汇金'],
+    [2023, '中国国际金融股份有限公司', '中央汇金', null, null, '控股股东'],
+    [2024, '中国国际金融股份有限公司', '中央汇金', null, null, '控股股东及实际控制人'],
+    [2023, '平安证券股份有限公司', '平安信托', '中国平安'],
+    [2024, '东兴证券股份有限公司', '中国东方资产', '财政部', '中央汇金'],
+    [2025, '东兴证券股份有限公司', '中国东方资产', '中央汇金', '财政部'],
+    [2023, '民生证券股份有限公司', '无锡国联集团', null, '国联证券', '主要股东'],
+    [2024, '华福证券有限责任公司', '福建省金融投资公司', '福建省人民政府'],
+    [2023, '国海证券股份有限公司', '最终控制方：广西壮族自治区国资委', null, null, '控股股东及实际控制人'],
+    [2024, '信达证券股份有限公司', '中国信达', '财政部', '中央汇金'],
+    [2025, '信达证券股份有限公司', '中国信达', '中央汇金', '财政部'],
+    [2023, '万联证券股份有限公司', '广州金控', '广州市财政局', null, '控股股东'],
+    [2023, '五矿证券有限公司', '五矿资本控股', null, null, '控股股东'],
+    [2024, '国新证券股份有限公司', '国新资本', '中国国新', null, '控股股东'],
+    [2024, '华宝证券股份有限公司', '中国宝武旗下', '国务院国资委', null, '控股股东'],
+    [2024, '太平洋证券股份有限公司', '北京嘉裕投资', null, null, '主要股东'],
+    [2024, '第一创业证券股份有限公司', '北京国管、北京京国瑞基金、首农食品集团', null, null, '主要股东'],
+    [2024, '国都证券股份有限公司', '浙商证券', null, '浙江省交通投资集团', '主要股东'],
+    [2025, '国都证券股份有限公司', '浙商证券', '浙江省交通投资集团', null, '控股股东'],
+    [2023, '申港证券股份有限公司', '茂宸集团控股、裕承环球市场、上海长甲投资、中诚信投资集团', null, null, '主要股东'],
+    [2023, '高盛（中国）证券有限责任公司', '高盛集团有限公司', null, '北京高望', '全资股东'],
+    [2023, '北京高华证券有限责任公司', '北京厚丰、北京高望、北京德尚', null, '高盛集团有限公司', '主要股东'],
+    [2023, '德邦证券股份有限公司', '上海兴业投资发展', '郭广昌', '山东财金', '控股股东'],
+    [2024, '德邦证券股份有限公司', '山东财金', '山东财金', '郭广昌', '主要股东'],
+    [2023, '联储证券股份有限公司', '青岛全球财富中心开发建设', null, '青岛金家岭', '主要股东'],
+    [2024, '联储证券股份有限公司', '青岛金家岭', null, '青岛全球财富中心开发建设', '主要股东'],
+    [2023, '银泰证券有限责任公司', '国银金融租赁', null, '绵阳久盛', '控股股东'],
+    [2024, '银泰证券有限责任公司', '绵阳久盛', null, '国银金融租赁', '控股股东'],
+    [2024, '宏信证券有限责任公司', '四川信托', null, '蜀道', '控股股东'],
+    [2023, '瑞银证券有限责任公司', '北京市国有资产经营', null, null, '控股股东'],
+    [2024, '瑞银证券有限责任公司', '北京市国有资产经营', null, null, '控股股东'],
+    [2025, '瑞银证券有限责任公司', '瑞士银行（UBS AG）', null, '北京市国有资产经营', '全资股东'],
+    [2024, '国开证券股份有限公司', '国家开发银行', null, null, '控股股东及实际控制人'],
+    [2024, '高盛（中国）证券有限责任公司', '高盛集团有限公司', null, '高盛（亚洲）'],
+    [2024, '上海国泰君安证券资产管理有限公司', '国泰君安证券', null, '国泰海通证券'],
+    [2023, '天风证券股份有限公司', '湖北宏泰集团', '湖北省财政厅'],
+    [2023, '信达证券股份有限公司', '中国信达资产管理', '财政部', '中央汇金'],
+    [2024, '东莞证券股份有限公司', '锦龙股份、东莞控股、东莞金控集团、东莞金控资本', '东莞市国资委', '75.40%'],
+    [2025, '东莞证券股份有限公司', '东莞市投控集团、东莞控股、锦龙股份、东莞市投控资本', '东莞市国资委', '75.40%', '主要股东'],
+    [2024, '东北证券股份有限公司', '亚泰集团、吉林省信托', null, '30.81%', '主要股东'],
+    [2024, '民生证券股份有限公司', '国联证券', '无锡国联集团', '国联民生证券'],
+    [2025, '民生证券股份有限公司', '国联民生证券', '无锡国联集团'],
+    [2023, '长江证券股份有限公司', '新理益集团及国华人寿', null, '长江产业投资集团'],
+    [2011, '中信证券股份有限公司', '中国中信集团公司', null, '中国人寿', '主要股东'],
+    [2012, '中信证券股份有限公司', '中国中信集团、中国人寿保险', null, '越秀资本系', '主要股东'],
+    [2011, '海际大和证券有限责任公司', '上海证券有限责任公司', null, '国泰君安', '主要股东'],
+    [2011, '华泰联合证券有限责任公司', '华泰证券', '华泰证券', '97.43%', '母公司'],
+    [2011, '英大证券有限责任公司', '英大国际控股集团', '国家电网公司', '55%', '控股股东'],
+    [2009, '东海证券有限责任公司', '巨凝集团有限公司', null, '常州市巨凝建材', '主要股东'],
+    [2009, '广发证券股份有限公司', '吉林敖东', null, '辽宁成大', '主要股东'],
+    [2010, '广发证券股份有限公司', '辽宁成大、吉林敖东、中山公用、香江集团', null, null, '主要股东'],
+    [2010, '华泰联合证券有限责任公司', '华泰证券', '华泰证券', '97.43%', '母公司'],
+    [2009, '大同证券经纪有限责任公司', null, null, '大同银星'],
+    [2010, '东海证券有限责任公司', '常州投资集团、巨凝集团有限公司、吉林昊融有色金属集团、江苏华西集团公司', null, '常州市巨凝建材', '主要股东'],
+    [2010, '西部证券股份有限公司', '陕西省电力建设投资开发公司、陕西省电力公司、西部信托有限公司', null, '上海城投', '主要股东'],
+    [2010, '大同证券经纪有限责任公司', null, null, '大同银星'],
+    [2005, '广发证券股份有限公司', '辽宁成大、吉林敖东', null, null, '主要股东'],
+    [2005, '申银万国证券股份有限公司', '中央汇金投资有限责任公司、中国光大（集团）总公司、上海久事公司、上海国际集团有限公司、上海国有资产经营有限公司', null, null, '主要股东'],
+    [2005, '海通证券股份有限公司', '申能（集团）有限公司', null, null, '主要股东'],
+    [2005, '联讯证券经纪有限责任公司', '昆山中联综合开发公司、北京恒兆科贸有限责任公司', null, null, '主要股东'],
+    [2005, '国盛证券有限责任公司', '赣粤高速', null, null, '主要股东'],
+    [2005, '金通证券股份有限公司', null, null, null],
+    [2005, '大通证券股份有限公司', null, null, null],
+    [2006, '东海证券有限责任公司', '常州投资集团有限公司', null, null, '主要股东'],
+    [2006, '国海证券有限责任公司', '中恒集团', null, null, '主要股东'],
+    [2006, '民生证券有限责任公司', '中国泛海控股、山东省高新技术投资、南阳金冠集团、河南花园集团', null, null, '主要股东'],
+    [2006, '恒泰证券有限责任公司', '内蒙古吉兰泰盐化集团石材有限公司', null, null, '主要股东'],
+    [2006, '大同证券经纪有限责任公司', null, null, null],
+    [2005, '联合证券有限责任公司', '中国华闻投资控股、中国广东核电集团、中国国际航空', null, '华泰证券', '主要股东'],
+    [2006, '联合证券有限责任公司', '华泰证券有限责任公司', null, '中国华闻投资控股', '控股股东'],
+    [2006, '大通证券股份有限公司', '大连华信信托', null, '34.74%', '主要股东'],
+    [2005, '西安华弘证券经纪有限责任公司', '西安市财政局', null, '国家邮政局', '控股股东'],
+    [2006, '西安华弘证券经纪有限责任公司', '国家邮政局、北京邮政局、中国集邮总公司', null, '西安市财政局', '主要股东'],
+    [2007, '北京高华证券有限责任公司', '北京德尚创业投资、北京厚丰创业投资、北京高望创业投资、联想控股', null, '高盛（亚洲）', '主要股东'],
+    [2007, '华欧国际证券有限责任公司', '财富证券有限责任公司〔控股〕、里昂证券资本市场有限公司', null, '湖南财信', '主要股东'],
+    [2007, '大同证券经纪有限责任公司', null, null, '大同银星'],
+    [2008, '大同证券经纪有限责任公司', null, null, '大同银星'],
+    [2008, '和兴证券经纪有限责任公司', '凉山州投资公司', null, '四川信托', '主要股东'],
+    [2008, '东海证券有限责任公司', '常州市巨凝建材', null, '巨凝集团有限公司', '主要股东'],
+  ]) {
+    await selectBrokerYear(ownershipPage, String(year));
+    await ownershipPage.locator('#companySearch').fill(company);
+    await ownershipPage.getByRole('button', { name: company, exact: true }).click();
+    await ownershipPage.locator('#issuerDetail[open]').waitFor();
+    const dialog = ownershipPage.locator('#issuerDetail');
+    const profile = dialog.locator('.detail-company-profile');
+    const asOf = profile.locator('.detail-profile-asof');
+    if (owner) {
+      assert.equal(await asOf.innerText(), '股权数据截至 ' + year + '-12-31');
+      assert.ok((await profile.innerText()).includes(owner));
+    } else assert.equal(await asOf.count(), 0);
+    if (excluded) assert.ok(!(await profile.innerText()).includes(excluded), year + ' ' + company + ': unexpected profile text ' + excluded);
+    if (role) assert.equal(await profile.getByText(role, { exact: true }).count(), 1);
+    if (owner && role && ((year >= 2005 && year <= 2020) || (year === 2022 && company === '九州证券股份有限公司'))) {
+      const shownOwner = await profile.locator('dt').filter({ hasText: new RegExp('^' + role + '$') })
+        .evaluate(label => label.nextElementSibling.textContent);
+      assert.ok(shownOwner.includes(owner), year + ' ' + company + ': ' + shownOwner);
+      if ((year === 2005 && ['申银万国证券股份有限公司', '广发证券股份有限公司', '海通证券股份有限公司', '国盛证券有限责任公司', '联讯证券经纪有限责任公司'].includes(company)) ||
+          (year === 2006 && ['民生证券有限责任公司', '东海证券有限责任公司', '国海证券有限责任公司', '恒泰证券有限责任公司'].includes(company)) ||
+          (year === 2008 && company === '和兴证券经纪有限责任公司')) {
+        assert.ok(!shownOwner.includes('%') && !shownOwner.includes('％'), year + ' ' + company + ': no shareholder percentages');
+      }
+    }
+    const controllerLabel = profile.locator('dt').filter({ hasText: /^实际控制人$/ });
+    if (control) {
+      assert.equal(await controllerLabel.count(), 1);
+      assert.ok((await profile.innerText()).includes(control));
+    } else assert.equal(await controllerLabel.count(), 0);
     await dialog.getByRole('button', { name: '关闭详情' }).click();
     await dialog.waitFor({ state: 'hidden' });
   }
@@ -348,14 +1211,22 @@ try {
     await page.close();
 
     const fallback = await browser.newPage({ viewport: { width: 390, height: 844 }, javaScriptEnabled: false });
-    await fallback.goto(`${base}/tools/${slug}/`, { waitUntil: 'domcontentloaded' });
+    await fallback.goto(`${base}/tools/${slug}/`, { waitUntil: 'load' });
     await compact(fallback.locator('[data-rank-mobile]'), count, `${slug}: static first paint`);
     await fallback.getByRole('checkbox', { name: '完整表格' }).check();
     assert.ok((await widths(fallback.locator('[data-rank-mobile]'))).fields > count);
     await fallback.close();
   }
   const broker = await browser.newPage({ viewport: { width: 1365, height: 900 } });
+  // Keep the original on-demand request counts separate from speculative loading.
+  await broker.addInitScript(() => {
+    Object.defineProperty(navigator, 'connection', { value: { saveData: true } });
+  });
   const brokerErrors = [];
+  const requests = [];
+  broker.on('request', request => {
+    if (brokerDataRequest.test(request.url())) requests.push(request.url());
+  });
   broker.on('pageerror', err => brokerErrors.push(err.message));
   const brokerUrl = base + '/tools/broker_rank/';
   const openBroker = async (url = brokerUrl) => {
@@ -367,17 +1238,91 @@ try {
   const header = key => broker.locator('button[data-sort="' + key + '"]');
   const sortDirection = key => header(key).locator('..').getAttribute('aria-sort');
   const tbody = broker.locator('#resultRows');
+  const metricFill = metric => tbody.locator('td[data-metric="' + metric + '"]').first().evaluate(cell => getComputedStyle(cell).backgroundColor);
   await openBroker();
+  const topButton = broker.locator('#rankTop');
+  async function assertStickyNavigation(compact = false, stickyColumns = true, rightGutter = false) {
+    await broker.emulateMedia({ reducedMotion: 'reduce' });
+    const sharedView = broker.url();
+    const inset = () => broker.evaluate((compact) => {
+      const bar = document.querySelector(compact ? '.rank-title' : '.workspace-toolbar').getBoundingClientRect();
+      const head = document.querySelector('.enterprise-table thead th').getBoundingClientRect();
+      return [bar.top, bar.bottom, bar.height, head.top, window.scrollY, document.querySelector('.filters').getBoundingClientRect().bottom];
+    }, compact);
+    assert.equal(await topButton.isVisible(), false, 'return button is not shown at top');
+    await broker.evaluate(() => window.scrollTo(0, innerHeight + 80));
+    await topButton.waitFor({ state: 'visible' });
+    const [barTop, barBottom, height, headerTop, scrollY, filtersBottom] = await inset();
+    assert.ok(scrollY >= 844, 'main document scrolls past the first viewport');
+    assert.ok(Math.abs(barTop) <= 1, 'title remains at viewport top');
+    if (stickyColumns) assert.ok(Math.abs(headerTop - barBottom) <= 1, 'column header sits below the title without overlap');
+    else assert.ok(headerTop < barTop, 'narrow horizontally scrolling header does not cover any data rows');
+    assert.ok(await broker.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'no page-wide horizontal overflow');
+    if (compact) {
+      assert.ok(height <= 58, 'only the compact title remains sticky on narrower screens');
+      assert.ok(filtersBottom <= 0, 'compact filters scroll with the page');
+    }
+    const rect = await topButton.boundingBox();
+    assert.ok(rect.width >= 44 && rect.height >= 44);
+    assert.equal(await broker.locator('#workspaceTitle').locator('#rankTop').count(), 0);
+    assert.ok(rect.y >= 650, 'return button is near the bottom, not in the title');
+    assert.ok(rect.x > (await broker.viewportSize()).width / 2, 'return button is always on the right');
+    if (rightGutter) {
+      const table = await broker.locator('.enterprise-table').boundingBox();
+      assert.ok(rect.x >= table.x + table.width - 1, 'wide desktop places the control outside the table');
+    } else {
+      const issuer = await header('name').boundingBox();
+      assert.ok(rect.x >= issuer.x + issuer.width - 1, 'narrow lower-right button stays clear of issuer actions');
+    }
+    assert.ok(await broker.evaluate(({ x, y, width, height }) =>
+      Boolean(document.elementFromPoint(x + width / 2, y + height / 2)?.closest('#rankTop')), rect),
+    'sticky return button stays above the table and filters');
+    if (compact) await topButton.click();
+    else {
+      await topButton.evaluate(el => el.focus({preventScroll:true}));
+      assert.equal(await broker.evaluate(() => document.activeElement.id), 'rankTop');
+      await broker.keyboard.press('Enter');
+    }
+    await broker.waitForFunction(() => window.scrollY < 2);
+    await topButton.waitFor({ state: 'hidden' });
+    assert.equal(await broker.evaluate(() => document.activeElement.id), 'workspaceTitle');
+    assert.equal(broker.url(), sharedView, 'back to top does not alter ranking state');
+  }
   const latest = await read('editions');
+  await assertStickyNavigation();
+  await broker.setViewportSize({ width: 1440, height: 900 });
+  await assertStickyNavigation(false, true, true);
+  await broker.setViewportSize({ width: 320, height: 820 });
+  await assertStickyNavigation(true);
+  await broker.setViewportSize({ width: 821, height: 844 });
+  await assertStickyNavigation(true, false);
+  for (const width of [900, 950]) {
+    await broker.setViewportSize({ width, height: 844 });
+    await assertStickyNavigation(true);
+  }
+  await broker.setViewportSize({ width: 1280, height: 900 });
+  assert.equal(await header('rank').locator('.rank-basis-label').count(), 0);
+  assert.ok((await tbody.locator('.bank-name').count()) > 100, 'latest rows render immediately');
+  assert.equal(await broker.locator('h1').count(), 1);
+  assert.equal(await broker.locator('#workspaceTitle .app-brand').isVisible(), true);
+  const boardHeading = await broker.locator('#workspaceTitle').innerText();
+  assert.doesNotMatch(boardHeading, /\b20\d{2}\b/);
+  assert.doesNotMatch(await broker.locator('#resultStatus').innerText(), /\b20\d{2}\b/);
+  assert.deepEqual(requests, [], 'default first paint must not request data shards');
   assert.equal(params().get('year'), latest);
   assert.equal(await read('metric'), 'revenue');
+  assert.equal(await metricFill('revenue'), 'rgb(245, 250, 255)', 'default numeric order highlights the full column');
   assert.equal(await broker.locator('link[rel=canonical]').getAttribute('href'), 'https://www.linchun.com.cn/tools/broker_rank/');
   assert.equal(await broker.getByRole('button', { name: '复制当前榜单链接' }).count(), 0);
 
-  await broker.locator('#editions').selectOption('2024');
+  await selectBrokerYear(broker, '2024');
+  assert.equal(requests.length, 1, 'switch fetches only the selected year');
+  assert.match(requests[0], /year-2024-/);
   await broker.locator('#metric').selectOption('profit');
   await header('profit').click();
   assert.equal(await sortDirection('profit'), 'ascending');
+  assert.equal(await metricFill('profit'), 'rgb(245, 250, 255)', 'clicking a metric highlights its full column');
+  assert.notEqual(await metricFill('revenue'), 'rgb(245, 250, 255)');
   const visibleRows = await tbody.locator('tr .bank-name').allTextContents();
   assert.ok(visibleRows.length > 10);
   assert.match(await tbody.locator('tr').last().locator('td').first().innerText(), /^—$/);
@@ -387,10 +1332,22 @@ try {
   const shared = broker.url();
   await broker.locator('#companySearch').fill('不进入地址栏');
   assert.equal(broker.url(), shared);
+  requests.length = 0;
   await openBroker(shared);
+  assert.equal(requests.length, 1, 'old shared link loads only its year');
+  assert.match(requests[0], /year-2024-/);
   assert.equal(await read('companySearch'), '');
   assert.equal(await sortDirection('profit'), 'ascending');
   assert.deepEqual(await tbody.locator('tr .bank-name').allTextContents(), visibleRows);
+  await selectBrokerYear(broker, latest);
+  await selectBrokerYear(broker, '2024');
+  assert.equal(requests.length, 1, 'revisiting an already loaded year uses the in-page cache');
+  await header('rank').click();
+  assert.equal(await sortDirection('rank'), 'ascending');
+  assert.equal(await sortDirection('profit'), null);
+  assert.equal(await broker.locator('thead th[aria-sort]').count(), 1);
+  assert.equal(await metricFill('profit'), 'rgb(245, 250, 255)');
+  assert.notEqual(await metricFill('assets'), 'rgb(245, 250, 255)');
 
   const regional = await broker.locator('#regionFilter').evaluate(el => [...el.options].slice(3).map(o => o.value));
   assert.ok(regional.length);
@@ -399,13 +1356,66 @@ try {
   await header('name').click();
   await header('name').click();
   assert.equal(params().get('sort'), 'name');
+  assert.notEqual(await metricFill('profit'), 'rgb(245, 250, 255)', 'name order does not highlight a numeric metric');
   assert.equal(params().get('dir'), 'desc');
   await broker.setViewportSize({ width: 390, height: 844 });
   await openBroker(broker.url());
   assert.equal(await read('regionFilter'), regional[0]);
   assert.equal(await sortDirection('name'), 'descending');
   assert.equal(await broker.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), true);
+  assert.equal(await broker.locator('#workspaceTitle').innerText(), boardHeading);
+  assert.match(await broker.locator('#resultStatus').innerText(), /\d+/);
+  assert.doesNotMatch(await broker.locator('#resultStatus').innerText(), /\b2024\b/);
+  assert.equal(await read('editions'), '2024');
+  const fullTable = broker.locator('#rank-full-table');
+  assert.equal(await header('rank').locator('.rank-basis-label').count(), 0);
+  await openBroker(brokerUrl + '?year=2024&metric=profit&dir=asc');
+  await assertStickyNavigation(true);
+  const fullScroll = broker.locator('.table-scroll');
+  await fullTable.check();
+  assert.ok(await fullScroll.evaluate(el => el.scrollWidth > el.clientWidth), 'mobile full mode still scrolls horizontally');
+  await fullTable.uncheck();
+  await broker.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+  await topButton.waitFor({ state: 'visible' });
+  await broker.waitForFunction(() =>
+    document.querySelector('#rankTop').getBoundingClientRect().bottom <=
+    document.querySelector('.workspace-footer').getBoundingClientRect().top - 7);
+  await topButton.click();
+  await broker.evaluate(() => window.scrollTo(0, innerHeight + 80));
+  await topButton.waitFor({ state: 'visible' });
+  const visibleIssuer = await tbody.locator('.bank-history-button').evaluateAll(buttons =>
+    buttons.findIndex(button => {
+      const box = button.getBoundingClientRect();
+      return box.top > 145 && box.bottom < innerHeight / 2;
+    }));
+  assert.ok(visibleIssuer >= 0);
+  await tbody.locator('.bank-history-button').nth(visibleIssuer).click();
+  await broker.locator('#issuerDetail[open]').waitFor();
+  await topButton.waitFor({ state: 'hidden' });
+  assert.equal(await broker.locator('#issuerDetail').evaluate(el => el.matches(':modal')), true, 'drawer remains above sticky navigation');
+  await broker.locator('#issuerDetail button[type=submit]').click();
+  const mobileOriginalView = new URL(shared);
+  mobileOriginalView.searchParams.set('region', regional[0]);
+  mobileOriginalView.searchParams.set('sort', 'name');
+  mobileOriginalView.searchParams.set('dir', 'desc');
+  await openBroker(mobileOriginalView.href);
+  await fullTable.check();
+  assert.notEqual(await metricFill('profit'), 'rgb(245, 250, 255)', 'name sort has no tinted metric');
+  await header('rank').click();
+  assert.equal(await metricFill('profit'), 'rgb(245, 250, 255)', 'full-table mode shows selected basis including rank sorting');
+  assert.equal(await broker.locator('thead th[aria-sort]').count(), 1);
+  assert.equal(await sortDirection('profit'), null);
+  await header('assets').click();
+  assert.equal(await metricFill('assets'), 'rgb(245, 250, 255)', 'direct metric click moves the full column highlight');
+  assert.notEqual(await metricFill('profit'), 'rgb(245, 250, 255)');
+  assert.equal(await sortDirection('assets'), 'descending');
+  await fullTable.uncheck();
+  assert.notEqual(await metricFill('assets'), 'rgb(245, 250, 255)', 'compact mode has no full-column tint');
+  await fullTable.check();
+  assert.equal(await metricFill('assets'), 'rgb(245, 250, 255)', 'toggle preserves both ranking and tint');
   await broker.locator('#regionFilter').selectOption('@desc');
+  assert.notEqual(await metricFill('assets'), 'rgb(245, 250, 255)', 'region sort has no tinted metric');
+  await fullTable.uncheck();
   assert.equal(params().get('regionOrder'), 'desc');
   assert.equal(params().has('region'), false);
   await openBroker(broker.url());
@@ -416,6 +1426,159 @@ try {
   assert.equal(await read('metric'), 'revenue');
   assert.equal(await read('regionFilter'), '');
   assert.equal(await sortDirection('revenue'), 'descending');
+  // A failed shard must leave the previously committed year visible and permit a retry.
+  const retryPage = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  let failYearOnce = true;
+  let failedYearCount = 0;
+  let releaseYear;
+  const yearResponseGate = new Promise(resolve => { releaseYear = resolve; });
+  await retryPage.route(/\/data\/year-2005-[0-9a-f]{16}\.json$/, async route => {
+    failedYearCount++;
+    if (failYearOnce) { failYearOnce = false; await route.abort('failed'); }
+    else { await yearResponseGate; await route.continue(); }
+  });
+  await retryPage.goto(brokerUrl);
+  await retryPage.waitForFunction(() => !document.querySelector('#editions').disabled);
+  const priorNames = await retryPage.locator('#resultRows .bank-name').allTextContents();
+  const tableTop = () => retryPage.locator('.enterprise-table').evaluate(table => table.getBoundingClientRect().top);
+  const initialTableTop = await tableTop();
+  await retryPage.locator('#editions').selectOption('2005');
+  await retryPage.locator('.rank-load-status', { hasText: /暂未加载 2005 年榜单/ }).waitFor();
+  assert.ok(Math.abs((await tableTop()) - initialTableTop) <= 1, 'a year error must not push the table down');
+  assert.equal(await retryPage.locator('.rank-load-status').evaluate(el => getComputedStyle(el).pointerEvents), 'none');
+  assert.equal(await retryPage.locator('#editions').inputValue(), latest);
+  assert.equal(new URL(retryPage.url()).searchParams.get('year'), latest);
+  assert.deepEqual(await retryPage.locator('#resultRows .bank-name').allTextContents(), priorNames);
+  await retryPage.locator('#editions').selectOption('2005');
+  try {
+    await retryPage.waitForFunction(() => document.querySelector('#results').getAttribute('aria-busy') === 'true');
+    await retryPage.waitForFunction(() => {
+      const control = document.querySelector('#results .year-field .field-control');
+      if (!control) return false;
+      const activity = getComputedStyle(control, '::after');
+      return activity.content !== 'none' && activity.visibility === 'visible';
+    });
+    assert.ok(Math.abs((await tableTop()) - initialTableTop) <= 1, 'waiting for a year must not push the table down');
+    assert.deepEqual(await retryPage.locator('#resultRows .bank-name').allTextContents(), priorNames);
+    assert.equal(await retryPage.locator('#editions').isDisabled(), true);
+  } finally {
+    releaseYear();
+  }
+  await retryPage.waitForFunction(() => !document.querySelector('#editions').disabled && document.querySelector('#editions').value === '2005');
+  // Historic coverage copy may wrap. Compare the committed year with a direct link to the same view.
+  const settledLayout = page => page.locator('.enterprise-table').evaluate(table => table.getBoundingClientRect().top + scrollY);
+  const directEdition = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  try {
+    await directEdition.goto(brokerUrl + '?year=2005');
+    await directEdition.waitForFunction(() => !document.querySelector('#editions').disabled && document.querySelector('#editions').value === '2005');
+    assert.equal(await retryPage.locator('#resultStatus').textContent(), await directEdition.locator('#resultStatus').textContent());
+    assert.ok(Math.abs((await settledLayout(retryPage)) - (await settledLayout(directEdition))) <= 1, 'after switching, match the normal layout of the selected year');
+  } finally {
+    await directEdition.close();
+  }
+  assert.equal(failedYearCount, 2);
+  assert.equal(await retryPage.locator('#resultRows .bank-name').count(), 116);
+  let detailRequests = 0;
+  await retryPage.route(/\/data\/details-[0-9a-f]+-[0-9a-f]{16}\.json$/, async route => {
+    detailRequests++;
+    if (detailRequests === 1) await route.abort('failed');
+    else await route.continue();
+  });
+  const firstCompany = retryPage.locator('#resultRows tr button').first();
+  await firstCompany.click();
+  await retryPage.locator('.rank-load-status', { hasText: /公司详情暂未加载/ }).waitFor();
+  assert.equal(await retryPage.locator('#issuerDetail[open]').count(), 0);
+  await firstCompany.click();
+  await retryPage.locator('#issuerDetail[open]').waitFor();
+  assert.equal(detailRequests, 2);
+  assert.ok(await retryPage.locator('#issuerDetail .detail-active-year').count());
+  await retryPage.close();
+
+  for (const connection of [{ effectiveType: '4g' }, { effectiveType: '4g', stall: true }, { saveData: true }, { effectiveType: '3g' }]) {
+    const warmPage = await browser.newPage();
+    const constrained = connection.saveData || connection.effectiveType === '3g';
+    if (constrained) await warmPage.clock.install();
+    await warmPage.addInitScript(connection => {
+      Object.defineProperty(navigator, 'connection', { value: connection });
+      window.requestIdleCallback = callback => { window.runRankingIdle = callback; };
+      if (connection.stall) {
+        const fetchPage = window.fetch;
+        window.fetch = (url, options) => {
+          if (options?.priority !== 'low') return fetchPage(url, options);
+          return new Promise((_, reject) => options.signal.addEventListener('abort', () => {
+            window.rankingPrefetchAborted = true;
+            reject(new DOMException('Aborted', 'AbortError'));
+          }, { once: true }));
+        };
+      }
+    }, connection);
+    const warmRequests = [];
+    warmPage.on('request', request => {
+      if (brokerDataRequest.test(request.url())) warmRequests.push(request.url());
+    });
+    await warmPage.goto(brokerUrl);
+    await warmPage.waitForFunction(() => !document.querySelector('#editions').disabled);
+    assert.equal(warmRequests.length, 0, 'first usable rows request no shards');
+    if (connection.stall) {
+      await warmPage.waitForFunction(() => typeof window.runRankingIdle === 'function');
+      await warmPage.evaluate(() => window.runRankingIdle());
+      await selectBrokerYear(warmPage, latest - 1);
+      assert.equal(await warmPage.evaluate(() => window.rankingPrefetchAborted), true);
+      assert.equal(warmRequests.length, 1, 'explicit selection replaces stalled speculation');
+    } else if (!constrained) {
+      await warmPage.waitForFunction(() => typeof window.runRankingIdle === 'function');
+      const adjacent = latest - 1;
+      const responseReady = warmPage.waitForResponse(response => response.url().includes('/year-' + adjacent + '-'));
+      await warmPage.evaluate(() => window.runRankingIdle());
+      const response = await responseReady;
+      assert.equal(response.ok(), true);
+      await response.finished();
+      // The fetch's body parser and cache-completion microtask run before selection.
+      await warmPage.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+      await selectBrokerYear(warmPage, adjacent);
+      assert.equal(warmRequests.length, 1, 'completed idle fetch supplies the explicitly selected year');
+    } else {
+      await warmPage.clock.runFor(3000);
+      assert.equal(await warmPage.evaluate(() => typeof window.runRankingIdle), 'undefined');
+      assert.deepEqual(warmRequests, [], 'constrained connections schedule no speculation');
+    }
+    await warmPage.close();
+  }
+
+  // Entering through a historical link does not start speculative traversal.
+  const neighborPage = await browser.newPage();
+  await neighborPage.addInitScript(() => {
+    Object.defineProperty(navigator, 'connection', { value: { effectiveType: '4g' } });
+    window.rankingIdleQueue = [];
+    window.requestIdleCallback = callback => window.rankingIdleQueue.push(callback);
+  });
+  const neighborRequests = [];
+  neighborPage.on('request', request => {
+    const match = request.url().match(/\/year-(\d{4})-/);
+    if (match) neighborRequests.push(Number(match[1]));
+  });
+  await neighborPage.goto(brokerUrl + '?year=2008');
+  await neighborPage.waitForFunction(() => !document.querySelector('#editions').disabled);
+  await neighborPage.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(resolve, 650)))));
+  assert.deepEqual(neighborRequests, [2008]);
+  assert.equal(await neighborPage.evaluate(() => window.rankingIdleQueue.length), 0);
+  const warmNeighbor = async year => {
+    await neighborPage.waitForFunction(() => window.rankingIdleQueue.length > 0);
+    const response = neighborPage.waitForResponse(res => res.url().includes('/year-' + year + '-'));
+    await neighborPage.evaluate(() => window.rankingIdleQueue.shift()());
+    await (await response).finished();
+    await neighborPage.waitForFunction(() => !document.querySelector('#editions').disabled);
+  };
+  await selectBrokerYear(neighborPage, 2018);
+  await warmNeighbor(2019); // Browse in the direction of travel first.
+  await warmNeighbor(2017);
+  await selectBrokerYear(neighborPage, 2019); // Prefetched neighbor is reused.
+  await warmNeighbor(2020);
+  await neighborPage.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(resolve, 650)))));
+  assert.deepEqual(neighborRequests, [2008, 2018, 2019, 2017, 2020]);
+  assert.equal(await neighborPage.evaluate(() => window.rankingIdleQueue.length), 0, 'historical speculation stops at three requests');
+  await neighborPage.close();
+
   assert.deepEqual(brokerErrors, []);
   await broker.close();
   console.log('Mobile ranking tables pass at 320px, 390px and desktop: ' + specs.map(([name]) => name).join(', '));

@@ -1,0 +1,45 @@
+{
+  "items": [
+    {
+      "id": "issuer-historical-shanghai-far-east-securities",
+      "years": [
+        2007,
+        2008
+      ],
+      "scope": "2008 separate Far East annual data; 2007 independently audited Far East comparative; precision CNY 100",
+      "directory": "https://jg.sac.net.cn/financePublicityPub",
+      "report": "新时代证券2008年度审计报告",
+      "attachment": "20130726090113940.pdf",
+      "sha256": "3ed5df3f7ca961fc6e34c923a0a02770cfcb23e288d6936c27f76f7e27b99727",
+      "physicalPages": [
+        42,
+        43
+      ],
+      "printedPages": [
+        37,
+        38
+      ],
+      "successorHistory": "https://www.cctgsc.com.cn/attached/file/20230817/20230817172007_471.pdf#page=9"
+    },
+    {
+      "id": "issuer-e47045998edac93d49fc2132",
+      "year": 2014,
+      "scope": "partial-year values, details only; precision CNY 100",
+      "source": "https://static.cninfo.com.cn/finalpage/2015-08-27/1201502174.PDF#page=29",
+      "crosscheck": "https://static.sse.com.cn/disclosure/bond/announcement/company/c/2672076534494124.pdf#page=179"
+    },
+    {
+      "id": "issuer-682f5cf3617b19545e35d4fe",
+      "year": 2025,
+      "scope": "controller change effective 2025-12-31, listed survivor",
+      "source": "https://static.cninfo.com.cn/finalpage/2026-01-06/1224920128.PDF#page=1",
+      "crosscheck": "https://static.cninfo.com.cn/finalpage/2026-04-21/1225125124.PDF#page=80"
+    },
+    {
+      "id": "issuer-74f85b559faece8e199f61d5",
+      "year": 2025,
+      "scope": "original Haitong merger closing date, no rank/status change",
+      "source": "https://static.sse.com.cn/disclosure/bond/announcement/company/c/new/2026-07-14/245670_20260714_965C.pdf#page=43"
+    }
+  ]
+}
