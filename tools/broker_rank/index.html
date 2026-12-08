@@ -388,10 +388,9 @@ th:not([aria-sort]) [data-dir="both"],th[aria-sort=ascending] [data-dir="up"],th
 .broker-rank .workspace-heading{flex:1;min-width:0}
 .broker-rank .workspace-heading p{margin-top:2px}
 .broker-rank .rank-title{display:flex;align-items:center;background:var(--surface)}
-/* Outside the table on wide screens; over the noninteractive rank lane, not the figures, otherwise. */
-.broker-rank .rank-top{position:fixed;z-index:5;left:max(32px,env(safe-area-inset-left));bottom:max(16px,env(safe-area-inset-bottom),var(--rank-top-footer-clearance,0px));width:44px;height:44px;display:grid;place-items:center;padding:0;color:var(--ink-soft);background:var(--surface);border:1px solid var(--line-strong);border-radius:50%;box-shadow:0 2px 8px #182b3d1a}
-@media(max-width:820px){.broker-rank .rank-top{left:max(15px,env(safe-area-inset-left))}}
-@media(min-width:1392px){.broker-rank .rank-top{left:auto;right:max(12px,calc((100% - 1280px)/2 - 56px),env(safe-area-inset-right))}}
+/* Keep the shortcut in the lower-right, using the outer gutter when it fits. */
+.broker-rank .rank-top{position:fixed;z-index:5;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom),var(--rank-top-footer-clearance,0px));width:44px;height:44px;display:grid;place-items:center;padding:0;color:var(--ink-soft);background:var(--surface);border:1px solid var(--line-strong);border-radius:50%;box-shadow:0 2px 8px #182b3d1a}
+@media(min-width:1392px){.broker-rank .rank-top{right:max(12px,calc((100% - 1280px)/2 - 56px),env(safe-area-inset-right))}}
 .broker-rank .rank-top svg{width:20px;height:20px}
 .broker-rank .rank-top:hover{color:var(--accent-dark);border-color:var(--accent)}
 .broker-rank .rank-top[aria-hidden="true"],.broker-rank:has(#issuerDetail[open]) .rank-top{visibility:hidden}
@@ -440,9 +439,9 @@ function updateStickyOffset(){
  result.style.setProperty('--rank-sticky-height',height+'px');
  document.documentElement.style.scrollPaddingTop=(height+44)+'px';
 }
-const rankFooter=result.querySelector('.workspace-footer'),rankScroller=result.querySelector('.table-scroll');
+const rankFooter=result.querySelector('.workspace-footer');
 function updateRankTop(){
- let hidden=window.scrollY<window.innerHeight||rankScroller.scrollLeft>0;
+ let hidden=window.scrollY<window.innerHeight;
  if(!hidden){
   const clearance=Math.max(0,Math.ceil(window.innerHeight-rankFooter.getBoundingClientRect().top+8));
   const next=clearance+'px';
@@ -463,7 +462,6 @@ function queueRankTopUpdate(){
  if(!rankTopFrame)rankTopFrame=requestAnimationFrame(()=>{rankTopFrame=0;updateRankTop();});
 }
 window.addEventListener('scroll',queueRankTopUpdate,{passive:true});
-rankScroller.addEventListener('scroll',queueRankTopUpdate,{passive:true});
 document.addEventListener('focusin',queueRankTopUpdate);
 rankTop.addEventListener('click',()=>{
  window.scrollTo(0,0);

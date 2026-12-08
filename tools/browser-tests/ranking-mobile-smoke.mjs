@@ -1193,12 +1193,13 @@ try {
     assert.ok(rect.width >= 44 && rect.height >= 44);
     assert.equal(await broker.locator('#workspaceTitle').locator('#rankTop').count(), 0);
     assert.ok(rect.y >= 650, 'return button is near the bottom, not in the title');
+    assert.ok(rect.x > (await broker.viewportSize()).width / 2, 'return button is always on the right');
     if (rightGutter) {
       const table = await broker.locator('.enterprise-table').boundingBox();
       assert.ok(rect.x >= table.x + table.width - 1, 'wide desktop places the control outside the table');
     } else {
       const issuer = await header('name').boundingBox();
-      assert.ok(rect.x + rect.width <= issuer.x + 1, 'narrow layouts keep issuer actions and metrics uncovered');
+      assert.ok(rect.x >= issuer.x + issuer.width - 1, 'narrow lower-right button stays clear of issuer actions');
     }
     assert.ok(await broker.evaluate(({ x, y, width, height }) =>
       Boolean(document.elementFromPoint(x + width / 2, y + height / 2)?.closest('#rankTop')), rect),
