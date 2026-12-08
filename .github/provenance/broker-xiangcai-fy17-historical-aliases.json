@@ -1,0 +1,8 @@
+{
+  "scope":"Three FY2017 Xiangcai financial values, source attribution, one Guosen alias and three aliases belonging only to historical Sinolink.",
+  "revision":{"id":"issuer-a901968dbaab96fb86e5d02b","year":2017,"unit":"CNY cents","before":{"revenue":"135434141734","profit":"41989165125","assets":"2407832545052","equity":"811521285051"},"after":{"revenue":"135800643609","profit":"41989165125","assets":"2404227450324","equity":"808817464005"},"unchangedRanks":{"revenue":59,"profit":57,"assets":58,"equity":61},"url":"https://jg.sac.net.cn/financePublicityPub","report":"1555406423565.pdf","physicalPages":[117,119],"basis":"2018 年年报列示的 2017 年单体比较数据"},
+  "searchAliases":[
+    {"id":"issuer-619c4f6f4c33ab0e64d4fb84","aliases":["深圳国投证券有限公司"],"url":"https://static.cninfo.com.cn/finalpage/2026-04-18/1225120973.PDF#page=19","physicalPages":[19]},
+    {"id":"issuer-historical-sinolink-old-limited","aliases":["成都证券公司","成都证券有限责任公司","成都证券经纪有限责任公司"],"url":"https://static.cninfo.com.cn/finalpage/2021-04-02/1209625373.PDF#page=6","physicalPages":[6,7],"basis":"仅归入 2008 年被吸收合并的国金证券有限责任公司，不关联吸收方后续榜单记录"}
+  ]
+}
