@@ -466,6 +466,10 @@ try {
     [2025,"国通证券有限责任公司","招商证券股份有限公司"],
     [2005,"国通证券股份有限公司","招商证券股份有限公司"],
     [2025,"国通证券股份有限公司","招商证券股份有限公司"],
+    [2008,"苏州证券公司","东吴证券有限责任公司"],
+    [2008,"苏州证券有限责任公司","东吴证券有限责任公司"],
+    [2008,"常州市证券公司","东海证券有限责任公司"],
+    [2008,"常州证券有限责任公司","东海证券有限责任公司"],
     [2023, '国证资管', '安信证券资产管理有限公司'],
     [2023, '安信资管', '安信证券资产管理有限公司'],
     [2024, '国证资管', '国投证券资产管理有限公司'],
@@ -482,6 +486,12 @@ try {
     await rosterPage.locator('#companySearch').fill(search);
     assert.equal(await rowNamed(name).count(), 1);
   }
+  const everbright2008 = inspectBrokerData(dataModel => {
+    const rows = dataModel.rows.filter(row => row.year === 2008);
+    const row = rows.find(row => row.id === 'everbright-securities');
+    return [row, ...['profit', 'equity'].map(k => 1 + rows.filter(peer => BigInt(peer[k]) > BigInt(row[k])).length)];
+  });
+  assert.deepEqual(everbright2008, [{"id":"everbright-securities","name":"光大证券股份有限公司","year":2008,"revenue":"307851767796","profit":"113036881963","assets":"3216320289116","equity":"1024216502885","sourceNote":"依据 2010 年报披露的所得税调整，更新 2008 年单体净利润及净资产。"}, 12, 7]);
   // Exact signed annual-report corrections; published places remain unchanged.
   const corrections2014 = inspectBrokerData(dataModel => {
     const peers = dataModel.rows.filter(row => row.year === 2014);
