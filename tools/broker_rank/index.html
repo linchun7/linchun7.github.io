@@ -613,7 +613,6 @@ function showDetails(row,btn,{ids:detailIds,history,profiles,events:officialEven
  const summary=make('p','当前查看：'+row.year+' 年度','detail-context');
  fr.append(summary);
  if(row.name!==history[0].name)fr.append(make('p','本次点开的年度使用：'+row.name,'detail-selected-alias'));
- if(row.year===2024&&row.name==='海通证券股份有限公司')fr.append(make('p','2024 年：已核实的全年数据为合并口径，暂不参与单体排名。','detail-context detail-selected-warning'));
  const financials=make('section',undefined,'detail-financials');
  financials.setAttribute('aria-label','历年财务');
  const detailPicker=make('label',undefined,'detail-metric-picker');

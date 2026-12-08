@@ -298,7 +298,6 @@ try {
   assert.equal(await missingHaitongYear.count(), 1);
   assert.match(await missingHaitongYear.locator('th').innerText(), /2024 年/);
   assert.deepEqual(await missingHaitongYear.locator('td').allTextContents(), ['—', '—', '—', '—']);
-  assert.match(await oldHaitongDetail.locator('#issuerRows > .detail-selected-warning').innerText(), /合并口径，暂不参与单体排名/);
   assert.match(await oldHaitongDetail.locator('.detail-reference-notes').innerText(), /2024 年：尚未取得可核验的全年公司单体财务数据/);
   assert.match(await oldHaitongDetail.locator('.detail-reference-notes').innerText(), /2025 年：原海通证券于2025年3月被国泰君安吸收合并/);
   await oldHaitongDetail.getByRole('button', { name: '关闭详情' }).click();
