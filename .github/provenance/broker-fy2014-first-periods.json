@@ -1,0 +1,78 @@
+{
+  "items": [
+    {
+      "id": "issuer-c30f97aec313b24979a4f7ab",
+      "year": 2014,
+      "entity": "兴证证券资产管理有限公司",
+      "startingDate": "2014-06-09",
+      "endingDate": "2014-12-31",
+      "source": "https://static.cninfo.com.cn/finalpage/2015-12-24/1201854877.PDF#page=85",
+      "nativePrecisionCNY": 100,
+      "amountsCents": {
+        "revenue": "25687720000",
+        "profit": "13486870000",
+        "assets": "147183380000",
+        "equity": "63899620000"
+      },
+      "scope": "detail only, no rank; values retain original disclosed precision",
+      "pages": [
+        85,
+        86
+      ],
+      "sourceType": "parent issuer prospectus, standalone subsidiary metrics from reported audits"
+    },
+    {
+      "id": "issuer-0831351dbd0f6811f4a8d2f1",
+      "year": 2014,
+      "entity": "广发证券资产管理（广东）有限公司",
+      "startingDate": "2014-01-02",
+      "endingDate": "2014-12-31",
+      "source": "https://ir.gf.com.cn/rest/file/download?file_id=550e39c891ac3fe92d000036#page=56",
+      "nativePrecisionCNY": 1000000,
+      "amountsCents": {
+        "revenue": "36300000000",
+        "profit": "19000000000",
+        "assets": "78000000000",
+        "equity": "69700000000"
+      },
+      "scope": "detail only, no rank; values retain original disclosed precision",
+      "pages": [
+        55,
+        56,
+        86
+      ],
+      "sourceType": "parent issuer annual report, separate subsidiary table",
+      "crosscheck": "https://epaper.cs.com.cn/zgzqb/images/2015-09/29/A04/ZQBGJ0010929C.pdf#page=1"
+    },
+    {
+      "id": "issuer-9d20c46870f15a969741d5bc",
+      "year": 2014,
+      "entity": "银河金汇证券资产管理有限公司",
+      "startingDate": "2014-04-25",
+      "endingDate": "2014-12-31",
+      "source": "https://jg.sac.net.cn/financePublicityPub",
+      "nativePrecisionCNY": 0.01,
+      "amountsCents": {
+        "revenue": "12421570792",
+        "profit": "912615590",
+        "assets": "54905516530",
+        "equity": "50912615590"
+      },
+      "scope": "detail only, no rank; values retain original disclosed precision",
+      "pages": [
+        3,
+        4,
+        5
+      ],
+      "printedPages": [
+        1,
+        2,
+        3
+      ],
+      "sourceType": "subsidiary signed Deloitte auditor report",
+      "attachment": "201504301333500",
+      "report": "银河金汇财务报表及审计报告.pdf",
+      "sha256": "ab7eb7c4af6e865e7df0866978621925c3e41840da9e74cf8d17a8d09e4b7a03"
+    }
+  ]
+}
