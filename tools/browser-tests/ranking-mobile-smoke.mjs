@@ -731,6 +731,45 @@ try {
     await controlsPage.close();
   }
 
+  const evidencePage = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  try {
+    await evidencePage.goto(base + '/tools/broker_rank/?year=2012');
+    const detail = evidencePage.locator('#issuerDetail[open]');
+    const close = () => detail.getByRole('button', { name: '关闭详情' }).click();
+    const open = async (year, name) => {
+      await selectBrokerYear(evidencePage, year);
+      await evidencePage.locator('#companySearch').fill(name);
+      await evidencePage.getByRole('button', { name, exact: true }).click();
+      const profile = detail.locator('.detail-company-profile');
+      await profile.getByText('股权数据截至 ' + year + '-12-31', { exact: true }).waitFor();
+      return Object.fromEntries(await profile.locator('dt').evaluateAll(terms =>
+        terms.map(dt => [dt.textContent, dt.nextElementSibling.textContent])));
+    };
+    const exact = [
+      [2012, '方正证券股份有限公司', '控股股东', '北大方正集团', '北大方正集团', '北京大学'],
+      [2013, '兴业证券股份有限公司', '主要股东', '福建省财政厅、福建省投资开发集团、上海申新', '福建省财政厅', '福建省财政厅'],
+      [2014, '兴业证券股份有限公司', '主要股东', '福建省财政厅、福建省投资开发集团', undefined, '福建省财政厅'],
+      [2014, '国泰君安证券股份有限公司', '主要股东', '上海国有资产经营有限公司（上海国际集团全资子公司）、上海国际集团、深圳市投资控股', undefined, undefined],
+      [2014, '中原证券股份有限公司', '主要股东', '河南投资集团、渤海产业投资基金、安阳钢铁集团', '河南投资集团', undefined],
+    ];
+    for (const [year, name, role, group, controlling, controller] of exact) {
+      const fields = await open(year, name);
+      assert.equal(fields[role], group);
+      assert.equal(fields['控股股东'], controlling);
+      assert.equal(fields['实际控制人'], controller);
+      await close();
+    }
+    const fields = await open(2014, '上海证券有限责任公司');
+    assert.equal(fields['控股股东'], '国泰君安证券');
+    const changes = detail.locator('.detail-important-changes');
+    const transfer = changes.getByText(/国泰君安受让上海证券51%股权/);
+    assert.equal(await transfer.count(), 1);
+    assert.equal(await transfer.evaluate(el => el.previousElementSibling.textContent), '2014-07-08');
+    assert.equal(await changes.getByText('2026-11-24', { exact: true }).count(), 1);
+  } finally {
+    await evidencePage.close();
+  }
+
   for (const [year, search, name] of [
     [2008,"四川省天风证券经纪有限责任公司","天风证券经纪有限责任公司"],
     [2008,"四川省天风证券有限责任公司","天风证券经纪有限责任公司"],
@@ -1437,7 +1476,7 @@ try {
     [2013, '西藏同信证券股份有限公司', '郑州宇通集团', null, null, '控股股东'],
     [2014, '西藏同信证券股份有限公司', '郑州宇通集团', null, null, '控股股东'],
     [2013, '中国民族证券有限责任公司', '北京政泉控股', null, null, '控股股东'],
-    [2014, '国泰君安证券股份有限公司', '上海国有资产经营有限公司、上海国际集团、深圳市投资控股', null, null, '主要股东'],
+    [2014, '国泰君安证券股份有限公司', '上海国有资产经营有限公司（上海国际集团全资子公司）、上海国际集团、深圳市投资控股', null, null, '主要股东'],
     [2015, '中信证券股份有限公司', '中信有限', null, '中信股份', '主要股东'],
     [2016, '中信证券股份有限公司', '中信有限', null, '中信股份', '主要股东'],
     [2015, '中国中投证券有限责任公司', '中央汇金', null, null, '全资股东'],

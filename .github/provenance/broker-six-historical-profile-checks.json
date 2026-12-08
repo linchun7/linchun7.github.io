@@ -1,0 +1,98 @@
+{
+  "scope": "Six evidence-supported historical profile changes across five companies. No annual roster, ranking, financial data, region or search changes.",
+  "items": [
+    {
+      "id": "issuer-7a47d756b86e27021db4ca36",
+      "year": 2013,
+      "entity": "兴业证券股份有限公司",
+      "sources": [
+        {
+          "url": "https://static.cninfo.com.cn/finalpage/2014-06-19/64151842.PDF#page=24",
+          "attachment": "64151842.PDF",
+          "physicalPages": [
+            24
+          ],
+          "basis": "发行人募集说明书摘要按2013年12月31日持股介绍福建省财政厅，明确其既为控股股东亦为实际控制人。"
+        }
+      ]
+    },
+    {
+      "id": "issuer-7a47d756b86e27021db4ca36",
+      "year": 2014,
+      "entity": "兴业证券股份有限公司",
+      "sources": [
+        {
+          "url": "https://file.finance.sina.com.cn/211.154.219.97%3A9494/MRGG/CNSESH_STOCK/2015/2015-3/2015-03-12/1648712.PDF#page=3",
+          "attachment": "1648712.PDF",
+          "physicalPages": [
+            2,
+            3
+          ],
+          "basis": "发行人原年报摘要的期末主要股东表和实控关系图证实福建省财政厅为实际控制人。此处不将持股比例推为控股角色。"
+        }
+      ]
+    },
+    {
+      "id": "shanghai-securities",
+      "year": 2014,
+      "entity": "上海证券有限责任公司",
+      "sources": [
+        {
+          "url": "https://pdf.dfcfw.com/pdf/H2_AN201505210009700391_1.pdf",
+          "attachment": "H2_AN201505210009700391_1.pdf",
+          "printedPages": [
+            "1-1-70",
+            "1-1-71"
+          ],
+          "basis": "国泰君安招股书表5-18及历史说明，区分2014年7月1日核准、7月8日工商变更完成。旧股权及既有2026事件不变。"
+        }
+      ]
+    },
+    {
+      "id": "issuer-9bf8dc8da71bbbfd3abf65f3",
+      "year": 2012,
+      "entity": "方正证券股份有限公司",
+      "sources": [
+        {
+          "url": "https://epaper.cs.com.cn/zgzqb/images/2013-04/27/B139/ZQBXP1390427C.pdf#page=1",
+          "attachment": "ZQBXP1390427C.pdf",
+          "physicalPages": [
+            1
+          ],
+          "basis": "2012年报摘要在中国证券报B139原披露，第2.3节产权及控制关系图列北京大学为实际控制人。"
+        }
+      ]
+    },
+    {
+      "id": "issuer-7f5b6f5cd0e9af760175daf1",
+      "year": 2014,
+      "entity": "国泰君安证券股份有限公司",
+      "sources": [
+        {
+          "url": "https://jg.sac.net.cn/financePublicityPub",
+          "attachment": "2015-04-28/dqbg/201504281513410.pdf",
+          "sha256": "ca85523b2887fe4ca8f5acd5c6aa4cc5996107e4002348a4d5ff7ea97d1802c2",
+          "physicalPages": [
+            18
+          ],
+          "basis": "发行人2014年报的股东表下注明上海国有资产经营有限公司为上海国际集团全资子公司；表内两者皆直接持股。保留两家股东，不据本表另判控制角色。"
+        }
+      ]
+    },
+    {
+      "id": "issuer-6f0d0df4d24d7f4fd564f1c4",
+      "year": 2014,
+      "entity": "中原证券股份有限公司",
+      "sources": [
+        {
+          "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2015/0320/ltn20150320798.pdf",
+          "attachment": "ltn20150320798.pdf",
+          "printedPages": [
+            105
+          ],
+          "basis": "发行人年度报告第八节III在期末名单后明确河南投资集团为控股股东；不从后年倒推FY2014实际控制人。"
+        }
+      ]
+    }
+  ]
+}
