@@ -691,6 +691,46 @@ try {
     await ownershipPage.close();
   }
 
+  const controlsPage = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  try {
+    await controlsPage.goto(base + '/tools/broker_rank/?year=2014');
+    const detail = controlsPage.locator('#issuerDetail[open]');
+    const open = async name => {
+      await controlsPage.locator('#companySearch').fill(name);
+      await controlsPage.getByRole('button', { name, exact: true }).click();
+    };
+    const close = () => detail.getByRole('button', { name: '关闭详情' }).click();
+    for (const [year, name, role, primary, direct, controller] of [
+      [2014, '西南证券股份有限公司', '主要股东', '重庆渝富资产经营管理集团、重庆市城市建设投资集团', '重庆渝富资产经营管理集团', '重庆市国资委'],
+      [2014, '国元证券股份有限公司', '主要股东', '安徽国元控股集团、安徽国元信托、安徽省粮油食品进出口集团', '安徽国元控股（集团）', '安徽省国资委'],
+      [2015, '东兴证券股份有限公司', '控股股东', '中国东方资产管理公司', '中国东方资产管理公司', '财政部'],
+    ]) {
+      await selectBrokerYear(controlsPage, year);
+      await open(name);
+      const profile = detail.locator('.detail-company-profile');
+      await profile.getByText('股权数据截至 ' + year + '-12-31', { exact: true }).waitFor();
+      const fields = await profile.locator('dl').evaluateAll(lists => Object.fromEntries(
+        lists.flatMap(list => [...list.querySelectorAll('dt')].map(dt => [dt.textContent, dt.nextElementSibling.textContent]))
+      ));
+      assert.equal(fields[role], primary);
+      assert.equal(fields['控股股东'], direct);
+      assert.equal(fields['实际控制人'], controller);
+      await close();
+    }
+    for (const [year, name] of [[2009, '中信建投证券有限责任公司'], [2025, '中信建投证券股份有限公司']]) {
+      await selectBrokerYear(controlsPage, year);
+      await open(name);
+      const changes = detail.locator('.detail-important-changes');
+      const event = changes.getByText('股权转让交割后，中信证券不再控股。', { exact: true });
+      await event.waitFor();
+      assert.equal(await event.count(), 1);
+      assert.equal(await event.evaluate(el => el.previousElementSibling.textContent), '2010');
+      await close();
+    }
+  } finally {
+    await controlsPage.close();
+  }
+
   for (const [year, search, name] of [
     [2008,"四川省天风证券经纪有限责任公司","天风证券经纪有限责任公司"],
     [2008,"四川省天风证券有限责任公司","天风证券经纪有限责任公司"],
