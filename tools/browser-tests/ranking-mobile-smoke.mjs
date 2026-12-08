@@ -396,6 +396,11 @@ try {
     ["issuer-6d326849c395ce4436fbf46d",2012,{"revenue":"2725627671","profit":"954512905","assets":"102172963908","equity":"100965677410"},"2012 年 6 月成立，首年不足全年，不参与排名。详情列示经审计的公司财务数据。"],
     ["issuer-e97e6f61c6dc6a9bb240ef9f",2013,{"revenue":"8907192101","profit":"1699193928","assets":"56309064064","equity":"51692022996"},"2013 年 4 月成立，首年不足全年，不参与排名。详情列示经审计的公司财务数据。"],
   );
+  expectedHistoryReferences.push(
+    ["issuer-8f41259cee8e85986c8de3dc",2011,{"revenue":"1814300604","profit":"-15068785941","assets":"102513461251","equity":"86931214062"},"2011 年 5 月成立，首年不足全年，不参与排名。"],
+    ["issuer-b68a30999aa55d84c75f6a4e",2011,{"revenue":"8955683220","profit":"-2457730835","assets":"126482003717","equity":"77602269169"},"2011 年 4 月成立，首年不足全年，不参与排名。"],
+    ["fy2018-csrc-022",2012,{"revenue":"5856669110","profit":"-5596336870","assets":"77301749086","equity":"74403663130"},"数据取自公司 2013 年度财务报表的 2012 年比较栏；首年不足全年，不参与排名。"],
+  );
   const compareReference = (a, b) => (a[1] - b[1]) || a[0].localeCompare(b[0]);
   assert.deepEqual(changedHistoryReferences.sort(compareReference), expectedHistoryReferences.sort(compareReference));
 
