@@ -1,0 +1,77 @@
+{
+  "items": [
+    {
+      "id": "issuer-18427b13aca70d9070be794b",
+      "year": 2015,
+      "entity": "国盛证券资产管理有限公司",
+      "source": "https://jg.sac.net.cn/financePublicityPub",
+      "attachment": "2016-05-03/dqbg/201605031104180.pdf",
+      "sha256": "546a025d88b64437f4e64234c46149fc081975ec6668cfffe5e9dbcf479056f4",
+      "physicalPages": [
+        4,
+        22,
+        23,
+        24,
+        25,
+        26
+      ],
+      "nativePrecisionCNY": 0.01,
+      "amountsCents": {
+        "revenue": "550169687",
+        "profit": "128770237",
+        "assets": "20446255716",
+        "equity": "20128770237"
+      },
+      "scope": "大信审字〔2016〕第6-00072号，2016-03-28签章无保留。5/20注册、10/21开业，报告未明示损益起算。"
+    },
+    {
+      "id": "issuer-0a2eedf1380a5cc9d2ee9186",
+      "year": 2015,
+      "entity": "招商证券资产管理有限公司",
+      "source": "https://jg.sac.net.cn/financePublicityPub",
+      "attachment": "2016-05-10/dqbg/201605101739160.pdf",
+      "sha256": "011428821c712cff632e2331339f32e6020889b654de844d767a0813a37b70b5",
+      "physicalPages": [
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "nativePrecisionCNY": 0.01,
+      "amountsCents": {
+        "revenue": "77732527231",
+        "profit": "42841231722",
+        "assets": "94889373867",
+        "equity": "73792205011"
+      },
+      "scope": "信永中和 XYZH/2016BJA90112，2016-02-26签章无保留，报告明示2015-04-03至12-31。"
+    },
+    {
+      "id": "issuer-ffeb358ad5bd81dbfe6b9548",
+      "year": 2015,
+      "entity": "申万宏源证券承销保荐有限责任公司",
+      "source": "https://jg.sac.net.cn/financePublicityPub",
+      "attachment": "2016-05-05/dqbg/201605051449280.pdf",
+      "sha256": "0946b916a998e1af4f5d9ecd3e4edf655abf24979890319797d8b56edfd9b1fb",
+      "physicalPages": [
+        4,
+        9,
+        18,
+        19,
+        20,
+        21,
+        22
+      ],
+      "nativePrecisionCNY": 0.01,
+      "amountsCents": {
+        "revenue": "60129314249",
+        "profit": "13459726319",
+        "assets": "148358601535",
+        "equity": "113483726319"
+      },
+      "scope": "毕马威华振审字第1601443号，2016-04-25签章无保留，2015-01-20至12-31。p22 营业收入由手续费及佣金净收入 511874584.59 + 投资收益 16575859.89 + 利息净收入 11190702.59 + 其他业务收入 61651995.42 得 601293142.49 元；亦等于营业利润 175255343.06 + 营业税金及附加 38901337.92 + 业务及管理费 387136461.51。p9 披露 60129.31 万元，按万位小数两位舍入相符。"
+    }
+  ]
+}

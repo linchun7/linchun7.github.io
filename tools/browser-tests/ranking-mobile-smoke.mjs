@@ -411,6 +411,11 @@ try {
     ["fy2018-csrc-114",2005,{"revenue":"5762925176","profit":"-2872492651","assets":"554179311514","equity":"147127507349"},"数据取自 2006 年度财务报表，2005 年损益仅涵盖 11–12 月，不参与排名。"],
     ["issuer-c3d00c1e5c5afb22e1cf6909",2007,{"revenue":"400212172260","profit":"224959122482","assets":"1860089334988","equity":"514405194489"},"2007 年完成吸收合并，详情列示重组后主体年报的母公司数据，不参与排名。"],
   );
+  expectedHistoryReferences.push(
+    ["issuer-18427b13aca70d9070be794b",2015,{"revenue":"550169687","profit":"128770237","assets":"20446255716","equity":"20128770237"},"2015 年 5 月成立、10 月开业，首年不足全年，不参与排名。"],
+    ["issuer-0a2eedf1380a5cc9d2ee9186",2015,{"revenue":"77732527231","profit":"42841231722","assets":"94889373867","equity":"73792205011"},"数据覆盖 2015 年 4 月 3 日至 12 月 31 日，不参与排名。"],
+    ["issuer-ffeb358ad5bd81dbfe6b9548",2015,{"revenue":"60129314249","profit":"13459726319","assets":"148358601535","equity":"113483726319"},"数据覆盖 2015 年 1 月 20 日至 12 月 31 日，营业收入按报表分项合计，不参与排名。"],
+  );
   const compareReference = (a, b) => (a[1] - b[1]) || a[0].localeCompare(b[0]);
   assert.deepEqual(changedHistoryReferences.sort(compareReference), expectedHistoryReferences.sort(compareReference));
 
