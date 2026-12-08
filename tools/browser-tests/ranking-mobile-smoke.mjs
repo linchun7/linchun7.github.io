@@ -1166,7 +1166,38 @@ try {
   const tbody = broker.locator('#resultRows');
   const metricFill = metric => tbody.locator('td[data-metric="' + metric + '"]').first().evaluate(cell => getComputedStyle(cell).backgroundColor);
   await openBroker();
+  const topButton = broker.locator('#rankTop');
+  async function assertStickyNavigation(mobile = false) {
+    await broker.emulateMedia({ reducedMotion: 'reduce' });
+    const sharedView = broker.url();
+    const inset = () => broker.evaluate((mobile) => {
+      const bar = document.querySelector(mobile ? '.rank-title' : '.workspace-toolbar').getBoundingClientRect();
+      const head = document.querySelector('.enterprise-table thead th').getBoundingClientRect();
+      return [bar.top, bar.bottom, bar.height, head.top, window.scrollY, document.querySelector('.filters').getBoundingClientRect().bottom];
+    }, mobile);
+    assert.equal(await topButton.isVisible(), false, 'return button is not shown at top');
+    await broker.evaluate(() => window.scrollTo(0, 710));
+    await topButton.waitFor({ state: 'visible' });
+    const [barTop, barBottom, height, headerTop, scrollY, filtersBottom] = await inset();
+    assert.ok(scrollY >= 700, 'main document scrolls, not a nested table');
+    assert.ok(Math.abs(barTop) <= 1, 'title remains at viewport top');
+    assert.ok(Math.abs(headerTop - barBottom) <= 1, 'column header sits below the title without overlap');
+    if (mobile) {
+      assert.ok(height <= 58, 'only the compact title remains sticky on a phone');
+      assert.ok(filtersBottom <= 0, 'mobile filters scroll with the page');
+    }
+    const rect = await topButton.boundingBox();
+    assert.ok(rect.width >= 44 && rect.height >= 44);
+    await topButton.focus();
+    await broker.keyboard.press('Enter');
+    await broker.waitForFunction(() => window.scrollY < 2);
+    assert.equal(await topButton.isVisible(), false);
+    assert.equal(await broker.evaluate(() => document.activeElement.id), 'workspaceTitle');
+    assert.equal(broker.url(), sharedView, 'back to top does not alter ranking state');
+  }
   const latest = await read('editions');
+  await assertStickyNavigation();
+  assert.equal(await header('rank').locator('.rank-basis-label').count(), 0);
   assert.ok((await tbody.locator('.bank-name').count()) > 100, 'latest rows render immediately');
   assert.equal(await broker.locator('h1').count(), 1);
   assert.equal(await broker.locator('#workspaceTitle .app-brand').isVisible(), true);
@@ -1174,7 +1205,6 @@ try {
   assert.doesNotMatch(boardHeading, /\b20\d{2}\b/);
   assert.doesNotMatch(await broker.locator('#resultStatus').innerText(), /\b20\d{2}\b/);
   assert.deepEqual(requests, [], 'default first paint must not request data shards');
-  assert.equal(await header('rank').locator('.rank-basis-label').textContent(), '\u6309\u8425\u4e1a\u6536\u5165');
   assert.equal(params().get('year'), latest);
   assert.equal(await read('metric'), 'revenue');
   assert.equal(await metricFill('revenue'), 'rgb(245, 250, 255)', 'default numeric order highlights the full column');
@@ -1204,7 +1234,6 @@ try {
   assert.match(requests[0], /year-2024-/);
   assert.equal(await read('companySearch'), '');
   assert.equal(await sortDirection('profit'), 'ascending');
-  assert.equal(await header('rank').locator('.rank-basis-label').textContent(), '\u6309\u51c0\u5229\u6da6');
   assert.deepEqual(await tbody.locator('tr .bank-name').allTextContents(), visibleRows);
   await selectBrokerYear(broker, latest);
   await selectBrokerYear(broker, '2024');
@@ -1229,17 +1258,30 @@ try {
   await openBroker(broker.url());
   assert.equal(await read('regionFilter'), regional[0]);
   assert.equal(await sortDirection('name'), 'descending');
-  assert.equal(await header('rank').locator('.rank-basis-label').textContent(), '\u6309\u51c0\u5229\u6da6');
   assert.equal(await broker.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), true);
   assert.equal(await broker.locator('#workspaceTitle').innerText(), boardHeading);
   assert.match(await broker.locator('#resultStatus').innerText(), /\d+/);
   assert.doesNotMatch(await broker.locator('#resultStatus').innerText(), /\b2024\b/);
   assert.equal(await read('editions'), '2024');
-  const mobileBasis = header('rank').locator('.rank-basis-label');
-  assert.equal(await mobileBasis.isVisible(), false, 'no duplicate rank basis in mobile compact');
   const fullTable = broker.locator('#rank-full-table');
+  assert.equal(await header('rank').locator('.rank-basis-label').count(), 0);
+  await openBroker(brokerUrl + '?year=2024&metric=profit&dir=asc');
+  await assertStickyNavigation(true);
+  const fullScroll = broker.locator('.table-scroll');
   await fullTable.check();
-  assert.equal(await mobileBasis.isVisible(), false, 'no duplicate rank basis in mobile full mode');
+  assert.ok(await fullScroll.evaluate(el => el.scrollWidth > el.clientWidth), 'mobile full mode still scrolls horizontally');
+  await fullTable.uncheck();
+  const mobileRow = tbody.locator('.bank-history-button').nth(12);
+  await mobileRow.click();
+  await broker.locator('#issuerDetail[open]').waitFor();
+  assert.equal(await broker.locator('#issuerDetail').evaluate(el => el.matches(':modal')), true, 'drawer remains above sticky navigation');
+  await broker.locator('#issuerDetail button[type=submit]').click();
+  const mobileOriginalView = new URL(shared);
+  mobileOriginalView.searchParams.set('region', regional[0]);
+  mobileOriginalView.searchParams.set('sort', 'name');
+  mobileOriginalView.searchParams.set('dir', 'desc');
+  await openBroker(mobileOriginalView.href);
+  await fullTable.check();
   await header('rank').click();
   assert.notEqual(await metricFill('profit'), 'rgb(245, 250, 255)', 'desktop metric highlight must not appear on mobile');
   await fullTable.uncheck();
@@ -1267,7 +1309,6 @@ try {
   });
   await retryPage.goto(brokerUrl);
   await retryPage.waitForFunction(() => !document.querySelector('#editions').disabled);
-  assert.equal(await retryPage.locator('.rank-basis-label').isVisible(), false);
   const priorNames = await retryPage.locator('#resultRows .bank-name').allTextContents();
   const tableTop = () => retryPage.locator('.enterprise-table').evaluate(table => table.getBoundingClientRect().top);
   const initialTableTop = await tableTop();
