@@ -1273,7 +1273,17 @@ try {
     releaseYear();
   }
   await retryPage.waitForFunction(() => !document.querySelector('#editions').disabled && document.querySelector('#editions').value === '2005');
-  assert.ok(Math.abs((await tableTop()) - initialTableTop) <= 1, 'rendering the new year must keep the table top');
+  // Historic coverage copy may wrap. Compare the committed year with a direct link to the same view.
+  const settledLayout = page => page.locator('.enterprise-table').evaluate(table => table.getBoundingClientRect().top + scrollY);
+  const directEdition = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  try {
+    await directEdition.goto(brokerUrl + '?year=2005');
+    await directEdition.waitForFunction(() => !document.querySelector('#editions').disabled && document.querySelector('#editions').value === '2005');
+    assert.equal(await retryPage.locator('#resultStatus').textContent(), await directEdition.locator('#resultStatus').textContent());
+    assert.ok(Math.abs((await settledLayout(retryPage)) - (await settledLayout(directEdition))) <= 1, 'after switching, match the normal layout of the selected year');
+  } finally {
+    await directEdition.close();
+  }
   assert.equal(failedYearCount, 2);
   assert.equal(await retryPage.locator('#resultRows .bank-name').count(), 116);
   let detailRequests = 0;
