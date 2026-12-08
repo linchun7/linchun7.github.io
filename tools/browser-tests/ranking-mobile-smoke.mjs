@@ -298,6 +298,7 @@ try {
   assert.equal(await missingHaitongYear.count(), 1);
   assert.match(await missingHaitongYear.locator('th').innerText(), /2024 年/);
   assert.deepEqual(await missingHaitongYear.locator('td').allTextContents(), ['—', '—', '—', '—']);
+  assert.match(await oldHaitongDetail.locator('#issuerRows > .detail-selected-warning').innerText(), /合并口径，暂不参与单体排名/);
   assert.match(await oldHaitongDetail.locator('.detail-reference-notes').innerText(), /2024 年：尚未取得可核验的全年公司单体财务数据/);
   assert.match(await oldHaitongDetail.locator('.detail-reference-notes').innerText(), /2025 年：原海通证券于2025年3月被国泰君安吸收合并/);
   await oldHaitongDetail.getByRole('button', { name: '关闭详情' }).click();
@@ -758,6 +759,10 @@ try {
   assert.equal(await ownershipPage.locator('[id="rankData"]').count(), 1);
 
   // Archived company details retain original issuer boundaries and same-year ownership.
+  function detailSections(detail) {
+    return detail.locator('#issuerRows > section').evaluateAll(sections => sections.map(section =>
+      section.querySelector('h3, caption')?.textContent.split(' · ')[0]));
+  }
   const archivedProfileCases = [
     ['2006', '国元证券有限责任公司', /2001 年成立/, /由北京化二吸收合并/],
     ['2005', '中国科技证券有限责任公司', /2002 年获准筹建/, /部分证券经纪业务由安信证券受让/],
@@ -772,8 +777,29 @@ try {
     if (origin) assert.match(await detail.locator('.detail-profile-origin').innerText(), origin);
     else assert.equal(await detail.locator('.detail-profile-origin').count(), 0);
     assert.equal(await detail.locator('.detail-important-changes dd').filter({ hasText: event }).count(), 1);
+    if (year === '2006') {
+      assert.deepEqual(await detailSections(detail), ['公司信息', '重要变更', '成立与沿革', '历年财务']);
+      assert.equal(await detail.locator('.detail-financials .detail-metric-picker').isVisible(), false);
+    }
+    if (year === '2008') assert.deepEqual(await detailSections(detail), ['公司信息', '重要变更', '历年财务']);
     await detail.getByRole('button', { name: '关闭详情' }).click();
   }
+  await ownershipPage.setViewportSize({ width: 390, height: 844 });
+  await selectBrokerYear(ownershipPage, '2006');
+  await ownershipPage.locator('#companySearch').fill('国元证券有限责任公司');
+  const profileOpener = ownershipPage.getByRole('button', { name: '国元证券有限责任公司', exact: true });
+  await profileOpener.click();
+  const mobileProfile = ownershipPage.locator('#issuerDetail[open]');
+  await mobileProfile.waitFor();
+  assert.deepEqual(await detailSections(mobileProfile), ['公司信息', '重要变更', '成立与沿革', '历年财务']);
+  const financials = mobileProfile.locator('.detail-financials');
+  await financials.getByLabel('查看指标').selectOption('assets');
+  assert.equal(await financials.locator('.detail-table-wrap').getAttribute('data-mobile-metric'), 'assets');
+  await financials.getByRole('button', { name: '财务年度' }).click();
+  assert.equal(await financials.getByRole('columnheader', { name: '财务年度' }).getAttribute('aria-sort'), 'ascending');
+  await mobileProfile.getByRole('button', { name: '关闭详情' }).click();
+  assert.equal(await profileOpener.evaluate(button => document.activeElement === button), true);
+  await ownershipPage.setViewportSize({ width: 1280, height: 720 });
   await selectBrokerYear(ownershipPage, '2025');
   await ownershipPage.locator('#companySearch').fill('中天国富');
   const zhongtianRef = ownershipPage.locator('tr').filter({
