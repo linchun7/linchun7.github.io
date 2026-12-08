@@ -399,13 +399,13 @@ th:not([aria-sort]) [data-dir="both"],th[aria-sort=ascending] [data-dir="up"],th
   .broker-rank .table-scroll{overflow:visible}
   .broker-rank .enterprise-table th{position:sticky;top:var(--rank-sticky-height,81px)}
 }
-@media(max-width:1000px){
+@media(max-width:1040px){
   .broker-rank .workspace-toolbar,.broker-rank .workspace-heading{display:contents}
   .broker-rank .rank-title{position:sticky;top:0;z-index:4;min-height:52px;padding:4px 12px;box-shadow:0 1px var(--line);border-radius:7px 7px 0 0}
   .broker-rank .workspace-heading #resultStatus{margin:0;padding:7px 12px 0}
   .broker-rank .workspace-toolbar .filters{padding:8px 12px 12px;border-bottom:1px solid var(--line);gap:6px}
 }
-@media(min-width:681px) and (max-width:1000px){
+@media(min-width:681px) and (max-width:1040px){
   .broker-rank .workspace-toolbar .filters{width:100%;grid-template-columns:112px 128px minmax(150px,1fr)}
   .broker-rank .workspace-toolbar .filters:has(.region-field:not([hidden])){grid-template-columns:112px 128px 128px minmax(150px,1fr)}
   .broker-rank .workspace-toolbar .search-field{grid-column:auto}

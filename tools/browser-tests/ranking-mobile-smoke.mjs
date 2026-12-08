@@ -1191,6 +1191,9 @@ try {
     }
     const rect = await topButton.boundingBox();
     assert.ok(rect.width >= 44 && rect.height >= 44);
+    assert.ok(await broker.evaluate(({ x, y, width, height }) =>
+      Boolean(document.elementFromPoint(x + width / 2, y + height / 2)?.closest('#rankTop')), rect),
+    'sticky return button stays above the table and filters');
     await topButton.focus();
     await broker.keyboard.press('Enter');
     await broker.waitForFunction(() => window.scrollY < 2);
@@ -1202,8 +1205,10 @@ try {
   await assertStickyNavigation();
   await broker.setViewportSize({ width: 821, height: 844 });
   await assertStickyNavigation(true, false);
-  await broker.setViewportSize({ width: 900, height: 844 });
-  await assertStickyNavigation(true);
+  for (const width of [900, 950]) {
+    await broker.setViewportSize({ width, height: 844 });
+    await assertStickyNavigation(true);
+  }
   await broker.setViewportSize({ width: 1280, height: 900 });
   assert.equal(await header('rank').locator('.rank-basis-label').count(), 0);
   assert.ok((await tbody.locator('.bank-name').count()) > 100, 'latest rows render immediately');
