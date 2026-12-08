@@ -416,6 +416,11 @@ try {
     ["issuer-0a2eedf1380a5cc9d2ee9186",2015,{"revenue":"77732527231","profit":"42841231722","assets":"94889373867","equity":"73792205011"},"数据覆盖 2015 年 4 月 3 日至 12 月 31 日，不参与排名。"],
     ["issuer-ffeb358ad5bd81dbfe6b9548",2015,{"revenue":"60129314249","profit":"13459726319","assets":"148358601535","equity":"113483726319"},"数据覆盖 2015 年 1 月 20 日至 12 月 31 日，营业收入按报表分项合计，不参与排名。"],
   );
+  expectedHistoryReferences.push(
+    ["issuer-a434c7ae5145d34e1b2bc00f",2014,{"revenue":"186823304","profit":"-92300740","assets":"9940052847","equity":"9907699260"},"数据覆盖 2014 年 8 月 27 日至 12 月 31 日，不参与排名。"],
+    ["issuer-a6c87062c411a4b41bfe2e06",2015,{"revenue":"2333896468538","profit":"1004615300968","assets":"27679331112716","equity":"4679015018462"},"数据覆盖 2015 年 1 月 16 日至 12 月 31 日，采用公司单体财务报表，不参与排名。"],
+    ["issuer-cee434b6fb2803e346fe3985",2007,{"revenue":"487639616193","profit":"235882676315","assets":"2458232211046","equity":"547595900076"},"资产、净资产采用 2008 年年报追溯调整后的 2007 年单体数据；营业收入、净利润未调整。"],
+  );
   const compareReference = (a, b) => (a[1] - b[1]) || a[0].localeCompare(b[0]);
   assert.deepEqual(changedHistoryReferences.sort(compareReference), expectedHistoryReferences.sort(compareReference));
 
