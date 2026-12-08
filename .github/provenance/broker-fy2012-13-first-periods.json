@@ -1,0 +1,89 @@
+{
+  "items": [
+    {
+      "id": "issuer-2886389085d0151ae61602e9",
+      "year": 2012,
+      "entity": "上海光大证券资产管理有限公司",
+      "established": "2012-02-21",
+      "dateBasis": "legal establishment, not audited flow start date",
+      "source": "https://jg.sac.net.cn/financePublicityPub",
+      "attachment": "20130726091203190",
+      "auditReportNumber": "信会师报字[2013]第110872号",
+      "sha256": "3f733b385abcfb7250b2db56a249ef2a752d84be148f84499ecbec99a795c1d8",
+      "physicalPages": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        10
+      ],
+      "availablePhysicalPageCount": 53,
+      "archivedExcerpt": false,
+      "nativePrecisionCNY": 0.01,
+      "amountsCents": {
+        "revenue": "7523281263",
+        "profit": "2819826427",
+        "assets": "25188928544",
+        "equity": "22819826427"
+      },
+      "scope": "standalone first-year audited amounts; detail only, no rank"
+    },
+    {
+      "id": "issuer-6d326849c395ce4436fbf46d",
+      "year": 2012,
+      "entity": "上海海通证券资产管理有限公司",
+      "established": "2012-06-26",
+      "dateBasis": "legal establishment, not audited flow start date",
+      "source": "https://jg.sac.net.cn/financePublicityPub",
+      "attachment": "20130726091150830",
+      "auditReportNumber": "信会师报字（2013）第110322号",
+      "sha256": "b9fdee459bfcc05a0a41d29ac9a38b3de3aba87ae9d7a6b9cc89dd42a6bccd81",
+      "physicalPages": [
+        3,
+        4,
+        5,
+        6,
+        10
+      ],
+      "availablePhysicalPageCount": 33,
+      "archivedExcerpt": false,
+      "nativePrecisionCNY": 0.01,
+      "amountsCents": {
+        "revenue": "2725627671",
+        "profit": "954512905",
+        "assets": "102172963908",
+        "equity": "100965677410"
+      },
+      "scope": "standalone first-year audited amounts; detail only, no rank"
+    },
+    {
+      "id": "issuer-e97e6f61c6dc6a9bb240ef9f",
+      "year": 2013,
+      "entity": "浙江浙商证券资产管理有限公司",
+      "established": "2013-04-18",
+      "dateBasis": "legal establishment, not audited flow start date",
+      "source": "https://jg.sac.net.cn/financePublicityPub",
+      "attachment": "201404281444030",
+      "auditReportNumber": "天健审〔2014〕2648号",
+      "sha256": "2f18d737671fd8550c18f43bb13931993e92d85597034a7d5d5175f606fbf079",
+      "physicalPages": [
+        5,
+        10,
+        11,
+        12,
+        13
+      ],
+      "availablePhysicalPageCount": 15,
+      "archivedExcerpt": true,
+      "nativePrecisionCNY": 0.01,
+      "amountsCents": {
+        "revenue": "8907192101",
+        "profit": "1699193928",
+        "assets": "56309064064",
+        "equity": "51692022996"
+      },
+      "scope": "standalone first-year audited amounts; detail only, no rank"
+    }
+  ]
+}
