@@ -229,6 +229,12 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 html,body,.app-header { background:#fff }
 .broker-rank .filters {grid-template-columns:112px 128px minmax(180px,1fr);width:min(530px,100%)}
 .broker-rank .year-field {width:100%}.broker-rank .metric-field select {padding-inline:12px}
+.broker-rank #results[aria-busy="true"] .year-field .field-control::after{
+ content:"";position:absolute;inset-block-start:6px;inset-inline-end:7px;
+ width:6px;height:6px;border-radius:50%;background:var(--accent);
+ visibility:hidden;pointer-events:none;animation:rank-year-activity 0s 200ms forwards;
+}
+@keyframes rank-year-activity{to{visibility:visible}}
 .broker-rank .enterprise-table :is(th,td):nth-child(n+3){width:132px}
 .broker-rank .enterprise-table :is(th,td):last-child{width:89px;text-align:center}
 .broker-rank .enterprise-table th:nth-child(2){padding:10px 12px}
@@ -386,6 +392,8 @@ const yearCache=new Map([[yearData.year,yearData]]),detailCache=new Map();
 const statusLine=document.createElement('p');statusLine.setAttribute('role','status');statusLine.hidden=true;
 statusLine.className='rank-load-status';
 result.querySelector('.workspace-heading').append(statusLine);
+const loadingLine=document.createElement('p');loadingLine.setAttribute('role','status');
+loadingLine.className='visually-hidden';result.before(loadingLine);
 function announce(message=''){statusLine.textContent=message;statusLine.hidden=!message;}
 function load(cache,key,file){
  if(cache.has(key))return Promise.resolve(cache.get(key));
@@ -690,7 +698,7 @@ async function activateYear(value,fromAddress){
  const target=Number(value), request=++yearRequest;
  ++detailRequest;detailPending=false;
  const previous=yearData.year;
- if(target!==previous){setBusy(true);announce('正在加载 '+target+' 年榜单…');}
+ if(target!==previous){setBusy(true);announce();loadingLine.textContent='正在加载 '+target+' 年榜单…';}
  try{
   const next=target===previous?yearData:await load(yearCache,target,model.yearFiles[target]);
   if(request!==yearRequest)return;
@@ -707,7 +715,7 @@ async function activateYear(value,fromAddress){
   if(!tbody.childElementCount){restoreView();render();}
   announce('暂未加载 '+target+' 年榜单。可重新选择该年份重试。');
  }finally{
-  if(request===yearRequest)setBusy(false);
+  if(request===yearRequest){setBusy(false);loadingLine.textContent='';}
  }
 }
 ed.addEventListener('change',()=>activateYear(ed.value,false));
