@@ -101,7 +101,7 @@ try {
   assert.ok((await resultRows.locator('.bank-name').allTextContents()).includes('申万宏源证券承销保荐有限责任公司'));
   for (const [year, ranked, total, lookup] of [
     ['2006', 91, 104, '国泰君安证券股份有限公司'],
-    ['2007', 96, 106, '上海远东证券有限公司'],
+    ['2007', 97, 106, '信泰证券有限责任公司'],
   ]) {
     await selectBrokerYear(rosterPage, year);
     await rosterPage.locator('#regionFilter').selectOption('');
@@ -133,8 +133,8 @@ try {
   await rosterPage.locator('#companySearch').fill('');
   await selectBrokerYear(rosterPage, '2008');
   const ranks2008 = await ranks();
-  assert.equal(ranks2008.filter(x => x !== '—').length, 104);
-  assert.deepEqual(ranks2008.slice(104), ['—', '—', '—']);
+  assert.equal(ranks2008.filter(x => x !== '—').length, 105);
+  assert.deepEqual(ranks2008.slice(105), ['—', '—']);
   const restatements2008 = inspectBrokerData(dataModel => {
     const peers = dataModel.rows.filter(r => r.year === 2008);
     const metrics = ['revenue', 'profit', 'assets', 'equity'];
@@ -151,9 +151,9 @@ try {
     });
   });
   assert.deepEqual(restatements2008, [
-    { values: ['8570990786', '3204110318', '118124248343', '58588424505'], ranks: [90, 80, 90, 82] },
-    { values: ['2100761511', '-1166356662', '31268981457', '9855577409'], ranks: [98, 96, 103, 104] },
-    { values: ['28298209380', '10274311306', '196172255807', '33900186750'], ranks: [71, 59, 84, 91] },
+    { values: ['8570990786', '3204110318', '118124248343', '58588424505'], ranks: [90, 80, 91, 83] },
+    { values: ['2100761511', '-1166356662', '31268981457', '9855577409'], ranks: [98, 96, 104, 105] },
+    { values: ['28298209380', '10274311306', '196172255807', '33900186750'], ranks: [71, 59, 85, 92] },
   ]);
   await rosterPage.locator('#metric').selectOption('profit');
   for (const [name, rank] of [['西安华弘证券经纪有限责任公司', '80'], ['万联证券有限责任公司', '79']]) {
@@ -162,6 +162,30 @@ try {
     });
     assert.equal(await row.locator('td').first().innerText(), rank);
   }
+  const farEast2007And2008 = inspectBrokerData(dataModel => {
+    const id = 'issuer-historical-shanghai-far-east-securities';
+    const metrics = ['revenue', 'profit', 'assets', 'equity'];
+    return {
+      references: dataModel.references.filter(r => r.id === id).map(r => r.year).sort(),
+      ranked: [2007, 2008].map(year => {
+        const peers = dataModel.rows.filter(r => r.year === year);
+        const row = peers.find(r => r.id === id);
+        return {
+          name: row.name,
+          region: dataModel.historicalRegions[year][id],
+          values: metrics.map(key => row[key]),
+          ranks: metrics.map(key => 1 + peers.filter(r => BigInt(r[key]) > BigInt(row[key])).length),
+        };
+      }),
+    };
+  });
+  assert.deepEqual(farEast2007And2008, {
+    references: [2005, 2006],
+    ranked: [
+      { name: '上海远东证券有限公司', region: '上海', values: ['108569270000', '74288190000', '349819340000', '137463290000'], ranks: [58, 42, 72, 49] },
+      { name: '上海远东证券有限公司', region: '上海', values: ['-35508010000', '-41534690000', '273038920000', '95928600000'], ranks: [103, 103, 80, 73] },
+    ],
+  });
   const dx2008 = inspectBrokerData(dataModel => {
     const data = dataModel;
     const hasId = x => x.year === 2008 && x.id === 'issuer-a2ea93af56373e83ea996da2';
@@ -180,7 +204,7 @@ try {
   await rosterPage.locator('#issuerDetail[open]').waitFor();
   assert.match(await detail.locator('.detail-reference-notes').innerText(), /2008 年有全年审计数据，采用次年经审计的追溯调整数/);
   await detail.getByRole('button', { name: '关闭详情' }).click();
-  for (const name of ['信泰证券有限责任公司', '上海远东证券有限公司']) {
+  for (const name of ['信泰证券有限责任公司']) {
     await rosterPage.locator('#companySearch').fill(name);
     const lookupRow = resultRows.locator('tr').filter({
       has: rosterPage.locator('.bank-name').filter({ hasText: name }),
@@ -299,7 +323,7 @@ try {
   assert.match(await missingHaitongYear.locator('th').innerText(), /2024 年/);
   assert.deepEqual(await missingHaitongYear.locator('td').allTextContents(), ['—', '—', '—', '—']);
   assert.match(await oldHaitongDetail.locator('.detail-reference-notes').innerText(), /2024 年：尚未取得可核验的全年公司单体财务数据/);
-  assert.match(await oldHaitongDetail.locator('.detail-reference-notes').innerText(), /2025 年：原海通证券于2025年3月被国泰君安吸收合并/);
+  assert.match(await oldHaitongDetail.locator('.detail-reference-notes').innerText(), /2025 年：2025 年 3 月 14 日完成吸收合并交割，原海通证券仅供查阅/);
   await oldHaitongDetail.getByRole('button', { name: '关闭详情' }).click();
   await rosterPage.locator('#regionFilter').selectOption('北京');
   assert.equal(await legacyHaitong.count(), 0);
@@ -729,6 +753,24 @@ try {
     if (exclude) assert.doesNotMatch(msg, exclude);
     await detail.getByRole('button', { name: '关闭详情' }).click();
   }
+  await setBrokerView(2014, '齐鲁证券（上海）资产管理');
+  const qiluPartial = rowNamed('齐鲁证券（上海）资产管理有限公司');
+  assert.deepEqual(await qiluPartial.locator('td[data-metric]').allTextContents(), ['—', '—', '—', '—']);
+  assert.equal(await qiluPartial.locator('.rank-value').innerText(), '—');
+  await qiluPartial.getByRole('button').click();
+  await rosterPage.locator('#issuerDetail[open]').waitFor();
+  assert.match(await detail.locator('.detail-reference-notes').innerText(), /2014 年 8 月成立，报告期不足全年，不参与排名/);
+  assert.deepEqual(await detail.locator('.detail-active-year td[data-detail-metric]').allTextContents(), ['0.39', '0.00', '1.41', '1.00']);
+  await detail.getByRole('button', { name: '关闭详情' }).click();
+
+  await setBrokerView(2025, '国盛证券股份有限公司');
+  await rowNamed('国盛证券股份有限公司').getByRole('button').click();
+  await rosterPage.locator('#issuerDetail[open]').waitFor();
+  const guoshengController = detail.locator('.detail-important-changes');
+  assert.equal(await guoshengController.getByText('2025-12-31', { exact: true }).count(), 1);
+  assert.match(await guoshengController.innerText(), /实际控制人由江西省交通运输厅变更为江西省国资委/);
+  await detail.getByRole('button', { name: '关闭详情' }).click();
+
   await setBrokerView(2025, '国泰海通证券资产管理');
   await rowNamed('上海国泰海通证券资产管理有限公司').getByRole('button').click();
   await rosterPage.locator('#issuerDetail[open]').waitFor();
@@ -781,6 +823,11 @@ try {
       assert.equal(await detail.locator('.detail-financials .detail-metric-picker').isVisible(), false);
     }
     if (year === '2008') assert.deepEqual(await detailSections(detail), ['公司信息', '重要变更', '历年财务']);
+    if (year === '2008') {
+      const scope = await detail.locator('.detail-reference-notes').innerText();
+      assert.match(scope, /2007 年：.*2007 年比较数据，经立信审计。原披露精确至 100 元/);
+      assert.match(scope, /2008 年：.*单列数据，经立信审计。原披露精确至 100 元/);
+    }
     await detail.getByRole('button', { name: '关闭详情' }).click();
   }
   await ownershipPage.setViewportSize({ width: 390, height: 844 });
@@ -857,8 +904,8 @@ try {
   assert.deepEqual(ownershipCoverage, [
     { year: 2005, total: 82, unique: 82, covered: 80, missing: ["金通证券股份有限公司","大通证券股份有限公司"] },
     { year: 2006, total: 91, unique: 91, covered: 90, missing: ["大同证券经纪有限责任公司"] },
-    { year: 2007, total: 96, unique: 96, covered: 95, missing: ["大同证券经纪有限责任公司"] },
-    { year: 2008, total: 104, unique: 104, covered: 103, missing: ["大同证券经纪有限责任公司"] },
+    { year: 2007, total: 97, unique: 97, covered: 95, missing: ["大同证券经纪有限责任公司","上海远东证券有限公司"] },
+    { year: 2008, total: 105, unique: 105, covered: 103, missing: ["大同证券经纪有限责任公司","上海远东证券有限公司"] },
     { year: 2009, total: 105, unique: 105, covered: 104, missing: ["大同证券经纪有限责任公司"] },
     { year: 2010, total: 106, unique: 106, covered: 105, missing: ["大同证券经纪有限责任公司"] },
     { year: 2011, total: 108, unique: 108, covered: 108, missing: [] },
@@ -924,7 +971,7 @@ try {
   assert.deepEqual(aeronautical2008, {
     name: '航空证券有限责任公司',
     values: ['12696853068', '-1323677447', '162756117114', '38695711087'],
-    ranks: [84, 97, 86, 89]
+    ranks: [84, 97, 87, 90]
   });
   const debangNetAssets2008 = inspectBrokerData(dataModel => {
     const ranked = dataModel.rows.filter(r => r.year === 2008)
