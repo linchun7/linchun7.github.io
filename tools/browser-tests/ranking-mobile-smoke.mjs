@@ -1164,6 +1164,7 @@ try {
   const header = key => broker.locator('button[data-sort="' + key + '"]');
   const sortDirection = key => header(key).locator('..').getAttribute('aria-sort');
   const tbody = broker.locator('#resultRows');
+  const metricFill = metric => tbody.locator('td[data-metric="' + metric + '"]').first().evaluate(cell => getComputedStyle(cell).backgroundColor);
   await openBroker();
   const latest = await read('editions');
   assert.ok((await tbody.locator('.bank-name').count()) > 100, 'latest rows render immediately');
@@ -1176,6 +1177,7 @@ try {
   assert.equal(await header('rank').locator('.rank-basis-label').textContent(), '\u6309\u8425\u4e1a\u6536\u5165');
   assert.equal(params().get('year'), latest);
   assert.equal(await read('metric'), 'revenue');
+  assert.equal(await metricFill('revenue'), 'rgb(245, 250, 255)', 'default numeric order highlights the full column');
   assert.equal(await broker.locator('link[rel=canonical]').getAttribute('href'), 'https://www.linchun.com.cn/tools/broker_rank/');
   assert.equal(await broker.getByRole('button', { name: '复制当前榜单链接' }).count(), 0);
 
@@ -1185,6 +1187,8 @@ try {
   await broker.locator('#metric').selectOption('profit');
   await header('profit').click();
   assert.equal(await sortDirection('profit'), 'ascending');
+  assert.equal(await metricFill('profit'), 'rgb(245, 250, 255)', 'clicking a metric highlights its full column');
+  assert.notEqual(await metricFill('revenue'), 'rgb(245, 250, 255)');
   const visibleRows = await tbody.locator('tr .bank-name').allTextContents();
   assert.ok(visibleRows.length > 10);
   assert.match(await tbody.locator('tr').last().locator('td').first().innerText(), /^—$/);
@@ -1205,7 +1209,6 @@ try {
   await selectBrokerYear(broker, latest);
   await selectBrokerYear(broker, '2024');
   assert.equal(requests.length, 1, 'revisiting an already loaded year uses the in-page cache');
-  const metricFill = metric => tbody.locator('td[data-metric="' + metric + '"]').first().evaluate(cell => getComputedStyle(cell).backgroundColor);
   await header('rank').click();
   assert.equal(await sortDirection('rank'), 'ascending');
   assert.equal(await sortDirection('profit'), null);
@@ -1220,6 +1223,7 @@ try {
   await header('name').click();
   await header('name').click();
   assert.equal(params().get('sort'), 'name');
+  assert.notEqual(await metricFill('profit'), 'rgb(245, 250, 255)', 'name order does not highlight a numeric metric');
   assert.equal(params().get('dir'), 'desc');
   await broker.setViewportSize({ width: 390, height: 844 });
   await openBroker(broker.url());

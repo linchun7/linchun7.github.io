@@ -251,9 +251,9 @@ html,body,.app-header { background:#fff }
 .broker-rank button[data-sort="rank"]{position:relative;padding-bottom:17px}
 .broker-rank .rank-basis-label{position:absolute;bottom:4px;left:0;right:0;color:#24466b;font-size:11px;font-weight:600;line-height:1;text-align:center;pointer-events:none}
 @media(min-width:681px){
- .broker-rank .rank-order-active .enterprise-table th.is-metric{background:#edf5ff;color:#24466b}
- .broker-rank .rank-order-active .enterprise-table td.is-metric{background:#f5faff;box-shadow:inset 1px 0 #e3eef9,inset -1px 0 #e3eef9}
- .broker-rank .rank-order-active .enterprise-table tbody tr:hover td.is-metric{background:#edf6ff}
+ .broker-rank .metric-order-active .enterprise-table th.is-metric:not([aria-sort]){background:#edf5ff;color:#24466b}
+ .broker-rank .metric-order-active .enterprise-table td.is-metric{background:#f5faff;box-shadow:inset 1px 0 #e3eef9,inset -1px 0 #e3eef9}
+ .broker-rank .metric-order-active .enterprise-table tbody tr:hover td.is-metric{background:#edf6ff}
 }
 .broker-rank .bank-name{white-space:normal;overflow-wrap:anywhere}
 .broker-rank .rank-mobile-mode{display:none}
@@ -712,7 +712,7 @@ function render(){
  refList.hidden=!refNodes.length;refList.replaceChildren(...refNodes);
  if(!display.length&&!referenceRows.length){const tr=make('tr'),td=make('td',refNodes.length?'没有符合排名条件的记录':'没有匹配的券商');td.colSpan=7;tr.append(td);f.append(tr);}
  tbody.replaceChildren(f);
- result.classList.toggle('rank-order-active',!sortRegion&&view==='rank');
+ result.classList.toggle('metric-order-active',!sortRegion&&(view==='rank'||view==='metric'));
  for(const b of options){
   const th=b.parentElement,key=b.dataset.sort;
   th.classList.toggle('is-metric',key===metric);th.removeAttribute('aria-sort');
