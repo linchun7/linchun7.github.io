@@ -1,0 +1,86 @@
+{
+  "items": [
+    {
+      "id": "issuer-7c2f2c8ab3704c082b7c204e",
+      "year": 2006,
+      "entity": "银泰证券经纪有限责任公司",
+      "registeredOn": "2006-09-05",
+      "source": "https://jg.sac.net.cn/financePublicityPub",
+      "attachment": "oldAtc_dqbg/OLD_ATT_0/20130726085937690.pdf",
+      "sha256": "3990d758abaf42222c8b98683d2eddd985c9882abd9e6e8073bdec88445518b4",
+      "physicalPages": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        13,
+        14
+      ],
+      "auditReportNumber": "岳总审字[2007]第292号",
+      "auditReportDate": "2007-03-30",
+      "reportYear": 2006,
+      "nativePrecisionCNY": 0.01,
+      "amountsCents": {
+        "revenue": "2325796819",
+        "profit": "219406356",
+        "assets": "103665102611",
+        "equity": "12219406356"
+      },
+      "scope": "2006 首年公司本部及 11 家承接营业部；营业部经营损益为 9–12 月，不能把注册日指定为全部损益起点。审计无保留、带强调事项；截至年末转让价款未结清、余额付款方式未定，营业部工商变更办理中，收购费用、已付价款和经调整净资产暂列应收；强调事项不影响审计意见。归档审计页未见手签或鲜章。"
+    },
+    {
+      "id": "china-galaxy",
+      "year": 2007,
+      "entity": "中国银河证券股份有限公司",
+      "registeredOn": "2007-01-26",
+      "source": "https://jg.sac.net.cn/financePublicityPub",
+      "attachment": "oldAtc_dqbg/OLD_ATT_0/20130726090101002.pdf",
+      "sha256": "d12180933421705422c79f895e6a2569a2eab10c7aac9a4c8a412085996575f2",
+      "physicalPages": [
+        3,
+        4,
+        5,
+        6,
+        12
+      ],
+      "auditReportNumber": "安永华明(2008)审字第60688537-A01号",
+      "auditReportDate": "2008-03-05",
+      "reportYear": 2007,
+      "nativePrecisionCNY": 1000,
+      "amountsCents": {
+        "revenue": "1446900300000",
+        "profit": "512501300000",
+        "assets": "9442202100000",
+        "equity": "1135380100000"
+      },
+      "scope": "2007 公司财务报表只标年度；1 月 1 日为所购业务经营权转换，1 月 26 日工商设立，不指定财务期间起始日，不与旧银河有限合并。无保留；p5 报表签字，p3 审计页无可见鲜章。工商日期另见 https://www.hkexnews.hk/listedco/listconews/sehk/2017/0110/ltn20170110019_c.pdf#page=39 。"
+    },
+    {
+      "id": "fy2018-csrc-076",
+      "year": 2008,
+      "entity": "瑞信方正证券有限责任公司",
+      "registeredOn": "2008-10-24",
+      "source": "https://jg.sac.net.cn/financePublicityPub",
+      "attachment": "oldAtc_dqbg/OLD_ATT_0/20130726090237159.pdf",
+      "sha256": "9e7da1a516f52232c19f68b200a8a9e764f58fcb0b407cb242b2696d0a275530",
+      "physicalPages": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "auditReportNumber": "KPMG-A(2010)AR No.0014",
+      "auditReportDate": "2010-03-02",
+      "reportYear": 2009,
+      "nativePrecisionCNY": 0.01,
+      "amountsCents": {
+        "revenue": "196639234",
+        "profit": "-481321791",
+        "assets": "79739363157",
+        "equity": "79582414005"
+      },
+      "scope": "签章 FY2009 报告的同主体 FY2008 比较栏；明确期间 2008-10-24–2008-12-31，不是 FY2008 独立审计意见。勿用名称相近但内文为中国民族证券的 FY2008 文件。"
+    }
+  ]
+}

@@ -401,6 +401,11 @@ try {
     ["issuer-b68a30999aa55d84c75f6a4e",2011,{"revenue":"8955683220","profit":"-2457730835","assets":"126482003717","equity":"77602269169"},"2011 年 4 月成立，首年不足全年，不参与排名。"],
     ["fy2018-csrc-022",2012,{"revenue":"5856669110","profit":"-5596336870","assets":"77301749086","equity":"74403663130"},"数据取自公司 2013 年度财务报表的 2012 年比较栏；首年不足全年，不参与排名。"],
   );
+  expectedHistoryReferences.push(
+    ["issuer-7c2f2c8ab3704c082b7c204e",2006,{"revenue":"2325796819","profit":"219406356","assets":"103665102611","equity":"12219406356"},"2006 年 9 月成立，首年数据含承接的 11 家证券营业部，不参与排名。"],
+    ["china-galaxy",2007,{"revenue":"1446900300000","profit":"512501300000","assets":"9442202100000","equity":"1135380100000"},"2007 年 1 月成立并承接原银河证券部分业务，首年不参与排名。"],
+    ["fy2018-csrc-076",2008,{"revenue":"196639234","profit":"-481321791","assets":"79739363157","equity":"79582414005"},"数据取自公司 2009 年度财务报表的 2008 年比较栏；首年不足全年，不参与排名。"],
+  );
   const compareReference = (a, b) => (a[1] - b[1]) || a[0].localeCompare(b[0]);
   assert.deepEqual(changedHistoryReferences.sort(compareReference), expectedHistoryReferences.sort(compareReference));
 
