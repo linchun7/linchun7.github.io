@@ -263,6 +263,9 @@ th:not([aria-sort]) [data-dir="both"],th[aria-sort=ascending] [data-dir="up"],th
 .detail-sort-icon svg{width:14px;height:14px;stroke-width:2.25}
 @media(max-width:680px){
  .broker-rank #results:not(:has(#rank-full-table:checked)) th button svg[data-sort-icon]{width:11px;height:11px;flex-basis:11px}
+ .broker-rank #results.metric-order-active:has(#rank-full-table:checked) .enterprise-table th.is-metric:not([aria-sort]){background:#edf5ff;color:#24466b}
+ .broker-rank #results.metric-order-active:has(#rank-full-table:checked) .enterprise-table td.is-metric{background:#f5faff;box-shadow:inset 1px 0 #e3eef9,inset -1px 0 #e3eef9}
+ .broker-rank #results.metric-order-active:has(#rank-full-table:checked) .enterprise-table tbody tr:hover td.is-metric{background:#edf6ff}
 }
 .broker-dialog-header .broker-close{-webkit-appearance:none;appearance:none;color:#263b52;-webkit-text-fill-color:#263b52;cursor:pointer}
 .broker-dialog-header .broker-close::before{content:none}
