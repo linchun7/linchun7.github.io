@@ -1,0 +1,108 @@
+{
+  "scope": "FY2014 三家券商控制角色，FY2010 国君资管两项仅供查阅，国都早期过户事件；不变更排名、主要股东或财务适格。",
+  "unit": "CNY cents",
+  "items": [
+    {
+      "id": "guojin-securities",
+      "year": 2014,
+      "entity": "国金证券股份有限公司",
+      "sources": [
+        {
+          "url": "https://file.finance.sina.com.cn/211.154.219.97%3A9494/MRGG/CNSESH_STOCK/2015/2015-3/2015-03-16/1653123.PDF#page=55",
+          "attachment": "1653123.PDF",
+          "physicalPages": [
+            54,
+            55
+          ],
+          "basis": "公司当年年报原件；分别列明长沙九芝堂（集团）有限公司为控股股东、陈金霞为实际控制人。清华控股仍按原主要股东信息列示。"
+        }
+      ]
+    },
+    {
+      "id": "issuer-fd0eb85a540527da839ca0f0",
+      "year": 2014,
+      "entity": "东吴证券股份有限公司",
+      "sources": [
+        {
+          "url": "https://pdf.dfcfw.com/pdf/H2_AN201504170009245825_1.pdf#page=71",
+          "attachment": "H2_AN201504170009245825_1.pdf",
+          "physicalPages": [
+            71,
+            72
+          ],
+          "basis": "公司当年年报原件；苏州国际发展集团有限公司为控股股东，苏州市国有资产监督管理委员会为实际控制人。"
+        }
+      ]
+    },
+    {
+      "id": "issuer-dbdfab7fb8bd15ad0840347d",
+      "year": 2014,
+      "entity": "西部证券股份有限公司",
+      "sources": [
+        {
+          "url": "https://static.cninfo.com.cn/finalpage/2014-11-04/1200368038.PDF#page=11",
+          "attachment": "1200368038.PDF",
+          "physicalPages": [
+            11
+          ],
+          "basis": "发行预案明确陕西省电力建设投资开发公司为控股股东。"
+        },
+        {
+          "url": "https://static.cninfo.com.cn/finalpage/2015-04-28/1200921645.PDF#page=3",
+          "attachment": "1200921645.PDF",
+          "physicalPages": [
+            3
+          ],
+          "basis": "年末原年报摘要确认控制链及持股路径；不倒填次年核准的实控人变更。"
+        }
+      ]
+    },
+    {
+      "id": "issuer-0428b57ace6fd9086e72f9e3",
+      "year": 2010,
+      "entity": "上海国泰君安证券资产管理有限公司",
+      "amountsCents": {
+        "profit": "6812630800",
+        "equity": "86812630800"
+      },
+      "sources": [
+        {
+          "url": "https://pdf.dfcfw.com/pdf/H2_AN201402120005091747_1.PDF#page=51",
+          "attachment": "H2_AN201402120005091747_1.PDF",
+          "physicalPages": [
+            51
+          ],
+          "basis": "母公司经审财务报表附注四3按子公司全称分别列示成立至年末净利润和期末净资产。首期不足全年，营收及总资产未取值。"
+        }
+      ]
+    },
+    {
+      "id": "issuer-ea69363b6bbb91aeb172437f",
+      "year": 2024,
+      "entity": "国都证券股份有限公司",
+      "sources": [
+        {
+          "url": "https://static.cninfo.com.cn/finalpage/2025-04-11/1223057398.PDF#page=118",
+          "attachment": "1223057398.PDF",
+          "physicalPages": [
+            118
+          ],
+          "basis": "浙商证券2024年度报告披露股份在2024年12月26日完成过户。"
+        },
+        {
+          "url": "https://xinsanban.eastmoney.com/Article/NoticeContent?id=AN202412271641451115",
+          "attachment": "国都证券第一大股东变更完成公告（AN202412271641451115）",
+          "basis": "国都证券同期原公告确认浙商证券成为第一大股东。"
+        },
+        {
+          "url": "https://static.cninfo.com.cn/finalpage/2026-04-18/1225119499.PDF#page=162",
+          "attachment": "1225119499.PDF",
+          "physicalPages": [
+            162
+          ],
+          "basis": "浙商证券2025年度报告将董事会换届后的取得控制权列为2025年5月15日，保留独立事件。"
+        }
+      ]
+    }
+  ]
+}
