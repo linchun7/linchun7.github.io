@@ -508,8 +508,38 @@ try {
     ["issuer-7a47d756b86e27021db4ca36",2006,{"revenue":"86669561392","profit":"22632733884","assets":"726161470772","equity":"88443843058"},"数据取自 2007 年年报调整后的 2006 年单体比较栏，与本榜 2006 年原口径不同，不参与排名。"],
   );
   expectedHistoryReferences.push(["issuer-40251a99cd179d0fa367ccd6",2005,{"revenue":"5733958582","profit":"-10438810333","assets":"50287377536","equity":"-46387665524"},"2006 年更名为英大证券。2005 年数据取自次年年报的单体比较栏，仅供查阅，不参与排名。"]);
+  const supplementalReferences = [
+    ["issuer-historical-taiyang-securities",2007,"泰阳证券有限责任公司",{"revenue":"234596690000","assets":"979243230000"},["23.46","—","97.92","—"],"营业收入和总资产据方正证券招股说明书列示；净利润和净资产暂缺，不参与排名。"],
+    ["issuer-b8c788c18381491e48bad14e",2015,"申万宏源西部证券有限公司",{"revenue":"332826939107","profit":"178127707954","assets":"2323820259048","equity":"298127707954"},["33.28","17.81","232.38","29.81"],"首期财务期间为 2015 年 1 月 20 日（营业执照签发日）至 12 月 31 日，不参与排名。"],
+    ["issuer-b59df51f163c2f0899a7093b",2020,"网信证券有限责任公司",{"revenue":"5169167420","profit":"-6117924378","assets":"70507386760","equity":"-362667203270"},["0.52","−0.61","7.05","−36.27"],"财务数据采用后续审计披露的更正数；审计报告为保留意见，仅供查阅。"],
+  ];
+  for (const [id, year, , financials, , sourceNote] of supplementalReferences) {
+    expectedHistoryReferences.push([id, year, financials, sourceNote]);
+  }
   const compareReference = (a, b) => (a[1] - b[1]) || a[0].localeCompare(b[0]);
   assert.deepEqual(changedHistoryReferences.sort(compareReference), expectedHistoryReferences.sort(compareReference));
+
+  const supplementalReferencePage = await browser.newPage();
+  try {
+    for (const [, year, name, , formatted, sourceNote] of supplementalReferences) {
+      await supplementalReferencePage.goto(base + '/tools/broker_rank/?year=' + year);
+      await selectBrokerYear(supplementalReferencePage, year);
+      await supplementalReferencePage.locator('#companySearch').fill(name);
+      const company = supplementalReferencePage.getByRole('button', { name, exact: true });
+      const rankRow = supplementalReferencePage.locator('#resultRows tr').filter({ has: company });
+      assert.equal((await rankRow.locator('td').first().textContent()).trim(), '—');
+      assert.deepEqual(await rankRow.locator('td').evaluateAll(cells => cells.slice(2, 6).map(cell => cell.textContent.trim())), ['—','—','—','—']);
+      await company.click();
+      const detail = supplementalReferencePage.locator('#issuerDetail[open]');
+      await detail.waitFor();
+      const history = detail.locator('.detail-table .detail-active-year');
+      assert.deepEqual((await history.locator('td').allTextContents()).map(value => value.trim()), formatted);
+      assert.equal(await history.getByText('未排名', { exact: true }).count(), 1);
+      assert.equal(await detail.locator('.detail-reference-notes li').getByText(year + ' 年：' + sourceNote, { exact: true }).count(), 1);
+    }
+  } finally {
+    await supplementalReferencePage.close();
+  }
 
   for (const [year, search, name] of [
     [2008,"四川省天风证券经纪有限责任公司","天风证券经纪有限责任公司"],
