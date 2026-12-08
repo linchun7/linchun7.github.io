@@ -1660,7 +1660,7 @@
     {"id":"issuer-40251a99cd179d0fa367ccd6","year":2013,"name":"英大证券有限责任公司","revenue":"44186988319","profit":"12611038165","assets":"523416238906","equity":"222606797142"},
     {"id":"china-galaxy","year":2013,"name":"中国银河证券股份有限公司","revenue":"684392994694","profit":"212514908083","assets":"6959018605543","equity":"2503907379483"},
     {"id":"guojin-securities","year":2013,"name":"国金证券股份有限公司","revenue":"146339647456","profit":"30725529204","assets":"1263030290933","equity":"671308784275"},
-    {"id":"issuer-c3d00c1e5c5afb22e1cf6909","year":2013,"name":"国元证券股份有限公司","revenue":"170544160260","profit":"55115420775","assets":"2863623110476","equity":"1521657249400"},
+    {"id":"issuer-c3d00c1e5c5afb22e1cf6909","year":2013,"name":"国元证券股份有限公司","revenue":"170664821801","profit":"55236082316","assets":"2875932942100","equity":"1533967081024","sourceNote":"按 2014 年年报披露的调整后母公司数据。"},
     {"id":"issuer-f0e0ac8c7a519edad5fbfc93","year":2013,"name":"国盛证券有限责任公司","revenue":"52243191723","profit":"14605066394","assets":"498509352265","equity":"187669697562"},
     {"id":"issuer-00f373a35bd29c20de859a8d","year":2013,"name":"江海证券有限公司","revenue":"57367643877","profit":"10838541902","assets":"1508910181089","equity":"224620419595"},
     {"id":"issuer-6d326849c395ce4436fbf46d","year":2013,"name":"上海海通证券资产管理有限公司","revenue":"11960808931","profit":"-16184783550","assets":"112860788485","equity":"85610143293"},
@@ -6447,6 +6447,7 @@
       }
     },
     "huatai-securities": {
+      "searchAliases": ["江苏省证券公司"],
       "ownership": {
         "asOf": "2025-12-31",
         "role": "主要股东",

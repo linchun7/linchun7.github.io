@@ -1,0 +1,16 @@
+{
+  "scope":"FY2013 Guoyuan audited adjusted standalone comparatives and one historical-name search alias for Huatai.",
+  "revision":{
+    "id":"issuer-c3d00c1e5c5afb22e1cf6909","year":2013,"unit":"CNY cents",
+    "before":{"revenue":"170544160260","profit":"55115420775","assets":"2863623110476","equity":"1521657249400"},
+    "after":{"revenue":"170664821801","profit":"55236082316","assets":"2875932942100","equity":"1533967081024"},
+    "sources":[
+      {"url":"https://static.cninfo.com.cn/finalpage/2015-03-17/1200707168.PDF#page=18","physicalPages":[18,22,122,123,126],"basis":"2014 年年报：调整前后对照、母公司财务分析、母公司资产负债表年初余额及母公司利润表上期金额。"},
+      {"url":"https://www.gyzq.com.cn/upload/20170714/20170714150350324.PDF#page=22","physicalPages":[22],"basis":"公司网站发布的同一年度报告。"}
+    ],
+    "equityRankChanges":[{"id":"issuer-c3d00c1e5c5afb22e1cf6909","from":13,"to":12},{"id":"issuer-9bf8dc8da71bbbfd3abf65f3","from":12,"to":13}]
+  },
+  "searchAliases":[
+    {"id":"huatai-securities","aliases":["江苏省证券公司"],"url":"https://static.cninfo.com.cn/finalpage/2010-02-25/57623772.PDF#page=42","physicalPage":42,"basis":"华泰证券首次公开发行招股说明书，直接列明设立前身。"}
+  ]
+}

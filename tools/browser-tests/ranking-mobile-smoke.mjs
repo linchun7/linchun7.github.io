@@ -480,6 +480,8 @@ try {
     [2025,"郑州市证券公司","民生证券股份有限公司"],
     [2025,"郑州证券有限责任公司","民生证券股份有限公司"],
     [2025,"黄河证券有限责任公司","民生证券股份有限公司"],
+    [2005, "江苏省证券公司", "华泰证券有限责任公司"],
+    [2025, "江苏省证券公司", "华泰证券股份有限公司"],
     [2023, '国证资管', '安信证券资产管理有限公司'],
     [2023, '安信资管', '安信证券资产管理有限公司'],
     [2024, '国证资管', '国投证券资产管理有限公司'],
@@ -495,10 +497,22 @@ try {
     await selectBrokerYear(rosterPage, String(year));
     await rosterPage.locator('#companySearch').fill(search);
     assert.equal(await rowNamed(name).count(), 1);
+    if (search === "江苏省证券公司") {
+      assert.deepEqual(await resultRows.locator(".bank-name").allTextContents(), [name]);
+    }
     if (/^(郑州市证券公司|郑州证券有限责任公司|黄河证券有限责任公司)$/.test(search)) {
       assert.equal(await resultRows.getByRole("button", {name: /国联民生|承销保荐/}).count(), 0);
     }
   }
+  const guoyuan2013 = inspectBrokerData(dataModel => {
+    const rows = dataModel.rows.filter(row => row.year === 2013);
+    const row = rows.find(r => r.id === 'issuer-c3d00c1e5c5afb22e1cf6909');
+    return [row, ...['issuer-c3d00c1e5c5afb22e1cf6909', 'issuer-9bf8dc8da71bbbfd3abf65f3'].map(id => {
+      const r = rows.find(row => row.id === id);
+      return 1 + rows.filter(peer => BigInt(peer.equity) > BigInt(r.equity)).length;
+    })];
+  });
+  assert.deepEqual(guoyuan2013, [{"id":"issuer-c3d00c1e5c5afb22e1cf6909","year":2013,"name":"国元证券股份有限公司","revenue":"170664821801","profit":"55236082316","assets":"2875932942100","equity":"1533967081024","sourceNote":"按 2014 年年报披露的调整后母公司数据。"}, 12, 13]);
   const everbright2008 = inspectBrokerData(dataModel => {
     const rows = dataModel.rows.filter(row => row.year === 2008);
     const row = rows.find(row => row.id === 'everbright-securities');
