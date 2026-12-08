@@ -406,6 +406,11 @@ try {
     ["china-galaxy",2007,{"revenue":"1446900300000","profit":"512501300000","assets":"9442202100000","equity":"1135380100000"},"2007 年 1 月成立并承接原银河证券部分业务，首年不参与排名。"],
     ["fy2018-csrc-076",2008,{"revenue":"196639234","profit":"-481321791","assets":"79739363157","equity":"79582414005"},"数据取自公司 2009 年度财务报表的 2008 年比较栏；首年不足全年，不参与排名。"],
   );
+  expectedHistoryReferences.push(
+    ["csc-financial",2005,{"revenue":"3889604811","profit":"-19536662070","assets":"923070877722","equity":"250511260071"},"2005 年 11 月成立。数据取自 2006 年度财务报表的 2005 年母公司比较栏，不参与排名。"],
+    ["fy2018-csrc-114",2005,{"revenue":"5762925176","profit":"-2872492651","assets":"554179311514","equity":"147127507349"},"数据取自 2006 年度财务报表，2005 年损益仅涵盖 11–12 月，不参与排名。"],
+    ["issuer-c3d00c1e5c5afb22e1cf6909",2007,{"revenue":"400212172260","profit":"224959122482","assets":"1860089334988","equity":"514405194489"},"2007 年完成吸收合并，详情列示重组后主体年报的母公司数据，不参与排名。"],
+  );
   const compareReference = (a, b) => (a[1] - b[1]) || a[0].localeCompare(b[0]);
   assert.deepEqual(changedHistoryReferences.sort(compareReference), expectedHistoryReferences.sort(compareReference));
 

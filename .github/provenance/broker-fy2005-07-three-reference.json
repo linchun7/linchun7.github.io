@@ -1,0 +1,71 @@
+{
+  "items": [
+    {
+      "id": "csc-financial",
+      "year": 2005,
+      "entity": "中信建投证券有限责任公司",
+      "source": "https://jg.sac.net.cn/financePublicityPub",
+      "attachment": "oldAtc_dqbg/OLD_ATT_0/20130726085938549.pdf",
+      "sha256": "2ede39f8563e1d53562cc8e842a7d4886b2724699611da14b94c8dde0d66eee8",
+      "physicalPages": [
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "nativePrecisionCNY": 0.01,
+      "amountsCents": {
+        "revenue": "3889604811",
+        "profit": "-19536662070",
+        "assets": "923070877722",
+        "equity": "250511260071"
+      },
+      "scope": "天华中兴审字[2007]第1137-01号；2007-01-20；FY2006 无保留带强调，打印版无可见章。FY2005 不是独立审计意见。2005-11-02 获执照；12-12 签约、12-16 华夏业务移交，不指定损益起算日。"
+    },
+    {
+      "id": "fy2018-csrc-114",
+      "year": 2005,
+      "entity": "中国建银投资证券有限责任公司",
+      "source": "https://jg.sac.net.cn/financePublicityPub",
+      "attachment": "oldAtc_dqbg/OLD_ATT_0/20130726085929252.pdf",
+      "sha256": "0fd40abc3e3b83db1fb47a3a3ca99e77ed1e7d97ee13b19d5b236e7139ff3312",
+      "physicalPages": [
+        2,
+        3,
+        4
+      ],
+      "nativePrecisionCNY": 0.01,
+      "amountsCents": {
+        "revenue": "5762925176",
+        "profit": "-2872492651",
+        "assets": "554179311514",
+        "equity": "147127507349"
+      },
+      "scope": "中审 2007-03-10 签章无保留，仅对 FY2006；资产和权益取 FY06 期初数，损益取 FY05 11–12月比较栏。2005-09-28 法人设立，不等同损益起算。与南方证券为不同法人。"
+    },
+    {
+      "id": "issuer-c3d00c1e5c5afb22e1cf6909",
+      "year": 2007,
+      "entity": "国元证券股份有限公司",
+      "source": "https://static.cninfo.com.cn/finalpage/2008-01-24/36927874.PDF",
+      "sha256": "2c34df02b58860269d0c4b382c2ed92b6677f4b85e5a403ffc740db65d41b0ac",
+      "physicalPages": [
+        7,
+        95,
+        96,
+        97,
+        98,
+        99
+      ],
+      "nativePrecisionCNY": 0.01,
+      "amountsCents": {
+        "revenue": "400212172260",
+        "profit": "224959122482",
+        "assets": "1860089334988",
+        "equity": "514405194489"
+      },
+      "scope": "华普审字[2008]第0045号；2008-01-22 无保留。物理 pp95–96 为印页93–94审计；物理 pp97–99 为印页95–97报表，取2007母公司列，非合并列、非北京化二历史、非原国元有限未经重组全年。物理 p7 2007-09-29重组核准、10-25完成变更，不指定财务起算。"
+    }
+  ]
+}
