@@ -1,0 +1,73 @@
+{
+  "items": [
+    {
+      "id": "issuer-a2f42240d96a6aa769cb660e",
+      "year": 2007,
+      "entity": "东北证券股份有限公司",
+      "source": "https://jg.sac.net.cn/financePublicityPub",
+      "attachment": "oldAtc_dqbg/OLD_ATT_0/20130726090103487.pdf",
+      "sha256": "5a22b3ae4c3a18bc0b44837e6656bda37fde37a4156efbc04c086802318cffdd",
+      "physicalPages": [
+        51,
+        69,
+        70,
+        71,
+        91
+      ],
+      "nativePrecisionCNY": 0.01,
+      "amountsCents": {
+        "revenue": "252411636753",
+        "profit": "111310129429",
+        "assets": "1308585063263",
+        "equity": "193260756397"
+      },
+      "scope": "FY08 母公司比较栏，原 FY07 母公司 R2524116367.53/N1116144109.07/A13291070607.96/E2142370354.08 元。冲销商誉205219975.33元并补提税3042814.78元及重组律师费1500000元；N 减 3042814.78、E 减 209762790.11（同报告调整表）。不与原东北证券有限责任公司主体记录混填。"
+    },
+    {
+      "id": "issuer-74f85b559faece8e199f61d5",
+      "year": 2007,
+      "entity": "海通证券股份有限公司",
+      "source": "https://jg.sac.net.cn/financePublicityPub",
+      "attachment": "oldAtc_dqbg/OLD_ATT_0/20130726090012127.pdf",
+      "sha256": "f219048ef0574f2836d4f0bac88daf330979276309bd3f9a7080deb612085d13",
+      "physicalPages": [
+        76,
+        77,
+        78,
+        79,
+        81,
+        85
+      ],
+      "nativePrecisionCNY": 0.01,
+      "amountsCents": {
+        "revenue": "1047070308539",
+        "profit": "535332567447",
+        "assets": "9457301562143",
+        "equity": "3649194172686"
+      },
+      "scope": "立信无保留，FY07 正式母公司报表；FY08 母公司同期比较栏交叉一致。参照 https://static.cninfo.com.cn/finalpage/2008-04-10/38667389.PDF 和 https://static.cninfo.com.cn/finalpage/2009-04-17/51410767.PDF 。不修改既有海通历史描述，不推及 2024 范围。"
+    },
+    {
+      "id": "issuer-3bb26d5641f690d1047242c5",
+      "year": 2011,
+      "entity": "第一创业摩根大通证券有限责任公司",
+      "source": "https://jg.sac.net.cn/financePublicityPub",
+      "attachment": "oldAtc_dqbg/OLD_ATT_0/20130726091112018.pdf",
+      "sha256": "99f1928a88b1915d7b53aa38ff86663c6a66c17ee277ece3ea75e05585d5722b",
+      "physicalPages": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "nativePrecisionCNY": 0.01,
+      "amountsCents": {
+        "revenue": "7968320121",
+        "profit": "-3759040927",
+        "assets": "80558262925",
+        "equity": "76258406673"
+      },
+      "scope": "普华永道中天审字(2013)第21174号；2013-03-07签章无保留仅对 FY12 报表。所附 FY11 比较栏损益期间 2011-05-26至12-31。与今第一创业证券承销保荐同一法人，不是摩根大通证券（中国）或第一创业母公司。"
+    }
+  ]
+}
