@@ -1,0 +1,87 @@
+{
+  "items": [
+    {
+      "id": "issuer-8f41259cee8e85986c8de3dc",
+      "year": 2011,
+      "entity": "摩根士丹利华鑫证券有限责任公司",
+      "periodStart": "2011-05-04",
+      "periodEnd": "2011-12-31",
+      "source": "https://jg.sac.net.cn/financePublicityPub",
+      "attachment": "20130726090800862",
+      "sha256": "a013756180e9666e03ad57ef9f246335552e61e888346c85483f41309bc8cf98",
+      "physicalPages": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "auditReportNumber": "德师报(审)字(12)第 P0182 号",
+      "auditReportDate": "2012-02-27",
+      "reportYear": 2011,
+      "nativePrecisionCNY": 0.01,
+      "amountsCents": {
+        "revenue": "1814300604",
+        "profit": "-15068785941",
+        "assets": "102513461251",
+        "equity": "86931214062"
+      },
+      "scope": "standalone audited first reporting period from establishment; detail only, no rank"
+    },
+    {
+      "id": "issuer-b68a30999aa55d84c75f6a4e",
+      "year": 2011,
+      "entity": "华英证券有限责任公司",
+      "periodStart": "2011-04-20",
+      "periodEnd": "2011-12-31",
+      "source": "https://jg.sac.net.cn/financePublicityPub",
+      "attachment": "20130726090723549",
+      "sha256": "078380cdf93c0521be22168b8a571ed479f32316be95f5bdc7cd8e71536c9e55",
+      "physicalPages": [
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "auditReportNumber": "安永华明(2012)审字第60961442_B01号",
+      "auditReportDate": "2012-03-30",
+      "reportYear": 2011,
+      "nativePrecisionCNY": 0.01,
+      "amountsCents": {
+        "revenue": "8955683220",
+        "profit": "-2457730835",
+        "assets": "126482003717",
+        "equity": "77602269169"
+      },
+      "scope": "standalone audited first reporting period from establishment; detail only, no rank"
+    },
+    {
+      "id": "fy2018-csrc-022",
+      "year": 2012,
+      "entity": "东方花旗证券有限公司",
+      "periodStart": "2012-06-04",
+      "periodEnd": "2012-12-31",
+      "source": "https://jg.sac.net.cn/financePublicityPub",
+      "attachment": "2014-04-29/dqbg/201404291829420.pdf",
+      "sha256": "0db35bb8f1bead694666ca060b75ebd7d254c1c5747e8b416b3b35e3dd9b40a7",
+      "physicalPages": [
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "auditReportNumber": "毕马威华振审字第 1400504 号",
+      "auditReportDate": "2014-04-25",
+      "reportYear": 2013,
+      "nativePrecisionCNY": 0.01,
+      "amountsCents": {
+        "revenue": "5856669110",
+        "profit": "-5596336870",
+        "assets": "77301749086",
+        "equity": "74403663130"
+      },
+      "scope": "standalone FY2012 comparative column in signed FY2013 annual report; not independently verified by a separate FY2012 opinion; detail only, no rank"
+    }
+  ]
+}
