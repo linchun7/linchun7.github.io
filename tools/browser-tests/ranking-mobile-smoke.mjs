@@ -643,6 +643,47 @@ try {
     const board = entries.findIndex(entry => entry.includes('董事会换届后，浙商证券取得控制权'));
     assert.ok(board >= 0 && entries.findIndex(entry => entry.includes(transfer)) > board);
     assert.equal(entries.filter(entry => entry.includes(transfer)).length, 1);
+    await detail.getByRole('button', { name: '关闭详情' }).click();
+    await selectBrokerYear(ownershipPage, 2014);
+    await openCompany('国海证券股份有限公司');
+    const profile = detail.locator('.detail-company-profile');
+    await profile.getByText('广西投资集团、广西桂东电力、广西荣桂贸易', { exact: true }).waitFor();
+    assert.equal(await profile.getByText('实际控制人', { exact: true }).count(), 0);
+    await detail.getByRole('button', { name: '关闭详情' }).click();
+    await openCompany('国信证券股份有限公司');
+    await profile.getByText('深圳市国资委', { exact: true }).waitFor();
+    assert.equal(await profile.getByText('深圳市投资控股', { exact: true }).count(), 1);
+    assert.equal(await profile.getByText('股权数据截至 2014-12-31', { exact: true }).count(), 1);
+    await detail.getByRole('button', { name: '关闭详情' }).click();
+    await selectBrokerYear(ownershipPage, 2015);
+    await openCompany('华泰证券股份有限公司');
+    await profile.getByText('江苏省国资委', { exact: true }).waitFor();
+    assert.equal(await profile.getByText('江苏省国信资产管理集团、江苏交通控股', { exact: true }).count(), 1);
+    assert.equal(await profile.getByText('股权数据截至 2015-12-31', { exact: true }).count(), 1);
+    await detail.getByRole('button', { name: '关闭详情' }).click();
+    await selectBrokerYear(ownershipPage, 2025);
+    await openCompany('国海证券股份有限公司');
+    await profile.locator('.detail-region-note').getByText('最终控制方：广西壮族自治区国资委', { exact: true }).waitFor();
+    await detail.getByRole('button', { name: '关闭详情' }).click();
+    await openCompany('东莞证券股份有限公司');
+    const dongguan = detail.locator('.detail-important-changes');
+    await dongguan.locator('dt').getByText('2025-06-26', { exact: true }).waitFor();
+    assert.deepEqual(await dongguan.locator('dd').allTextContents(), ['东莞金控与东莞控股受让锦龙股份所持部分股权，实际控制人不变。']);
+    await detail.getByRole('button', { name: '关闭详情' }).click();
+    const rename = '2011 年 11 月更名为中国中投证券';
+    for (const [year, name] of [[2018, '中国中投证券有限责任公司'], [2019, '中国中金财富证券有限公司']]) {
+      await selectBrokerYear(ownershipPage, year);
+      await openCompany(name);
+      const origin = detail.locator('.detail-profile-origin');
+      await origin.getByText(rename, { exact: false }).waitFor();
+      assert.equal((await origin.innerText()).split(rename).length, 2);
+      assert.equal(await detail.locator('.detail-important-changes dt').getByText('2019-08-13', { exact: true }).count(), 1);
+      assert.equal(await detail.locator('.detail-important-changes dd').getByText(rename, { exact: false }).count(), 0);
+      await detail.getByRole('button', { name: '关闭详情' }).click();
+    }
+    await openCompany('中国国际金融股份有限公司');
+    await detail.locator('.detail-profile-origin').waitFor();
+    assert.equal(await detail.getByText(rename, { exact: false }).count(), 0);
   } finally {
     await ownershipPage.close();
   }

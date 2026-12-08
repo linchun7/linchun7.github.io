@@ -1,0 +1,114 @@
+{
+  "scope": "Historical profile corrections only; no ranking eligibility, financial values, regions or search identity changes.",
+  "items": [
+    {
+      "id": "issuer-5dd67570559f84b208a04f0c",
+      "year": 2014,
+      "entity": "国海证券股份有限公司",
+      "sources": [
+        {
+          "url": "https://pdf.dfcfw.com/pdf/H2_AN201503250008906980_1.pdf",
+          "attachment": "H2_AN201503250008906980_1.pdf",
+          "printedPages": [
+            81,
+            82
+          ],
+          "basis": "年报明确报告期末无控股股东及实际控制人；年末股权图未把广西国资委列为国海证券实控人。仅移除错误字段，不改其他年度。"
+        },
+        {
+          "url": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=1670960&stockid=000750",
+          "attachment": "国海证券2014年年度报告摘要",
+          "basis": "报告期末前十名持股表列现有三名主要股东。"
+        }
+      ]
+    },
+    {
+      "id": "issuer-619c4f6f4c33ab0e64d4fb84",
+      "year": 2014,
+      "entity": "国信证券股份有限公司",
+      "sources": [
+        {
+          "url": "https://disc.static.szse.cn/disc/disk01/finalpage/2015-04-29/776be7be-e244-47af-a316-532cf0b6d7aa.PDF#page=82",
+          "attachment": "776be7be-e244-47af-a316-532cf0b6d7aa.PDF",
+          "physicalPages": [
+            82
+          ],
+          "basis": "实控人深圳市国资委持有控股股东深投控100%；保留原控股股东。"
+        }
+      ]
+    },
+    {
+      "id": "huatai-securities",
+      "year": 2015,
+      "entity": "华泰证券股份有限公司",
+      "sources": [
+        {
+          "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2016/0330/ltn20160330061_c.pdf#page=99",
+          "attachment": "ltn20160330061_c.pdf",
+          "physicalPages": [
+            99
+          ],
+          "printedPages": [
+            98
+          ],
+          "basis": "实控人表及产权控制图列江苏省国资委；不改变既有主要股东。"
+        }
+      ]
+    },
+    {
+      "id": "issuer-258961784b6eef7c94a17028",
+      "year": 2025,
+      "entity": "东莞证券股份有限公司",
+      "sources": [
+        {
+          "url": "https://static.cninfo.com.cn/finalpage/2025-06-30/1224039445.PDF#page=1",
+          "attachment": "1224039445.PDF",
+          "physicalPages": [
+            1
+          ],
+          "basis": "发行人披露2025年6月26日股份交割、出具最新股东名册；当时名称东莞金控。"
+        },
+        {
+          "url": "https://static.cninfo.com.cn/finalpage/2026-03-30/1225054520.PDF#page=83",
+          "attachment": "1225054520.PDF",
+          "physicalPages": [
+            83
+          ],
+          "basis": "受让的是锦龙股份所持部分股权（公司总股本20%），不是全数出售。"
+        },
+        {
+          "url": "https://static.sse.com.cn/disclosure/bond/announcement/company/c/new/2026-03-30/188393_20260330_T334.pdf#page=9",
+          "attachment": "188393_20260330_T334.pdf",
+          "physicalPages": [
+            9
+          ],
+          "basis": "发行人债券年度报告确认报告期内实际控制人不变。"
+        }
+      ]
+    },
+    {
+      "id": "issuer-d142ac244a62d3d9a5a30280",
+      "detailHistoryId": "fy2018-csrc-114",
+      "year": 2011,
+      "entity": "中国中金财富证券有限公司",
+      "sources": [
+        {
+          "url": "https://static.sse.com.cn/disclosure/bond/announcement/company/c/new/2024-05-22/241027_20240522_Y8XD.pdf#page=7",
+          "attachment": "241027_20240522_Y8XD.pdf",
+          "physicalPages": [
+            7
+          ],
+          "basis": "发行人主体概况明确2011年11月更名为中国中投证券有限责任公司。"
+        },
+        {
+          "url": "https://static.cninfo.com.cn/finalpage/2023-04-25/1216580899.pdf#page=12",
+          "attachment": "1216580899.pdf",
+          "physicalPages": [
+            12
+          ],
+          "basis": "2019年8月13日工商更名为中国中金财富证券有限公司，既有独立事件保持。"
+        }
+      ]
+    }
+  ]
+}
