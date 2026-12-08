@@ -824,6 +824,17 @@ try {
       assert.equal(await detail.locator(".detail-important-changes").getByText(/在(上交所|深交所|港交所)上市/).count(), 0);
       await close();
     }
+    await open(2017, "浙商证券股份有限公司");
+    assert.match(await detail.locator(".detail-profile-origin").textContent(), /前身金信证券于2002年5月成立。2017 年在上交所上市。/);
+    assert.equal(await detail.locator(".detail-important-changes").getByText(/在上交所上市/).count(), 0);
+    await close();
+    for (const [year, name, date, copy] of [[2020,"湘财证券股份有限公司","2020-06","哈高科（现湘财股份）完成股份过户，成为控股股东。"],[2015,"安信证券股份有限公司","2015-02","中纺投资（现国投资本）及其子公司完成股份过户，中纺投资成为控股股东。"],[2013,"中山证券有限责任公司","2013-09","锦龙股份完成首批股权过户，成为控股股东。"]]) {
+      await open(year, name);
+      const transfer = detail.locator(".detail-important-changes").getByText(copy, { exact: true });
+      assert.equal(await transfer.count(), 1);
+      assert.equal(await transfer.evaluate(el => el.previousElementSibling.textContent), date);
+      await close();
+    }
     const fields = await open(2014, '上海证券有限责任公司');
     assert.equal(fields['控股股东'], '国泰君安证券');
     const changes = detail.locator('.detail-important-changes');
