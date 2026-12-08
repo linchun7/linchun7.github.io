@@ -1,0 +1,58 @@
+{
+  "scope": "Verified legal history details only; rank, finance, annual data and aliases unchanged.",
+  "items": [
+    {
+      "id": "issuer-360648415ae297f7609d2a99",
+      "relatedHistoryId": "issuer-4ac8f0e8135120a06d510355",
+      "entity": "诚通证券股份有限公司（原新时代证券）",
+      "sources": [
+        {
+          "url": "https://static.sse.com.cn/bond/bridge2/disclosure/announcement/c/202503/db8ca0_20250306_CS97.pdf#page=18",
+          "physicalPages": [
+            18
+          ],
+          "basis": "2022年4月11日完成股份转让工商备案；不等于3月核准、5月结束接管或6月工商更名。"
+        },
+        {
+          "url": "https://www.cctgsc.com.cn/newsshow?newid=9122",
+          "basis": "发行人大事记确认中国诚通于2022年4月成为控股股东。"
+        }
+      ]
+    },
+    {
+      "id": "issuer-76129db9785558761c45d062",
+      "entity": "粤开证券股份有限公司",
+      "sources": [
+        {
+          "url": "https://static.sse.com.cn/disclosure/bond/announcement/company/c/3838406624354859386984408.pdf#page=9",
+          "physicalPages": [
+            9,
+            53
+          ],
+          "basis": "公司曾用惠州证券、惠州证券经纪，2009年11月变更为联讯；物理53页确认2019年12月4日完成粤开工商更名。"
+        },
+        {
+          "url": "https://static.cninfo.com.cn/finalpage/2025-07-07/1224091168.PDF#page=29",
+          "physicalPages": [
+            29
+          ],
+          "basis": "招股历史表交叉确认惠州阶段及联讯、粤开沿革。"
+        }
+      ]
+    },
+    {
+      "id": "issuer-b94ef16262c56748be2ba75a",
+      "entity": "国开证券股份有限公司（原航空证券）",
+      "sources": [
+        {
+          "url": "https://static.sse.com.cn/bond/bridge2/disclosure/announcement/c/202407/047668_20240723_G2RQ.pdf#page=24",
+          "physicalPages": [
+            24,
+            25
+          ],
+          "basis": "国家开发银行于2010年2月依法取得全部股权并完成工商变更；2010年6月正式更名，非中航证券。前台只保留交割月份，以兼容历版募集材料具体日差异。"
+        }
+      ]
+    }
+  ]
+}
