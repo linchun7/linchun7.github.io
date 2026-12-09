@@ -849,7 +849,7 @@ try {
       await close();
     }
     await open(2018, "天风证券股份有限公司");
-    assert.match(await detail.locator(".detail-profile-origin").textContent(), /2018 年 10 月，在上交所上市。/);
+    assert.equal(await detail.locator(".detail-profile-origin").textContent(), "2000 年 3 月在成都成立，原名四川省天风证券经纪有限责任公司。2008 年 2 月注册地迁至武汉，2012 年 2 月整体变更为股份有限公司，2018 年 10 月在上交所上市。");
     assert.equal(await detail.locator(".detail-important-changes").getByText(/在上交所上市/).count(), 0);
     await close();
     for (const [year, name, copy] of [[2016,"东方证券股份有限公司","前身东方证券有限责任公司于 1997 年 12 月登记，1998 年 3 月开业。2003 年完成股份制整体变更并换领营业执照。2015 年在上交所上市，2016 年在港交所上市。"],[2016,"招商证券股份有限公司","前身为招商银行证券业务部，1993 年登记为企业法人。后称招银证券、国通证券，2002 年更为现名。2009 年在上交所上市，2016 年在港交所上市。"],[2010,"兴业证券股份有限公司","沿革始于 1991 年设立的福建兴业银行证券业务部。1994 年改组设立福建兴业证券公司，1999 年获批与福建兴业银行脱钩，2000 年完成股份制改造并更为现名，2010 年在上交所上市。"]]) {
@@ -973,11 +973,22 @@ try {
       assert.doesNotMatch(await detail.innerText(), /东方国际集团与上海黄浦投控合资设立/);
       await close();
     }
+    for (const [name, expected] of [["国泰海通证券股份有限公司", 1], ["上海国泰海通证券资产管理有限公司", 0]]) {
+      await openBrokerFact(2025, name);
+      const event = detail.locator(".detail-important-changes").getByText(/2024 年为原国泰君安单体；2025 年单体数据自交割日起反映承接的原海通业务及相关资产负债。/);
+      assert.equal(await event.count(), expected);
+      if (expected) assert.equal(await event.evaluate(el => el.previousElementSibling.textContent), "2025-03-14");
+      await close();
+    }
     await openBrokerFact(2025, "红塔证券股份有限公司");
     assert.equal(await detail.locator(".detail-profile-origin").textContent(), "在云南三家信托机构证券业务重组的基础上，由红塔集团等企业共同发起设立。2002 年 1 月取得营业执照，3 月正式开业；2019 年 7 月在上交所上市。");
     await close();
+    await openBrokerFact(2025, "五矿证券有限公司");
+    assert.equal(await detail.locator(".detail-profile-origin").textContent(), "2000 年 8 月，在原深圳市有色金属联合交易所基础上改制设立，原名深圳市金牛证券经纪有限责任公司。2004 年 12 月更名为五矿证券经纪有限责任公司，2010 年 8 月更为现名。");
+    await close();
     await openBrokerFact(2025, "第一创业证券股份有限公司");
-    const firstCapitalName = detail.locator(".detail-important-changes").getByText("佛山证券获准增资扩股并更名为第一创业证券。", { exact: true });
+    assert.equal(await detail.locator(".detail-profile-origin").textContent(), "前身佛山证券公司于 1993 年 4 月领取营业执照，2012 年 3 月整体变更为股份有限公司，2016 年在深交所上市。");
+    const firstCapitalName = detail.locator(".detail-important-changes").getByText("佛山证券有限责任公司获准增资扩股、更名为第一创业证券有限责任公司并迁址深圳。同年 7 月领取深圳营业执照。", { exact: true });
     await firstCapitalName.waitFor();
     assert.equal(await firstCapitalName.count(), 1);
     assert.equal(await firstCapitalName.evaluate(el => el.previousElementSibling.textContent), "2002-04");
@@ -1043,7 +1054,7 @@ try {
     assert.equal(await huayuanChanges.getByText('更名：九州证券更名为华源证券，法人主体不变。',{ exact: true }).count(), 1);
     await close();
     await openBrokerFact(2025, '粤开证券股份有限公司');
-    assert.equal(await detail.locator('.detail-profile-origin').textContent(), '前身为惠州证券。2009 年 11 月更名为联讯证券，2014 年 8 月在新三板挂牌。');
+    assert.equal(await detail.locator('.detail-profile-origin').textContent(), '前身为惠州证券公司。2009 年 11 月更名为联讯证券有限责任公司，2014 年完成股份制改造，同年在新三板挂牌。2020 年，注册地由惠州迁至广州。');
     await close();
     await openBrokerFact(2025, '诚通证券股份有限公司');
     const chengtongHistory = detail.locator('.detail-important-changes');

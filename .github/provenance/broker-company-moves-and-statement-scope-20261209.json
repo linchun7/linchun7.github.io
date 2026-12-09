@@ -1,0 +1,62 @@
+{
+  "updates": [
+    {
+      "issuerId": "issuer-dceacb4ac5b18388da245f5a",
+      "field": "origin",
+      "sourceUrls": [
+        "https://static.cninfo.com.cn/finalpage/2026-04-30/1225263059.PDF#page=8",
+        "https://static.cninfo.com.cn/finalpage/2020-04-28/1207648493.PDF#page=122"
+      ],
+      "locator": "2025年报物理8、123页和2019年报物理122页：2008年1月核准、2月成都迁武汉工商变更，2012年2月整体股改。"
+    },
+    {
+      "issuerId": "issuer-62807069f7a616426338533a",
+      "field": "origin",
+      "sourceUrls": [
+        "https://www.wkzq.com.cn/plat_files/upload/20240430/202404301714446434088.pdf#page=9",
+        "https://www.wkzq.com.cn/plat_files/upload/20210430/202104301619748875302.pdf#page=8"
+      ],
+      "locator": "FY2023年报物理9–10页及FY2020年报物理7–8页：初名、2004年更名、2009年12月中间名称、2010年8月现名。"
+    },
+    {
+      "issuerId": "issuer-22ce2d7030a5de24317b6c12",
+      "field": "origin",
+      "sourceUrls": [
+        "https://static.cninfo.com.cn/finalpage/2016-04-28/1202261478.PDF#page=21"
+      ],
+      "locator": "IPO摘要物理21页：1992年核准、1993年4月领照、2012年3月股份制变更。"
+    },
+    {
+      "issuerId": "issuer-22ce2d7030a5de24317b6c12",
+      "field": "history[2002-04].text",
+      "sourceUrls": [
+        "https://static.cninfo.com.cn/finalpage/2016-04-28/1202261478.PDF#page=21",
+        "https://www.firstcapital.com.cn/main/a/20110902/11441273.html"
+      ],
+      "locator": "IPO摘要物理21页：2002年4月核准、7月领照；发行人官网沿革明确佛山迁深圳。"
+    },
+    {
+      "issuerId": "issuer-76129db9785558761c45d062",
+      "field": "origin",
+      "sourceUrls": [
+        "https://static.cninfo.com.cn/finalpage/2025-07-07/1224091168.PDF#page=29",
+        "https://reportdocs.static.szse.cn/UpFiles/GsptFiles/mjsms/CF4D95AE0F484FF6B7C9275718E92284.pdf#page=28"
+      ],
+      "locator": "2025年、2026年两份募集书物理29、28页交叉：2020完成工商注册地址变更，不以启用办公场所日替代。"
+    },
+    {
+      "issuerId": "issuer-cd4a8a5020d24436cec72db7",
+      "field": "events[2025-03-14].statement",
+      "sourceUrls": [
+        "https://www.htsec.com/jfimg/colimg/upload/20250316/1742129907117015822.pdf#page=1",
+        "https://static.cninfo.com.cn/finalpage/2025-08-30/1224627528.PDF#page=110",
+        "https://static.cninfo.com.cn/finalpage/2026-03-28/1225047952.PDF#page=56",
+        "https://static.cninfo.com.cn/finalpage/2026-03-28/1225047952.PDF#page=214",
+        "https://static.cninfo.com.cn/finalpage/2026-03-28/1225047952.PDF#page=216",
+        "https://static.cninfo.com.cn/finalpage/2026-03-28/1225047952.PDF#page=217",
+        "https://static.cninfo.com.cn/finalpage/2026-03-28/1225047952.PDF#page=218"
+      ],
+      "locator": "两公司联合公告2025-035物理1页、年度报告物理56页：2025-03-14法定交割；半年报母公司表物理110页可比期为原国泰君安。 2025年度报告物理214、216–218页另有母公司资产负债表、利润表及脚注；可比期间为原国泰君安。"
+    }
+  ]
+}
