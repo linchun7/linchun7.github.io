@@ -2379,6 +2379,41 @@ try {
   assert.equal(await neighborPage.evaluate(() => window.rankingIdleQueue.length), 0, 'historical speculation stops at three requests');
   await neighborPage.close();
 
+  for (const regionViewport of [{width: 390, height: 844}, {width: 1280, height: 900}]) {
+    const page = await browser.newPage({ viewport: regionViewport });
+    try {
+      for (const [year, shenzhen, guangdong] of [[2010,16,6],[2011,16,6],[2012,17,5]]) {
+        await page.goto(base + '/tools/broker_rank/?year=' + year + '&region=' + encodeURIComponent('深圳'));
+        await page.waitForFunction(y => !document.querySelector('#editions').disabled && document.querySelector('#editions').value === String(y), year);
+        const region = page.locator('#regionFilter');
+        const rows = page.locator('#resultRows tr');
+        assert.equal(await region.inputValue(), '深圳');
+        assert.equal(await rows.count(), shenzhen);
+        assert.deepEqual(await rows.locator('.row-region').allTextContents(), Array(shenzhen).fill('深圳'));
+        assert.match(await page.locator('#datasetNotes').textContent(), /地区据当年公开披露和注册变更资料核实，部分仅显示到省级。/);
+        const citic = rows.filter({has: page.locator('.bank-name').getByText('中信证券股份有限公司', {exact:true})});
+        await citic.getByRole('button').click();
+        const drawer = page.locator('#issuerDetail[open]');
+        const area = drawer.locator('.detail-company-profile dt').getByText('所在地区', {exact:true});
+        await area.waitFor();
+        assert.equal(await area.evaluate(e => e.nextElementSibling.textContent), '深圳');
+        await drawer.getByRole('button',{name:'关闭详情'}).click();
+        await drawer.waitFor({state:'hidden'});
+        await region.selectOption('广东');
+        assert.equal(await rows.count(), guangdong);
+        assert.deepEqual(await rows.locator('.row-region').allTextContents(), Array(guangdong).fill('广东'));
+        if (year < 2012) assert.ok((await rows.locator('.bank-name').allTextContents()).some(v => v.includes('众成证券')));
+        for (const [order, direction] of [['@asc',1],['@desc',-1]]) {
+          await region.selectOption(order);
+          const areas = await rows.evaluateAll(list => list.filter(tr => tr.querySelector('.rank-value')?.textContent !== '—').map(tr => tr.querySelector('.row-region')?.textContent || ''));
+          assert.ok(areas.includes('深圳') && areas.includes('广东'));
+          assert.ok(areas.every((v, i) => i === 0 || (!v || (areas[i - 1] && direction * areas[i - 1].localeCompare(v, 'zh-CN') <= 0))));
+        }
+      }
+    } finally {
+      await page.close();
+    }
+  }
   assert.deepEqual(brokerErrors, []);
   await broker.close();
   console.log('Mobile ranking tables pass at 320px, 390px and desktop: ' + specs.map(([name]) => name).join(', '));

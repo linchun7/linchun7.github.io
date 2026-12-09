@@ -1,0 +1,909 @@
+{
+  "scope": "FY2010–2012: 42 historical registration-region refinements, without changing finance or ranking.",
+  "years": [
+    {
+      "year": 2010,
+      "method": "按同期正式披露的注册地址/法人住所或明确覆盖该年度的工商变更资料核实；不把办公地视为注册地址，亦非全行业名册。",
+      "before": {
+        "广东": 22,
+        "深圳": 0
+      },
+      "after": {
+        "广东": 6,
+        "深圳": 16
+      },
+      "rows": [
+        {
+          "id": "issuer-619c4f6f4c33ab0e64d4fb84",
+          "name": "国信证券股份有限公司",
+          "status": "propose",
+          "previous": "广东",
+          "next": "深圳",
+          "evidence": {
+            "originalTerm": "住所",
+            "date": "2010-10-22",
+            "url": "https://static.cninfo.com.cn/finalpage/2010-10-22/cninfo_oefund58557338.html",
+            "locator": "L299–301 国信证券法人",
+            "corroboration": []
+          }
+        },
+        {
+          "id": "gf-securities",
+          "name": "广发证券股份有限公司",
+          "status": "preserve",
+          "previous": "广东",
+          "next": "广东",
+          "evidence": {
+            "originalTerm": "注册地址",
+            "date": "2010-12-31",
+            "url": "https://static.cninfo.com.cn/finalpage/2011-04-07/59229529.PDF#page=1",
+            "locator": "FY2010 发行人年报摘要物理 p1 明示广州；公告在 2011 年披露",
+            "corroboration": []
+          }
+        },
+        {
+          "id": "issuer-258961784b6eef7c94a17028",
+          "name": "东莞证券有限责任公司",
+          "status": "preserve",
+          "previous": "广东",
+          "next": "广东",
+          "evidence": {
+            "originalTerm": "住所",
+            "date": "2010-10-22",
+            "url": "https://static.cninfo.com.cn/finalpage/2010-10-22/cninfo_oefund58557338.html",
+            "locator": "L376–378，平易区分法人/销售网点",
+            "corroboration": []
+          }
+        },
+        {
+          "id": "cms-securities",
+          "name": "招商证券股份有限公司",
+          "status": "propose",
+          "previous": "广东",
+          "next": "深圳",
+          "evidence": {
+            "originalTerm": "注册地址和办公地址",
+            "date": "2010-12-31",
+            "url": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=702388&stockid=600999",
+            "locator": "发行人 FY2010 年报摘要转录；同年基金 2010-10-22 L315–317 法人住所",
+            "corroboration": [
+              "https://static.cninfo.com.cn/finalpage/2010-10-22/cninfo_oefund58557338.html"
+            ]
+          }
+        },
+        {
+          "id": "ping-an-securities",
+          "name": "平安证券有限责任公司",
+          "status": "propose",
+          "previous": "广东",
+          "next": "深圳",
+          "evidence": {
+            "originalTerm": "注册地址",
+            "date": "2010-10-22",
+            "url": "https://static.cninfo.com.cn/finalpage/2010-10-22/cninfo_oefund58557338.html",
+            "locator": "#31 / L349–351",
+            "corroboration": []
+          }
+        },
+        {
+          "id": "sdic-securities",
+          "name": "安信证券股份有限公司",
+          "status": "propose",
+          "previous": "广东",
+          "next": "深圳",
+          "evidence": {
+            "originalTerm": "注册地址",
+            "date": "2010-12-31",
+            "url": "https://static.cninfo.com.cn/finalpage/2010-12-31/cninfo_oefund58852842.html",
+            "locator": "#26 / L298–300",
+            "corroboration": []
+          }
+        },
+        {
+          "id": "issuer-7cf82aea02c07a14ed381bda",
+          "name": "华林证券有限责任公司",
+          "status": "propose",
+          "previous": "广东",
+          "next": "深圳",
+          "evidence": {
+            "originalTerm": "注册地址",
+            "date": "2010-08-30",
+            "url": "https://epaper.stcn.com/paper/zqsb/page/1/2010-08-30/D003/34631283112161359.pdf#page=1",
+            "locator": "D003；2009-07-03 办理深圳工商登记，2014-04-14 完成迁入北京工商变更（发行人招股说明书物理第65页：https://static.cninfo.com.cn/finalpage/2022-01-20/1212219224.PDF#page=65），足以覆盖 FY2010。民田路住所，非更早珠海住所或早期深圳办公点。",
+            "corroboration": [
+              "https://www.chinalions.cn/upload/20160429/20160429140151405.pdf#page=6",
+              "https://pdf.dfcfw.com/pdf/H2_AN201709180895508632_1.pdf#page=75"
+            ],
+            "conflictingDisclosure": {
+              "date": "2010-12-20",
+              "url": "https://static.cninfo.com.cn/finalpage/2010-12-20/cninfo_oefund58804785.html",
+              "locator": "#68 / L682–684",
+              "fact": "基金将珠海旧址列为注册地址，深圳仅称公司地址。与发行人招股书明确的 2009-07-03 工商迁深圳、2010-08-30 基金深圳注册地址冲突；按工商明确时点和发行人自披露定深圳，不采用本条旧址。"
+            }
+          }
+        },
+        {
+          "id": "issuer-40251a99cd179d0fa367ccd6",
+          "name": "英大证券有限责任公司",
+          "status": "propose",
+          "previous": "广东",
+          "next": "深圳",
+          "evidence": {
+            "originalTerm": "注册地址",
+            "date": "2010-05-26",
+            "url": "https://static.cninfo.com.cn/finalpage/2010-05-26/cninfo_jjzq_jjgg_kfsjjgg57995985.html",
+            "locator": "#36；后续 2011 原件同城，未见 2010 年内迁址提示",
+            "corroboration": []
+          }
+        },
+        {
+          "id": "issuer-62807069f7a616426338533a",
+          "name": "五矿证券有限公司",
+          "status": "propose",
+          "previous": "广东",
+          "next": "深圳",
+          "evidence": {
+            "originalTerm": "住所",
+            "date": "2010-08-23",
+            "url": "https://www.csrc.gov.cn/csrc/c100024/c1492252/1492252/files/d6c07da3786b4fb6a5a578b8a82bd734.pdf#page=92",
+            "locator": "证监许可〔2010〕1148号，物理 p92 / L3074–L3095；第三条住所深圳；此移是深圳市内，发行人沿革写明 8 月更名、12 月股权调整",
+            "corroboration": [
+              "https://www.wkzq.com.cn/wkzq/views/introduce/history.html"
+            ]
+          }
+        },
+        {
+          "id": "issuer-d328db675bd94bd9217c133f",
+          "name": "中山证券有限责任公司",
+          "status": "propose",
+          "previous": "广东",
+          "next": "深圳",
+          "evidence": {
+            "originalTerm": "注册地址",
+            "date": "2010-12-20",
+            "url": "https://static.cninfo.com.cn/finalpage/2010-12-20/cninfo_oefund58804785.html",
+            "locator": "#63 / L643–645",
+            "corroboration": []
+          }
+        },
+        {
+          "id": "issuer-d10a17931a7cd23d0fef443b",
+          "name": "世纪证券有限责任公司",
+          "status": "propose",
+          "previous": "广东",
+          "next": "深圳",
+          "evidence": {
+            "originalTerm": "注册地址",
+            "date": "2010-04-30",
+            "url": "https://static.cninfo.com.cn/finalpage/2010-04-30/cninfo_jjzq_jjgg_kfsjjgg57901921.html",
+            "locator": "#62 / L997–999；非同行出现的其他城市",
+            "corroboration": []
+          }
+        },
+        {
+          "id": "issuer-ce9ef7057831704c7e5744c2",
+          "name": "万联证券有限责任公司",
+          "status": "preserve",
+          "previous": "广东",
+          "next": "广东",
+          "evidence": {
+            "originalTerm": "注册地址",
+            "date": "2010-12-20",
+            "url": "https://static.cninfo.com.cn/finalpage/2010-12-20/cninfo_oefund58804785.html",
+            "locator": "#61 / L627–629",
+            "corroboration": []
+          }
+        },
+        {
+          "id": "fy2018-csrc-068",
+          "name": "联讯证券有限责任公司",
+          "status": "preserve",
+          "previous": "广东",
+          "next": "广东",
+          "evidence": {
+            "originalTerm": "注册地址",
+            "date": "2010-09-14",
+            "url": "https://static.cninfo.com.cn/finalpage/2010-09-14/cninfo_oefund58437662.html",
+            "locator": "#57，惠州市下埔路 14 号",
+            "corroboration": []
+          }
+        },
+        {
+          "id": "issuer-a4caabf5ce74669f4dc7acaa",
+          "name": "华泰联合证券有限责任公司",
+          "status": "propose",
+          "previous": "广东",
+          "next": "深圳",
+          "evidence": {
+            "originalTerm": "注册地址",
+            "date": "2010-12-31",
+            "url": "https://static.cninfo.com.cn/finalpage/2010-12-31/cninfo_oefund58852842.html",
+            "locator": "#25；同年母公司招股书物理 p106 一致",
+            "corroboration": [
+              "https://static.cninfo.com.cn/finalpage/2010-02-25/57623772.PDF#page=106"
+            ]
+          }
+        },
+        {
+          "id": "issuer-7c2f2c8ab3704c082b7c204e",
+          "name": "银泰证券有限责任公司",
+          "status": "propose",
+          "previous": "广东",
+          "next": "深圳",
+          "evidence": {
+            "originalTerm": "注册地址",
+            "date": "2010-04-30",
+            "url": "https://static.cninfo.com.cn/finalpage/2010-04-30/cninfo_jjzq_jjgg_kfsjjgg57901921.html",
+            "locator": "#60 / L980–982；12 月基金使用旧称“银泰证券经纪有限责任公司”但同一深圳住所。待更晚同年源并非强制：法名准确 4 月+12 月可相互对证。",
+            "corroboration": [
+              "https://static.cninfo.com.cn/finalpage/2010-12-20/cninfo_oefund58804785.html"
+            ]
+          }
+        },
+        {
+          "id": "fy2018-csrc-033",
+          "name": "广州证券有限责任公司",
+          "status": "preserve",
+          "previous": "广东",
+          "next": "广东",
+          "evidence": {
+            "originalTerm": "注册地址",
+            "date": "2010-12-20",
+            "url": "https://static.cninfo.com.cn/finalpage/2010-12-20/cninfo_oefund58804785.html",
+            "locator": "#64 / L650–652",
+            "corroboration": []
+          }
+        },
+        {
+          "id": "issuer-d75be32d330fc49db1dfc5d9",
+          "name": "华鑫证券有限责任公司",
+          "status": "propose",
+          "previous": "广东",
+          "next": "深圳",
+          "evidence": {
+            "originalTerm": "注册地址",
+            "date": "2010-04-30",
+            "url": "https://static.cninfo.com.cn/finalpage/2010-04-30/cninfo_jjzq_jjgg_kfsjjgg57901921.html",
+            "locator": "#61 / L988–990；注册深圳罗湖，办公同年深圳福田，不能当同一街址",
+            "corroboration": []
+          }
+        },
+        {
+          "id": "fy2018-csrc-114",
+          "name": "中国建银投资证券有限责任公司",
+          "status": "propose",
+          "previous": "广东",
+          "next": "深圳",
+          "evidence": {
+            "originalTerm": "注册地址",
+            "date": "2010-12-20",
+            "url": "https://static.cninfo.com.cn/finalpage/2010-12-20/cninfo_oefund58804785.html",
+            "locator": "#60 / L618–620；2010-07-02 #11 佐证。FY2010 尚用中国建银投资，勿把后来的中国中投名称写回。",
+            "corroboration": [
+              "https://static.cninfo.com.cn/finalpage/2010-07-02/cninfo_oefund58124438.html"
+            ]
+          }
+        },
+        {
+          "id": "issuer-22ce2d7030a5de24317b6c12",
+          "name": "第一创业证券有限责任公司",
+          "status": "propose",
+          "previous": "广东",
+          "next": "深圳",
+          "evidence": {
+            "originalTerm": "注册地址",
+            "date": "2010-12-20",
+            "url": "https://static.cninfo.com.cn/finalpage/2010-12-20/cninfo_oefund58804785.html",
+            "locator": "#62 / L636–638；与独立法人一创摩根有区别",
+            "corroboration": []
+          }
+        },
+        {
+          "id": "issuer-99aac9eeea58e04c34b3932b",
+          "name": "长城证券有限责任公司",
+          "status": "propose",
+          "previous": "广东",
+          "next": "深圳",
+          "evidence": {
+            "originalTerm": "注册地址",
+            "date": "2010-03-19",
+            "url": "https://static.cninfo.com.cn/finalpage/2010-03-19/cninfo_jjzq_jjgg_kfsjjgg57706101.html",
+            "locator": "#21/L255–256；2010-12-02 基金物理 p20 同一深圳住所",
+            "corroboration": [
+              "https://static.cninfo.com.cn/finalpage/2010-12-02/58733874.PDF#page=20"
+            ]
+          }
+        },
+        {
+          "id": "citic-securities",
+          "name": "中信证券股份有限公司",
+          "status": "propose",
+          "previous": "广东",
+          "next": "深圳",
+          "evidence": {
+            "originalTerm": "公司注册地址",
+            "date": "2010-12-31",
+            "url": "https://www.cs.ecitic.com/newsite/tzzgx/cwbgyzy/cwbg/201710/P020171018537506324722.pdf#page=4",
+            "locator": "发行人 FY2010 年报物理 p4，另见 p59；办公还在北京，不影响注册分类",
+            "corroboration": []
+          }
+        },
+        {
+          "id": "issuer-4af457a914b645fe4edd7a4d",
+          "name": "众成证券经纪有限公司",
+          "status": "hold",
+          "previous": "广东",
+          "next": "广东",
+          "evidence": {
+            "originalTerm": "注册地址（2009 原名录）",
+            "date": "2009-03-20",
+            "url": "https://www.csrc.gov.cn/csrc/c101860/c1022458/content.shtml",
+            "locator": "#86 2009 确认深圳登记、另列办公；2019 提供设立时和后续深圳监管，但尚无当年明确跨市迁址区间或 FY2010 法人住所文书，暂留广东。",
+            "corroboration": [
+              "https://static.sse.com.cn/bond/bridge2/disclosure/announcement/c/201909/010266_20190919_OGXH.pdf#page=4"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "year": 2011,
+      "method": "按同期正式披露的注册地址/法人住所或明确覆盖该年度的工商变更资料核实；不把办公地视为注册地址，亦非全行业名册。",
+      "before": {
+        "广东": 21,
+        "深圳": 1
+      },
+      "after": {
+        "广东": 6,
+        "深圳": 16
+      },
+      "rows": [
+        {
+          "id": "fy2018-csrc-033",
+          "name": "广州证券有限责任公司",
+          "status": "preserve",
+          "previous": "广东",
+          "next": "广东",
+          "evidence": {
+            "originalTerm": "注册地址",
+            "date": "2011-07-16",
+            "url": "https://static.cninfo.com.cn/finalpage/2011-07-16/59689797.PDF",
+            "locator": "#61",
+            "corroboration": []
+          }
+        },
+        {
+          "id": "issuer-258961784b6eef7c94a17028",
+          "name": "东莞证券有限责任公司",
+          "status": "preserve",
+          "previous": "广东",
+          "next": "广东",
+          "evidence": {
+            "originalTerm": "注册地址",
+            "date": "2011-09-24",
+            "url": "https://static.cninfo.com.cn/finalpage/2011-09-24/60001004.PDF",
+            "locator": "#74 / 检索正文 L1160–1162",
+            "corroboration": []
+          }
+        },
+        {
+          "id": "issuer-62807069f7a616426338533a",
+          "name": "五矿证券有限公司",
+          "status": "propose",
+          "previous": "广东",
+          "next": "深圳",
+          "evidence": {
+            "originalTerm": "注册地址",
+            "date": "2011-07-28",
+            "url": "https://epaper.stcn.com/paper/zqsb/page/1/2011-07-28/D007/17481311793862157.pdf#page=1",
+            "locator": "D007 金鹰关于新增五矿证券为代销机构；未见同年跨市迁移",
+            "corroboration": []
+          }
+        },
+        {
+          "id": "issuer-7cf82aea02c07a14ed381bda",
+          "name": "华林证券有限责任公司",
+          "status": "propose",
+          "previous": "广东",
+          "next": "深圳",
+          "evidence": {
+            "originalTerm": "注册地址",
+            "date": "2011-07-16",
+            "url": "https://static.cninfo.com.cn/finalpage/2011-07-16/59689797.PDF",
+            "locator": "#80；发行人历史登记自 2009-07-03 在深圳，2014-04-14 完成迁入北京工商变更（发行人招股说明书物理第65页：https://static.cninfo.com.cn/finalpage/2022-01-20/1212219224.PDF#page=65），不依赖后年份条目",
+            "corroboration": []
+          }
+        },
+        {
+          "id": "sdic-securities",
+          "name": "安信证券股份有限公司",
+          "status": "propose",
+          "previous": "广东",
+          "next": "深圳",
+          "evidence": {
+            "originalTerm": "注册（办公）地址",
+            "date": "2011-12-26",
+            "url": "https://static.cninfo.com.cn/finalpage/2011-12-26/60371392.PDF#page=13",
+            "locator": "物理 p13 / #25；2011-07-14 独立登记、办公字段皆深圳",
+            "corroboration": []
+          }
+        },
+        {
+          "id": "issuer-d328db675bd94bd9217c133f",
+          "name": "中山证券有限责任公司",
+          "status": "propose",
+          "previous": "广东",
+          "next": "深圳",
+          "evidence": {
+            "originalTerm": "注册地址 / 地址",
+            "date": "2001-09-18; 2011-05-23",
+            "url": "https://disc.static.szse.cn/download/disc/disk01/finalpage/2013-05-08/e02cfdcb-e02a-4fb4-9d69-ba5a217bb7cd.PDF#page=40",
+            "locator": "物理 p40 法人跨市迁址历史；2011 招募 #71 仅写地址；2012-01-12 基金法定披露 p/条 #97 明示同一地址为注册地址，系跨年交叉而非单独回填",
+            "corroboration": [
+              "https://static.cninfo.com.cn/finalpage/2011-05-23/cninfo_oefund59462945.html",
+              "https://epaper.stcn.com/paper/zqsb/html/2012-01/12/content_334280.htm"
+            ]
+          }
+        },
+        {
+          "id": "ping-an-securities",
+          "name": "平安证券有限责任公司",
+          "status": "propose",
+          "previous": "广东",
+          "next": "深圳",
+          "evidence": {
+            "originalTerm": "注册（办公）地址",
+            "date": "2011-12-26",
+            "url": "https://static.cninfo.com.cn/finalpage/2011-12-26/60371392.PDF#page=13",
+            "locator": "物理 p13 / #27",
+            "corroboration": []
+          }
+        },
+        {
+          "id": "cms-securities",
+          "name": "招商证券股份有限公司",
+          "status": "propose",
+          "previous": "广东",
+          "next": "深圳",
+          "evidence": {
+            "originalTerm": "公司注册地址",
+            "date": "2011-12-31",
+            "url": "https://www.sse.com.cn/disclosure/listedinfo/announcement/c/2012-04-24/600999_2011_n.pdf#page=4",
+            "locator": "物理 p4 公司基本情况（2012-04-24 披露）；2011-09-24 基金亦为同一注册地",
+            "corroboration": [
+              "https://static.cninfo.com.cn/finalpage/2011-09-24/60001004.PDF"
+            ]
+          }
+        },
+        {
+          "id": "issuer-a4caabf5ce74669f4dc7acaa",
+          "name": "华泰联合证券有限责任公司",
+          "status": "propose",
+          "previous": "广东",
+          "next": "深圳",
+          "evidence": {
+            "originalTerm": "注册地址",
+            "date": "2011-12-24",
+            "url": "https://static.cninfo.com.cn/finalpage/2011-12-24/60368786.PDF#page=15",
+            "locator": "物理 p15 #35；同年五月基金住所为深圳福田、十二月为深圳罗湖，属市内差别",
+            "corroboration": []
+          }
+        },
+        {
+          "id": "fy2018-csrc-068",
+          "name": "联讯证券有限责任公司",
+          "status": "preserve",
+          "previous": "广东",
+          "next": "广东",
+          "evidence": {
+            "originalTerm": "注册地址",
+            "date": "2011-01-18",
+            "url": "https://static.cninfo.com.cn/finalpage/2011-01-18/cninfo_oefund58916095.html",
+            "locator": "#56；同年早期明确惠州，近年后原有惠州市内地址变化；此处无需变更",
+            "corroboration": []
+          }
+        },
+        {
+          "id": "issuer-99aac9eeea58e04c34b3932b",
+          "name": "长城证券有限责任公司",
+          "status": "propose",
+          "previous": "广东",
+          "next": "深圳",
+          "evidence": {
+            "originalTerm": "住所",
+            "date": "2011-12-05",
+            "url": "https://static.cninfo.com.cn/finalpage/2011-12-05/60284338.PDF#page=22",
+            "locator": "物理 p22 #42（下一家长春不属于长城）",
+            "corroboration": []
+          }
+        },
+        {
+          "id": "issuer-d10a17931a7cd23d0fef443b",
+          "name": "世纪证券有限责任公司",
+          "status": "propose",
+          "previous": "广东",
+          "next": "深圳",
+          "evidence": {
+            "originalTerm": "注册地址",
+            "date": "2011-09-24",
+            "url": "https://static.cninfo.com.cn/finalpage/2011-09-24/60001004.PDF#page=27",
+            "locator": "物理 p27 #82",
+            "corroboration": []
+          }
+        },
+        {
+          "id": "issuer-ce9ef7057831704c7e5744c2",
+          "name": "万联证券有限责任公司",
+          "status": "preserve",
+          "previous": "广东",
+          "next": "广东",
+          "evidence": {
+            "originalTerm": "注册地址",
+            "date": "2011-07-16",
+            "url": "https://static.cninfo.com.cn/finalpage/2011-07-16/59689797.PDF",
+            "locator": "#48",
+            "corroboration": []
+          }
+        },
+        {
+          "id": "issuer-619c4f6f4c33ab0e64d4fb84",
+          "name": "国信证券股份有限公司",
+          "status": "propose",
+          "previous": "广东",
+          "next": "深圳",
+          "evidence": {
+            "originalTerm": "注册地址",
+            "date": "2011-09-24",
+            "url": "https://static.cninfo.com.cn/finalpage/2011-09-24/60001004.PDF",
+            "locator": "#37 / 正文 L678–681；2 月另一只基金也明示深圳",
+            "corroboration": []
+          }
+        },
+        {
+          "id": "issuer-d75be32d330fc49db1dfc5d9",
+          "name": "华鑫证券有限责任公司",
+          "status": "propose",
+          "previous": "广东",
+          "next": "深圳",
+          "evidence": {
+            "originalTerm": "注册地址",
+            "date": "2011-07-16",
+            "url": "https://static.cninfo.com.cn/finalpage/2011-07-16/59689797.PDF#page=30",
+            "locator": "物理 p30 #86；与办公信息分离",
+            "corroboration": []
+          }
+        },
+        {
+          "id": "issuer-4af457a914b645fe4edd7a4d",
+          "name": "众成证券经纪有限公司",
+          "status": "hold",
+          "previous": "广东",
+          "next": "广东",
+          "evidence": {
+            "originalTerm": "设立时注册地",
+            "date": "2001-02-28",
+            "url": "https://static.sse.com.cn/bond/bridge2/disclosure/announcement/c/201909/010266_20190919_OGXH.pdf#page=4",
+            "locator": "股权历史起点写深圳，后发行人仍是深圳；尚未读到精确覆盖 FY2011 的注册/住所，不强下结论",
+            "corroboration": []
+          }
+        },
+        {
+          "id": "issuer-40251a99cd179d0fa367ccd6",
+          "name": "英大证券有限责任公司",
+          "status": "propose",
+          "previous": "广东",
+          "next": "深圳",
+          "evidence": {
+            "originalTerm": "注册地址",
+            "date": "2011-07-16",
+            "url": "https://static.cninfo.com.cn/finalpage/2011-07-16/59689797.PDF#page=32",
+            "locator": "物理 p32 #95",
+            "corroboration": []
+          }
+        },
+        {
+          "id": "issuer-22ce2d7030a5de24317b6c12",
+          "name": "第一创业证券有限责任公司",
+          "status": "propose",
+          "previous": "广东",
+          "next": "深圳",
+          "evidence": {
+            "originalTerm": "迁址 / 工商变更",
+            "date": "2011-08-15; 2011-09-02",
+            "url": "https://www.firstcapital.com.cn/main/a/20110902/11441273.html",
+            "locator": "公司同年官方称 2002 迁址深圳，同一法人 IPO 物理 p76 明示 2011-08-15 深圳机关换照；勿混北京一创摩根",
+            "corroboration": [
+              "https://firstcapital.eurolandir.cn/media/1379/20160511172527406.pdf#page=76"
+            ]
+          }
+        },
+        {
+          "id": "gf-securities",
+          "name": "广发证券股份有限公司",
+          "status": "preserve",
+          "previous": "广东",
+          "next": "广东",
+          "evidence": {
+            "originalTerm": "注册地址",
+            "date": "2011-12-31",
+            "url": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=884464&stockid=000776",
+            "locator": "发行人 FY2011 年报镜像，公司基本情况；另同年基金 #21，勿把广发华福或分支纳入",
+            "corroboration": [
+              "https://static.cninfo.com.cn/finalpage/2011-02-11/cninfo_oefund58985978.html"
+            ]
+          }
+        },
+        {
+          "id": "fy2018-csrc-114",
+          "name": "中国中投证券有限责任公司",
+          "status": "propose",
+          "previous": "广东",
+          "next": "深圳",
+          "evidence": {
+            "originalTerm": "注册（办公）地址",
+            "date": "2011-12-26",
+            "url": "https://static.cninfo.com.cn/finalpage/2011-12-26/60371392.PDF#page=13",
+            "locator": "物理 p13 / #26",
+            "corroboration": []
+          }
+        },
+        {
+          "id": "issuer-7c2f2c8ab3704c082b7c204e",
+          "name": "银泰证券有限责任公司",
+          "status": "propose",
+          "previous": "广东",
+          "next": "深圳",
+          "evidence": {
+            "originalTerm": "注册地址（与办公地址分列）",
+            "date": "2011-02-09",
+            "url": "https://static.cninfo.com.cn/finalpage/2011-02-09/58979711.PDF#page=29",
+            "locator": "物理 p29 #60，注册和办公均为深圳市福田区紫竹七道光大银行大厦；2011-01-19 巨潮 p39 #45 及 2011-02-23 原刊转录 #61 同证。2011-03-09 另一招募只写办公，不作反例；没有同年跨市迁址明证。",
+            "corroboration": [
+              "https://static.cninfo.com.cn/finalpage/2011-01-19/58922266.PDF#page=39",
+              "https://finance.sina.com.cn/stock/t/20110223/01319416219.shtml",
+              "https://static.cninfo.com.cn/finalpage/2010-11-03/58618636.PDF#page=38"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "year": 2012,
+      "method": "按同期正式披露的注册地址/法人住所或明确覆盖该年度的工商变更资料核实；不把办公地视为注册地址，亦非全行业名册。",
+      "before": {
+        "广东": 16,
+        "深圳": 6
+      },
+      "after": {
+        "广东": 5,
+        "深圳": 17
+      },
+      "rows": [
+        {
+          "id": "issuer-40251a99cd179d0fa367ccd6",
+          "name": "英大证券有限责任公司",
+          "status": "propose_update",
+          "previous": "广东",
+          "next": "深圳",
+          "evidence": {
+            "publicationDate": "2012-12-08",
+            "sourceField": "注册（办公）地址",
+            "url": "https://epaper.stcn.com/paper/zqsb/page/1/2012-12/08/B046/20121208B046_pdf.pdf#page=1",
+            "physicalPage": 1,
+            "locator": "#58"
+          }
+        },
+        {
+          "id": "fy2018-csrc-033",
+          "name": "广州证券有限责任公司",
+          "status": "preserve",
+          "previous": "广东",
+          "next": "广东",
+          "evidence": {
+            "publicationDate": "2012-07-04",
+            "sourceField": "注册地址",
+            "url": "https://static.cninfo.com.cn/finalpage/2012-07-04/61222760.PDF#page=24",
+            "physicalPage": 24,
+            "locator": "#57"
+          }
+        },
+        {
+          "id": "issuer-22ce2d7030a5de24317b6c12",
+          "name": "第一创业证券股份有限公司",
+          "status": "propose_update",
+          "previous": "广东",
+          "next": "深圳",
+          "evidence": {
+            "publicationDate": "2012-10-09",
+            "sourceField": "注册地址",
+            "url": "https://static.cninfo.com.cn/finalpage/2012-10-09/61634494.PDF#page=29",
+            "physicalPage": 29,
+            "locator": "#45"
+          }
+        },
+        {
+          "id": "issuer-ce9ef7057831704c7e5744c2",
+          "name": "万联证券有限责任公司",
+          "status": "preserve",
+          "previous": "广东",
+          "next": "广东",
+          "evidence": {
+            "publicationDate": "2012-12-17",
+            "sourceField": "注册地址",
+            "url": "https://static.cninfo.com.cn/finalpage/2012-12-17/61918602.PDF#page=73",
+            "physicalPage": 73,
+            "locator": "#12"
+          }
+        },
+        {
+          "id": "issuer-d10a17931a7cd23d0fef443b",
+          "name": "世纪证券有限责任公司",
+          "status": "propose_update",
+          "previous": "广东",
+          "next": "深圳",
+          "evidence": {
+            "publicationDate": "2012-06-11",
+            "sourceField": "注册地址",
+            "url": "https://epaper.cs.com.cn/zgzqb/html/2012-06/11/nw.D110000zgzqb_20120611_1-A31.htm?div=-1",
+            "physicalPage": null,
+            "locator": "#51"
+          }
+        },
+        {
+          "id": "citic-securities",
+          "name": "中信证券股份有限公司",
+          "status": "propose_update",
+          "previous": "广东",
+          "next": "深圳",
+          "evidence": {
+            "publicationDate": "2013-03-28",
+            "sourceField": "公司注册地址",
+            "url": "https://static.cninfo.com.cn/finalpage/2013-03-28/62287598.PDF#page=7",
+            "physicalPage": 7,
+            "locator": "发行人 2012 年度报告；原表注册地址与邮寄地址同一地点"
+          }
+        },
+        {
+          "id": "gf-securities",
+          "name": "广发证券股份有限公司",
+          "status": "preserve",
+          "previous": "广东",
+          "next": "广东",
+          "evidence": {
+            "publicationDate": "2012-05-24",
+            "sourceField": "住所",
+            "url": "https://epaper.cs.com.cn/zgzqb/html/2012-05/24/nw.D110000zgzqb_20120524_3-A26.htm?div=-1",
+            "physicalPage": null,
+            "locator": "#36"
+          }
+        },
+        {
+          "id": "cms-securities",
+          "name": "招商证券股份有限公司",
+          "status": "propose_update",
+          "previous": "广东",
+          "next": "深圳",
+          "evidence": {
+            "publicationDate": "2012-08-14",
+            "sourceField": "公司注册地址",
+            "url": "https://static.cninfo.com.cn/finalpage/2012-08-14/61415817.PDF#page=3",
+            "physicalPage": 3,
+            "locator": "发行人 2012 年中报；年末年报复证 https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=1106411"
+          }
+        },
+        {
+          "id": "issuer-619c4f6f4c33ab0e64d4fb84",
+          "name": "国信证券股份有限公司",
+          "status": "propose_update",
+          "previous": "广东",
+          "next": "深圳",
+          "evidence": {
+            "publicationDate": "2012-11-19",
+            "sourceField": "注册（办公）地址",
+            "url": "https://epaper.cs.com.cn/zgzqb/html/2012-11/19/nw.D110000zgzqb_20121119_2-A22.htm?div=-1",
+            "physicalPage": null,
+            "locator": "#15；5 月招募文件亦列住所"
+          }
+        },
+        {
+          "id": "issuer-7c2f2c8ab3704c082b7c204e",
+          "name": "银泰证券有限责任公司",
+          "status": "propose_update",
+          "previous": "广东",
+          "next": "深圳",
+          "evidence": {
+            "publicationDate": "2012-10-09",
+            "sourceField": "注册地址",
+            "url": "https://static.cninfo.com.cn/finalpage/2012-10-09/61634494.PDF#page=29",
+            "physicalPage": 29,
+            "locator": "#42"
+          }
+        },
+        {
+          "id": "sdic-securities",
+          "name": "安信证券股份有限公司",
+          "status": "propose_update",
+          "previous": "广东",
+          "next": "深圳",
+          "evidence": {
+            "publicationDate": "2012-05-24",
+            "sourceField": "注册地址",
+            "url": "https://epaper.cs.com.cn/zgzqb/html/2012-05/24/nw.D110000zgzqb_20120524_3-A26.htm?div=-1",
+            "physicalPage": null,
+            "locator": "#21"
+          }
+        },
+        {
+          "id": "issuer-d75be32d330fc49db1dfc5d9",
+          "name": "华鑫证券有限责任公司",
+          "status": "propose_update",
+          "previous": "广东",
+          "next": "深圳",
+          "evidence": {
+            "publicationDate": "2012-01-12",
+            "sourceField": "注册地址",
+            "url": "https://epaper.stcn.com/paper/zqsb/html/2012-01/12/content_334280.htm",
+            "physicalPage": null,
+            "locator": "#94，办公地址上海；11 月同年融华基金 p33 再证深圳住所 https://static.cninfo.com.cn/finalpage/2012-11-28/61846123.PDF#page=33"
+          }
+        },
+        {
+          "id": "ping-an-securities",
+          "name": "平安证券有限责任公司",
+          "status": "propose_update",
+          "previous": "广东",
+          "next": "深圳",
+          "evidence": {
+            "publicationDate": "2012-11-19",
+            "sourceField": "注册（办公）地址",
+            "url": "https://epaper.cs.com.cn/zgzqb/html/2012-11/19/nw.D110000zgzqb_20121119_2-A22.htm?div=-1",
+            "physicalPage": null,
+            "locator": "#18"
+          }
+        },
+        {
+          "id": "issuer-7cf82aea02c07a14ed381bda",
+          "name": "华林证券有限责任公司",
+          "status": "propose_update",
+          "previous": "广东",
+          "next": "深圳",
+          "evidence": {
+            "publicationDate": "2024-04-19",
+            "sourceField": "公司注册地址历史变更情况",
+            "url": "https://disc.static.szse.cn/disc/disk03/finalpage/2024-04-19/73bf96ef-743c-4e36-a41e-a1a3fb0c91e2.PDF#page=6",
+            "physicalPage": 6,
+            "locator": "文件明确 2009-07-03 至 2014-04-14 的注册地址在深圳，直接覆盖 2012 年末；早版公司自披露 p6 复证 https://www.chinalions.com/upload/20160429/20160429140151405.pdf#page=6；保留原日期，不把晚披露误标为同年"
+          }
+        },
+        {
+          "id": "issuer-258961784b6eef7c94a17028",
+          "name": "东莞证券有限责任公司",
+          "status": "preserve",
+          "previous": "广东",
+          "next": "广东",
+          "evidence": {
+            "publicationDate": "2012-11-19",
+            "sourceField": "注册（办公）地址",
+            "url": "https://epaper.cs.com.cn/zgzqb/html/2012-11/19/nw.D110000zgzqb_20121119_2-A22.htm?div=-1",
+            "physicalPage": null,
+            "locator": "#17，且同年巨潮 p37 明确注册地址 https://static.cninfo.com.cn/finalpage/2012-06-21/61167411.PDF#page=37"
+          }
+        },
+        {
+          "id": "fy2018-csrc-068",
+          "name": "联讯证券有限责任公司",
+          "status": "preserve",
+          "previous": "广东",
+          "next": "广东",
+          "evidence": {
+            "publicationDate": "2012-11-28",
+            "sourceField": "住所",
+            "url": "https://static.cninfo.com.cn/finalpage/2012-11-28/61846123.PDF#page=32",
+            "physicalPage": 32,
+            "locator": "#77，住所与办公室均位于惠州"
+          }
+        }
+      ]
+    }
+  ]
+}
