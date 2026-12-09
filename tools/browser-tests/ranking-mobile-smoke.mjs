@@ -2653,7 +2653,7 @@ try {
   for (const regionViewport of [{width: 320, height: 844}, {width: 390, height: 844}, {width: 1280, height: 900}]) {
     const page = await browser.newPage({ viewport: regionViewport });
     try {
-      for (const [year, shenzhen, guangdong] of [[2010,16,1],[2011,17,0],[2012,17,5]]) {
+      for (const [year, shenzhen, guangdong] of [[2010,16,1],[2011,17,0],[2012,17,2]]) {
         await page.goto(base + '/tools/broker_rank/?year=' + year + '&region=' + encodeURIComponent('深圳'));
         await page.waitForFunction(y => !document.querySelector('#editions').disabled && document.querySelector('#editions').value === String(y), year);
         const region = page.locator('#regionFilter');
@@ -2739,15 +2739,16 @@ try {
         [2011, '惠州', '联讯证券有限责任公司', 1, '粤开证券股份有限公司'],
         [2011, '深圳', '众成证券经纪有限公司', 17, '联储证券股份有限公司'],
         [2011, '东莞', '东莞证券有限责任公司', 1, '东莞证券股份有限公司'],
-        [2012, '广东', '广州证券有限责任公司', 5],
-        [2012, '广东', '东莞证券有限责任公司', 5],
+        [2012, '广州', '广州证券有限责任公司', 2, '中信证券华南股份有限公司'],
+        [2012, '广州', '广发证券股份有限公司', 2, '广发证券股份有限公司'],
+        [2012, '东莞', '东莞证券有限责任公司', 1, '东莞证券股份有限公司'],
       ]) {
         await page.goto(base + '/tools/broker_rank/?year=' + year + '&region=' + encodeURIComponent(city));
         await page.waitForFunction(y => !document.querySelector('#editions').disabled && document.querySelector('#editions').value === String(y), year);
         const row = company(name);
         assert.equal(await rows.count(), expectedCount);
         assert.equal(await row.locator('.row-region').innerText(), city);
-        if (year === 2011) {
+        if (year === 2011 || year === 2012) {
           const rank = await row.locator('.rank-value').innerText();
           await row.getByRole('button').click();
           const drawer = page.locator('#issuerDetail[open]');
@@ -2756,15 +2757,16 @@ try {
           assert.equal(await area.evaluate(e => e.nextElementSibling.textContent), city);
           await drawer.getByRole('button', { name: '关闭详情' }).click();
           await drawer.waitFor({ state: 'hidden' });
-          assert.equal(await region.locator('option[value="广东"]').count(), 0);
-          const alternateCity = city === '深圳' ? '广州' : '深圳';
+          assert.equal(await region.locator('option[value="广东"]').count(), year === 2012 ? 1 : 0);
+          const alternateCity = year === 2012 ? '广东' : city === '深圳' ? '广州' : '深圳';
           await region.selectOption(alternateCity);
           assert.equal(await row.count(), 0);
+          if (year === 2012) assert.equal(await rows.count(), 2);
           await region.selectOption('');
           assert.equal(await row.locator('.rank-value').innerText(), rank);
-          assert.equal(await rows.count(), 111);
-          if (name.startsWith('联讯') || name.startsWith('万联')) {
-            await search.fill(name.startsWith('联讯') ? '粤开证券' : '万联证券股份有限公司');
+          assert.equal(await rows.count(), year === 2012 ? 114 : 111);
+          if (name.startsWith('联讯') || name.startsWith('万联') || (year === 2012 && name.startsWith('广州证券'))) {
+            await search.fill(name.startsWith('联讯') ? '粤开证券' : name.startsWith('万联') ? '万联证券股份有限公司' : '中信证券华南');
             await row.waitFor({ state: 'visible' });
             await search.fill('');
           }
