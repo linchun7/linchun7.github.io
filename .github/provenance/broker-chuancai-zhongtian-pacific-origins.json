@@ -1,0 +1,87 @@
+{
+  "scope": "Five verified issuer history updates only; no ranks, financial data, annual ownership or aliases changed.",
+  "items": [
+    {
+      "id": "issuer-dd871ed570854a0620536807",
+      "entity": "川财证券有限责任公司",
+      "sources": [
+        {
+          "url": "https://www.cczq.com/home/uploads/2023/04-27/17-29-5100111146241745.pdf#page=5",
+          "physicalPages": [
+            5,
+            6
+          ],
+          "basis": "发行人2022报告记载2001年12月批复及2013年7月17日更名；不把批复日当登记日期。"
+        }
+      ]
+    },
+    {
+      "id": "issuer-6c7ca3c867ba138822cdba19",
+      "entity": "中天证券股份有限公司",
+      "sources": [
+        {
+          "url": "https://www.iztzq.com/project/views/main/a/20191017/15057.shtml",
+          "basis": "发行人列明四家机构的证券类资产，非吸收合并其法人。"
+        },
+        {
+          "url": "https://www.iztzq.com/project/views/main/a/20201103/16975.shtml",
+          "basis": "发行人再次列明四家机构的证券类资产重组设立，非合并这些法人。"
+        }
+      ]
+    },
+    {
+      "id": "issuer-a6443f22615bdab2e94c80c9",
+      "entity": "太平洋证券股份有限公司",
+      "sources": [
+        {
+          "url": "https://static.cninfo.com.cn/finalpage/2014-04-30/63954268.PDF#page=9",
+          "physicalPages": [
+            9,
+            92
+          ],
+          "basis": "年报说明五家股东在昆明出资新设的独立法人；成立后接收云南证券的客户资产和员工。无地域限定，不代表承接云南证券全部企业资产或法人。"
+        },
+        {
+          "url": "https://static.cninfo.com.cn/finalpage/2008-04-25/39146114.PDF#page=7",
+          "physicalPages": [
+            7
+          ],
+          "basis": "首次年度报告确认2007年12月28日在上交所上市。"
+        }
+      ]
+    },
+    {
+      "id": "issuer-970e7118df29b835ab76b223",
+      "entity": "万和证券股份有限公司",
+      "sources": [
+        {
+          "url": "https://disc.static.szse.cn/download/disc/disk03/finalpage/2024-12-07/bb4baf00-e2c2-43ef-8938-9f4ab61c22a7.PDF#page=43",
+          "physicalPages": [
+            43
+          ],
+          "basis": "法律意见明确2011年3月24日完成工商更名；同页6月为增加证券投资咨询业务，非更名。"
+        }
+      ]
+    },
+    {
+      "id": "issuer-9bf8dc8da71bbbfd3abf65f3",
+      "entity": "方正证券股份有限公司",
+      "sources": [
+        {
+          "url": "https://static.sse.com.cn/disclosure/bond/announcement/company/c/new/2023-04-26/115142_20230426_84JJ.pdf#page=82",
+          "physicalPages": [
+            82
+          ],
+          "basis": "发行人披露2022年12月23日新方正集团完成受让股份登记，成为方正证券控股股东。"
+        },
+        {
+          "url": "https://static.sse.com.cn/disclosure/bond/announcement/company/c/new/2023-12-11/240385_20231211_FKG5.pdf#page=33",
+          "physicalPages": [
+            33
+          ],
+          "basis": "区别直接持股、实际控制和前期批复；不改变年度股权快照。"
+        }
+      ]
+    }
+  ]
+}
