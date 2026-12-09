@@ -1,0 +1,79 @@
+{
+  "scope": "brokerage profile origins only",
+  "records": [
+    {
+      "id": "issuer-d02377c837d78cb9fb99b6ab",
+      "origin": "前身安徽省证券公司于 1991 年设立；华安证券有限责任公司于 2001 年 1 月登记成立。2012 年 12 月完成工商变更，整体改制为股份有限公司。2016 年在上交所上市。",
+      "sources": [
+        {
+          "url": "https://static.sse.com.cn/bond/bridge2/disclosure/announcement/c/202111/018602_20211126_3QRB.pdf#page=18",
+          "locator": "发行人财务报表附注：2012 年 12 月 26 日完成整体改制工商变更。"
+        },
+        {
+          "url": "https://static.cninfo.com.cn/finalpage/2016-11-22/1202838759.PDF#page=53",
+          "locator": "发行人招股书第五节：2001 年 1 月 8 日成立；2012 年 10 月 29 日证监许可〔2012〕1409 号为核准，不是工商换照。"
+        }
+      ]
+    },
+    {
+      "id": "issuer-3bd3dc60cc52da61f5fe5719",
+      "origin": "2001 年 5 月以山东省齐鲁证券经纪有限公司的名称成立，2004 年 12 月更名为齐鲁证券有限公司。2015 年 9 月整体改制并更名为中泰证券股份有限公司，2020 年 6 月在上交所上市。",
+      "sources": [
+        {
+          "url": "https://static.cninfo.com.cn/finalpage/2020-08-28/1208274506.PDF#page=78",
+          "locator": "发行人财报附注：2001 年初名；2004 年 10 月为证监会更名核准。"
+        },
+        {
+          "url": "https://static.cninfo.com.cn/finalpage/2024-04-22/1219734634.pdf#page=14",
+          "locator": "发行人 2023 年年报历史沿革明确 2004 年 12 月更为齐鲁证券有限公司，不是上海资管法人。"
+        },
+        {
+          "url": "https://static.cninfo.com.cn/finalpage/2020-04-28/1207648248.PDF#page=43",
+          "locator": "发行人招股书明确 2015 年 9 月 9 日完成整体变更工商登记，同日变更名称。"
+        }
+      ]
+    },
+    {
+      "id": "issuer-c3d00c1e5c5afb22e1cf6909",
+      "origin": "原国元证券有限责任公司于 2001 年 10 月登记。2007 年，上市公司北京化二吸收合并原国元证券有限责任公司，存续公司更名为国元证券股份有限公司，同年 10 月在深交所复牌。",
+      "sources": [
+        {
+          "url": "https://static.cninfo.com.cn/finalpage/2008-01-24/36927874.PDF#page=7",
+          "locator": "发行人 2007 年年报公司沿革：2007 年 9 月核准，10 月 25 日更名，10 月 30 日在深交所复牌，股票代码不变。"
+        },
+        {
+          "url": "https://static.cninfo.com.cn/finalpage/2008-01-24/36927874.PDF#page=149",
+          "locator": "发行人 2007 年年报财务报表附注：北京化二是吸收合并后的存续上市主体，2007 年 10 月 25 日领新营业执照。"
+        }
+      ]
+    },
+    {
+      "id": "issuer-f86f7350a3525d4db0a71d23",
+      "origin": "2007 年由中国信达等发起设立，承接中国信达的投行业务，并受让辽宁证券的证券类资产及汉唐证券在贵州以外的相关证券类资产。同年 9 月获准开业，2023 年在上交所上市。",
+      "sources": [
+        {
+          "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225058218.PDF#page=12",
+          "locator": "发行人 2025 年年报：承继中国信达投资银行业务，收购辽宁证券、汉唐证券证券类资产。"
+        },
+        {
+          "url": "https://static.cninfo.com.cn/finalpage/2022-12-16/1215369009.PDF#page=81",
+          "locator": "发行人招股意向书：贵州地区以外限于汉唐证券合同；2007 年 9 月 3 日证监会核准开业，非两法人合并。"
+        }
+      ]
+    },
+    {
+      "id": "issuer-fd0eb85a540527da839ca0f0",
+      "origin": "前身苏州证券公司于 1993 年 4 月登记成立。2002 年 4 月工商更名为东吴证券有限责任公司，2010 年 5 月完成工商变更，整体改制为股份有限公司。2011 年 12 月在上交所上市。",
+      "sources": [
+        {
+          "url": "https://static.cninfo.com.cn/finalpage/2011-12-09/60303014.PDF#page=24",
+          "locator": "发行人招股书：2002 年 4 月有限责任公司领证，2010 年 3 月证监会核准整体改制、5 月工商换证。"
+        },
+        {
+          "url": "https://static.cninfo.com.cn/finalpage/2013-08-30/63018918.PDF#page=10",
+          "locator": "发行人治理自查披露：2002 年 4 月 12 日、2010 年 5 月 28 日分别完成工商变更，后者不等同 3 月 17 日监管核准。"
+        }
+      ]
+    }
+  ]
+}
