@@ -2649,7 +2649,7 @@ try {
   for (const regionViewport of [{width: 320, height: 844}, {width: 390, height: 844}, {width: 1280, height: 900}]) {
     const page = await browser.newPage({ viewport: regionViewport });
     try {
-      for (const [year, shenzhen, guangdong] of [[2010,16,3],[2011,16,6],[2012,17,5]]) {
+      for (const [year, shenzhen, guangdong] of [[2010,16,2],[2011,16,6],[2012,17,5]]) {
         await page.goto(base + '/tools/broker_rank/?year=' + year + '&region=' + encodeURIComponent('深圳'));
         await page.waitForFunction(y => !document.querySelector('#editions').disabled && document.querySelector('#editions').value === String(y), year);
         const region = page.locator('#regionFilter');
@@ -2686,6 +2686,7 @@ try {
       for (const [name, heading, city] of [
         ['广发证券股份有限公司', '广发证券股份有限公司', '广州'],
         ['东莞证券有限责任公司', '东莞证券股份有限公司', '东莞'],
+        ['万联证券有限责任公司', '万联证券股份有限公司', '广州'],
         ['联讯证券有限责任公司', '粤开证券股份有限公司', '惠州'],
       ]) {
         const row = company(name);
@@ -2714,6 +2715,32 @@ try {
         assert.equal(await row.locator('.row-region').innerText(), city);
         await search.fill('');
       }
+      for (const [year, area] of [[2009, '广州'], [2011, '广东']]) {
+        await page.goto(base + '/tools/broker_rank/?year=' + year + '&region=' + encodeURIComponent(area));
+        await page.waitForFunction(y => !document.querySelector('#editions').disabled && document.querySelector('#editions').value === String(y), year);
+        assert.equal(await company('万联证券有限责任公司').locator('.row-region').innerText(), area);
+      }
+      await page.goto(base + '/tools/broker_rank/?year=2005&metric=revenue&dir=desc');
+      await page.waitForFunction(() => !document.querySelector('#editions').disabled && document.querySelector('#editions').value === '2005');
+      assert.ok((await page.locator('#datasetNotes').innerText()).includes('同期研究统计，2005 年末有 116 家证券公司，其中 105 家提供了相关资料；这不是与本表逐家核对的名册。'));
+      assert.equal(await rows.count(), 116);
+      assert.equal(await rows.locator('.rank-value').filter({ hasText: /^—$/ }).count(), 34);
+      for (const [name, heading, note] of [
+        ['中关村证券股份有限公司', '中关村证券股份有限公司', '尚未取得可比全年单体数据。'],
+        ['航空证券有限责任公司', '国开证券股份有限公司', '按当年原报告列示；国债诉讼相关预计负债存在审计保留，仅供查阅。'],
+      ]) {
+        await company(name).getByRole('button').click();
+        const drawer = page.locator('#issuerDetail[open]');
+        await drawer.getByRole('heading', { name: heading, exact: true }).waitFor({ state: 'visible' });
+        const notes = drawer.locator('.detail-reference-notes li');
+        await notes.getByText('2005 年：' + note, { exact: true }).waitFor({ state: 'visible' });
+        assert.equal(await notes.getByText('列于当年名册', { exact: false }).count(), 0);
+        await drawer.getByRole('button', { name: '关闭详情' }).click();
+        await drawer.waitFor({ state: 'hidden' });
+      }
+      await page.goto(base + '/tools/broker_rank/?year=2006&metric=revenue&dir=desc');
+      await page.waitForFunction(() => !document.querySelector('#editions').disabled && document.querySelector('#editions').value === '2006');
+      assert.ok((await page.locator('#datasetNotes').innerText()).includes('本榜 91 家参与排名、13 家未参与排名。同期行业统计为 104 家，并非逐家对应的名册。'));
     } finally {
       await page.close();
     }
