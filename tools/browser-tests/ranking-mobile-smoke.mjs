@@ -183,7 +183,10 @@ try {
           assert.equal(await detail.locator('.detail-company-profile').getByText(/申能集团（26\.63%）/).count(), 1);
           assert.doesNotMatch(await detail.locator('.detail-important-changes').innerText(), /20\.98%/);
         }
-        if (name.startsWith('金融街')) assert.deepEqual(await eventText('2025-09-09'), ['完成内地工商更名，恒泰证券更名为金融街证券。']);
+        if (name.startsWith('金融街')) {
+          assert.deepEqual(await eventText('2025-09-09'), []);
+          assert.equal(await detail.locator('.detail-profile-origin').innerText(), '前身为内蒙古自治区证券公司，1998 年 11 月获批改制为有限责任公司，2008 年 9 月获批改制为股份有限公司，2015 年 10 月以恒泰证券名义在港交所上市。2025 年 9 月 9 日，恒泰证券完成内地工商更名，改称金融街证券。');
+        }
         await close();
       }
       for (const [name, date, statement] of [
@@ -906,7 +909,8 @@ try {
       const origin = detail.locator('.detail-profile-origin');
       await origin.getByText(rename, { exact: false }).waitFor();
       assert.equal((await origin.innerText()).split(rename).length, 2);
-      assert.equal(await detail.locator('.detail-important-changes dt').getByText('2019-08-13', { exact: true }).count(), 1);
+      assert.equal(await detail.locator('.detail-important-changes dt').getByText('2019-08-13', { exact: true }).count(), 0);
+      assert.equal(await origin.innerText(), '2005年9月以承接原南方证券相关证券类资产为基础设立，初名中国建银投资证券；2011 年 11 月更名为中国中投证券；2017年成为中金公司全资子公司。2019 年 8 月 13 日，中国中投证券完成工商更名，改称中国中金财富证券。');
       assert.equal(await detail.locator('.detail-important-changes dd').getByText(rename, { exact: false }).count(), 0);
       await detail.getByRole('button', { name: '关闭详情' }).click();
     }
@@ -1216,7 +1220,10 @@ try {
       await milestone.waitFor();
       assert.equal(await milestone.count(), 1);
       assert.equal(await milestone.evaluate(el => el.previousElementSibling.textContent), date);
-      if (year === 2025) assert.equal(await detail.locator(".detail-important-changes").getByText("完成工商更名，由华融证券更为国新证券。", { exact: true }).count(), 1);
+      if (year === 2025) {
+        assert.equal(await detail.locator(".detail-important-changes").getByText("完成工商更名，由华融证券更为国新证券。", { exact: true }).count(), 0);
+        assert.equal(await detail.locator(".detail-profile-origin").innerText(), "2007 年 9 月在北京成立，原名华融证券，由中国华融和葛洲坝集团共同发起。2022 年 7 月 29 日，华融证券完成工商更名，改称国新证券。");
+      }
       await close();
     }
     await openBrokerFact(2025, '金元证券股份有限公司');
@@ -3419,6 +3426,100 @@ try {
       assert.equal(await dialog.locator('.detail-selected-alias').innerText(), '当年名称：联讯证券有限责任公司');
       assert.equal(await origin.innerText(), laterOrdinaryCases.find(row => row[0] === '粤开证券股份有限公司')[1]);
       await close();
+    } finally { await page.close(); }
+  }
+  // Check the same shared origin from historical and current rows without changing either annual identity.
+  const groupedOrigins = [
+    ["中国中金财富证券有限公司","2005年9月以承接原南方证券相关证券类资产为基础设立，初名中国建银投资证券；2011 年 11 月更名为中国中投证券；2017年成为中金公司全资子公司。2019 年 8 月 13 日，中国中投证券完成工商更名，改称中国中金财富证券。",["2019-08-13"],["中国建银投资证券","中国中投证券","中国中金财富"],[[2025,"中国中金财富证券有限公司"],[2019,"中国中金财富证券有限公司"],[2018,"中国中投证券有限责任公司"],[2005,"中国建银投资证券有限责任公司"]],[]],
+    ["金融街证券股份有限公司","前身为内蒙古自治区证券公司，1998 年 11 月获批改制为有限责任公司，2008 年 9 月获批改制为股份有限公司，2015 年 10 月以恒泰证券名义在港交所上市。2025 年 9 月 9 日，恒泰证券完成内地工商更名，改称金融街证券。",["2025-09-09"],["恒泰证券","金融街证券"],[[2025,"金融街证券股份有限公司"],[2024,"恒泰证券股份有限公司"],[2020,"恒泰证券股份有限公司"],[2005,"恒泰证券有限责任公司"]],[["2023-02-17","华融投资完成股份过户，金融街集团成为实际控制人。"],["2020-03","天风证券完成首批股份过户，持股 20.43%，成为主要股东，未取得控制权。"]]],
+    ["诚通证券股份有限公司","2003 年 6 月成立，原名新时代证券有限责任公司。2022 年 6 月 2 日，新时代证券股份有限公司完成工商更名，改称诚通证券股份有限公司。",["2022-06-02"],["新时代证券","诚通证券"],[[2025,"诚通证券股份有限公司"],[2022,"诚通证券股份有限公司"],[2021,"新时代证券股份有限公司"],[2005,"新时代证券有限责任公司"]],[["2022-04","中国诚通完成受让股份的工商备案，成为控股股东。"],["2022-05-27","证监会结束对新时代证券的行政接管。"]]],
+    ["华龙证券股份有限公司","2001-04-30 前身华龙证券有限责任公司完成工商登记。由甘肃省信托投资公司等四家信托机构所属证券营业部联合组建。2014 年 12 月 9 日，华龙证券有限责任公司整体变更为华龙证券股份有限公司。",["2014-12-09"],["华龙证券有限责任公司","华龙证券股份有限公司"],[[2025,"华龙证券股份有限公司"],[2014,"华龙证券股份有限公司"],[2013,"华龙证券有限责任公司"],[2005,"华龙证券有限责任公司"]],[]],
+    ["联储证券股份有限公司","2001 年在深圳由五家证券交易中心联合改组设立，原名众成证券经纪；2016 年 2 月更名为联储证券。2023 年 8 月 28 日完成股份制工商变更。",["2023-08-28"],["众成证券","联储证券"],[[2025,"联储证券股份有限公司"],[2023,"联储证券股份有限公司"],[2022,"联储证券有限责任公司"],[2016,"联储证券有限责任公司"],[2005,"众成证券经纪有限公司"]],[["2021-05-18","注册地由广东深圳迁至山东青岛。"]]],
+    ["财信证券股份有限公司","2002 年 8 月由湖南信托与湖南国投共同发起设立，原名财富证券有限责任公司。2020 年 3 月 6 日，财富证券有限责任公司更名为财信证券有限责任公司；2021 年 12 月完成股份制改造，改称财信证券股份有限公司。",["2020-03-06","2021-12"],["财富证券","财信证券"],[[2025,"财信证券股份有限公司"],[2021,"财信证券股份有限公司"],[2020,"财信证券有限责任公司"],[2019,"财富证券有限责任公司"],[2005,"财富证券有限责任公司"]],[]],
+    ["国新证券股份有限公司","2007 年 9 月在北京成立，原名华融证券，由中国华融和葛洲坝集团共同发起。2022 年 7 月 29 日，华融证券完成工商更名，改称国新证券。",["2022-07-29"],["华融证券","国新证券"],[[2025,"国新证券股份有限公司"],[2022,"国新证券股份有限公司"],[2021,"华融证券股份有限公司"],[2016,"华融证券股份有限公司"],[2015,"华融证券股份有限公司"],[2008,"华融证券股份有限公司"],[2007,"华融证券股份有限公司"]],[["2022-06","国新资本完成受让股权，成为控股股东。"]]],
+    ["华兴证券有限公司","2016 年 8 月在上海登记成立，原名华菁证券，同年 10 月取得证券期货业务许可证。2020 年 12 月，华菁证券更名为华兴证券。",["2020-12"],["华菁证券","华兴证券"],[[2025,"华兴证券有限公司"],[2020,"华兴证券有限公司"],[2019,"华菁证券有限公司"],[2017,"华菁证券有限公司"],[2016,"华菁证券有限公司"]],[]],
+  ];
+  const heldGroupedOrigins = [
+    ["上海国泰海通证券资产管理有限公司","2010 年在上海成立，原名上海国泰君安证券资产管理有限公司。",[["2020-12","获批开展公募基金管理业务。"],["2025-07-25","更名：由上海国泰君安证券资产管理有限公司更为现名。"],["2026-04-30","吸收合并交割：吸收合并上海海通证券资产管理有限公司完成交割。2025年度财务不包含这次合并。"]]],
+    ["国投证券资产管理有限公司","2020-01-16 在深圳成立，原名安信证券资产管理有限公司。",[["2020-06","获业务许可证并开业。"],["2024-11-25","安信证券资产管理有限公司完成工商更名，改称国投证券资产管理有限公司。"]]],
+    ["华宝证券股份有限公司","前身富成证券经纪于2002年3月4日在上海登记成立。",[["2007-06","富成证券经纪更名为华宝证券经纪。"],["2009-08","更名为华宝证券有限责任公司。"],["2021-03-05","整体变更为华宝证券股份有限公司并获换发营业执照。"]]],
+  ];
+  for (const viewport of [{ width: 320, height: 800 }, { width: 390, height: 844 }, { width: 1280, height: 900 }]) {
+    const page = await browser.newPage({ viewport });
+    const dialog = page.locator('#issuerDetail');
+    const events = dialog.locator('.detail-important-changes');
+    const origin = dialog.locator('.detail-profile-origin');
+    const yearChoice = dialog.getByLabel('详情年度');
+    const search = page.locator('#companySearch');
+    const loadYear = async (year) => {
+      await page.goto(base + '/tools/broker_rank/?year=' + year);
+      await page.waitForFunction(y => !document.querySelector('#editions').disabled && document.querySelector('#editions').value === String(y), year);
+    };
+    const close = async () => {
+      await dialog.evaluate(el => {
+        el.removeAttribute('data-test-closed');
+        el.addEventListener('close', () => el.setAttribute('data-test-closed', ''), { once: true });
+      });
+      await dialog.getByRole('button', { name: '关闭详情' }).click();
+      await page.locator('#issuerDetail[data-test-closed]').waitFor({ state: 'attached' });
+      await dialog.waitFor({ state: 'hidden' });
+    };
+    const exactHistory = async (copy, moved, retained) => {
+      assert.equal(await origin.innerText(), copy);
+      assert.equal(await dialog.getByText(copy, { exact: true }).count(), 1);
+      for (const date of moved) assert.equal(await events.getByText(date, { exact: true }).count(), 0);
+      for (const [date, text] of retained) {
+        const entry = events.getByText(text, { exact: true });
+        assert.equal(await entry.count(), 1, text);
+        assert.equal(await entry.evaluate(el => el.previousElementSibling.textContent), date);
+      }
+    };
+    const row = name => page.locator('#resultRows tr').filter({ has: page.locator('.bank-name').getByText(name, { exact: true }) });
+    const checkYear = async (year, name, latest) => {
+      assert.equal(await yearChoice.inputValue(), String(year));
+      assert.match(await dialog.locator('.detail-active-year th').innerText(), new RegExp('^' + year + ' 年'));
+      const alias = dialog.locator('.detail-selected-alias');
+      if (name === latest) assert.equal(await alias.count(), 0);
+      else assert.equal(await alias.innerText(), '当年名称：' + name);
+    };
+    try {
+      for (const [latest, copy, moved, queries, yearNames, retained] of groupedOrigins) {
+        const oldest = yearNames[yearNames.length - 1];
+        for (const [year, name] of yearNames) {
+          await loadYear(year);
+          const result = row(name);
+          for (const query of queries) {
+            await search.fill(query);
+            await result.waitFor({ state: 'visible' });
+            assert.equal(await result.count(), 1, [year, query, name]);
+            assert.equal(await search.inputValue(), query);
+          }
+          const before = await result.innerText();
+          const address = page.url();
+          await result.getByRole('button').click();
+          await dialog.getByRole('heading', { name: latest, exact: true }).waitFor();
+          await checkYear(year, name, latest);
+          await exactHistory(copy, moved, retained);
+          if (year === 2025 || year === oldest[0]) {
+            const other = year === 2025 ? oldest : yearNames[0];
+            await yearChoice.selectOption(String(other[0]));
+            await checkYear(other[0], other[1], latest);
+            await exactHistory(copy, moved, retained);
+          }
+          assert.equal(page.url(), address);
+          await close();
+          assert.equal(await result.innerText(), before);
+          assert.equal(await search.inputValue(), queries[queries.length - 1]);
+        }
+      }
+      await loadYear(2025);
+      for (const [name, copy, stillImportant] of heldGroupedOrigins) {
+        await search.fill(name);
+        await row(name).getByRole('button').click();
+        await dialog.getByRole('heading', { name, exact: true }).waitFor();
+        await exactHistory(copy, [], stillImportant);
+        await close();
+      }
     } finally { await page.close(); }
   }
   console.log('Mobile ranking tables pass at 320px, 390px and desktop: ' + specs.map(([name]) => name).join(', '));
