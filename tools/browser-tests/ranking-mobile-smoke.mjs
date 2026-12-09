@@ -67,6 +67,42 @@ try {
       await page.close();
     }
   }
+  // Exact signed-source precision and the additional restatement note must not alter ranking eligibility.
+  for (const width of [320, 390, 1280]) {
+    const page = await browser.newPage({ viewport: { width, height: 844 } });
+    try {
+      await page.goto(base + '/tools/broker_rank/?year=2020');
+      const detail = page.locator('#issuerDetail');
+      for (const [year, name, amounts, note, ranked] of [
+        [2020, '安信证券资产管理有限公司', ['3.81', '1.17', '14.16', '11.17'], '采用公司 2020 年度经审计单体数据。报告期为 1 月 16 日至 12 月 31 日，不参与排名。', false],
+        [2021, '民生证券股份有限公司', ['29.96', '4.30', '511.38', '141.46'], '采用公司在 2024 年正式追溯重述的经审计母公司数据。', true],
+        [2022, '银河金汇证券资产管理有限公司', ['4.72', '0.13', '15.99', '13.51'], '采用公司 2023 年审计报告按《企业会计准则解释第 16 号》追溯重述的 2022 年单体数据。', true],
+      ]) {
+        if (year !== 2020) await selectBrokerYear(page, year);
+        await page.locator('#companySearch').fill(name);
+        const button = page.getByRole('button', { name, exact: true });
+        await button.waitFor();
+        const row = page.locator('#resultRows tr').filter({ has: button });
+        if (ranked) assert.match(await row.locator('.rank-value').innerText(), /^\d+$/);
+        else {
+          assert.equal(await row.locator('.rank-value').innerText(), '—');
+          assert.deepEqual(await row.locator('td[data-metric]').allTextContents(), ['—', '—', '—', '—']);
+        }
+        await button.click();
+        const current = detail.locator('.detail-active-year');
+        const noteItem = (y) => detail.locator('.detail-reference-notes li').getByText(y + ' 年：' + note, { exact: true });
+        await noteItem(year).waitFor({ state: 'attached' });
+        assert.deepEqual(await current.locator('td[data-detail-metric]').allTextContents(), amounts);
+        assert.equal((await current.locator('th, td').first().textContent()).slice(0, 4), String(year));
+        if (year === 2021) for (const y of [2022, 2023]) assert.equal(await noteItem(y).count(), 1);
+        if (year === 2022) assert.equal(await detail.locator('.detail-reference-notes li').filter({ hasText: /^2023 年：/ }).count(), 0);
+        await detail.getByRole('button', { name: '关闭详情' }).click();
+        await detail.waitFor({ state: 'hidden' });
+      }
+    } finally {
+      await page.close();
+    }
+  }
   const limitedHistory = await browser.newPage();
   try {
     await limitedHistory.goto(base + '/tools/broker_rank/?year=2020');
@@ -504,7 +540,7 @@ try {
     return dataModel.references.filter(x => x.detailFinancials)
       .map(x => [x.id, x.year, x.detailFinancials, x.sourceNote]);
   });
-  const expectedHistoryReferences = [["issuer-b59df51f163c2f0899a7093b",2019,{"revenue":"15532773845","profit":"-129168137484","assets":"261124417869","equity":"-351628260233"},"审计报告对持续经营相关披露出具保留意见，财务数据仅供查阅。"],["issuer-a9926e6c345372b000b4edf4",2007,{"revenue":"32313912305","profit":"11353712242","assets":"526673108061","equity":"166476202961"},"2007 年 9 月开业，数据未覆盖全年经营，不参与排名。"],["issuer-f86f7350a3525d4db0a71d23",2007,{"revenue":"43239746249","profit":"42350374734","assets":"1067067418288","equity":"193450374734"},"2007 年 9 月获批开业。此处采用 2008 年年报列示的 2007 年单体比较数据，不参与排名。"],["issuer-9fff24fdf4052a9b3eb4ab4f",2009,{"revenue":"12316657400","profit":"2056116300","assets":"112913087200","equity":"102056116300"},"首期财务期间为 2009 年 4 月 10 日至 12 月 31 日，不参与排名。"],["issuer-2a28a912970415ab094d8c90",2020,{"revenue":"3564292224","profit":"1314985608","assets":"54313470994","equity":"51314985608"},"2020 年 8 月新设，数据未覆盖全年经营，不参与排名。"],["issuer-e65cbd10b6e1fda21f07eec3",2020,{"revenue":"780630043","profit":"515634975","assets":"100791472266","equity":"100515634975"},"首期财务期间为 2020 年 8 月 17 日至 12 月 31 日，不参与排名。"],["issuer-5597bcfda7a164a95a4d9db8",2020,{"revenue":"236806523","profit":"-516648699","assets":"19639296207","equity":"19483351301"},"首期财务期间为 2020 年 4 月 2 日至 12 月 31 日，不参与排名。"],["issuer-e538b0b394a4fd810cb072a5",2016,{"revenue":"4485974892","profit":"1380777474","assets":"24369012360","equity":"21389770091"},"首期财务期间为 2016 年 5 月 18 日至 12 月 31 日，不参与排名。"],["issuer-8b21f83b9cd0887c79e69bc1",2016,{"revenue":"6274850518","profit":"-3332724057","assets":"351890651732","equity":"346667275943"},"首期财务期间为 2016 年 4 月 8 日至 12 月 31 日，不参与排名。"],["issuer-0fe017e447a0e3db13247ad5",2016,{"revenue":"3663529712","profit":"-4950041893","assets":"100139857186","equity":"95049958107"},"首期财务期间为 2016 年 8 月 19 日至 12 月 31 日，不参与排名。"],["issuer-5b3e8b7d8735dde7b3ec8904",2017,{"revenue":"1950335839","profit":"-17691749498","assets":"176139701163","equity":"162308250502"},"首期财务期间为 2017 年 8 月 28 日至 12 月 31 日，不参与排名。"],["issuer-8054508066acf563a6ad4006",2017,{"revenue":"2339241481","profit":"-4467729010","assets":"149084448815","equity":"145532270990"},"首期财务期间为 2017 年 8 月 9 日至 12 月 31 日，不参与排名。"],["issuer-0c3781dc44877e9d649c27e2",2019,{"revenue":"5662173117","profit":"-5435048727","assets":"205168347465","equity":"194564951273"},"首期财务期间为 2019 年 8 月 20 日至 12 月 31 日，不参与排名。"],["issuer-3967c6d9ac7ace3a6779ff9a",2019,{"revenue":"247131221","profit":"-8589893612","assets":"79288283519","equity":"71410106388"},"首期财务期间为 2019 年 8 月 22 日至 12 月 31 日，不参与排名。"],["issuer-824c63f3c2ae61b1c187e1fe",2020,{"revenue":"38133400000","profit":"11729520000","assets":"141597840000","equity":"111729520000"},"2020 年 1 月新设，未覆盖全年。数据取自母公司公开披露的子公司摘要，仅供查阅。"],["issuer-85bb52b7b200b6d3371f2f57",2020,{"revenue":"1739108787","profit":"-1947795001","assets":"120624186591","equity":"118052204999"},"首期财务期间为 2020 年 6 月 18 日至 12 月 31 日，不参与排名。"],["issuer-44e9d09aa83e2843ec28c823",2020,{"revenue":"8773555650","profit":"-9058056722","assets":"248073353323","equity":"190941943278"},"首期财务期间为 2020 年 3 月 16 日至 12 月 31 日，不参与排名。"],["sdic-securities",2006,{"revenue":"37888568981","profit":"8046941048","assets":"1468145376991","equity":"159046941048"},"2006 年 8 月成立，首期数据不足全年，不参与排名。"],["issuer-4b4f492e23e5d6c54d376d18",2006,{"assets":"158474069571","equity":"149000000000"},"2006 年 12 月 11 日至 12 月 31 日尚未开始经营，报告未披露营收和净利润，不参与排名。"],["issuer-00f373a35bd29c20de859a8d",2006,{"revenue":"12207454222","profit":"1277152163","assets":"280524525557","equity":"33354654752"},"2006 年审计损益仅覆盖 6 月至 12 月，不参与全年排名。"]];
+  const expectedHistoryReferences = [["issuer-b59df51f163c2f0899a7093b",2019,{"revenue":"15532773845","profit":"-129168137484","assets":"261124417869","equity":"-351628260233"},"审计报告对持续经营相关披露出具保留意见，财务数据仅供查阅。"],["issuer-a9926e6c345372b000b4edf4",2007,{"revenue":"32313912305","profit":"11353712242","assets":"526673108061","equity":"166476202961"},"2007 年 9 月开业，数据未覆盖全年经营，不参与排名。"],["issuer-f86f7350a3525d4db0a71d23",2007,{"revenue":"43239746249","profit":"42350374734","assets":"1067067418288","equity":"193450374734"},"2007 年 9 月获批开业。此处采用 2008 年年报列示的 2007 年单体比较数据，不参与排名。"],["issuer-9fff24fdf4052a9b3eb4ab4f",2009,{"revenue":"12316657400","profit":"2056116300","assets":"112913087200","equity":"102056116300"},"首期财务期间为 2009 年 4 月 10 日至 12 月 31 日，不参与排名。"],["issuer-2a28a912970415ab094d8c90",2020,{"revenue":"3564292224","profit":"1314985608","assets":"54313470994","equity":"51314985608"},"2020 年 8 月新设，数据未覆盖全年经营，不参与排名。"],["issuer-e65cbd10b6e1fda21f07eec3",2020,{"revenue":"780630043","profit":"515634975","assets":"100791472266","equity":"100515634975"},"首期财务期间为 2020 年 8 月 17 日至 12 月 31 日，不参与排名。"],["issuer-5597bcfda7a164a95a4d9db8",2020,{"revenue":"236806523","profit":"-516648699","assets":"19639296207","equity":"19483351301"},"首期财务期间为 2020 年 4 月 2 日至 12 月 31 日，不参与排名。"],["issuer-e538b0b394a4fd810cb072a5",2016,{"revenue":"4485974892","profit":"1380777474","assets":"24369012360","equity":"21389770091"},"首期财务期间为 2016 年 5 月 18 日至 12 月 31 日，不参与排名。"],["issuer-8b21f83b9cd0887c79e69bc1",2016,{"revenue":"6274850518","profit":"-3332724057","assets":"351890651732","equity":"346667275943"},"首期财务期间为 2016 年 4 月 8 日至 12 月 31 日，不参与排名。"],["issuer-0fe017e447a0e3db13247ad5",2016,{"revenue":"3663529712","profit":"-4950041893","assets":"100139857186","equity":"95049958107"},"首期财务期间为 2016 年 8 月 19 日至 12 月 31 日，不参与排名。"],["issuer-5b3e8b7d8735dde7b3ec8904",2017,{"revenue":"1950335839","profit":"-17691749498","assets":"176139701163","equity":"162308250502"},"首期财务期间为 2017 年 8 月 28 日至 12 月 31 日，不参与排名。"],["issuer-8054508066acf563a6ad4006",2017,{"revenue":"2339241481","profit":"-4467729010","assets":"149084448815","equity":"145532270990"},"首期财务期间为 2017 年 8 月 9 日至 12 月 31 日，不参与排名。"],["issuer-0c3781dc44877e9d649c27e2",2019,{"revenue":"5662173117","profit":"-5435048727","assets":"205168347465","equity":"194564951273"},"首期财务期间为 2019 年 8 月 20 日至 12 月 31 日，不参与排名。"],["issuer-3967c6d9ac7ace3a6779ff9a",2019,{"revenue":"247131221","profit":"-8589893612","assets":"79288283519","equity":"71410106388"},"首期财务期间为 2019 年 8 月 22 日至 12 月 31 日，不参与排名。"],["issuer-824c63f3c2ae61b1c187e1fe",2020,{"revenue":"38133400552","profit":"11729518149","assets":"141597838347","equity":"111729518149"},"采用公司 2020 年度经审计单体数据。报告期为 1 月 16 日至 12 月 31 日，不参与排名。"],["issuer-85bb52b7b200b6d3371f2f57",2020,{"revenue":"1739108787","profit":"-1947795001","assets":"120624186591","equity":"118052204999"},"首期财务期间为 2020 年 6 月 18 日至 12 月 31 日，不参与排名。"],["issuer-44e9d09aa83e2843ec28c823",2020,{"revenue":"8773555650","profit":"-9058056722","assets":"248073353323","equity":"190941943278"},"首期财务期间为 2020 年 3 月 16 日至 12 月 31 日，不参与排名。"],["sdic-securities",2006,{"revenue":"37888568981","profit":"8046941048","assets":"1468145376991","equity":"159046941048"},"2006 年 8 月成立，首期数据不足全年，不参与排名。"],["issuer-4b4f492e23e5d6c54d376d18",2006,{"assets":"158474069571","equity":"149000000000"},"2006 年 12 月 11 日至 12 月 31 日尚未开始经营，报告未披露营收和净利润，不参与排名。"],["issuer-00f373a35bd29c20de859a8d",2006,{"revenue":"12207454222","profit":"1277152163","assets":"280524525557","equity":"33354654752"},"2006 年审计损益仅覆盖 6 月至 12 月，不参与全年排名。"]];
   expectedHistoryReferences.push(["issuer-0cf7fc0e13b2bdceda09f977",2014,{"revenue":"193468311018","profit":"57701950228","assets":"2662019690931","equity":"753683005148"},"2014 年报获保留意见；次年报告调整相关科目，以上四项金额未变，仅供查阅。"]);
   expectedHistoryReferences.push(["issuer-e47045998edac93d49fc2132",2014,{"revenue":"3929185623","profit":"15742855","assets":"14067095682","equity":"10040152992"},"采用公司 2014 年度经审计单体数据。首年报告期不足全年，不参与排名。"]);
   expectedHistoryReferences.push(
@@ -1456,7 +1492,7 @@ try {
     [2014, "广发证券资产管理（广东）有限公司", "广发证券资产管理（广东）有限公司", ["3.63","1.90","7.80","6.97"], /采用公司 2014 年度经审计单体数据。首年报告期不足全年，不参与排名。/],
     [2014, "银河金汇证券资产管理有限公司", "银河金汇证券资产管理有限公司", ["1.24","0.09","5.49","5.09"], /2014 年 4 月 25 日成立，报告期不足全年，不参与排名。银河金汇经审计的首期财务数据/],
     [2019, '麦高', '网信证券有限责任公司', ['1.55','−12.92','26.11','−35.16'], /持续经营相关披露出具保留意见/],
-    [2020, '安信证券资产管理', '安信证券资产管理有限公司', ['3.81','1.17','14.16','11.17'], /母公司公开披露的子公司摘要/],
+    [2020, '安信证券资产管理', '安信证券资产管理有限公司', ['3.81','1.17','14.16','11.17'], /^2020 年：采用公司 2020 年度经审计单体数据。报告期为 1 月 16 日至 12 月 31 日，不参与排名。$/],
     [2020, '天风（上海）', '天风（上海）证券资产管理有限公司', ['0.36','0.13','5.43','5.13'], /新设，数据未覆盖全年经营/],
     [2018, '上海华信', '上海华信证券有限责任公司', ['—','—','—','—'], null],
   ]) {
