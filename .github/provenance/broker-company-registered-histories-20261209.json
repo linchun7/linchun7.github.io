@@ -1,0 +1,66 @@
+{
+  "updates": [
+    {
+      "issuerId": "issuer-c133a39ce99919786f5787eb",
+      "field": "origin",
+      "sources": [
+        {
+          "url": "https://static.sse.com.cn/bond/bridge2/disclosure/announcement/c/202603/96f5d7_20260313_W2XC.pdf#page=37",
+          "locator": "发行人2026年次级债募集书物理第36–37页（印35–36），2002-01-22工商注册，2010-02-23核准更名、03-10换照。物理第39页，宝硕、华创阳安、华创云信为同一上市控股股东的名称链，不是券商更名史。"
+        }
+      ]
+    },
+    {
+      "issuerId": "issuer-a901968dbaab96fb86e5d02b",
+      "field": "origin",
+      "sources": [
+        {
+          "url": "https://www.sse.com.cn/disclosure/bond/announcement/company/c/new/2024-03-06/240697_20240306_TKLQ.pdf#page=32",
+          "locator": "发行人公司债募集说明书物理第32页，区分1995年批设与1996-08-02工商注册，确认登记原名。"
+        },
+        {
+          "url": "https://www.xcsc.com/plat_files/upload/png_upload/20250514/202505141747185647361.pdf#page=12",
+          "locator": "发行人2024年度报告物理第12页，券商依法整体变更并于2013-11-21登记，不是上市股东2020年收购。"
+        }
+      ]
+    },
+    {
+      "issuerId": "issuer-9c568436ced822ff4095d28d",
+      "field": "origin",
+      "sources": [
+        {
+          "url": "https://www.cjfinancing.com.cn/upload/2024/04/26/ebc1146a695d45ea9e608474053671ab.pdf#page=4",
+          "locator": "发行人2023年度财务报告物理第4–5页，2003-09-26取得营业执照，2007年曾用名更为现名。"
+        },
+        {
+          "url": "https://www.csrc.gov.cn/csrc/c101845/c1023488/content.shtml",
+          "locator": "证监机构字[2007]19号是子公司更名核准，不是母公司上市，也不是工商登记日期。"
+        }
+      ]
+    },
+    {
+      "issuerId": "issuer-4b4f492e23e5d6c54d376d18",
+      "field": "origin",
+      "sources": [
+        {
+          "url": "https://www.ubs.com/cn/sc/ubs-securities/about-us/company-announcement/_jcr_content/root/contentarea/mainpar/toplevelgrid/col_1/linklist/link_1593964567_copy_1775715558.1678360201.file/PS9jb250ZW50L2RhbS9hc3NldHMvZ2xvYmFsL2NuL3Vicy1zZWN1cml0aWVzL2RvYy9yZXBvcnRzL2FubnVhbC1yZXBvcnQtcHVibGljbHktZGlzY2xvc2VzLWluZm9ybWF0aW9uLnBkZg%3D%3D/annual-report-publicly-discloses-information.pdf#page=4",
+          "locator": "发行人2025年度报告公开披露物理第4页，原北京证券重组基础上新设瑞银证券，不是原法人改名，不指2025年的同名券商。"
+        }
+      ]
+    },
+    {
+      "issuerId": "issuer-9bf8dc8da71bbbfd3abf65f3",
+      "field": "origin",
+      "sources": [
+        {
+          "url": "https://static.sse.com.cn/disclosure/bond/announcement/company/c/new/2025-09-15/243825_20250915_PBYR.pdf#page=29",
+          "locator": "发行人2025年第六期公司债募集说明书物理第29页，2003年更名为有限责任公司，2010年9月股改并更为股份有限公司。"
+        },
+        {
+          "url": "https://static.cninfo.com.cn/finalpage/2019-03-30/1205968095.PDF#page=8",
+          "locator": "发行人2018年度报告物理第7–8页，1988年获批设立浙江省证券公司，1994年改制为浙江证券有限责任公司，交叉核验2003年更名和2010年股改。"
+        }
+      ]
+    }
+  ]
+}
