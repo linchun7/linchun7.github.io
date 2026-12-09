@@ -1,0 +1,82 @@
+{
+  "updates": [
+    {
+      "issuerId": "gf-securities",
+      "field": "origin",
+      "sources": [
+        {
+          "url": "https://disc.static.szse.cn/disc/disk03/finalpage/2026-03-31/1bd785ed-b10a-48cd-81cc-a18440361746.PDF#page=12",
+          "locator": "发行人2025年报物理12、156页：1991银行业务部、原广发证券沿革。"
+        },
+        {
+          "url": "https://static.cninfo.com.cn/finalpage/2010-02-10/57599475.PDF#page=1",
+          "locator": "延边公路股改实施公告物理第1页：上市主体吸收合并，原券商注销，存续方更名，股票代码未变。"
+        },
+        {
+          "url": "https://static.cninfo.com.cn/finalpage/2011-04-07/59229529.PDF#page=27",
+          "locator": "发行人2010年报摘要物理第27页，确认原广发全部资产、负债及业务交割，延边公路吸收合并后更为现名。"
+        },
+        {
+          "url": "https://static.cninfo.com.cn/finalpage/2011-04-07/59229531.PDF#page=93",
+          "locator": "发行人2010年报物理第93页，审计附注确认旧广发注销、延边公路为更名后存续法人。"
+        }
+      ]
+    },
+    {
+      "issuerId": "citic-securities",
+      "field": "origin",
+      "sources": [
+        {
+          "url": "https://static.sse.com.cn/disclosure/bond/announcement/company/c/new/2022-04-29/122260_20220429_1_JkyCipzj.pdf#page=7",
+          "locator": "发行人2021年报物理第7页：1995初名、1999-12-29股改。"
+        },
+        {
+          "url": "https://static.sse.com.cn/disclosure/bond/announcement/company/c/new/2026-01-30/243508_20260130_XZK6.pdf#page=32",
+          "locator": "发行人债券募集说明书物理第32页，交叉核同一法人股份制改造。"
+        }
+      ]
+    },
+    {
+      "issuerId": "issuer-619c4f6f4c33ab0e64d4fb84",
+      "field": "origin",
+      "sources": [
+        {
+          "url": "https://disc.static.szse.cn/download/disc/disk03/finalpage/2024-12-07/bb4baf00-e2c2-43ef-8938-9f4ab61c22a7.PDF#page=14",
+          "locator": "深交所披露发行人交易文件物理第14页，1994-06-30领取营业执照，随后沿革。"
+        },
+        {
+          "url": "https://reportdocs.static.szse.cn/UpFiles/GsptFiles/mjsms/FBBDF5DC536446DB9D5E10D3F2A8E6E2.pdf#page=7",
+          "locator": "深交所债券披露第7页，1997、2000不同法定全称及2008股改。"
+        }
+      ]
+    },
+    {
+      "issuerId": "issuer-historical-haitong-before-dushi",
+      "field": "origin",
+      "sources": [
+        {
+          "url": "https://static.sse.com.cn/disclosure/bond/announcement/company/c/new/2024-04-26/143301_20240426_LJI9.pdf#page=151",
+          "locator": "发行人2023年报财务附注物理第151页，海通旧主体2002年1月改制。"
+        },
+        {
+          "url": "https://static.sse.com.cn/stock/disclosure/announcement/c/202412/601211_20241223_5EKN.pdf#page=24",
+          "locator": "2022至2024审计附注物理第24页，确认旧主体2002股改，区别于2007吸并。"
+        }
+      ]
+    },
+    {
+      "issuerId": "issuer-1f030d5209b3e5b719c82c47",
+      "field": "history[2009-02-17].text",
+      "sources": [
+        {
+          "url": "https://static.cninfo.com.cn/finalpage/2010-02-09/57594735.PDF#page=73",
+          "locator": "发行人2009年报物理第73页，旧券商注销，重庆长江水运存续更名。"
+        },
+        {
+          "url": "https://static.cninfo.com.cn/finalpage/2014-03-01/63621927.PDF#page=4",
+          "locator": "发行人章程物理第4页，2001年原重庆长运已在上交所上市；2009年吸收合并后改名。"
+        }
+      ]
+    }
+  ]
+}
