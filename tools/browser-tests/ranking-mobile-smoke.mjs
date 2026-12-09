@@ -2649,7 +2649,7 @@ try {
   for (const regionViewport of [{width: 320, height: 844}, {width: 390, height: 844}, {width: 1280, height: 900}]) {
     const page = await browser.newPage({ viewport: regionViewport });
     try {
-      for (const [year, shenzhen, guangdong] of [[2010,16,1],[2011,16,4],[2012,17,5]]) {
+      for (const [year, shenzhen, guangdong] of [[2010,16,1],[2011,16,1],[2012,17,5]]) {
         await page.goto(base + '/tools/broker_rank/?year=' + year + '&region=' + encodeURIComponent('深圳'));
         await page.waitForFunction(y => !document.querySelector('#editions').disabled && document.querySelector('#editions').value === String(y), year);
         const region = page.locator('#regionFilter');
@@ -2721,10 +2721,13 @@ try {
         assert.equal(await row.locator('.row-region').innerText(), city);
         await search.fill('');
       }
-      for (const [year, city, name, expectedCount] of [
+      for (const [year, city, name, expectedCount, heading] of [
         [2009, '广州', '广州证券有限责任公司', 3],
-        [2011, '广州', '广州证券有限责任公司', 1],
-        [2011, '东莞', '东莞证券有限责任公司', 1],
+        [2011, '广州', '广州证券有限责任公司', 3, '中信证券华南股份有限公司'],
+        [2011, '广州', '广发证券股份有限公司', 3, '广发证券股份有限公司'],
+        [2011, '广州', '万联证券有限责任公司', 3, '万联证券股份有限公司'],
+        [2011, '惠州', '联讯证券有限责任公司', 1, '粤开证券股份有限公司'],
+        [2011, '东莞', '东莞证券有限责任公司', 1, '东莞证券股份有限公司'],
         [2012, '广东', '广州证券有限责任公司', 5],
         [2012, '广东', '东莞证券有限责任公司', 5],
       ]) {
@@ -2737,7 +2740,6 @@ try {
           const rank = await row.locator('.rank-value').innerText();
           await row.getByRole('button').click();
           const drawer = page.locator('#issuerDetail[open]');
-          const heading = city === '广州' ? '中信证券华南股份有限公司' : '东莞证券股份有限公司';
           await drawer.getByRole('heading', { name: heading, exact: true }).waitFor({ state: 'visible' });
           const area = drawer.locator('.detail-company-profile dt').getByText('所在地区', { exact: true });
           assert.equal(await area.evaluate(e => e.nextElementSibling.textContent), city);
@@ -2745,12 +2747,19 @@ try {
           await drawer.waitFor({ state: 'hidden' });
           await region.selectOption('广东');
           assert.equal(await row.count(), 0);
-          assert.equal(await company('联讯证券有限责任公司').locator('.row-region').innerText(), '广东');
+          assert.equal(await rows.count(), 1);
+          assert.equal(await company('众成证券经纪有限公司').locator('.row-region').innerText(), '广东');
           await region.selectOption('');
           assert.equal(await row.locator('.rank-value').innerText(), rank);
+          assert.equal(await rows.count(), 111);
+          if (name.startsWith('联讯') || name.startsWith('万联')) {
+            await search.fill(name.startsWith('联讯') ? '粤开证券' : '万联证券股份有限公司');
+            await row.waitFor({ state: 'visible' });
+            await search.fill('');
+          }
         }
       }
-      for (const [year, area] of [[2009, '广州'], [2011, '广东']]) {
+      for (const [year, area] of [[2009, '广州'], [2012, '广东']]) {
         await page.goto(base + '/tools/broker_rank/?year=' + year + '&region=' + encodeURIComponent(area));
         await page.waitForFunction(y => !document.querySelector('#editions').disabled && document.querySelector('#editions').value === String(y), year);
         assert.equal(await company('万联证券有限责任公司').locator('.row-region').innerText(), area);
