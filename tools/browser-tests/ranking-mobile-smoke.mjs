@@ -1642,7 +1642,7 @@ try {
   }
   await rosterPage.locator('#companySearch').fill('');
   for (const [year, counts] of [
-    [2006, /91 家参与排名、13 家未参与排名/],
+    [2006, /91 家参排、13 家仅供查阅/],
     [2014, /112 家参与排名、8 家未参与排名（含 1 家全年单体数据待核验）/],
     [2015, /统计年末 125 家，年报附表列名 124 家.*119 家参与排名、6 家未参与排名/],
   ]) {
@@ -3005,7 +3005,12 @@ try {
       assert.equal(new URL(page.url()).searchParams.has('region'), false);
       await page.goto(base + '/tools/broker_rank/?year=2005&metric=revenue&dir=desc');
       await page.waitForFunction(() => !document.querySelector('#editions').disabled && document.querySelector('#editions').value === '2005');
-      assert.ok((await page.locator('#datasetNotes').innerText()).includes('同期研究统计，2005 年末有 116 家证券公司，其中 105 家提供了相关资料；这不是与本表逐家核对的名册。'));
+      const fy05Notes = await page.locator('#datasetNotes').innerText();
+      assert.match(fy05Notes, /对照 2005 年末年鉴名册收录 116 家，82 家参排，34 家仅供查阅/);
+      assert.match(fy05Notes, /不同于中证协当年 99 家参评榜单/);
+      const fy05Roster = page.locator('#historicalRosterSource');
+      assert.equal(await fy05Roster.innerText(), '2005 年末名册（年鉴表 8-15）');
+      assert.equal(await fy05Roster.getAttribute('href'), 'https://www.econ.sdu.edu.cn/jrtzx/info/1432/24860.htm');
       assert.equal(await rows.count(), 116);
       assert.equal(await rows.locator('.rank-value').filter({ hasText: /^—$/ }).count(), 34);
       for (const [name, heading, note] of [
@@ -3040,7 +3045,12 @@ try {
       }
       await page.goto(base + '/tools/broker_rank/?year=2006&metric=revenue&dir=desc');
       await page.waitForFunction(() => !document.querySelector('#editions').disabled && document.querySelector('#editions').value === '2006');
-      assert.ok((await page.locator('#datasetNotes').innerText()).includes('本榜 91 家参与排名、13 家未参与排名。同期行业统计为 104 家，并非逐家对应的名册。'));
+      const fy06Notes = await page.locator('#datasetNotes').innerText();
+      assert.match(fy06Notes, /本榜 91 家参排、13 家仅供查阅。年鉴列示 104 家/);
+      assert.match(fy06Notes, /原中国银河证券有限责任公司列示，不与 2007 年成立的股份公司混用/);
+      const fy06Roster = page.locator('#historicalRosterSource');
+      assert.equal(await fy06Roster.innerText(), '2006 年券商名册（年鉴表 8-15）');
+      assert.equal(await fy06Roster.getAttribute('href'), 'https://www.econ.sdu.edu.cn/jrtzx/info/1432/24857.htm');
     } finally {
       await page.close();
     }
