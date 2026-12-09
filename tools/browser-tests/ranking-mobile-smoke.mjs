@@ -180,6 +180,26 @@ try {
         if (name.startsWith('金融街')) assert.deepEqual(await eventText('2025-09-09'), ['完成内地工商更名，恒泰证券更名为金融街证券。']);
         await close();
       }
+      for (const [name, date, statement] of [
+        ['摩根士丹利证券（中国）有限公司', '2021-08-20', '完成股权变更，摩根士丹利持股增至 90%，华鑫证券继续参股。'],
+        ['德邦证券资产管理有限公司', '2020-03-13', '证监会再次核准设立资管子公司。'],
+        ['麦高证券有限责任公司', '2022-07-21', '指南针受让网信证券全部股权并完成工商变更。'],
+      ]) {
+        await open(name);
+        await detail.locator('.detail-important-changes').getByText(statement, { exact: true }).waitFor({ state: 'visible' });
+        assert.deepEqual(await eventText(date), [statement]);
+        if (name.startsWith('摩根士丹利')) {
+          assert.deepEqual(await eventText('2021-07-13'), ['由摩根士丹利华鑫证券更为现名。']);
+          assert.equal((await eventText('2022-02-09')).length, 1);
+        }
+        if (name.startsWith('德邦')) {
+          assert.deepEqual(await eventText('2020-12-21'), ['获准开业，随后承接母公司资管业务。']);
+          assert.equal(await detail.getByText('2014 年获批设立，2015 年 3 月在上海登记。', { exact: true }).count(), 1);
+        }
+        if (name.startsWith('麦高')) assert.deepEqual(await eventText('2023-01-12'), ['网信证券有限责任公司完成工商更名，改称麦高证券有限责任公司。2022 年度审计报告使用更名后的名称。']);
+        assert.equal((await detail.locator('.detail-active-year').locator('th, td').first().textContent()).slice(0, 4), '2025');
+        await close();
+      }
       await selectBrokerYear(page, 2024);
       await open('国盛证券有限责任公司');
       assert.deepEqual(await eventText('2025-10-24'), []);
