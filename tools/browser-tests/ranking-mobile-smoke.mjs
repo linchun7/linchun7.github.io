@@ -48,7 +48,7 @@ try {
         await detail.locator('.detail-active-year').filter({ has: page.getByText(expected[0], { exact: true }) }).waitFor({ state: 'attached' });
         const amounts = await current.locator('td[data-detail-metric]').allTextContents();
         assert.deepEqual(amounts, expected);
-        const note = detail.locator('.detail-reference-notes li').filter({ hasText: /^2014 年：2014 年报获保留意见；次年报告调整相关科目，以上四项金额未变，仅供查阅。$/ });
+        const note = detail.locator('.detail-reference-notes li').filter({ hasText: /^2014 年：2014 年审计报告为保留意见；次年报告重列货币资金、可供出售金融资产及相关收益，营业收入、净利润、总资产、净资产未变，仅供查阅，不参与排名。$/ });
         assert.equal(await note.count(), name === '中国民族证券有限责任公司' ? 1 : 0);
         assert.equal((await current.locator('th, td').first().textContent()).slice(0, 4), reference || name === '方正证券股份有限公司' ? '2014' : '2015');
         await detail.getByRole('button', { name: '关闭详情' }).click();
@@ -177,6 +177,12 @@ try {
         await detail.locator('.detail-important-changes').getByText(statement, { exact: true }).waitFor({ state: 'visible' });
         assert.deepEqual(await eventText(date), [statement]);
         assert.equal((await detail.locator('.detail-active-year').locator('th, td').first().textContent()).slice(0, 4), '2025');
+        if (name.startsWith('东方证券')) {
+          assert.deepEqual(await eventText('2026-11-24'), ['完成对上海证券的全资收购。']);
+          assert.deepEqual(await eventText('2026-11-30'), []);
+          assert.equal(await detail.locator('.detail-company-profile').getByText(/申能集团（26\.63%）/).count(), 1);
+          assert.doesNotMatch(await detail.locator('.detail-important-changes').innerText(), /20\.98%/);
+        }
         if (name.startsWith('金融街')) assert.deepEqual(await eventText('2025-09-09'), ['完成内地工商更名，恒泰证券更名为金融街证券。']);
         await close();
       }
@@ -189,7 +195,9 @@ try {
         await detail.locator('.detail-important-changes').getByText(statement, { exact: true }).waitFor({ state: 'visible' });
         assert.deepEqual(await eventText(date), [statement]);
         if (name.startsWith('摩根士丹利')) {
-          assert.deepEqual(await eventText('2021-07-13'), ['由摩根士丹利华鑫证券更为现名。']);
+          assert.deepEqual(await eventText('2021-07-13'), []);
+          assert.equal(await detail.locator('.detail-profile-origin').innerText(), '2011 年取得营业执照，2021 年 7 月 13 日由摩根士丹利华鑫证券更为现名。');
+          assert.deepEqual(await eventText('2020-04'), ['完成股权变更，摩根士丹利成为控股股东。']);
           assert.equal((await eventText('2022-02-09')).length, 1);
         }
         if (name.startsWith('德邦')) {
@@ -593,7 +601,10 @@ try {
   assert.match(await missingHaitongYear.locator('th').innerText(), /2024 年/);
   assert.deepEqual(await missingHaitongYear.locator('td').allTextContents(), ['—', '—', '—', '—']);
   assert.match(await oldHaitongDetail.locator('.detail-reference-notes').innerText(), /2024 年：尚未取得可核验的全年公司单体财务数据/);
-  assert.match(await oldHaitongDetail.locator('.detail-reference-notes').innerText(), /2025 年：2025 年 3 月 14 日完成吸收合并交割，原海通证券仅供查阅/);
+  assert.equal(await oldHaitongDetail.locator('.detail-reference-notes').getByText('2025 年：原海通证券仅供查阅，不参与当年排名。', { exact: true }).count(), 1);
+  const oldHaitongClosing = oldHaitongDetail.locator('.detail-important-changes').getByText('吸收合并：国泰君安吸收合并海通证券，双方完成交割。', { exact: true });
+  assert.equal(await oldHaitongClosing.evaluate(el => el.previousElementSibling.textContent), '2025-03-14');
+  assert.equal(await oldHaitongDetail.locator('.detail-important-changes').getByText('吸收合并后完成工商注销，并交回证券业务许可证。', { exact: true }).count(), 1);
   await oldHaitongDetail.getByRole('button', { name: '关闭详情' }).click();
   await rosterPage.locator('#regionFilter').selectOption('北京');
   assert.equal(await legacyHaitong.count(), 0);
@@ -675,7 +686,7 @@ try {
       .map(x => [x.id, x.year, x.detailFinancials, x.sourceNote]);
   });
   const expectedHistoryReferences = [["issuer-b59df51f163c2f0899a7093b",2019,{"revenue":"15532773845","profit":"-129168137484","assets":"261124417869","equity":"-351628260233"},"审计报告对持续经营相关披露出具保留意见，财务数据仅供查阅。"],["issuer-a9926e6c345372b000b4edf4",2007,{"revenue":"32313912305","profit":"11353712242","assets":"526673108061","equity":"166476202961"},"2007 年 9 月开业，数据未覆盖全年经营，不参与排名。"],["issuer-f86f7350a3525d4db0a71d23",2007,{"revenue":"43239746249","profit":"42350374734","assets":"1067067418288","equity":"193450374734"},"2007 年 9 月获批开业。此处采用 2008 年年报列示的 2007 年单体比较数据，不参与排名。"],["issuer-9fff24fdf4052a9b3eb4ab4f",2009,{"revenue":"12316657400","profit":"2056116300","assets":"112913087200","equity":"102056116300"},"首期财务期间为 2009 年 4 月 10 日至 12 月 31 日，不参与排名。"],["issuer-2a28a912970415ab094d8c90",2020,{"revenue":"3564292224","profit":"1314985608","assets":"54313470994","equity":"51314985608"},"2020 年 8 月新设，数据未覆盖全年经营，不参与排名。"],["issuer-e65cbd10b6e1fda21f07eec3",2020,{"revenue":"780630043","profit":"515634975","assets":"100791472266","equity":"100515634975"},"首期财务期间为 2020 年 8 月 17 日至 12 月 31 日，不参与排名。"],["issuer-5597bcfda7a164a95a4d9db8",2020,{"revenue":"236806523","profit":"-516648699","assets":"19639296207","equity":"19483351301"},"首期财务期间为 2020 年 4 月 2 日至 12 月 31 日，不参与排名。"],["issuer-e538b0b394a4fd810cb072a5",2016,{"revenue":"4485974892","profit":"1380777474","assets":"24369012360","equity":"21389770091"},"首期财务期间为 2016 年 5 月 18 日至 12 月 31 日，不参与排名。"],["issuer-8b21f83b9cd0887c79e69bc1",2016,{"revenue":"6274850518","profit":"-3332724057","assets":"351890651732","equity":"346667275943"},"首期财务期间为 2016 年 4 月 8 日至 12 月 31 日，不参与排名。"],["issuer-0fe017e447a0e3db13247ad5",2016,{"revenue":"3663529712","profit":"-4950041893","assets":"100139857186","equity":"95049958107"},"首期财务期间为 2016 年 8 月 19 日至 12 月 31 日，不参与排名。"],["issuer-5b3e8b7d8735dde7b3ec8904",2017,{"revenue":"1950335839","profit":"-17691749498","assets":"176139701163","equity":"162308250502"},"首期财务期间为 2017 年 8 月 28 日至 12 月 31 日，不参与排名。"],["issuer-8054508066acf563a6ad4006",2017,{"revenue":"2339241481","profit":"-4467729010","assets":"149084448815","equity":"145532270990"},"首期财务期间为 2017 年 8 月 9 日至 12 月 31 日，不参与排名。"],["issuer-0c3781dc44877e9d649c27e2",2019,{"revenue":"5662173117","profit":"-5435048727","assets":"205168347465","equity":"194564951273"},"首期财务期间为 2019 年 8 月 20 日至 12 月 31 日，不参与排名。"],["issuer-3967c6d9ac7ace3a6779ff9a",2019,{"revenue":"247131221","profit":"-8589893612","assets":"79288283519","equity":"71410106388"},"首期财务期间为 2019 年 8 月 22 日至 12 月 31 日，不参与排名。"],["issuer-824c63f3c2ae61b1c187e1fe",2020,{"revenue":"38133400552","profit":"11729518149","assets":"141597838347","equity":"111729518149"},"采用公司 2020 年度经审计单体数据。报告期为 1 月 16 日至 12 月 31 日，不参与排名。"],["issuer-85bb52b7b200b6d3371f2f57",2020,{"revenue":"1739108787","profit":"-1947795001","assets":"120624186591","equity":"118052204999"},"首期财务期间为 2020 年 6 月 18 日至 12 月 31 日，不参与排名。"],["issuer-44e9d09aa83e2843ec28c823",2020,{"revenue":"8773555650","profit":"-9058056722","assets":"248073353323","equity":"190941943278"},"首期财务期间为 2020 年 3 月 16 日至 12 月 31 日，不参与排名。"],["sdic-securities",2006,{"revenue":"37888568981","profit":"8046941048","assets":"1468145376991","equity":"159046941048"},"2006 年 8 月成立，首期数据不足全年，不参与排名。"],["issuer-4b4f492e23e5d6c54d376d18",2006,{"assets":"158474069571","equity":"149000000000"},"2006 年 12 月 11 日至 12 月 31 日尚未开始经营，报告未披露营收和净利润，不参与排名。"],["issuer-00f373a35bd29c20de859a8d",2006,{"revenue":"12207454222","profit":"1277152163","assets":"280524525557","equity":"33354654752"},"2006 年审计损益仅覆盖 6 月至 12 月，不参与全年排名。"]];
-  expectedHistoryReferences.push(["issuer-0cf7fc0e13b2bdceda09f977",2014,{"revenue":"193468311018","profit":"57701950228","assets":"2662019690931","equity":"753683005148"},"2014 年报获保留意见；次年报告调整相关科目，以上四项金额未变，仅供查阅。"]);
+  expectedHistoryReferences.push(["issuer-0cf7fc0e13b2bdceda09f977",2014,{"revenue":"193468311018","profit":"57701950228","assets":"2662019690931","equity":"753683005148"},"2014 年审计报告为保留意见；次年报告重列货币资金、可供出售金融资产及相关收益，营业收入、净利润、总资产、净资产未变，仅供查阅，不参与排名。"]);
   expectedHistoryReferences.push(["issuer-e47045998edac93d49fc2132",2014,{"revenue":"3929185623","profit":"15742855","assets":"14067095682","equity":"10040152992"},"采用公司 2014 年度经审计单体数据。首年报告期不足全年，不参与排名。"]);
   expectedHistoryReferences.push(
     ["issuer-c30f97aec313b24979a4f7ab",2014,{"revenue":"16814488719","profit":"6887208236","assets":"73495965399","equity":"63899616954"},"采用公司 2014 年度经审计单体数据。首年报告期不足全年，不参与排名。"],
@@ -1019,8 +1030,10 @@ try {
       await close();
     }
     await open(2018, "天风证券股份有限公司");
-    assert.equal(await detail.locator(".detail-profile-origin").textContent(), "2000 年 3 月在成都成立，原名四川省天风证券经纪有限责任公司。2008 年 2 月注册地迁至武汉，2012 年 2 月整体变更为股份有限公司，2018 年 10 月在上交所上市。");
+    assert.equal(await detail.locator(".detail-profile-origin").textContent(), "2000 年 3 月在成都成立，原名四川省天风证券经纪有限责任公司。2006 年 11 月更名为天风证券经纪有限责任公司，2009 年 9 月恢复天风证券有限责任公司名称。2012 年 2 月整体变更为股份有限公司，2018 年 10 月在上交所上市。");
     assert.equal(await detail.locator(".detail-important-changes").getByText(/在上交所上市/).count(), 0);
+    const tianfengMove = detail.locator('.detail-important-changes').getByText('迁址：注册地由四川成都迁至湖北武汉。', { exact: true });
+    assert.equal(await tianfengMove.evaluate(el => el.previousElementSibling.textContent), '2008-02-27');
     await close();
     for (const [year, name, copy] of [[2016,"东方证券股份有限公司","前身东方证券有限责任公司于 1997 年 12 月登记，1998 年 3 月开业。2003 年完成股份制整体变更并换领营业执照。2015 年在上交所上市，2016 年在港交所上市。"],[2016,"招商证券股份有限公司","前身为招商银行证券业务部，1993 年登记为企业法人。后称招银证券、国通证券，2002 年更为现名。2009 年在上交所上市，2016 年在港交所上市。"],[2010,"兴业证券股份有限公司","沿革始于 1991 年设立的福建兴业银行证券业务部。1994 年改组设立福建兴业证券公司，1999 年获批与福建兴业银行脱钩，2000 年完成股份制改造并更为现名，2010 年在上交所上市。"]]) {
       await open(year, name);
@@ -1210,10 +1223,11 @@ try {
     assert.equal(await detail.locator('.detail-profile-origin').textContent(), '2002 年 8 月由原海南省国际信托投资公司与海口市信托投资公司的证券营业部重组设立，2007 年 8 月整体改制为股份有限公司。');
     await close();
     await openBrokerFact(2007, '长江证券承销保荐有限公司');
-    const adviserChange = detail.locator('.detail-important-changes').getByText('更名：长江巴黎百富勤证券有限责任公司更名为长江证券承销保荐有限公司；长江证券完成受让法国巴黎银行所持股权，公司成为长江证券全资子公司。', { exact: true });
+    const adviserChange = detail.locator('.detail-important-changes').getByText('股权变更：长江证券受让法国巴黎银行所持股权，公司成为长江证券全资子公司。', { exact: true });
     await adviserChange.waitFor();
     assert.equal(await adviserChange.count(), 1);
     assert.equal(await adviserChange.evaluate(el => el.previousElementSibling.textContent), '2007-02-15');
+    assert.equal(await detail.locator('.detail-profile-origin').innerText(), '2003 年 9 月登记设立，原名长江巴黎百富勤证券有限责任公司；2007 年 2 月 15 日更为现名。');
     await close();
     await openBrokerFact(2025, '华源证券股份有限公司');
     const huayuanChanges = detail.locator('.detail-important-changes');
@@ -1587,7 +1601,7 @@ try {
     [2025,"世纪证券有限责任公司","世纪证券有限责任公司","1990 年，前身江西省证券公司在南昌获批成立。2001 年 7 月，经证监会批准更名为世纪证券有限责任公司，注册地由南昌迁至深圳。",[]],
     [2025,"中国国际金融股份有限公司","中国国际金融股份有限公司","1995 年 7 月以中国国际金融有限公司的名称成立（国内首家中外合资投资银行）。2015 年 6 月整体变更为股份有限公司，同年在港交所上市，2020 年在上交所上市。",[["2017-03-21","完成股东变更登记，原中投证券（现中金财富）成为中金公司全资子公司。"]]],
     [2025,"国元证券股份有限公司","国元证券股份有限公司","原国元证券有限责任公司于 2001 年 10 月登记。2007 年，上市公司北京化二吸收合并原国元证券有限责任公司，存续公司更名为国元证券股份有限公司，同年 10 月在深交所复牌。",[]],
-    [2025,"财通证券股份有限公司","财通证券股份有限公司","前身浙江财政证券公司成立于 1993 年。2003 年，以其为基础设立财通证券经纪有限责任公司；2009 年工商更名为财通证券有限责任公司，2013 年整体变更为股份有限公司。",[["2017-10-24","在上交所上市。"]]],
+    [2025,"财通证券股份有限公司","财通证券股份有限公司","前身浙江财政证券公司成立于 1993 年。2003 年，以其为基础设立财通证券经纪有限责任公司；2009 年 3 月 17 日更名为财通证券有限责任公司，2013 年整体变更为股份有限公司。",[["2017-10-24","在上交所上市。"]]],
     [2014,"华林证券股份有限公司","华林证券有限责任公司","前身为1988年设立的江门证券。2003年更名为华林证券，2016年改制为股份公司。2019 年 1 月在深交所上市。",[["2014-04-14","注册地址由深圳迁至北京。"],["2015-08-13","注册地址由北京迁至拉萨。"]]],
     [2008,"方正证券股份有限公司","方正证券有限责任公司","前身浙江省证券公司于 1988 年获批设立，1994 年改制为浙江证券有限责任公司，2003 年更名为方正证券有限责任公司，2010 年 9 月整体变更为股份有限公司。",[["2008","吸收合并泰阳证券。"],["2008-03","注册地由浙江杭州迁至湖南长沙"],["2011-08-10","在上交所上市"]]],
     [2008,"中泰证券股份有限公司","齐鲁证券有限公司","2001 年 5 月以山东省齐鲁证券经纪有限公司的名称成立，2004 年 12 月更名为齐鲁证券有限公司。2015 年 9 月整体改制并更名为中泰证券股份有限公司，2020 年 6 月在上交所上市。",[["2007","齐鲁证券承接天同证券经纪业务及相关资产。"]]],
@@ -1663,20 +1677,23 @@ try {
     assert.equal((await resultRows.locator('.rank-delta').allTextContents()).filter(v => v !== '—').length, i === 1 ? 126 : 127);
     for (const [name, expected] of deltas) assert.equal(await rowNamed(name).locator('.rank-delta').textContent(), expected[i], name + ' ' + metric);
   }
-  for (const [year, name, note] of [
+  for (const [year, name, note, movedToOrigin] of [
     [2023, '北京高华证券有限责任公司', /证券经纪等相关业务迁至高盛高华.*独立法人/],
     [2023, '高盛（中国）证券有限责任公司', /承接北京高华迁移的证券经纪等业务/],
     [2023, '麦高证券有限责任公司', /一次性收益，2023 年净利润名次不与上年比较/],
-    [2006, '天风证券经纪有限责任公司', /2006 年 11 月更名为天风证券经纪有限责任公司/],
-    [2009, '财通证券有限责任公司', /财通证券经纪有限责任公司更名为财通证券有限责任公司/],
-    [2007, '长江证券承销保荐有限公司', /长江巴黎百富勤证券有限责任公司更名为长江证券承销保荐有限公司/],
+    [2006, '天风证券经纪有限责任公司', /2006 年 11 月更名为天风证券经纪有限责任公司/, true],
+    [2009, '财通证券有限责任公司', /2009 年 3 月 17 日更名为财通证券有限责任公司/, true],
+    [2007, '长江证券承销保荐有限公司', /原名长江巴黎百富勤证券有限责任公司；2007 年 2 月 15 日更为现名/, true],
   ]) {
     await selectBrokerYear(rosterPage, String(year));
     await rosterPage.locator('#companySearch').fill(name);
     await rowNamed(name).getByRole('button').click();
     await rosterPage.locator('#issuerDetail[open]').waitFor();
     const important = detail.locator('.detail-important-changes');
-    assert.equal(await important.getByText(note).count(), 1);
+    if (movedToOrigin) {
+      assert.equal(await detail.locator('.detail-company-history').getByText(note).count(), 1);
+      assert.equal(await important.getByText(note).count(), 0);
+    } else assert.equal(await important.getByText(note).count(), 1);
     await detail.getByRole('button', { name: '关闭详情' }).click();
   }
   const expectedShortRoster = [
@@ -1748,7 +1765,7 @@ try {
     [2015, '金通证券', '金通证券有限责任公司', /2014 年 8 月 27 日由中信证券（浙江）分立设立/, /2015 年 9 月并入/],
     [2024, '长城证券资产管理', '长城证券资产管理有限公司', /2025-04[\s\S]*正式开展资产管理业务/, null],
     [2011, '信达证券', '信达证券股份有限公司', /2012 年报追溯更正 2011 年部分收入及商誉/, /第 47 名/],
-    [2025, '万和证券', '万和证券股份有限公司', /比较数与 2024 年原报不同/, /前期差错/],
+    [2025, '万和证券', '万和证券股份有限公司', /2024 年数据采用当年单体原报，与 2025 年报列示的比较数不同。/, /前期差错/],
     [2025, '中天国富', '中天国富证券有限公司', /公开文件未附编制基础说明/, null]
   ]) {
     await setBrokerView(year, query);
@@ -3115,6 +3132,45 @@ try {
     await detailEdgePage.getByText('公司详情暂未加载，点公司名称可重试。', { exact: true }).waitFor();
     assert.equal(await detail.isVisible(), false);
   } finally { await detailEdgePage.close(); }
+  // One home for each moved milestone; material changes remain in their dated section.
+  for (const viewport of [{ width: 320, height: 800 }, { width: 390, height: 844 }, { width: 1280, height: 900 }]) {
+    const copyPage = await browser.newPage({ viewport });
+    try {
+      await copyPage.goto(base + '/tools/broker_rank/?year=2025');
+      await copyPage.waitForFunction(() => !document.querySelector('#editions').disabled && document.querySelector('#editions').value === '2025');
+      const dialog = copyPage.locator('#issuerDetail');
+      for (const [name, origin, absent, retained] of [
+        ['国联民生证券承销保荐有限公司',
+         '2011 年 4 月由国联证券与苏格兰皇家银行合资设立，原名华英证券有限责任公司。2025 年 4 月 18 日更名为国联民生证券承销保荐有限公司。',
+         ['2025-04', '2025-04-18'],
+         [['2025-03-10','注册地址变更：华英证券注册地由江苏无锡迁至上海。'],
+          ['2025-09','业务范围变化：承接民生证券投行业务，2025年与此前年度业务范围不同。'],
+          ['2017-09','完成工商变更，成为国联证券全资子公司。']]],
+        ['中泰证券（上海）资产管理有限公司',
+         '2014 年 8 月由齐鲁证券出资设立，原名齐鲁证券（上海）资产管理有限公司。2017 年 9 月更为现名。',
+         ['2017-09'],
+         [['2017-12','获批开展公募基金管理业务。']]],
+        ['中天国富证券有限公司',
+         '2004 年 9 月由上海证券与日本大和证券共同设立，原名海际大和证券；后更名为海际证券，2017 年 8 月 1 日更为现名。',
+         ['2017-08-01'],
+         [['2016-07','迁址：注册地由上海迁至贵州贵阳。']]],
+      ]) {
+        await copyPage.locator('#companySearch').fill(name);
+        await copyPage.locator('#resultRows button').filter({ has: copyPage.getByText(name, { exact: true }) }).click();
+        await dialog.getByRole('heading', { name, exact: true }).waitFor();
+        assert.equal(await dialog.getByLabel('详情年度').inputValue(), '2025');
+        assert.equal(await dialog.locator('.detail-profile-origin').innerText(), origin);
+        const important = dialog.locator('.detail-important-changes');
+        for (const dt of absent) assert.equal(await important.getByText(dt, { exact: true }).count(), 0);
+        for (const [dt, text] of retained) {
+          const entry = important.getByText(text, { exact: true });
+          assert.equal(await entry.evaluate(el => el.previousElementSibling.textContent), dt);
+        }
+        await dialog.getByRole('button', { name: '关闭详情' }).click();
+        await dialog.waitFor({ state: 'hidden' });
+      }
+    } finally { await copyPage.close(); }
+  }
   console.log('Mobile ranking tables pass at 320px, 390px and desktop: ' + specs.map(([name]) => name).join(', '));
 } finally {
   await browser.close();
