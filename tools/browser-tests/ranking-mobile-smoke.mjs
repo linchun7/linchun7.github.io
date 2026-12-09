@@ -564,7 +564,7 @@ try {
   await historicalManager.getByRole('button').click();
   await rosterPage.locator('#issuerDetail[open]').waitFor();
   const historicalDetail = rosterPage.locator('#issuerDetail');
-  assert.match(await historicalDetail.locator('.detail-context').innerText(), /2011 年度/);
+  assert.equal(await historicalDetail.getByRole('combobox', { name: '详情年度' }).inputValue(), '2011');
   const activeManagerYear = historicalDetail.locator('.detail-active-year');
   assert.equal(await activeManagerYear.count(), 1);
   for (const [metric, shown] of Object.entries({ revenue: '3.39', profit: '0.92', assets: '10.64', equity: '9.24' })) {
@@ -1825,7 +1825,7 @@ try {
     else assert.equal(await detail.locator('.detail-profile-origin').count(), 0);
     assert.equal(await detail.locator('.detail-important-changes dd').filter({ hasText: event }).count(), 1);
     if (year === '2006') {
-      assert.deepEqual(await detailSections(detail), ['公司信息', '重要变更', '成立与沿革', '历年财务']);
+      assert.deepEqual(await detailSections(detail), ['公司信息', '成立与沿革', '重要变更', '历年财务']);
       assert.equal(await detail.locator('.detail-financials .detail-metric-picker').isVisible(), false);
     }
     if (year === '2008') assert.deepEqual(await detailSections(detail), ['公司信息', '重要变更', '历年财务']);
@@ -1843,9 +1843,9 @@ try {
   await profileOpener.click();
   const mobileProfile = ownershipPage.locator('#issuerDetail[open]');
   await mobileProfile.waitFor();
-  assert.deepEqual(await detailSections(mobileProfile), ['公司信息', '重要变更', '成立与沿革', '历年财务']);
+  assert.deepEqual(await detailSections(mobileProfile), ['公司信息', '成立与沿革', '重要变更', '历年财务']);
   const financials = mobileProfile.locator('.detail-financials');
-  assert.equal(await mobileProfile.locator('.detail-overview .detail-context').innerText(), '2006 年度');
+  assert.equal(await mobileProfile.getByRole('combobox', { name: '详情年度' }).inputValue(), '2006');
   assert.equal(await mobileProfile.locator('.detail-overview .detail-selected-alias').count(), 0);
   assert.equal(await mobileProfile.evaluate(dialog => dialog.scrollWidth <= dialog.clientWidth + 1), true, 'long detail content should wrap without horizontal dialog scrolling');
   await financials.getByLabel('查看指标').selectOption('assets');
@@ -2910,6 +2910,211 @@ try {
   }
   assert.deepEqual(brokerErrors, []);
   await broker.close();
+  // The detail controls are independent of the live ranking filters and use actual issuer/year records.
+  for (const viewport of [{ width: 320, height: 800 }, { width: 390, height: 844 }, { width: 1280, height: 900 }]) {
+    const detailYearPage = await browser.newPage({ viewport });
+    try {
+      const brokerPath = base + '/tools/broker_rank/';
+      const dialog = detailYearPage.locator('#issuerDetail');
+      const yearSelect = dialog.getByRole('combobox', { name: '详情年度' });
+      const mainRows = detailYearPage.locator('#resultRows');
+      const searchDetail = detailYearPage.locator('#companySearch');
+      const mainState = () => detailYearPage.evaluate(() => ({
+        url: location.href, year: document.querySelector('#editions').value,
+        search: document.querySelector('#companySearch').value,
+        region: document.querySelector('#regionFilter').value,
+        sort: document.querySelector('#resultRows').innerHTML,
+        y: window.scrollY,
+      }));
+      const financial = dialog.locator('.detail-financials');
+      const activeYear = dialog.locator('.detail-active-year th');
+      const profile = dialog.locator('.detail-company-profile');
+      const date = profile.locator('.detail-profile-asof');
+      const area = profile.locator('dt').filter({ hasText: /^所在地区$/ }).locator('+ dd');
+      await detailYearPage.goto(brokerPath + '?year=2013&metric=assets&sort=rank&region=' + encodeURIComponent('深圳'));
+      await detailYearPage.waitForFunction(() => !document.querySelector('#editions').disabled && document.querySelector('#editions').value === '2013');
+      await searchDetail.fill('华林证券');
+      const opener = mainRows.locator('button').filter({ hasText: '华林证券有限责任公司' });
+      await opener.click();
+      await dialog.getByRole('heading', { name: '华林证券股份有限公司', exact: true }).waitFor();
+      // Pre-opening auto-scroll is allowed; subsequent work inside the dialog must not affect the main view.
+      const state = await mainState();
+      assert.equal(await yearSelect.inputValue(), '2013');
+      assert.equal(await dialog.locator('.detail-selected-alias').innerText(), '当年名称：华林证券有限责任公司');
+      assert.equal(await area.innerText(), '深圳');
+      assert.equal(await date.innerText(), '股权数据截至 2013-12-31');
+      assert.deepEqual(await detailSections(dialog), ['公司信息', '成立与沿革', '重要变更', '历年财务']);
+      const historyBefore = await dialog.locator('.detail-company-history').innerText();
+      const eventsBefore = await dialog.locator('.detail-important-changes').innerText();
+      if (viewport.width < 590) {
+        await financial.getByLabel('查看指标').selectOption('profit');
+        assert.equal(await financial.getByRole('button', { name: '营业收入' }).isVisible(), false);
+      }
+      const profitButton = financial.getByRole('button', { name: '净利润' });
+      await profitButton.click();
+      assert.equal(await financial.locator('th[aria-sort="descending"] button').innerText(), '净利润');
+      await yearSelect.selectOption('2014');
+      await area.getByText('北京', { exact: true }).waitFor();
+      assert.match(await activeYear.innerText(), /^2014 年/);
+      assert.equal(await date.innerText(), '股权数据截至 2014-12-31');
+      assert.equal(await financial.locator('th[aria-sort="descending"] button').innerText(), '净利润');
+      if (viewport.width < 590) assert.equal(await financial.getByLabel('查看指标').inputValue(), 'profit');
+      await yearSelect.selectOption('2016');
+      await area.getByText('西藏', { exact: true }).waitFor();
+      assert.match(await activeYear.innerText(), /^2016 年/);
+      assert.equal(await dialog.locator('.detail-selected-alias').count(), 0);
+      assert.deepEqual(await date.evaluate(el => [el.parentElement.tagName, el.previousElementSibling.textContent]), ['DL', '林立']);
+      assert.equal(await dialog.locator('.detail-company-history').innerText(), historyBefore);
+      assert.equal(await dialog.locator('.detail-important-changes').innerText(), eventsBefore);
+      assert.deepEqual(await mainState(), state);
+      await dialog.getByRole('button', { name: '关闭详情' }).click();
+      await dialog.waitFor({ state: 'hidden' });
+      assert.equal(await opener.evaluate(el => document.activeElement === el), true);
+      assert.deepEqual(await mainState(), state);
+
+      await detailYearPage.goto(brokerPath + '?year=2025&metric=profit');
+      await detailYearPage.waitForFunction(() => !document.querySelector('#editions').disabled && document.querySelector('#editions').value === '2025');
+      await searchDetail.fill('东方证券股份有限公司');
+      await mainRows.locator('button').filter({ has: detailYearPage.getByText('东方证券股份有限公司', { exact: true }) }).click();
+      await dialog.getByRole('heading', { name: '东方证券股份有限公司', exact: true }).waitFor();
+      assert.equal(await profile.getByText('上海', { exact: true }).count(), 1);
+      assert.equal(await date.innerText(), '股权数据截至 2025-12-31');
+      assert.match(await date.evaluate(el => el.previousElementSibling.textContent), /^申能集团（26\.63%）/);
+      await dialog.getByRole('button', { name: '关闭详情' }).click();
+      await dialog.waitFor({ state: 'hidden' });
+
+      await searchDetail.fill('麦高证券');
+      await mainRows.locator('button').filter({ has: detailYearPage.getByText('麦高证券有限责任公司', { exact: true }) }).click();
+      await dialog.getByRole('heading', { name: '麦高证券有限责任公司', exact: true }).waitFor();
+      const years = await yearSelect.locator('option').evaluateAll(options => options.map(option => option.value));
+      assert.equal(years[0], '2025');
+      assert.equal(years.includes('2020'), true, 'an actual reference-only history year is selectable');
+      assert.equal(years.includes('2004'), false);
+      await yearSelect.selectOption('2021');
+      await profile.getByText('联合创业集团', { exact: true }).waitFor();
+      assert.equal(await date.innerText(), '股权数据截至 2021-12-31');
+      await yearSelect.selectOption('2022');
+      await profile.getByText('指南针', { exact: true }).waitFor();
+      assert.equal(await date.innerText(), '股权数据截至 2022-12-31');
+      await yearSelect.selectOption('2008');
+      await area.getByText('沈阳', { exact: true }).waitFor();
+      assert.equal(await date.innerText(), '股权数据截至 2008-12-31');
+      assert.match(await profile.innerText(), /大连大显控股与沈阳恒信共同控制/);
+      assert.equal(await dialog.locator('.detail-selected-alias').innerText(), '当年名称：沈阳诚浩证券经纪有限责任公司');
+      await yearSelect.selectOption('2020');
+      assert.equal(await date.count(), 0);
+      assert.match(await activeYear.innerText(), /2020 年.*未排名/s);
+      assert.equal(await activeYear.locator('~ td[data-detail-metric="profit"]').innerText(), '−0.61');
+      await profitButton.click();
+      await profitButton.click();
+      assert.equal(await financial.locator('th[aria-sort="ascending"] button').innerText(), '净利润');
+      const sortedProfit = await financial.locator('tbody tr').evaluateAll(rows => rows.map(row => [
+        Number(row.querySelector('th').textContent.slice(0, 4)), row.querySelector('td[data-detail-metric="profit"]').textContent,
+      ]));
+      const order = new Map(sortedProfit.map(([year], index) => [year,index]));
+      assert.ok(order.get(2019) < order.get(2021) && order.get(2021) < order.get(2020) && order.get(2020) < order.get(2022));
+      const missing = sortedProfit.findIndex(([, value]) => value === '—');
+      assert.ok(missing > 0);
+      assert.deepEqual(sortedProfit.slice(missing).map(([, value]) => value), Array(sortedProfit.length - missing).fill('—'));
+      if (viewport.width < 590) await financial.getByLabel('查看指标').selectOption('all');
+      const equityButton = financial.getByRole('button', { name: '净资产' });
+      await equityButton.click();
+      assert.equal(await financial.locator('th[aria-sort="descending"] button').innerText(), '净资产');
+      assert.equal(await financial.locator('th[aria-sort]').count(), 1);
+      await dialog.getByRole('button', { name: '关闭详情' }).click();
+      await dialog.waitFor({ state: 'hidden' });
+
+      await searchDetail.fill('国信证券资产管理');
+      await mainRows.locator('button').filter({ has: detailYearPage.getByText('国信证券资产管理有限公司', { exact: true }) }).click();
+      await dialog.getByRole('heading', { name: '国信证券资产管理有限公司', exact: true }).waitFor();
+      assert.equal(await yearSelect.isDisabled(), true);
+      assert.deepEqual(await yearSelect.locator('option').evaluateAll(options => options.map(o => o.value)), ['2025']);
+      await dialog.getByRole('button', { name: '关闭详情' }).click();
+      await dialog.waitFor({ state: 'hidden' });
+
+      await searchDetail.fill('高盛（中国）');
+      await mainRows.locator('button').filter({ has: detailYearPage.getByText('高盛（中国）证券有限责任公司', { exact: true }) }).click();
+      const goldmanHeading = dialog.getByRole('heading', { name: '高盛（中国）证券有限责任公司', exact: true });
+      await goldmanHeading.waitFor();
+      assert.equal(await financial.locator('tbody tr').count(), 21);
+      assert.match(await financial.locator('tbody tr:last-child th').innerText(), /^2005 年/);
+      const gap = await dialog.evaluate(el => {
+        el.scrollTop = el.scrollHeight;
+        const frame = el.querySelector('.detail-table-wrap').getBoundingClientRect();
+        return el.getBoundingClientRect().top + el.clientTop + el.clientHeight - frame.bottom;
+      });
+      assert.ok(gap >= (viewport.width < 590 ? 27 : 31), 'last table row retains scrollable bottom breathing room: ' + gap);
+      const closeButton = dialog.getByRole('button', { name: '关闭详情' });
+      assert.ok(await closeButton.evaluate(button => {
+        const rect = button.getBoundingClientRect();
+        const viewport = button.closest('dialog').getBoundingClientRect();
+        return rect.top >= viewport.top && rect.bottom <= viewport.bottom;
+      }), 'sticky close button remains reachable at maximum scroll');
+      await closeButton.click();
+      await dialog.waitFor({ state: 'hidden' });
+
+    } finally { await detailYearPage.close(); }
+  }
+  // Exercise ties, real zero, missing amounts, exact sub-display precision, and an ambiguous merged group in a browser-only fixture.
+  const detailEdgePage = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  try {
+    const path = base + '/tools/broker_rank/?year=2025&metric=profit';
+    const issuer = 'issuer-30db92b3409bb29b4930104b';
+    let emptyHistory = false;
+    await detailEdgePage.route(/\/tools\/broker_rank\/data\/details-[0-9a-f]+-[0-9a-f]{16}\.json$/, async route => {
+      const response = await route.fetch();
+      const data = await response.json();
+      if (data[issuer]) {
+        const item = data[issuer];
+        if (emptyHistory) item.history = [];
+        else {
+          const sample = item.history.filter(x => [2025,2024,2023,2022,2021,2020,2019].includes(x.year));
+          const cents = {2025:'100000001',2024:'100000002',2023:'100000001',2022:'0',2021:'-1'};
+          for (const record of sample) {
+            if (cents[record.year] !== undefined) record.profit = cents[record.year];
+            if (record.year === 2020) {
+              record.profit = '99999999999';
+              record.detailFinancials = { ...record.detailFinancials, profit: '100000003' };
+            }
+            if (record.year === 2019) delete record.detailFinancials;
+          }
+          // A duplicate year does not borrow facts or the legal name of either record.
+          sample.push({...sample[4], id: issuer, name: '测试同年度另一主体', profit: '0'});
+          item.history = sample;
+        }
+      }
+      await route.fulfill({ response, json: data });
+    });
+    const openEdge = async () => {
+      await detailEdgePage.goto(path);
+      await detailEdgePage.waitForFunction(() => !document.querySelector('#editions').disabled && document.querySelector('#editions').value === '2025');
+      await detailEdgePage.locator('#companySearch').fill('麦高证券');
+      await detailEdgePage.locator('#resultRows button').filter({ has: detailEdgePage.getByText('麦高证券有限责任公司', { exact: true }) }).click();
+    };
+    await openEdge();
+    const detail = detailEdgePage.locator('#issuerDetail');
+    await detail.getByRole('heading', { name: '麦高证券有限责任公司', exact: true }).waitFor();
+    const chooser = detail.getByRole('combobox', { name: '详情年度' });
+    assert.equal(await chooser.locator('option[value="2021"]').count(), 1);
+    await chooser.selectOption('2021');
+    assert.equal(await detail.locator('.detail-company-profile').count(), 0);
+    assert.equal(await detail.locator('.detail-selected-alias').count(), 0);
+    assert.equal(await detail.locator('.detail-active-year').count(), 2);
+    const getMoneyOrder = () => detail.locator('tbody tr').evaluateAll(rows => rows.map(row => [
+      Number(row.querySelector('th').textContent.slice(0,4)), row.querySelector('td[data-detail-metric="profit"]').textContent,
+    ]));
+    const profit = detail.getByRole('button', { name: '净利润' });
+    await profit.click();
+    assert.deepEqual(await getMoneyOrder(), [[2020,'0.01'],[2024,'0.01'],[2025,'0.01'],[2023,'0.01'],[2022,'0.00'],[2021,'0.00'],[2021,'−0.0000000001'],[2019,'—']]);
+    await profit.click();
+    assert.deepEqual(await getMoneyOrder(), [[2021,'−0.0000000001'],[2022,'0.00'],[2021,'0.00'],[2025,'0.01'],[2023,'0.01'],[2024,'0.01'],[2020,'0.01'],[2019,'—']]);
+    await detail.getByRole('button', { name: '关闭详情' }).click();
+    await detail.waitFor({ state: 'hidden' });
+    emptyHistory = true;
+    await openEdge();
+    await detailEdgePage.getByText('公司详情暂未加载，点公司名称可重试。', { exact: true }).waitFor();
+    assert.equal(await detail.isVisible(), false);
+  } finally { await detailEdgePage.close(); }
   console.log('Mobile ranking tables pass at 320px, 390px and desktop: ' + specs.map(([name]) => name).join(', '));
 } finally {
   await browser.close();
