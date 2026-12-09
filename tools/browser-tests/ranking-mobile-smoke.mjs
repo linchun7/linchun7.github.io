@@ -2159,7 +2159,7 @@ try {
     await dialog.waitFor({ state: 'hidden' });
   }
   // Historical direct shareholders and actual controllers remain separate.
-  for (const [year, name, role, owner, controller] of [
+  for (const [year, name, role, owner, controller, currentName] of [
     [2007, '浙商证券有限责任公司', '控股股东', '浙江上三高速公路有限公司', null],
     [2017, '中信证券股份有限公司', '主要股东', '中信有限', null],
     [2017, '华林证券股份有限公司', '控股股东', '深圳立业集团', '林立'],
@@ -2174,12 +2174,21 @@ try {
     [2021, '兴证证券资产管理有限公司', '全资股东', '兴业证券', null],
     [2022, '兴证证券资产管理有限公司', '全资股东', '兴业证券', null],
     [2023, '兴证证券资产管理有限公司', '全资股东', '兴业证券', null],
+    [2020, '江海证券有限公司', '全资股东', '哈尔滨哈投投资股份有限公司', '哈尔滨市国资委'],
+    [2021, '江海证券有限公司', '全资股东', '哈尔滨哈投投资', '哈尔滨市国资委'],
+    [2022, '江海证券有限公司', '全资股东', '哈尔滨哈投投资', '哈尔滨市国资委'],
+    [2020, '东兴证券股份有限公司', '控股股东', '中国东方资产管理股份有限公司', '财政部'],
+    [2021, '东兴证券股份有限公司', '控股股东', '中国东方资产', '财政部'],
+    [2022, '东兴证券股份有限公司', '控股股东', '中国东方资产', '财政部'],
+    [2020, '安信证券股份有限公司', '控股股东', '国投资本', '国务院国资委', '国投证券股份有限公司'],
+    [2021, '安信证券股份有限公司', '控股股东', '国投资本', '国务院国资委', '国投证券股份有限公司'],
+    [2022, '安信证券股份有限公司', '控股股东', '国投资本', '国务院国资委', '国投证券股份有限公司'],
   ]) {
     await selectBrokerYear(ownershipPage, year);
     await ownershipPage.locator('#companySearch').fill(name);
     await ownershipPage.getByRole('button', { name, exact: true }).click();
     const dialog = ownershipPage.locator('#issuerDetail[open]');
-    const heading = name.startsWith('浙商') ? '浙商证券股份有限公司' : name;
+    const heading = currentName ?? (name.startsWith('浙商') ? '浙商证券股份有限公司' : name);
     await dialog.getByRole('heading', { name: heading, exact: true }).waitFor({ state: 'visible' });
     const profile = dialog.locator('.detail-company-profile');
     await profile.getByText('股权数据截至 ' + year + '-12-31', { exact: true }).waitFor({ state: 'visible' });
