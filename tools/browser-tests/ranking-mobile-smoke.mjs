@@ -116,7 +116,7 @@ try {
         ['中国国际金融股份有限公司', '14', null, '2026-10-26', '吸收合并：中金公司换股吸收合并东兴证券、信达证券并完成交割；东兴证券、信达证券 A 股已于 10 月 19 日终止上市。', null],
         ['东兴证券股份有限公司', '28', null, '2026-10-26', '吸收合并：中金公司换股吸收合并东兴证券、信达证券并完成交割；东兴证券、信达证券 A 股已于 10 月 19 日终止上市。', null],
         ['信达证券股份有限公司', '35', null, '2026-10-26', '吸收合并：中金公司换股吸收合并东兴证券、信达证券并完成交割；东兴证券、信达证券 A 股已于 10 月 19 日终止上市。', null],
-        ['中信证券（山东）有限责任公司', '50', '2004 年 4 月，中信证券受让万通证券股权并增资，万通证券更名为中信万通证券有限责任公司。', null, null, '由中信万通证券更名为中信证券（山东）。'],
+        ['中信证券（山东）有限责任公司', '50', '2004 年 4 月，中信证券受让万通证券股权并增资，万通证券更名为中信万通证券有限责任公司。2014 年 4 月更名为中信证券（山东）。', null, null, 'moved'],
         ['国海证券股份有限公司', '42', null, '2011-08-09', '桂林集琦药业吸收合并原国海证券，存续公司更名为国海证券股份有限公司，原国海证券随后注销。', null],
       ]) {
         await page.locator('#companySearch').fill(name);
@@ -127,7 +127,7 @@ try {
         const positive = date ? detail.getByText(statement, { exact: true }) : detail.locator('.detail-profile-origin').getByText(origin, { exact: true });
         await positive.waitFor({ state: 'attached' });
         if (date) assert.deepEqual(await eventText(date), [statement]);
-        if (extra) assert.deepEqual(await eventText('2014-04'), [extra]);
+        if (extra) assert.deepEqual(await eventText('2014-04'), []);
         if (date === '2026-10-26') {
           assert.deepEqual(await eventText('2026-10-19'), []);
           assert.doesNotMatch(await detail.locator('.detail-important-changes').innerText(), /注销/);
@@ -1053,7 +1053,7 @@ try {
       await close();
     }
     await open(2017, "浙商证券股份有限公司");
-    assert.match(await detail.locator(".detail-profile-origin").textContent(), /前身金信证券于2002年5月成立。2017 年在上交所上市。/);
+    assert.match(await detail.locator(".detail-profile-origin").textContent(), /前身金信证券于 2002 年 5 月成立。2006 年 8 月，金信证券完成工商更名，改称浙商证券有限责任公司。2017 年在上交所上市。/);
     assert.equal(await detail.locator(".detail-important-changes").getByText(/在上交所上市/).count(), 0);
     await close();
     for (const [year, name, date, copy] of [[2020,"湘财证券股份有限公司","2020-06","哈高科（现湘财股份）完成股份过户，成为控股股东。"],[2015,"安信证券股份有限公司","2015-02","中纺投资（现国投资本）及其子公司完成股份过户，中纺投资成为控股股东。"],[2013,"中山证券有限责任公司","2013-09","锦龙股份完成首批股权过户，成为控股股东。"]]) {
@@ -1112,7 +1112,7 @@ try {
     assert.equal(await ethnicAcquisition.count(), 0);
     assert.match(await detail.locator(".detail-profile-origin").textContent(), /前身中国民族证券于 2002 年 4 月设立/);
     await close();
-    for (const [name, milestones] of [["万联证券股份有限公司",[["2002-11","获准更名为万联证券有限责任公司，业务范围比照综合类证券公司执行。"]]],["世纪证券有限责任公司",[["2019-03","前海金控与厦门国贸受让股权，完成工商变更。"]]],["华金证券股份有限公司",[["2014-11","获准由航天证券更名为华金证券有限责任公司。"],["2016-12","完成股份制改制，更名为华金证券股份有限公司。"]]]]) {
+    for (const [name, milestones] of [["万联证券股份有限公司",[["2002-11","获准更名为万联证券有限责任公司，业务范围比照综合类证券公司执行。"]]],["世纪证券有限责任公司",[["2019-03","前海金控与厦门国贸受让股权，完成工商变更。"]]],["华金证券股份有限公司",[["2021-02-22","证监会核准珠海华发投资控股集团成为控股股东。"]]]]) {
       await selectBrokerYear(evidencePage, 2025);
       await evidencePage.locator("#companySearch").fill(name);
       await evidencePage.getByRole("button", { name, exact: true }).click();
@@ -1148,7 +1148,7 @@ try {
       await close();
     }
     await openBrokerFact(2025, "野村东方国际证券有限公司");
-    assert.equal(await detail.locator(".detail-profile-origin").textContent(), "由野村控股、东方国际集团与上海黄浦投控合资设立，2019 年 8 月 20 日在上海登记并领取营业执照。");
+    assert.equal(await detail.locator(".detail-profile-origin").textContent(), "由野村控股、东方国际集团与上海黄浦投控合资设立，2019 年 8 月 20 日在上海登记并领取营业执照。11 月 18 日取得经营证券期货业务许可证，12 月 20 日正式营业。");
     await close();
     for (const [year, name] of [[2025, "东方证券股份有限公司"], [2017, "东方花旗证券有限公司"]]) {
       await openBrokerFact(year, name);
@@ -1190,7 +1190,7 @@ try {
     await detail.locator(".detail-company-profile").waitFor();
     assert.equal(await debonMove.count(), 0);
     await close();
-    for (const [year, name, copy] of [[2025,"申港证券股份有限公司","2016 年 3 月获批，为首家按 CEPA 设立的合资多牌照券商；4 月在上海自贸区完成登记，10 月开业。"],[2025,"东亚前海证券有限责任公司","按 CEPA 补充协议十设立，为内地与香港合资多牌照券商。2017 年 6 月获批，8 月在深圳前海成立，12 月开业。"],[2025,"大和证券（中国）有限责任公司","2020 年 8 月获准设立，为北京首家新设外资控股券商；12 月 18 日取得营业执照。"]]) {
+    for (const [year, name, copy] of [[2025,"申港证券股份有限公司","2016 年 3 月获批，为首家按 CEPA 设立的合资多牌照券商；4 月在上海自贸区完成登记，10 月开业。"],[2025,"东亚前海证券有限责任公司","按 CEPA 补充协议十设立，为内地与香港合资多牌照券商。2017 年 6 月获批，8 月在深圳前海成立，12 月开业。"],[2025,"大和证券（中国）有限责任公司","2020 年 8 月获准设立，为北京首家新设外资控股券商；12 月 18 日取得营业执照。2021 年 6 月 10 日取得经营证券期货业务许可证。"]]) {
       await openBrokerFact(year, name);
       assert.equal(await detail.locator(".detail-profile-origin").textContent(), copy);
       await close();
@@ -1239,7 +1239,7 @@ try {
     assert.equal(await detail.locator('.detail-profile-origin').innerText(), '前身三江源证券经纪有限公司于 2002 年 12 月设立。2007 年 5 月 28 日更名为天源证券经纪有限公司，2012 年 6 月 26 日更名为天源证券有限公司，2015 年 4 月 1 日更名为九州证券有限公司；2023 年 9 月 18 日更名为华源证券股份有限公司，法人主体不变。');
     await close();
     await openBrokerFact(2025, '粤开证券股份有限公司');
-    assert.equal(await detail.locator('.detail-profile-origin').textContent(), '前身为惠州证券公司。2009 年 11 月更名为联讯证券有限责任公司，2014 年完成股份制改造，同年在新三板挂牌。2020 年，注册地由惠州迁至广州。');
+    assert.equal(await detail.locator('.detail-profile-origin').textContent(), '前身为惠州证券公司。2009 年 11 月更名为联讯证券有限责任公司，2014 年完成股份制改造，同年在新三板挂牌。2019 年 12 月 4 日完成工商更名，改称粤开证券股份有限公司。2020 年，注册地由惠州迁至广州。');
     await close();
     await openBrokerFact(2025, '诚通证券股份有限公司');
     const chengtongHistory = detail.locator('.detail-important-changes');
@@ -1255,31 +1255,33 @@ try {
     await cdbControl.waitFor();
     assert.equal(await cdbControl.count(), 1);
     assert.equal(await cdbControl.evaluate(el => el.previousElementSibling.textContent), '2010-02');
-    const cdbRename = cdbHistory.getByText('由航空证券更名为国开证券。', { exact: true });
-    assert.equal(await cdbRename.evaluate(el => el.previousElementSibling.textContent), '2010-06-17');
+    assert.equal(await cdbHistory.getByText('由航空证券更名为国开证券。', { exact: true }).count(), 0);
+    assert.equal(await detail.locator('.detail-profile-origin').innerText(), '2003 年 12 月在北京成立，原名航空证券。2010 年 6 月 17 日更名为国开证券；2017 年 9 月 25 日完成股份制改造。');
     await close();
     await openBrokerFact(2025, '中航证券有限公司');
     await detail.locator('.detail-company-profile').waitFor();
     assert.equal(await detail.getByText('国家开发银行受让航空证券全部股权，完成工商变更。', { exact: true }).count(), 0);
     await close();
-    for (const [name, date] of [["华泰证券（上海）资产管理有限公司","2016-07"],["中泰证券（上海）资产管理有限公司","2017-12"]]) {
+    for (const [name, origin] of [
+      ['华泰证券（上海）资产管理有限公司','2014年10月登记成立，为华泰证券设立的资产管理子公司。2016 年 7 月获批开展公募基金管理业务。'],
+      ['中泰证券（上海）资产管理有限公司','2014 年 8 月由齐鲁证券出资设立，原名齐鲁证券（上海）资产管理有限公司。2017 年 9 月更为现名。2017 年 12 月获批开展公募基金管理业务。'],
+    ]) {
       await openBrokerFact(2025, name);
-      const approval = detail.locator('.detail-important-changes').getByText('获批开展公募基金管理业务。', { exact: true });
-      await approval.waitFor();
-      assert.equal(await approval.count(), 1);
-      assert.equal(await approval.evaluate(el => el.previousElementSibling.textContent), date);
+      assert.equal(await detail.locator('.detail-profile-origin').innerText(), origin);
+      assert.equal(await detail.locator('.detail-important-changes').getByText('获批开展公募基金管理业务。', { exact: true }).count(), 0);
       await close();
     }
     await openBrokerFact(2025, '上海东方证券资产管理有限公司');
     assert.equal(await detail.locator('.detail-profile-origin').innerText(), '2010 年 7 月在上海登记成立，是首家获证监会批准设立的券商系资产管理公司；2013 年 8 月获批公开募集证券投资基金管理业务资格。');
     assert.equal(await detail.locator('.detail-important-changes').getByText('获批开展公募基金管理业务。', { exact: true }).count(), 0);
     await close();
-    for (const [name, date, copy] of [["渤海汇金证券资产管理有限公司","2016-08","取得经营证券期货业务许可证。"],["浙江浙商证券资产管理有限公司","2014-08","获批开展公募基金管理业务。"]]) {
+    for (const [name, origin, copy] of [
+      ['渤海汇金证券资产管理有限公司','2016-05-18 设立，前身为渤海证券资管总部。2016 年 8 月取得经营证券期货业务许可证。','取得经营证券期货业务许可证。'],
+      ['浙江浙商证券资产管理有限公司','2013年4月成立，同年7月正式营业。2014 年 8 月获批开展公募基金管理业务。','获批开展公募基金管理业务。'],
+    ]) {
       await openBrokerFact(2025, name);
-      const license = detail.locator('.detail-important-changes').getByText(copy, { exact: true });
-      await license.waitFor();
-      assert.equal(await license.count(), 1);
-      assert.equal(await license.evaluate(el => el.previousElementSibling.textContent), date);
+      assert.equal(await detail.locator('.detail-profile-origin').innerText(), origin);
+      assert.equal(await detail.locator('.detail-important-changes').getByText(copy, { exact: true }).count(), 0);
       await close();
     }
     await openBrokerFact(2025, '财通证券资产管理有限公司');
@@ -1291,7 +1293,7 @@ try {
     await close();
     for (const [name, date, copy, earlierDates] of [
       ['上海国泰海通证券资产管理有限公司', '2020-12', '获批开展公募基金管理业务。', ['2025-07-25', '2026-04-30']],
-      ['中信证券资产管理有限公司', '2023-11', '承接中信证券的大集合产品及符合条件的存续私募资产管理计划。', ['2023-10-30']],
+      ['中信证券资产管理有限公司', '2023-11', '承接中信证券的大集合产品及符合条件的存续私募资产管理计划。', []],
     ]) {
       await openBrokerFact(2025, name);
       const changes = detail.locator('.detail-important-changes');
@@ -1594,8 +1596,8 @@ try {
     await rosterPage.locator('#issuerDetail[open]').waitFor();
     const changes = detail.locator('.detail-important-changes');
     const eventLabel = changes.locator('dt').filter({ hasText: /^2019-12-04$/ });
-    assert.equal(await eventLabel.count(), 1);
-    assert.equal(await eventLabel.evaluate(node => node.nextElementSibling.textContent), '联讯证券更名为粤开证券。');
+    assert.equal(await eventLabel.count(), 0);
+    assert.equal(await detail.locator('.detail-profile-origin').innerText(), '前身为惠州证券公司。2009 年 11 月更名为联讯证券有限责任公司，2014 年完成股份制改造，同年在新三板挂牌。2019 年 12 月 4 日完成工商更名，改称粤开证券股份有限公司。2020 年，注册地由惠州迁至广州。');
     assert.equal(await changes.getByText('完成工商更名，由联讯证券更为粤开证券。', { exact: true }).count(), 0);
     await detail.getByRole('button', { name: '关闭详情' }).click();
     await detail.waitFor({ state: 'hidden' });
@@ -1772,7 +1774,7 @@ try {
     [2007, '中国银河', '中国银河证券股份有限公司', /2007 年 1 月 26 日新设/, /后更名为中国银河投资管理有限公司/],
     [2014, '中信证券（浙江）', '中信证券（浙江）有限责任公司', /2014 年分立新设金通证券/, null],
     [2015, '金通证券', '金通证券有限责任公司', /2014 年 8 月 27 日由中信证券（浙江）分立设立/, /2015 年 9 月并入/],
-    [2024, '长城证券资产管理', '长城证券资产管理有限公司', /2025-04[\s\S]*正式开展资产管理业务/, null],
+    [2024, '长城证券资产管理', '长城证券资产管理有限公司', /2025 年 4 月正式开展资产管理业务/, null],
     [2011, '信达证券', '信达证券股份有限公司', /2012 年报追溯更正 2011 年部分收入及商誉/, /第 47 名/],
     [2025, '万和证券', '万和证券股份有限公司', /2024 年数据采用当年单体原报，与 2025 年报列示的比较数不同。/, /前期差错/],
     [2025, '中天国富', '中天国富证券有限公司', /公开文件未附编制基础说明/, null]
@@ -3156,9 +3158,9 @@ try {
           ['2025-09','业务范围变化：承接民生证券投行业务，2025年与此前年度业务范围不同。'],
           ['2017-09','完成工商变更，成为国联证券全资子公司。']]],
         ['中泰证券（上海）资产管理有限公司',
-         '2014 年 8 月由齐鲁证券出资设立，原名齐鲁证券（上海）资产管理有限公司。2017 年 9 月更为现名。',
-         ['2017-09'],
-         [['2017-12','获批开展公募基金管理业务。']]],
+         '2014 年 8 月由齐鲁证券出资设立，原名齐鲁证券（上海）资产管理有限公司。2017 年 9 月更为现名。2017 年 12 月获批开展公募基金管理业务。',
+         ['2017-09','2017-12'],
+         []],
         ['中天国富证券有限公司',
          '2004 年 9 月由上海证券与日本大和证券共同设立，原名海际大和证券；后更名为海际证券，2017 年 8 月 1 日更为现名。',
          ['2017-08-01'],
@@ -3329,6 +3331,95 @@ try {
       assert.doesNotMatch(await dialog.innerText(), /华源证券|九州证券/);
       await close();
     } finally { await copyPage.close(); }
+  }
+  // Verify every exact move at the real ranking entry, including all protected neighboring events.
+  const laterOrdinaryCases = [
+    ["华福证券股份有限公司","前身福建省华福证券公司于 1988 年 8 月成立；2003 年改制并更名为广发华福证券，2011 年更名为华福证券。2025 年 12 月 22 日完成股份制工商变更，更名为华福证券股份有限公司。",["2025-12-22"],[]],
+    ["国联民生证券股份有限公司","前身无锡市证券公司于 1992 年 11 月获批成立，2008 年获批改制并更名为国联证券；2015 年 7 月在港交所上市，2020 年 7 月在上交所上市。2025 年 2 月 7 日更名为国联民生证券。",["2025-02-07"],[["2024-12-30","股权交割：国联证券完成收购民生证券 99.26% 股份。"]]],
+    ["国开证券股份有限公司","2003 年 12 月在北京成立，原名航空证券。2010 年 6 月 17 日更名为国开证券；2017 年 9 月 25 日完成股份制改造。",["2010-06-17","2017-09-25"],[["2010-02","国家开发银行受让航空证券全部股权，完成工商变更。"]]],
+    ["中泰证券（上海）资产管理有限公司","2014 年 8 月由齐鲁证券出资设立，原名齐鲁证券（上海）资产管理有限公司。2017 年 9 月更为现名。2017 年 12 月获批开展公募基金管理业务。",["2017-12"],[]],
+    ["申万宏源证券资产管理有限公司","2022-12-20 完成工商登记。2023 年 10 月 9 日正式展业。",["2023-10-09"],[]],
+    ["甬兴证券有限公司","2020-03-16 在宁波注册。2020 年 11 月 9 日揭牌开业。",["2020-11-09"],[]],
+    ["国联证券资产管理有限公司","2023-09-20 完成工商登记。2024 年 5 月 23 日揭牌运营。",["2024-05-23"],[["2025-10","业务承接：接任民生证券资管产品的管理人。"]]],
+    ["山证（上海）资产管理有限公司","2021-11-09 成立。2023 年 8 月 31 日取得业务许可证并展业。",["2023-08-31"],[]],
+    ["渤海汇金证券资产管理有限公司","2016-05-18 设立，前身为渤海证券资管总部。2016 年 8 月取得经营证券期货业务许可证。",["2016-08"],[]],
+    ["中德证券有限责任公司","2009-04-10 设立。2009 年 7 月取得经营证券业务许可证。",["2009-07"],[]],
+    ["国盛证券资产管理有限公司","2015-05-20 在深圳登记，前身为国盛证券资管总部。2015 年 10 月 21 日取得业务许可证。",["2015-10-21"],[]],
+    ["中信证券（山东）有限责任公司","2004 年 4 月，中信证券受让万通证券股权并增资，万通证券更名为中信万通证券有限责任公司。2014 年 4 月更名为中信证券（山东）。",["2014-04"],[]],
+    ["华泰证券（上海）资产管理有限公司","2014年10月登记成立，为华泰证券设立的资产管理子公司。2016 年 7 月获批开展公募基金管理业务。",["2016-07"],[]],
+    ["中信证券资产管理有限公司","2023年3月在北京登记成立。2023 年 10 月 30 日取得证券期货业务许可证。",["2023-10-30"],[["2023-11","承接中信证券的大集合产品及符合条件的存续私募资产管理计划。"]]],
+    ["浙江浙商证券资产管理有限公司","2013年4月成立，同年7月正式营业。2014 年 8 月获批开展公募基金管理业务。",["2014-08"],[]],
+    ["华金证券股份有限公司","前身上海久联证券经纪于2000年9月设立。2005年重组为航天证券，2014年引入珠海华发。2014 年 11 月获准由航天证券更名为华金证券有限责任公司，2016 年 12 月完成股份制改造，更名为华金证券股份有限公司。",["2014-11","2016-12"],[["2021-02-22","证监会核准珠海华发投资控股集团成为控股股东。"]]],
+    ["万和证券股份有限公司","2002年1月18日设立，初名万和证券经纪有限公司。2011 年 3 月更名为万和证券有限责任公司。",["2011-03"],[["2025-08-26","完成股权过户，国信证券成为控股股东。"]]],
+    ["长城证券资产管理有限公司","2023年6月完成工商登记。2024 年 11 月 18 日取得经营证券期货业务许可证；2025 年 4 月正式开展资产管理业务。",["2024-11-18","2025-04"],[]],
+    ["万联证券股份有限公司","前身万联证券经纪有限责任公司于2001年8月领取营业执照。2017 年 2 月 7 日完成股份制改造，更名为万联证券股份有限公司。",["2017-02-07"],[["2002-11","获准更名为万联证券有限责任公司，业务范围比照综合类证券公司执行。"]]],
+    ["大同证券有限责任公司","1988-05-03 获中国人民银行批准设立。2015 年 5 月 26 日由大同证券经纪有限责任公司更名为大同证券有限责任公司。",["2015-05-26"],[]],
+    ["浙商证券股份有限公司","前身金信证券于 2002 年 5 月成立。2006 年 8 月，金信证券完成工商更名，改称浙商证券有限责任公司。2017 年在上交所上市。",["2006-08"],[]],
+    ["华安证券资产管理有限公司","2023 年 9 月 1 日获批设立；同年 12 月在合肥登记成立，为华安证券全资子公司。",["2023-09-01"],[["2024-07-22","正式展业并承接母公司资管业务。"]]],
+    ["华福证券资产管理有限公司","2023 年 12 月 8 日获批设立，2024 年 2 月设立，9 月正式展业。",["2023-12-08","2024-09"],[]],
+    ["天风（上海）证券资产管理有限公司","2020 年 4 月 10 日获批设立，8 月 24 日完成工商登记并领取营业执照。",["2020-04-10"],[]],
+    ["第一创业证券承销保荐有限责任公司","原名第一创业摩根大通证券有限责任公司。2010 年 12 月 31 日获准筹备，2011 年 6 月 28 日领取经营证券业务许可证。",["2010-12-31","2011-06-28"],[["2017-10-23","第一创业受让摩根大通所持股权，一创摩根成为其全资子公司并更名。"]]],
+    ["野村东方国际证券有限公司","由野村控股、东方国际集团与上海黄浦投控合资设立，2019 年 8 月 20 日在上海登记并领取营业执照。11 月 18 日取得经营证券期货业务许可证，12 月 20 日正式营业。",["2019-11-18","2019-12-20"],[]],
+    ["大和证券（中国）有限责任公司","2020 年 8 月获准设立，为北京首家新设外资控股券商；12 月 18 日取得营业执照。2021 年 6 月 10 日取得经营证券期货业务许可证。",["2021-06-10"],[]],
+    ["粤开证券股份有限公司","前身为惠州证券公司。2009 年 11 月更名为联讯证券有限责任公司，2014 年完成股份制改造，同年在新三板挂牌。2019 年 12 月 4 日完成工商更名，改称粤开证券股份有限公司。2020 年，注册地由惠州迁至广州。",["2019-12-04"],[]],
+  ];
+  for (const viewport of [{ width: 320, height: 800 }, { width: 390, height: 844 }, { width: 1280, height: 900 }]) {
+    const page = await browser.newPage({ viewport });
+    const dialog = page.locator('#issuerDetail');
+    const origin = dialog.locator('.detail-profile-origin');
+    const important = dialog.locator('.detail-important-changes');
+    const loadYear = async (year) => {
+      await page.goto(base + '/tools/broker_rank/?year=' + year);
+      await page.waitForFunction(y => !document.querySelector('#editions').disabled && document.querySelector('#editions').value === String(y), year);
+    };
+    const open = async (name, heading = name, query = name) => {
+      await page.locator('#companySearch').fill(query);
+      const chooser = page.locator('#resultRows button').filter({ has: page.getByText(name, { exact: true }) });
+      await chooser.click();
+      await dialog.getByRole('heading', { name: heading, exact: true }).waitFor();
+    };
+    const close = async () => {
+      // The dialog restores the opener's focus on its native close event, after it first becomes hidden.
+      await dialog.evaluate(el => {
+        el.removeAttribute('data-test-closed');
+        el.addEventListener('close', () => el.setAttribute('data-test-closed', ''), { once: true });
+      });
+      await dialog.getByRole('button', { name: '关闭详情' }).click();
+      await page.locator('#issuerDetail[data-test-closed]').waitFor({ state: 'attached' });
+      await dialog.waitFor({ state: 'hidden' });
+    };
+    try {
+      await loadYear(2025);
+      for (const [name, copy, movedDates, retained] of laterOrdinaryCases) {
+        await open(name);
+        assert.equal(await origin.innerText(), copy);
+        assert.equal(await dialog.getByText(copy, { exact: true }).count(), 1);
+        for (const date of movedDates) assert.equal(await important.getByText(date, { exact: true }).count(), 0, name + ' ' + date);
+        for (const [date, text] of retained) {
+          const entry = important.getByText(text, { exact: true });
+          assert.equal(await entry.count(), 1, name + ' ' + text);
+          assert.equal(await entry.evaluate(el => el.previousElementSibling.textContent), date);
+        }
+        await close();
+      }
+      await open('摩根大通证券（中国）有限公司');
+      assert.equal(await origin.innerText(), '2019 年 8 月注册成立。');
+      assert.equal(await important.getByText('摩根大通国际金融成为唯一股东，公司转为国内首家外资全资控股券商。', { exact: true }).count(), 1);
+      assert.doesNotMatch(await dialog.innerText(), /2010 年 12 月 31 日获准筹备/);
+      await close();
+      await open('华安证券股份有限公司');
+      assert.doesNotMatch(await dialog.innerText(), /2023 年 9 月 1 日获批设立/);
+      await close();
+      await open('东方证券股份有限公司');
+      assert.doesNotMatch(await dialog.innerText(), /2019 年 8 月 20 日在上海登记并领取营业执照/);
+      await close();
+      await loadYear(2013);
+      await open('联讯证券有限责任公司', '粤开证券股份有限公司', '粤开证券');
+      assert.equal(await dialog.getByLabel('详情年度').inputValue(), '2013');
+      assert.equal(await dialog.locator('.detail-selected-alias').innerText(), '当年名称：联讯证券有限责任公司');
+      assert.equal(await origin.innerText(), laterOrdinaryCases.find(row => row[0] === '粤开证券股份有限公司')[1]);
+      await close();
+    } finally { await page.close(); }
   }
   console.log('Mobile ranking tables pass at 320px, 390px and desktop: ' + specs.map(([name]) => name).join(', '));
 } finally {
