@@ -291,7 +291,7 @@ th:not([aria-sort]) [data-dir="both"],th[aria-sort=ascending] [data-dir="up"],th
 .broker-dialog-header{position:sticky;top:0;z-index:3;background:#fff;border-bottom:1px solid var(--line);padding:15px 20px}
 .broker-dialog-header h2{margin:0;font-size:19px;line-height:1.3;overflow-wrap:anywhere}
 .broker-dialog-header form{flex-shrink:0}
-#issuerRows{padding:14px 20px 18px;font-size:14px}
+#issuerRows{padding:14px 20px 32px;font-size:14px}
 .detail-context,.detail-selected-alias{margin:0 0 10px;color:var(--muted);overflow-wrap:anywhere}
 .detail-selected-alias{font-size:13px}
 .detail-table-wrap{overflow-x:auto;overscroll-behavior-inline:contain;border:1px solid var(--line);border-radius:7px}
@@ -313,7 +313,7 @@ th:not([aria-sort]) [data-dir="both"],th[aria-sort=ascending] [data-dir="up"],th
 .detail-sources li span{margin-right:10px;color:var(--muted)}
 @media(max-width:590px){
  .broker-dialog-header{padding:12px}.broker-dialog-header h2{font-size:17px}
- #issuerRows{padding:12px}
+ #issuerRows{padding:12px 12px max(28px,calc(16px + env(safe-area-inset-bottom)))}
  .detail-table{min-width:440px}
  .detail-table :is(th,td):first-child{position:sticky;left:0;z-index:1;border-right:1px solid var(--line)}
  .detail-table tbody th:first-child{background:white}
@@ -328,7 +328,9 @@ th:not([aria-sort]) [data-dir="both"],th[aria-sort=ascending] [data-dir="up"],th
  .broker-rank .enterprise-table th:first-child button{gap:3px}
 }
 
-.detail-year-sort{display:inline-flex;gap:4px;align-items:center;padding:0;color:inherit;font:inherit;background:none;border:0;white-space:nowrap}
+.detail-year-sort,.detail-metric-sort{display:inline-flex;gap:3px;align-items:center;padding:0;color:inherit;font:inherit;background:none;border:0;white-space:nowrap;cursor:pointer}
+.detail-table th[aria-sort]{color:var(--accent-dark)}
+.detail-table :is(.detail-year-sort,.detail-metric-sort):focus-visible,.detail-year-select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .broker-rank .rank-mobile-bar,.detail-swipe-hint{display:none}
 @media(max-width:680px){
  .broker-rank .rank-mobile-bar{display:flex;align-items:center;justify-content:space-between;min-height:44px;padding:0 12px;color:var(--muted);font-size:13px;border-bottom:1px solid var(--line);background:#fff}
@@ -342,7 +344,6 @@ th:not([aria-sort]) [data-dir="both"],th[aria-sort=ascending] [data-dir="up"],th
  .detail-table-wrap{box-shadow:inset -2px 0 4px #17212b10}
  .detail-table :is(th,td):first-child{box-shadow:2px 0 3px #17212b10}
  .broker-dialog-header{padding-right:max(12px,env(safe-area-inset-right))}
- #issuerRows{padding-bottom:max(12px,env(safe-area-inset-bottom))}
 }
 .detail-metric-picker{display:none}
 @media(max-width:590px){
@@ -385,11 +386,14 @@ th:not([aria-sort]) [data-dir="both"],th[aria-sort=ascending] [data-dir="up"],th
 .detail-financials{margin-top:16px}
 
 .detail-profile-origin{margin:0;font-size:14px;line-height:1.65;overflow-wrap:anywhere}
-.detail-profile-asof{margin:8px 0 0;color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}
+.detail-company-profile .detail-profile-asof{grid-column:2;margin:-4px 0 0;color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}
 /* Give each kind of detail a consistent rhythm without adding cards or changing their order. */
 .detail-overview{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:12px;row-gap:3px;margin:0 0 4px}
 .detail-overview .detail-context,.detail-overview .detail-selected-alias{margin:0;font-size:13px}
 .detail-overview .detail-context{color:var(--ink-soft);font-weight:650;white-space:nowrap}
+.detail-year-select{min-height:34px;padding:3px 6px;border:1px solid var(--line-strong);border-radius:6px;background:var(--surface-soft);font:inherit}
+.detail-year-select:disabled{opacity:1;-webkit-text-fill-color:currentColor}
+#issuerDetail{overflow-anchor:none}
 .detail-company-profile,.detail-important-changes,.detail-company-history{margin-top:14px;padding-top:12px}
 .detail-aliases h3{margin-bottom:8px;font-weight:720;color:var(--ink)}
 .detail-company-profile dl,.detail-aliases .detail-event-list{grid-template-columns:90px minmax(0,1fr);align-items:start;gap:7px 12px;line-height:1.55}
@@ -401,7 +405,8 @@ th:not([aria-sort]) [data-dir="both"],th[aria-sort=ascending] [data-dir="up"],th
 .detail-reference-notes li{padding:5px 0}
 .detail-reference-notes li+li{border-top:1px solid var(--line)}
 @media(max-width:590px){
- .detail-overview{display:grid;gap:3px}
+ .detail-overview{display:grid;gap:3px;justify-items:start}
+ .detail-year-select{min-height:40px;font-size:16px}
  .detail-company-profile dl,.detail-aliases .detail-event-list{grid-template-columns:78px minmax(0,1fr);column-gap:8px}
  .detail-aliases h3{margin-bottom:7px}
 }
@@ -646,8 +651,20 @@ function showDetails(row,btn,{ids:detailIds,history,profiles,events:officialEven
  $('issuerTitle').textContent=history[0].name;
  const fr=document.createDocumentFragment();
  const overview=make('div',undefined,'detail-overview');
- overview.append(make('p',row.year+' 年度','detail-context'));
- if(row.name!==history[0].name)overview.append(make('p','当年名称：'+row.name,'detail-selected-alias'));
+ const yearChoice=make('select',undefined,'detail-context detail-year-select');
+ yearChoice.setAttribute('aria-label','详情年度');
+ const recordsByYear=new Map();
+ for(const record of history){
+  if(!recordsByYear.has(record.year))recordsByYear.set(record.year,[]);
+  recordsByYear.get(record.year).push(record);
+ }
+ for(const year of [...recordsByYear.keys()].sort((a,b)=>b-a)){
+  const option=make('option',year+' 年度');option.value=String(year);yearChoice.append(option);
+ }
+ let selectedYear=recordsByYear.has(row.year)?row.year:history[0].year;
+ yearChoice.value=String(selectedYear);yearChoice.disabled=recordsByYear.size===1;
+ overview.append(yearChoice);
+ let alias;
  fr.append(overview);
  const financials=make('section',undefined,'detail-financials');
  financials.setAttribute('aria-label','历年财务');
@@ -663,25 +680,59 @@ function showDetails(row,btn,{ids:detailIds,history,profiles,events:officialEven
  const table=make('table',undefined,'detail-table');
  const caption=make('caption','历年财务 · 单位：亿元');
  caption.append(make('span','左右滑查看其余指标','detail-swipe-hint'));table.append(caption);
- const thead=make('thead'),headers=make('tr'),yearHeader=make('th');
- const yearSort=make('button','财务年度','detail-year-sort');
- yearSort.type='button';const mark=make('span',undefined,'detail-sort-icon');mark.setAttribute('aria-hidden','true');mark.innerHTML='<svg data-sort-icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g data-dir="both"><path d="m21 16-4 4-4-4"/><path d="M17 20V4"/><path d="m3 8 4-4 4 4"/><path d="M7 4v16"/></g><g data-dir="up"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></g><g data-dir="down"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></g></svg>';yearSort.append(mark);
- yearHeader.scope='col';yearHeader.append(yearSort);headers.append(yearHeader);
- for(const k of metrics){const h=make('th',names[k]);h.scope='col';h.dataset.detailMetric=k;headers.append(h);}
- thead.append(headers);table.append(thead);
- const body=make('tbody');let descending=true;
- function fillHistory(){
-  const sorted=descending?history:[...history].reverse();yearHeader.setAttribute('aria-sort',descending?'descending':'ascending');
-  const rows=[];
-  for(const x of sorted){
-   const tr=make('tr',undefined,x.year===row.year?'detail-active-year':undefined);
-   const label=make('th',x.year+' 年');label.scope='row';if(x.kind)label.append(make('small','未排名','detail-region-note'));tr.append(label);
-   for(const k of metrics){const value=x.detailFinancials?.[k];const cell=make('td',typeof value==='string'?money(value):(x.kind==='missingStandalone'||x.kind==='auditExcluded'||x.kind==='unrankedCoverage')?'—':money(x[k]));cell.dataset.detailMetric=k;tr.append(cell);}
-   rows.push(tr);
-  }
-  body.replaceChildren(...rows);
+ const thead=make('thead'),headers=make('tr'),sortHeaders=new Map();
+ let sortKey='year',descending=true;
+ function metricValue(record,key){
+  const override=record.detailFinancials?.[key];
+  if(typeof override==='string')return override;
+  if(['missingStandalone','auditExcluded','unrankedCoverage'].includes(record.kind))return null;
+  return typeof record[key]==='string'?record[key]:null;
  }
- yearSort.addEventListener('click',()=>{descending=!descending;fillHistory();});
+ for(const key of ['year',...metrics]){
+  const header=make('th'),button=make('button',key==='year'?'财务年度':names[key],key==='year'?'detail-year-sort':'detail-metric-sort');
+  button.type='button';
+  const mark=make('span',undefined,'detail-sort-icon');
+  mark.setAttribute('aria-hidden','true');mark.innerHTML='<svg data-sort-icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g data-dir="both"><path d="m21 16-4 4-4-4"/><path d="M17 20V4"/><path d="m3 8 4-4 4 4"/><path d="M7 4v16"/></g><g data-dir="up"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></g><g data-dir="down"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></g></svg>';
+  button.append(mark);header.scope='col';header.append(button);
+  if(key!=='year')header.dataset.detailMetric=key;
+  sortHeaders.set(key,header);headers.append(header);
+  button.addEventListener('click',()=>{
+   descending=sortKey===key?!descending:true;
+   sortKey=key;fillHistory();
+  });
+ }
+ thead.append(headers);table.append(thead);
+ const body=make('tbody');
+ const rowYears=new Map();
+ function highlightHistory(){
+  for(const [tr,record] of rowYears)
+   tr.classList.toggle('detail-active-year',record.year===selectedYear&&(selectedYear!==row.year||record.id===row.id));
+ }
+ function fillHistory(){
+  const sorted=[...history].sort((a,b)=>{
+   if(sortKey==='year')return descending?b.year-a.year:a.year-b.year;
+   const av=metricValue(a,sortKey),bv=metricValue(b,sortKey);
+   if(av===null||bv===null)return av===null&&bv===null?b.year-a.year:av===null?1:-1;
+   const left=BigInt(av),right=BigInt(bv);
+   return left===right?b.year-a.year:(left>right?-1:1)*(descending?1:-1);
+  });
+  for(const [key,header] of sortHeaders){
+   if(key===sortKey)header.setAttribute('aria-sort',descending?'descending':'ascending');
+   else header.removeAttribute('aria-sort');
+  }
+  rowYears.clear();
+  for(const record of sorted){
+   const tr=make('tr');
+   const label=make('th',record.year+' 年');label.scope='row';if(record.kind)label.append(make('small','未排名','detail-region-note'));tr.append(label);
+   for(const key of metrics){
+    const value=metricValue(record,key),cell=make('td',value===null?'—':money(value));
+    cell.dataset.detailMetric=key;tr.append(cell);
+   }
+   rowYears.set(tr,record);
+  }
+  highlightHistory();
+  body.replaceChildren(...rowYears.keys());
+ }
  fillHistory();table.append(body);frame.append(table);financials.append(frame);
  if(history.some(x=>x.kind||x.sourceNote)){
   const text={
@@ -718,35 +769,58 @@ function showDetails(row,btn,{ids:detailIds,history,profiles,events:officialEven
   return segments.map(([u,v])=>u===v?u+' 年':u+'–'+v+' 年').join('、');
  }
  const profile=make('section',undefined,'detail-aliases detail-company-profile');
- profile.append(make('h3','公司信息'));
- const facts=make('dl');
- const region=regionOf(row.id,row.year);
- if(region)facts.append(make('dt','所在地区'),make('dd',region));
- const info=profiles[row.id];
- const o=ownershipForYear(info,row.year);
+ const profileAnchor=document.createComment('selected-year profile');
  const historyProfiles=detailIds.map(id=>profiles[id]).filter(Boolean);
+ const initialOrigin=profiles[row.id]?.origin;
  const sharedOrigin=historyProfiles.find(item=>typeof item.origin==='string'&&item.origin.trim())?.origin;
- const origin=(typeof info?.origin==='string'&&info.origin.trim())||sharedOrigin?.trim()||'';
- if(o){
-  const value=make('dd',o.group);
-  if(o.background)value.append(make('small',o.background,'detail-region-note'));
-  facts.append(make('dt',o.role),value);
-  if(o.controllingShareholder)facts.append(make('dt','控股股东'),make('dd',o.controllingShareholder));
-  if(o.controller)facts.append(make('dt','实际控制人'),make('dd',o.controller));
+ const origin=(typeof initialOrigin==='string'&&initialOrigin.trim())||sharedOrigin?.trim()||'';
+ let selectionRequest=0;
+ function renderProfile(record,region){
+  const scroll=dialog.scrollTop;
+  const owner=record?ownershipForYear(profiles[record.id],record.year):null;
+  if(region||owner){
+   const facts=make('dl');
+   if(region)facts.append(make('dt','所在地区'),make('dd',region));
+   if(owner){
+    const value=make('dd',owner.group);
+    if(owner.background)value.append(make('small',owner.background,'detail-region-note'));
+    facts.append(make('dt',owner.role),value);
+    if(owner.controllingShareholder)facts.append(make('dt','控股股东'),make('dd',owner.controllingShareholder));
+    if(owner.controller)facts.append(make('dt','实际控制人'),make('dd',owner.controller));
+    facts.append(make('dd','股权数据截至 '+owner.asOf,'detail-profile-asof'));
+   }
+   profile.replaceChildren(make('h3','公司信息'),facts);
+   if(!profile.parentNode)profileAnchor.after(profile);
+  }else profile.remove();
+  if(dialog.scrollTop!==scroll)dialog.scrollTop=scroll;
  }
- if(region||o)profile.append(facts);
+ function selectDetailYear(){
+  const request=++selectionRequest,year=selectedYear=Number(yearChoice.value);
+  const records=recordsByYear.get(year)??[];
+  // A group may contain two legal issuers in one year. The opener identifies its
+  // own record; a year selection alone must not choose one of two corporations.
+  const record=year===row.year?records.find(item=>item.id===row.id):records.length===1?records[0]:null;
+  const isAlias=record&&record.name!==history[0].name;
+  if(isAlias){
+   if(!alias){alias=make('p',undefined,'detail-selected-alias');overview.append(alias);}
+   alias.textContent='当年名称：'+record.name;
+  }else if(alias){alias.remove();alias=undefined;}
+  highlightHistory();
+  const yearIsCurrent=year===yearData.year;
+  renderProfile(record,record&&yearIsCurrent?regionOf(record.id,year):'');
+  if(!record||yearIsCurrent)return;
+  load(yearCache,year,model.yearFiles[year]).then(data=>{
+   if(request!==selectionRequest||!yearChoice.isConnected||!dialog.open)return;
+   if(data?.year!==year){yearCache.delete(year);return;}
+   const regions=data.regions;
+   if(regions&&Object.hasOwn(regions,record.id))renderProfile(record,regions[record.id]);
+  }).catch(()=>{}); // Keep known ownership; no substitute region when this year is unavailable.
+ }
+ yearChoice.addEventListener('change',selectDetailYear);
+ fr.append(profileAnchor);
  const registeredEvents=detailIds.flatMap(id=>officialEvents[id]??[]).map(x=>({date:x.date,text:x.type+'：'+x.statement}));
  const events=[...new Map([...historyProfiles.flatMap(item=>item.history??[]),...registeredEvents].map(event=>[JSON.stringify([event.date,event.text.trim()]),event])).values()]
   .sort((a,b)=>b.date.localeCompare(a.date));
- if(o)profile.append(make('p','股权数据截至 '+o.asOf,'detail-profile-asof'));
- if(region||o)fr.append(profile);
- if(events.length){
-  const changes=make('section',undefined,'detail-aliases detail-important-changes');
-  changes.append(make('h3','重要变更'));
-  const list=make('dl',undefined,'detail-event-list');
-  for(const item of events)list.append(make('dt',item.date),make('dd',item.text));
-  changes.append(list);fr.append(changes);
- }
  const oldNames=[...namesByYear].filter(([n])=>n!==history[0].name);
  if(origin||oldNames.length){
   const companyHistory=make('section',undefined,'detail-aliases detail-company-history');
@@ -759,7 +833,15 @@ function showDetails(row,btn,{ids:detailIds,history,profiles,events:officialEven
   }
   fr.append(companyHistory);
  }
+ if(events.length){
+  const changes=make('section',undefined,'detail-aliases detail-important-changes');
+  changes.append(make('h3','重要变更'));
+  const list=make('dl',undefined,'detail-event-list');
+  for(const item of events)list.append(make('dt',item.date),make('dd',item.text));
+  changes.append(list);fr.append(changes);
+ }
  fr.append(financials);
+ selectDetailYear();
  $('issuerRows').replaceChildren(fr);dialog.showModal();dialog.scrollTop=0;
 }
 dialog.addEventListener('close',()=>opener?.focus());
