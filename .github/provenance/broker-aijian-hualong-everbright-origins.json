@@ -1,0 +1,120 @@
+{
+  "scope": "Five named legal entity history clarifications. No change to annual data, ranking, ownership or aliases.",
+  "items": [
+    {
+      "id": "issuer-6e362f5bc3846fb1be26aef9",
+      "entity": "爱建证券有限责任公司",
+      "sources": [
+        {
+          "url": "https://www.csrc.gov.cn/csrc/c100024/c1492356/1492356/files/f9c078c270f84712abea637b9469bcbe.pdf#page=33",
+          "physicalPages": [
+            33
+          ],
+          "basis": "批准爱建信托等机构筹建证券公司，不是信托法人更名或吸收合并。"
+        },
+        {
+          "url": "https://static.cninfo.com.cn/finalpage/2016-08-27/1202637542.PDF#page=50",
+          "physicalPages": [
+            50
+          ],
+          "basis": "法律意见书逐项确认信托以所属证券营业部净资产出资、其他发起人以货币出资。"
+        }
+      ]
+    },
+    {
+      "id": "issuer-91da9325bf8aa57eac9d30b9",
+      "entity": "华龙证券股份有限公司",
+      "sources": [
+        {
+          "url": "https://static.sse.com.cn/stock/disclosure/announcement/c/202303/001629_20230304_NL2C.pdf#page=58",
+          "physicalPages": [
+            58
+          ],
+          "basis": "证监机构字〔2000〕261号核准四家信托所属证券营业部联合组建，不是信托法人并入。"
+        },
+        {
+          "url": "https://static.sse.com.cn/stock/disclosure/announcement/c/202307/001629_20230710_6KIS.pdf#page=135",
+          "physicalPages": [
+            135
+          ],
+          "basis": "问询回复明确2001年4月完成设立，在四家信托的证券业务和资产基础上增资扩股组建。"
+        },
+        {
+          "url": "https://download.hlzq.com/upload/20230426/202304261682471832896.pdf#page=142",
+          "physicalPages": [
+            142
+          ],
+          "basis": "发行人2022年审计报告财务附注载四家信托证券营业部联合组建事实及2001工商时间。"
+        }
+      ]
+    },
+    {
+      "id": "everbright-securities",
+      "entity": "光大证券股份有限公司",
+      "sources": [
+        {
+          "url": "https://static.cninfo.com.cn/finalpage/2026-03-27/1225035238.PDF#page=114",
+          "physicalPages": [
+            114
+          ],
+          "basis": "发行人2025年度报告披露原法名及2005年7月14日转制更名。"
+        },
+        {
+          "url": "https://static.cninfo.com.cn/finalpage/2009-07-27/55111890.PDF#page=15",
+          "physicalPages": [
+            15
+          ],
+          "basis": "招股说明书区分1996年有限责任公司成立与2005年整体改制，非新设替代法人与非光大资管。"
+        },
+        {
+          "url": "https://static.cninfo.com.cn/finalpage/2009-07-27/55111890.PDF#page=198",
+          "physicalPages": [
+            198
+          ],
+          "basis": "原招股说明书附录/财务资料直接记载2005年7月完成整体改制。"
+        }
+      ]
+    },
+    {
+      "id": "issuer-7ee7469fef132211017f04e9",
+      "entity": "财达证券股份有限公司",
+      "sources": [
+        {
+          "url": "https://static.cninfo.com.cn/finalpage/2025-04-26/1223323093.PDF#page=10",
+          "physicalPages": [
+            10,
+            143
+          ],
+          "basis": "年度报告记载登记、原名、2010更名、股份制整体变更；上市非新设。"
+        },
+        {
+          "url": "https://static.cninfo.com.cn/finalpage/2021-04-09/1209661455.PDF#page=45",
+          "physicalPages": [
+            45
+          ],
+          "basis": "IPO原发行人材料复证有限责任公司变更设立股份有限公司。"
+        }
+      ]
+    },
+    {
+      "id": "issuer-a776592df20da30e76d4267f",
+      "entity": "浙商证券股份有限公司",
+      "sources": [
+        {
+          "url": "https://static.cninfo.com.cn/finalpage/2017-05-22/1203553010.PDF#page=67",
+          "physicalPages": [
+            67
+          ],
+          "basis": "发行人招股书载2006-08-15完成工商更名登记，原名金信证券有限责任公司，当时新法名浙商证券有限责任公司。"
+        },
+        {
+          "url": "https://static.sse.com.cn/bond/bridge2/disclosure/announcement/c/202506/7c6f4c_20250613_NM6F.pdf#page=32",
+          "physicalPages": [
+            32
+          ],
+          "basis": "发行人募集说明书交叉印证名称和年月，不误写成新设法人或金通证券。"
+        }
+      ]
+    }
+  ]
+}
