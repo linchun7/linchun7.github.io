@@ -196,9 +196,9 @@ try {
         assert.deepEqual(await eventText(date), [statement]);
         if (name.startsWith('摩根士丹利')) {
           assert.deepEqual(await eventText('2021-07-13'), []);
-          assert.equal(await detail.locator('.detail-profile-origin').innerText(), '2011 年取得营业执照，2021 年 7 月 13 日由摩根士丹利华鑫证券更为现名。');
+          assert.equal(await detail.locator('.detail-profile-origin').innerText(), '2011 年取得营业执照，2021 年 7 月 13 日由摩根士丹利华鑫证券更为现名。2022 年 2 月完成增资，注册资本增至 17.18 亿元；摩根士丹利持股增至 94.06%，控股股东未变。');
           assert.deepEqual(await eventText('2020-04'), ['完成股权变更，摩根士丹利成为控股股东。']);
-          assert.equal((await eventText('2022-02-09')).length, 1);
+          assert.deepEqual(await eventText('2022-02-09'), []);
         }
         if (name.startsWith('德邦')) {
           assert.deepEqual(await eventText('2020-12-21'), ['获准开业，随后承接母公司资管业务。']);
@@ -897,7 +897,7 @@ try {
     await openCompany('东莞证券股份有限公司');
     const dongguan = detail.locator('.detail-important-changes');
     await dongguan.locator('dt').getByText('2025-06-26', { exact: true }).waitFor();
-    assert.deepEqual(await dongguan.locator('dd').allTextContents(), ['东莞金控与东莞控股受让锦龙股份所持部分股权，实际控制人不变。']);
+    assert.deepEqual(await dongguan.locator('dd').allTextContents(), ['东莞金控与东莞控股合计受让锦龙股份所持 20% 股份，东莞金控成为第一大股东，实际控制人仍为东莞市国资委。']);
     await detail.getByRole('button', { name: '关闭详情' }).click();
     const rename = '2011 年 11 月更名为中国中投证券';
     for (const [year, name] of [[2018, '中国中投证券有限责任公司'], [2019, '中国中金财富证券有限公司']]) {
@@ -1022,7 +1022,7 @@ try {
       assert.equal(await event.evaluate(el => el.previousElementSibling.textContent), '2020-01-10');
       await close();
     }
-    for (const [year, name, date, text] of [[2019,"西部证券股份有限公司","2019-08","股权划转完成，陕西投资集团成为控股股东，实际控制人不变。"],[2019,"国海证券股份有限公司","2019-07","广西投资集团获核准成为公司实际控制人。"],[2020,"恒泰证券股份有限公司","2020-03","天风证券完成首批股份过户，成为主要股东。"]]) {
+    for (const [year, name, date, text] of [[2019,"西部证券股份有限公司","2019-08","股权划转完成，陕西投资集团成为控股股东，实际控制人不变。"],[2019,"国海证券股份有限公司","2019-07","广西投资集团获核准成为公司实际控制人。"],[2020,"恒泰证券股份有限公司","2020-03","天风证券完成首批股份过户，持股 20.43%，成为主要股东，未取得控制权。"]]) {
       await open(year, name);
       const event = detail.locator(".detail-important-changes").getByText(text, { exact: true });
       assert.equal(await event.count(), 1);
@@ -1269,7 +1269,7 @@ try {
       assert.equal(await approval.evaluate(el => el.previousElementSibling.textContent), date);
       await close();
     }
-    for (const [name, date, copy] of [["渤海汇金证券资产管理有限公司","2016-08","取得经营证券期货业务许可证。"],["财通证券资产管理有限公司","2025-03","获批合格境内机构投资者（QDII）资格。"],["浙江浙商证券资产管理有限公司","2014-08","获批开展公募基金管理业务。"]]) {
+    for (const [name, date, copy] of [["渤海汇金证券资产管理有限公司","2016-08","取得经营证券期货业务许可证。"],["浙江浙商证券资产管理有限公司","2014-08","获批开展公募基金管理业务。"]]) {
       await openBrokerFact(2025, name);
       const license = detail.locator('.detail-important-changes').getByText(copy, { exact: true });
       await license.waitFor();
@@ -1277,6 +1277,10 @@ try {
       assert.equal(await license.evaluate(el => el.previousElementSibling.textContent), date);
       await close();
     }
+    await openBrokerFact(2025, '财通证券资产管理有限公司');
+    assert.equal(await detail.locator('.detail-profile-origin').innerText(), '2014 年 12 月成立；2025 年 3 月获合格境内机构投资者（QDII）资格。');
+    assert.equal(await detail.locator('.detail-important-changes').getByText(/QDII/).count(), 0);
+    await close();
     await openBrokerFact(2025, '广发证券资产管理（广东）有限公司');
     assert.equal(await detail.locator('.detail-profile-origin').textContent(), '2014-01-02 成立。筹设时获批合格境内机构投资者（QDII）资格，后承接广发证券相关业务。');
     await close();
@@ -3168,6 +3172,93 @@ try {
         }
         await dialog.getByRole('button', { name: '关闭详情' }).click();
         await dialog.waitFor({ state: 'hidden' });
+      }
+    } finally { await copyPage.close(); }
+  }
+  // Verify exact placement or removal of the reviewed public copy, not just that the dialog opens.
+  const materialCopyCases = [
+    {"name":"摩根大通证券（中国）有限公司","present":[["2021-08-25","摩根大通国际金融成为唯一股东，公司转为国内首家外资全资控股券商。"]],"absent":["完成股权工商变更。"],"origin":"2019 年 8 月注册成立。","originOnlyAbsent":"外资全资"},
+    {"name":"东莞证券股份有限公司","present":[["2025-06-26","东莞金控与东莞控股合计受让锦龙股份所持 20% 股份，东莞金控成为第一大股东，实际控制人仍为东莞市国资委。"]],"absent":["东莞金控与东莞控股受让锦龙股份所持部分股权，实际控制人不变。"]},
+    {"name":"首创证券股份有限公司","present":[["2022-12-22","在上交所上市。"]],"absent":["首创集团向京投公司划转股份完成过户，控股股东及实际控制人不变。"]},
+    {"name":"长城国瑞证券有限公司","present":[["2015-01","中国长城资产增资取得 67% 股权，完成工商变更，公司转为国有控股。"]],"absent":["中国长城资产入主。"]},
+    {"name":"大通证券股份有限公司","present":[["2006-12","完成法院主导的破产重整。"]],"absent":["实施重整。"]},
+    {"name":"德邦证券股份有限公司","present":[["2024-11-12","完成股权变更，山东财金持股 35%，与其他股东一致行动，成为实际控制人。"]],"absent":["完成相关股权变更。"]},
+    {"name":"民生证券股份有限公司","present":[["2024-12-30","股权交割：国联证券完成收购民生证券 99.26% 股份。"]],"absent":["新股权证确认国联民生证券追加受让股份。"]},
+    {"name":"财通证券资产管理有限公司","present":[],"absent":["获批合格境内机构投资者（QDII）资格。"],"origin":"2014 年 12 月成立；2025 年 3 月获合格境内机构投资者（QDII）资格。","noChanges":true},
+    {"name":"中天证券股份有限公司","present":[],"absent":["证监会核准辽宁交投成为主要股东。"],"noChanges":true},
+    {"name":"星展证券（中国）有限公司","present":[["2024-12","星展集团将持股比例由 51% 提高至 91%，保持控股。"]],"absent":["星展银行完成增持。"]},
+    {"name":"天风证券股份有限公司","present":[["2008-02-27","迁址：注册地由四川成都迁至湖北武汉。"]],"absent":["一致行动协议到期，控股股东及实际控制人不变。"]},
+    {"name":"中信建投证券股份有限公司","present":[["2020-11-30","北京国管所持股份无偿划转至北京金控，北京金控成为第一大股东。"],["2010","股权转让交割后，中信证券不再控股。"]],"absent":["证监会核准北京金控成为主要股东。","中信金控受让镜湖控股持有的公司 H 股。"]},
+    {"name":"金融街证券股份有限公司","present":[["2020-03","天风证券完成首批股份过户，持股 20.43%，成为主要股东，未取得控制权。"]],"absent":["天风证券完成首批股份过户，成为主要股东。"]},
+    {"name":"华源证券股份有限公司","present":[["2024-05","业务协议：签约受让北京中植基金销售的部分基金销售业务及相关资产；相关基金销售服务随后分批迁移。"]],"absent":["业务协议：与北京中植基金销售签约，受让部分基金销售业务及相关资产。"]},
+    {"name":"摩根士丹利证券（中国）有限公司","present":[["2020-04","完成股权变更，摩根士丹利成为控股股东。"],["2021-08-20","完成股权变更，摩根士丹利持股增至 90%，华鑫证券继续参股。"]],"absent":["增资：完成增资登记，注册资本增至 17.18 亿元。"],"origin":"2011 年取得营业执照，2021 年 7 月 13 日由摩根士丹利华鑫证券更为现名。2022 年 2 月完成增资，注册资本增至 17.18 亿元；摩根士丹利持股增至 94.06%，控股股东未变。"},
+  ];
+  const thinCopyCases = [
+    ["中期证券经纪有限责任公司","曾名恒远证券经纪有限责任公司。",null],
+    ["第一证券有限公司",null,["2006-06-02","风险处置：被纳入风险处置，由广发证券托管。"]],
+    ["新疆证券有限责任公司","1998 年 12 月，证监会批准新疆证券公司增资改制，更名为新疆证券有限责任公司。",null],
+    ["河北证券有限责任公司",null,["2006-01-13","风险处置：被纳入风险处置，由广发证券托管。"]],
+    ["中富证券有限责任公司","2000 年 3 月，原中富证券经纪有限责任公司获准开业；2002 年 2 月登记更名为中富证券有限责任公司。",null],
+    ["北京证券有限责任公司",null,["2006-08-30","业务许可撤销：证监会撤销其证券经纪业务许可；2007 年 2 月，其他证券业务许可也被撤销。"]],
+    ["广发北方证券经纪有限责任公司","2001 年 10 月获准开业，为广发证券控股的独立证券法人。",null],
+    ["天和证券经纪有限公司","2002 年 2 月获准筹建。",null],
+  ];
+  for (const viewport of [{ width: 320, height: 800 }, { width: 390, height: 844 }, { width: 1280, height: 900 }]) {
+    const copyPage = await browser.newPage({ viewport });
+    const dialog = copyPage.locator('#issuerDetail');
+    const important = dialog.locator('.detail-important-changes');
+    const openCopy = async (name) => {
+      await copyPage.locator('#companySearch').fill(name);
+      const row = copyPage.locator('#resultRows tr').filter({ has: copyPage.getByText(name, { exact: true }) });
+      await row.getByRole('button').click();
+      await dialog.getByRole('heading', { name, exact: true }).waitFor();
+      return row;
+    };
+    const closeCopy = async () => {
+      await dialog.getByRole('button', { name: '关闭详情' }).click();
+      await dialog.waitFor({ state: 'hidden' });
+    };
+    const eventAt = async (date, text) => {
+      const event = important.getByText(text, { exact: true });
+      assert.equal(await event.count(), 1, text);
+      assert.equal(await event.evaluate(el => el.previousElementSibling.textContent), date);
+    };
+    const loadCopyYear = async (year) => {
+      await copyPage.goto(base + '/tools/broker_rank/?year=' + year);
+      await copyPage.waitForFunction(y => !document.querySelector('#editions').disabled && document.querySelector('#editions').value === String(y), year);
+    };
+    try {
+      await loadCopyYear(2025);
+      for (const c of materialCopyCases) {
+        await openCopy(c.name);
+        if (c.origin) assert.equal(await dialog.locator('.detail-profile-origin').innerText(), c.origin);
+        if (c.originOnlyAbsent) assert.ok(!(await dialog.locator('.detail-profile-origin').innerText()).includes(c.originOnlyAbsent));
+        if (c.noChanges) assert.equal(await important.count(), 0);
+        for (const [date, text] of c.present) await eventAt(date, text);
+        for (const text of c.absent) assert.equal(await important.getByText(text, { exact: true }).count(), 0, text);
+        await closeCopy();
+      }
+      await openCopy('北京证券有限责任公司');
+      assert.equal(await important.getByText(/撤销其证券经纪业务许可/).count(), 0);
+      await closeCopy();
+      await loadCopyYear(2005);
+      for (const [name, origin, event] of thinCopyCases) {
+        const row = await openCopy(name);
+        assert.equal(await dialog.getByLabel('详情年度').inputValue(), '2005');
+        assert.equal(await dialog.getByLabel('详情年度').isDisabled(), true);
+        assert.equal(await row.locator('.rank-value').innerText(), '—');
+        assert.deepEqual(await row.locator('td[data-metric]').allTextContents(), ['—', '—', '—', '—']);
+        assert.equal(await dialog.locator('.detail-reference-notes li').count(), 1);
+        if (origin) {
+          assert.equal(await dialog.locator('.detail-profile-origin').innerText(), origin);
+          assert.equal(await important.count(), 0);
+        } else {
+          assert.equal(await dialog.locator('.detail-company-history').count(), 0);
+          assert.equal(await important.locator('dd').count(), 1);
+          await eventAt(...event);
+        }
+        if (name === '北京证券有限责任公司') assert.match(await dialog.locator('.detail-reference-notes').innerText(), /与现同名公司是不同法人/);
+        await closeCopy();
       }
     } finally { await copyPage.close(); }
   }
