@@ -140,6 +140,76 @@ try {
       await page.close();
     }
   }
+  // Keep the disclosure basis and the four company histories distinct from financial ranking data.
+  for (const width of [320, 390, 1280]) {
+    const page = await browser.newPage({ viewport: { width, height: 844 } });
+    try {
+      const url = base + '/tools/broker_rank/?year=2025&metric=revenue&dir=desc';
+      const currentMethod = '部分数据采用后续报告中的比较数据或追溯调整数。';
+      const raw = await (await page.request.get(url)).text();
+      assert.ok(raw.split('<p id="datasetNotes">')[1].split('</p>')[0].includes(currentMethod));
+      await page.goto(url);
+      const notes = page.locator('#datasetNotes');
+      const detail = page.locator('#issuerDetail');
+      const eventText = (date) => detail.locator('.detail-important-changes dt').evaluateAll(
+        (labels, expected) => labels.filter(label => label.textContent === expected)
+          .map(label => label.nextElementSibling.textContent), date);
+      const open = async (name, rank, heading = name) => {
+        await page.locator('#companySearch').fill(name);
+        const button = page.getByRole('button', { name, exact: true });
+        await button.waitFor();
+        if (rank) assert.equal(await page.locator('#resultRows tr').filter({ has: button }).locator('.rank-value').innerText(), rank);
+        await button.click();
+        await detail.getByRole('heading', { name: heading, exact: true }).waitFor({ state: 'visible' });
+        await detail.locator('.detail-financials').waitFor({ state: 'visible' });
+      };
+      const close = async () => {
+        await detail.getByRole('button', { name: '关闭详情' }).click();
+        await detail.waitFor({ state: 'hidden' });
+      };
+      for (const [name, rank, date, statement] of [
+        ['国盛证券股份有限公司', '137', '2025-10-24', '国盛金控吸收合并全资子公司原国盛证券，存续上市主体于 10 月 24 日完成工商更名。'],
+        ['东方证券股份有限公司', '12', '2024-09-02', '业务承接：在吸收合并全资子公司东方证券承销保荐有限公司过程中，承接其客户、业务及债权债务。'],
+        ['北京证券有限责任公司', '144', '2025-07-23', '完成股权工商变更，北京国资公司取得控制权；瑞信证券（中国）更名为北京证券。'],
+        ['金融街证券股份有限公司', '53', '2023-02-17', '华融投资完成股份过户，金融街集团成为实际控制人。'],
+      ]) {
+        await open(name, rank);
+        await detail.locator('.detail-important-changes').getByText(statement, { exact: true }).waitFor({ state: 'visible' });
+        assert.deepEqual(await eventText(date), [statement]);
+        assert.equal((await detail.locator('.detail-active-year').locator('th, td').first().textContent()).slice(0, 4), '2025');
+        if (name.startsWith('金融街')) assert.deepEqual(await eventText('2025-09-09'), ['完成内地工商更名，恒泰证券更名为金融街证券。']);
+        await close();
+      }
+      await selectBrokerYear(page, 2024);
+      await open('国盛证券有限责任公司');
+      assert.deepEqual(await eventText('2025-10-24'), []);
+      assert.deepEqual(await eventText('2026-01-30'), ['注销：被国盛金控吸收合并后，完成注销登记。']);
+      await close();
+      await open('瑞信证券（中国）有限公司', null, '北京证券有限责任公司');
+      assert.equal(await detail.locator('.detail-company-profile').getByText('瑞士信贷银行（由瑞士银行承继）、方正证券', { exact: true }).count(), 1);
+      await close();
+      await selectBrokerYear(page, 2023);
+      await open('东方证券承销保荐有限公司');
+      assert.deepEqual(await eventText('2024-09-02'), []);
+      await close();
+      await page.locator('#companySearch').fill('');
+      for (const year of [2021, 2022, 2025]) {
+        await selectBrokerYear(page, year);
+        const copy = await notes.innerText();
+        assert.ok(copy.includes(currentMethod));
+        assert.match(copy, /全年单体数据排名，金额单位：亿元。/);
+        assert.doesNotMatch(copy, /经正式追溯调整的/);
+      }
+      for (const [year, ownText] of [[2005,/采用当年境内会计制度/],[2006,/不与后续新准则重列数混用/]]) {
+        await selectBrokerYear(page, year);
+        const copy = await notes.innerText();
+        assert.match(copy, ownText);
+        assert.ok(!copy.includes(currentMethod));
+      }
+    } finally {
+      await page.close();
+    }
+  }
   const limitedHistory = await browser.newPage();
   try {
     await limitedHistory.goto(base + '/tools/broker_rank/?year=2020');
