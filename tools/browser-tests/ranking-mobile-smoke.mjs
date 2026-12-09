@@ -2646,10 +2646,10 @@ try {
   assert.equal(await neighborPage.evaluate(() => window.rankingIdleQueue.length), 0, 'historical speculation stops at three requests');
   await neighborPage.close();
 
-  for (const regionViewport of [{width: 390, height: 844}, {width: 1280, height: 900}]) {
+  for (const regionViewport of [{width: 320, height: 844}, {width: 390, height: 844}, {width: 1280, height: 900}]) {
     const page = await browser.newPage({ viewport: regionViewport });
     try {
-      for (const [year, shenzhen, guangdong] of [[2010,16,6],[2011,16,6],[2012,17,5]]) {
+      for (const [year, shenzhen, guangdong] of [[2010,16,3],[2011,16,6],[2012,17,5]]) {
         await page.goto(base + '/tools/broker_rank/?year=' + year + '&region=' + encodeURIComponent('深圳'));
         await page.waitForFunction(y => !document.querySelector('#editions').disabled && document.querySelector('#editions').value === String(y), year);
         const region = page.locator('#regionFilter');
@@ -2676,6 +2676,43 @@ try {
           assert.ok(areas.includes('深圳') && areas.includes('广东'));
           assert.ok(areas.every((v, i) => i === 0 || (!v || (areas[i - 1] && direction * areas[i - 1].localeCompare(v, 'zh-CN') <= 0))));
         }
+      }
+      const region = page.locator('#regionFilter');
+      const rows = page.locator('#resultRows tr');
+      const search = page.locator('#companySearch');
+      const company = name => rows.filter({ has: page.locator('.bank-name').getByText(name, { exact: true }) });
+      await page.goto(base + '/tools/broker_rank/?year=2010&metric=revenue&dir=desc');
+      await page.waitForFunction(() => !document.querySelector('#editions').disabled && document.querySelector('#editions').value === '2010');
+      for (const [name, heading, city] of [
+        ['广发证券股份有限公司', '广发证券股份有限公司', '广州'],
+        ['东莞证券有限责任公司', '东莞证券股份有限公司', '东莞'],
+        ['联讯证券有限责任公司', '粤开证券股份有限公司', '惠州'],
+      ]) {
+        const row = company(name);
+        const currentRank = await row.locator('.rank-value').innerText();
+        await region.selectOption(city);
+        assert.equal(await row.locator('.row-region').innerText(), city);
+        assert.equal(await row.locator('.rank-value').innerText(), currentRank);
+        if (name.startsWith('联讯')) {
+          await search.fill('粤开证券');
+          assert.equal(await row.count(), 1);
+        }
+        await row.getByRole('button').click();
+        const drawer = page.locator('#issuerDetail[open]');
+        await drawer.getByRole('heading', { name: heading, exact: true }).waitFor({ state: 'visible' });
+        const area = drawer.locator('.detail-company-profile dt').getByText('所在地区', { exact: true });
+        assert.equal(await area.evaluate(e => e.nextElementSibling.textContent), city);
+        await drawer.getByRole('button', { name: '关闭详情' }).click();
+        await drawer.waitFor({ state: 'hidden' });
+        await search.fill('');
+        await region.selectOption('广东');
+        assert.equal(await row.count(), 0);
+        await region.selectOption('');
+        await search.fill('广东');
+        assert.equal(await row.count(), 0);
+        await search.fill(city);
+        assert.equal(await row.locator('.row-region').innerText(), city);
+        await search.fill('');
       }
     } finally {
       await page.close();
