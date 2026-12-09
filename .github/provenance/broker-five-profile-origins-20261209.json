@@ -1,0 +1,75 @@
+{
+  "scope": "brokerage profile origins only",
+  "records": [
+    {
+      "id": "issuer-d10a17931a7cd23d0fef443b",
+      "origin": "1990 年，前身江西省证券公司在南昌获批成立。2001 年 7 月，经证监会批准更名为世纪证券有限责任公司，注册地由南昌迁至深圳。",
+      "sources": [
+        {
+          "url": "https://www.csco.com.cn/uploadfiles/2021/05/202105261113301330.pdf#page=7",
+          "locator": "2012 财报附注印刷第 7 页；2001-07-26 证监机构字〔2001〕126 号为核准，不是工商换照日。"
+        },
+        {
+          "url": "https://www.csco.com.cn/Securities.shtml",
+          "locator": "发行人历史简介，复证更名和注册地迁至深圳。"
+        }
+      ]
+    },
+    {
+      "id": "huatai-securities",
+      "origin": "前身江苏省证券公司于 1991 年开业。1998 年工商更名为江苏证券有限责任公司，1999 年更名为华泰证券有限责任公司，2007 年整体变更为股份有限公司。2010 年在上交所上市，2015 年在港交所上市。2019 年发行沪伦通首只全球存托凭证（GDR），在伦交所挂牌。",
+      "sources": [
+        {
+          "url": "https://static.cninfo.com.cn/finalpage/2012-04-21/60873976.PDF#page=83",
+          "locator": "发行人 2011 年报：1998-04-21、1999-12-21、2007-12-07 三个工商时间；同一主体整体变更。"
+        },
+        {
+          "url": "https://static.sse.com.cn/disclosure/bond/announcement/company/c/new/2025-07-08/242829_20250708_WPR2.pdf#page=27",
+          "locator": "上交所发布的发行人募集说明书历史表，复证 1999 年与 2007 年名称。"
+        }
+      ]
+    },
+    {
+      "id": "issuer-3324fa914890c420b059b02a",
+      "origin": "前身浙江财政证券公司成立于 1993 年。2003 年，以其为基础设立财通证券经纪有限责任公司；2009 年工商更名为财通证券有限责任公司，2013 年整体变更为股份有限公司。",
+      "sources": [
+        {
+          "url": "https://static.cninfo.com.cn/finalpage/2025-04-26/1223320210.PDF#page=15",
+          "locator": "发行人 2024 年报印刷第 14–15 页：2003-06-11 登记设立，2009-03-17 工商更名，2013-10-15 工商变更公司类型；不以 2013-07-24 批复日作工商日。"
+        },
+        {
+          "url": "https://static.sse.com.cn/disclosure/bond/announcement/company/c/2021-08-16/4262507986565566420387454.pdf#page=59",
+          "locator": "发行人设立及股本变化；浙江财政证券公司是联合新设的基础，并非 2003 年直接工商更名。"
+        }
+      ]
+    },
+    {
+      "id": "issuer-2ca805c92d88b955cf3a21c8",
+      "origin": "1995 年 7 月以中国国际金融有限公司的名称成立（国内首家中外合资投资银行）。2015 年 6 月整体变更为股份有限公司，同年在港交所上市，2020 年在上交所上市。",
+      "sources": [
+        {
+          "url": "https://static.cninfo.com.cn/finalpage/2020-10-19/1208580992.PDF#page=40",
+          "locator": "发行人 A 股招股书第 40 页：1995-06-25 获人民银行批准，1995-07-31 成立；2015-06-01 整体变更，不是另行设立或中金财富。"
+        },
+        {
+          "url": "https://static.sse.com.cn/bond/bridge2/disclosure/announcement/c/202301/022972_20230109_FDOL.pdf#page=76",
+          "locator": "上交所披露核查意见第 76 页：原法名和 2015-06-01 工商领照。"
+        }
+      ]
+    },
+    {
+      "id": "issuer-ca1323c5c90c24a85280c9f9",
+      "origin": "前身东方证券有限责任公司于 1997 年 12 月登记，1998 年 3 月开业。2003 年完成股份制整体变更并换领营业执照。2015 年在上交所上市，2016 年在港交所上市。",
+      "sources": [
+        {
+          "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225305071.PDF#page=13",
+          "locator": "发行人年报第 13 页：1997 年 12 月工商登记与 1998 年 3 月开业不同；2003 年整体改制。"
+        },
+        {
+          "url": "https://static.sse.com.cn/disclosure/bond/announcement/company/c/new/2023-03-16/115092_20230316_T2N6.pdf#page=31",
+          "locator": "发行人募集书第 31 页：2003-09-12 为证监会批复，2003-10-08 工商换照。非其他法人的收购事件。"
+        }
+      ]
+    }
+  ]
+}
