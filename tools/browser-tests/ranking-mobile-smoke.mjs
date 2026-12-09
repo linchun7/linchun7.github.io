@@ -2008,7 +2008,7 @@ try {
     [2015, '瑞信方正证券有限责任公司', '方正证券、瑞士信贷', null, null, '主要股东'],
     [2016, '瑞信方正证券有限责任公司', '方正证券', null, null, '控股股东'],
     [2016, '海际证券有限责任公司', '贵阳金融控股', null, null, '控股股东'],
-    [2017, '中信证券股份有限公司', '中信股份', null, '中信金控', '主要股东'],
+    [2017, '中信证券股份有限公司', '中信有限', null, '中信金控', '主要股东'],
     [2018, '中信证券股份有限公司', '中信有限', null, '中信股份', '主要股东'],
     [2017, '申港证券股份有限公司', '茂宸集团控股有限公司、民众证券有限公司', null, null, '主要股东'],
     [2017, '中天国富证券有限公司', '贵阳金融控股有限公司', null, null, '控股股东'],
@@ -2155,6 +2155,31 @@ try {
       assert.equal(await controllerLabel.count(), 1);
       assert.ok((await profile.innerText()).includes(control));
     } else assert.equal(await controllerLabel.count(), 0);
+    await dialog.getByRole('button', { name: '关闭详情' }).click();
+    await dialog.waitFor({ state: 'hidden' });
+  }
+  // Historical direct shareholders and actual controllers remain separate.
+  for (const [year, name, role, owner, controller] of [
+    [2007, '浙商证券有限责任公司', '控股股东', '浙江上三高速公路有限公司', null],
+    [2017, '中信证券股份有限公司', '主要股东', '中信有限', null],
+    [2017, '华林证券股份有限公司', '控股股东', '深圳立业集团', '林立'],
+    [2018, '华林证券股份有限公司', '控股股东', '深圳立业集团', '林立'],
+    [2019, '华林证券股份有限公司', '控股股东', '深圳立业集团', '林立'],
+  ]) {
+    await selectBrokerYear(ownershipPage, year);
+    await ownershipPage.locator('#companySearch').fill(name);
+    await ownershipPage.getByRole('button', { name, exact: true }).click();
+    const dialog = ownershipPage.locator('#issuerDetail[open]');
+    const heading = name.startsWith('浙商') ? '浙商证券股份有限公司' : name;
+    await dialog.getByRole('heading', { name: heading, exact: true }).waitFor({ state: 'visible' });
+    const profile = dialog.locator('.detail-company-profile');
+    await profile.getByText('股权数据截至 ' + year + '-12-31', { exact: true }).waitFor({ state: 'visible' });
+    const term = label => profile.locator('dt').filter({ hasText: new RegExp('^' + label + '$') });
+    assert.equal(await term(role).evaluate(dt => dt.nextElementSibling.textContent), owner);
+    assert.equal(await term('实际控制人').count(), controller ? 1 : 0);
+    if (controller) assert.equal(await term('实际控制人').evaluate(dt => dt.nextElementSibling.textContent), controller);
+    assert.equal(await term('控股股东及实际控制人').count(), 0);
+    if (role === '主要股东') assert.equal(await term('控股股东').count(), 0);
     await dialog.getByRole('button', { name: '关闭详情' }).click();
     await dialog.waitFor({ state: 'hidden' });
   }
