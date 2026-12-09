@@ -3664,7 +3664,7 @@
       "issuer-3324fa914890c420b059b02a": "浙江",
       "issuer-d75be32d330fc49db1dfc5d9": "深圳",
       "issuer-df6a177bb6ab282f562faddb": "吉林",
-      "issuer-4af457a914b645fe4edd7a4d": "广东",
+      "issuer-4af457a914b645fe4edd7a4d": "深圳",
       "issuer-f60f54517331b3c5d1a69ae7": "陕西",
       "issuer-40251a99cd179d0fa367ccd6": "深圳",
       "issuer-e69b17240219945151921bd1": "内蒙古",
@@ -20475,12 +20475,12 @@
         },
         "2011": {
           "asOf": "2011-12-31",
-          "role": "控股股东",
+          "role": "全资股东",
           "group": "中央汇金"
         },
         "2012": {
           "asOf": "2012-12-31",
-          "role": "控股股东",
+          "role": "全资股东",
           "group": "中央汇金"
         },
         "2013": {

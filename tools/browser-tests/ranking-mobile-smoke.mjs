@@ -2000,6 +2000,10 @@ try {
     [2014, '国泰君安证券股份有限公司', '上海国有资产经营有限公司（上海国际集团全资子公司）、上海国际集团、深圳市投资控股', null, null, '主要股东'],
     [2015, '中信证券股份有限公司', '中信有限', null, '中信股份', '主要股东'],
     [2016, '中信证券股份有限公司', '中信有限', null, '中信股份', '主要股东'],
+    [2010, '中国建银投资证券有限责任公司', '中国建银投资', null, '中央汇金', '全资股东'],
+    [2011, '中国中投证券有限责任公司', '中央汇金', null, '中国建银投资', '全资股东'],
+    [2012, '中国中投证券有限责任公司', '中央汇金', null, '中国建银投资', '全资股东'],
+    [2013, '中国中投证券有限责任公司', '中央汇金', null, '中国建银投资', '全资股东'],
     [2015, '中国中投证券有限责任公司', '中央汇金', null, null, '全资股东'],
     [2016, '中国中投证券有限责任公司', '中央汇金', null, null, '全资股东'],
     [2017, '中国中投证券有限责任公司', '中金公司', null, null, '全资股东'],
@@ -2649,7 +2653,7 @@ try {
   for (const regionViewport of [{width: 320, height: 844}, {width: 390, height: 844}, {width: 1280, height: 900}]) {
     const page = await browser.newPage({ viewport: regionViewport });
     try {
-      for (const [year, shenzhen, guangdong] of [[2010,16,1],[2011,16,1],[2012,17,5]]) {
+      for (const [year, shenzhen, guangdong] of [[2010,16,1],[2011,17,0],[2012,17,5]]) {
         await page.goto(base + '/tools/broker_rank/?year=' + year + '&region=' + encodeURIComponent('深圳'));
         await page.waitForFunction(y => !document.querySelector('#editions').disabled && document.querySelector('#editions').value === String(y), year);
         const region = page.locator('#regionFilter');
@@ -2666,14 +2670,20 @@ try {
         assert.equal(await area.evaluate(e => e.nextElementSibling.textContent), '深圳');
         await drawer.getByRole('button',{name:'关闭详情'}).click();
         await drawer.waitFor({state:'hidden'});
-        await region.selectOption('广东');
-        assert.equal(await rows.count(), guangdong);
-        assert.deepEqual(await rows.locator('.row-region').allTextContents(), Array(guangdong).fill('广东'));
-        if (year < 2012) assert.ok((await rows.locator('.bank-name').allTextContents()).some(v => v.includes('众成证券')));
+        if (guangdong) {
+          await region.selectOption('广东');
+          assert.equal(await rows.count(), guangdong);
+          assert.deepEqual(await rows.locator('.row-region').allTextContents(), Array(guangdong).fill('广东'));
+          if (year < 2012) assert.ok((await rows.locator('.bank-name').allTextContents()).some(v => v.includes('众成证券')));
+        } else {
+          assert.equal(await region.locator('option[value="广东"]').count(), 0);
+          assert.equal(await rows.filter({has: page.locator('.bank-name').getByText('众成证券经纪有限公司', {exact:true})}).locator('.row-region').innerText(), '深圳');
+        }
         for (const [order, direction] of [['@asc',1],['@desc',-1]]) {
           await region.selectOption(order);
           const areas = await rows.evaluateAll(list => list.filter(tr => tr.querySelector('.rank-value')?.textContent !== '—').map(tr => tr.querySelector('.row-region')?.textContent || ''));
-          assert.ok(areas.includes('深圳') && areas.includes('广东'));
+          assert.ok(areas.includes('深圳'));
+          assert.equal(areas.includes('广东'), !!guangdong);
           assert.ok(areas.every((v, i) => i === 0 || (!v || (areas[i - 1] && direction * areas[i - 1].localeCompare(v, 'zh-CN') <= 0))));
         }
       }
@@ -2727,6 +2737,7 @@ try {
         [2011, '广州', '广发证券股份有限公司', 3, '广发证券股份有限公司'],
         [2011, '广州', '万联证券有限责任公司', 3, '万联证券股份有限公司'],
         [2011, '惠州', '联讯证券有限责任公司', 1, '粤开证券股份有限公司'],
+        [2011, '深圳', '众成证券经纪有限公司', 17, '联储证券股份有限公司'],
         [2011, '东莞', '东莞证券有限责任公司', 1, '东莞证券股份有限公司'],
         [2012, '广东', '广州证券有限责任公司', 5],
         [2012, '广东', '东莞证券有限责任公司', 5],
@@ -2745,10 +2756,10 @@ try {
           assert.equal(await area.evaluate(e => e.nextElementSibling.textContent), city);
           await drawer.getByRole('button', { name: '关闭详情' }).click();
           await drawer.waitFor({ state: 'hidden' });
-          await region.selectOption('广东');
+          assert.equal(await region.locator('option[value="广东"]').count(), 0);
+          const alternateCity = city === '深圳' ? '广州' : '深圳';
+          await region.selectOption(alternateCity);
           assert.equal(await row.count(), 0);
-          assert.equal(await rows.count(), 1);
-          assert.equal(await company('众成证券经纪有限公司').locator('.row-region').innerText(), '广东');
           await region.selectOption('');
           assert.equal(await row.locator('.rank-value').innerText(), rank);
           assert.equal(await rows.count(), 111);
