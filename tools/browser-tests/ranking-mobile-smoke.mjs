@@ -1235,7 +1235,8 @@ try {
     await huayuanOwnership.waitFor();
     assert.equal(await huayuanOwnership.count(), 1);
     assert.equal(await huayuanOwnership.evaluate(el => el.previousElementSibling.textContent), '2023-01-19');
-    assert.equal(await huayuanChanges.getByText('更名：九州证券更名为华源证券，法人主体不变。',{ exact: true }).count(), 1);
+    assert.equal(await huayuanChanges.getByText('更名：九州证券更名为华源证券，法人主体不变。',{ exact: true }).count(), 0);
+    assert.equal(await detail.locator('.detail-profile-origin').innerText(), '前身三江源证券经纪有限公司于 2002 年 12 月设立。2007 年 5 月 28 日更名为天源证券经纪有限公司，2012 年 6 月 26 日更名为天源证券有限公司，2015 年 4 月 1 日更名为九州证券有限公司；2023 年 9 月 18 日更名为华源证券股份有限公司，法人主体不变。');
     await close();
     await openBrokerFact(2025, '粤开证券股份有限公司');
     assert.equal(await detail.locator('.detail-profile-origin').textContent(), '前身为惠州证券公司。2009 年 11 月更名为联讯证券有限责任公司，2014 年完成股份制改造，同年在新三板挂牌。2020 年，注册地由惠州迁至广州。');
@@ -1261,7 +1262,7 @@ try {
     await detail.locator('.detail-company-profile').waitFor();
     assert.equal(await detail.getByText('国家开发银行受让航空证券全部股权，完成工商变更。', { exact: true }).count(), 0);
     await close();
-    for (const [name, date] of [["上海东方证券资产管理有限公司","2013-08"],["华泰证券（上海）资产管理有限公司","2016-07"],["中泰证券（上海）资产管理有限公司","2017-12"]]) {
+    for (const [name, date] of [["华泰证券（上海）资产管理有限公司","2016-07"],["中泰证券（上海）资产管理有限公司","2017-12"]]) {
       await openBrokerFact(2025, name);
       const approval = detail.locator('.detail-important-changes').getByText('获批开展公募基金管理业务。', { exact: true });
       await approval.waitFor();
@@ -1269,6 +1270,10 @@ try {
       assert.equal(await approval.evaluate(el => el.previousElementSibling.textContent), date);
       await close();
     }
+    await openBrokerFact(2025, '上海东方证券资产管理有限公司');
+    assert.equal(await detail.locator('.detail-profile-origin').innerText(), '2010 年 7 月在上海登记成立，是首家获证监会批准设立的券商系资产管理公司；2013 年 8 月获批公开募集证券投资基金管理业务资格。');
+    assert.equal(await detail.locator('.detail-important-changes').getByText('获批开展公募基金管理业务。', { exact: true }).count(), 0);
+    await close();
     for (const [name, date, copy] of [["渤海汇金证券资产管理有限公司","2016-08","取得经营证券期货业务许可证。"],["浙江浙商证券资产管理有限公司","2014-08","获批开展公募基金管理业务。"]]) {
       await openBrokerFact(2025, name);
       const license = detail.locator('.detail-important-changes').getByText(copy, { exact: true });
@@ -1605,9 +1610,9 @@ try {
     [2025,"世纪证券有限责任公司","世纪证券有限责任公司","1990 年，前身江西省证券公司在南昌获批成立。2001 年 7 月，经证监会批准更名为世纪证券有限责任公司，注册地由南昌迁至深圳。",[]],
     [2025,"中国国际金融股份有限公司","中国国际金融股份有限公司","1995 年 7 月以中国国际金融有限公司的名称成立（国内首家中外合资投资银行）。2015 年 6 月整体变更为股份有限公司，同年在港交所上市，2020 年在上交所上市。",[["2017-03-21","完成股东变更登记，原中投证券（现中金财富）成为中金公司全资子公司。"]]],
     [2025,"国元证券股份有限公司","国元证券股份有限公司","原国元证券有限责任公司于 2001 年 10 月登记。2007 年，上市公司北京化二吸收合并原国元证券有限责任公司，存续公司更名为国元证券股份有限公司，同年 10 月在深交所复牌。",[]],
-    [2025,"财通证券股份有限公司","财通证券股份有限公司","前身浙江财政证券公司成立于 1993 年。2003 年，以其为基础设立财通证券经纪有限责任公司；2009 年 3 月 17 日更名为财通证券有限责任公司，2013 年整体变更为股份有限公司。",[["2017-10-24","在上交所上市。"]]],
+    [2025,"财通证券股份有限公司","财通证券股份有限公司","前身浙江财政证券公司成立于 1993 年。2003 年，以其为基础设立财通证券经纪有限责任公司；2009 年 3 月 17 日更名为财通证券有限责任公司，2013 年整体变更为股份有限公司。2017 年 10 月 24 日在上交所上市。",[]],
     [2014,"华林证券股份有限公司","华林证券有限责任公司","前身为1988年设立的江门证券。2003年更名为华林证券，2016年改制为股份公司。2019 年 1 月在深交所上市。",[["2014-04-14","注册地址由深圳迁至北京。"],["2015-08-13","注册地址由北京迁至拉萨。"]]],
-    [2008,"方正证券股份有限公司","方正证券有限责任公司","前身浙江省证券公司于 1988 年获批设立，1994 年改制为浙江证券有限责任公司，2003 年更名为方正证券有限责任公司，2010 年 9 月整体变更为股份有限公司。",[["2008","吸收合并泰阳证券。"],["2008-03","注册地由浙江杭州迁至湖南长沙"],["2011-08-10","在上交所上市"]]],
+    [2008,"方正证券股份有限公司","方正证券有限责任公司","前身浙江省证券公司于 1988 年获批设立，1994 年改制为浙江证券有限责任公司，2003 年更名为方正证券有限责任公司，2010 年 9 月整体变更为股份有限公司。2011 年 8 月 10 日在上交所上市。",[["2008","吸收合并泰阳证券。"],["2008-03","注册地由浙江杭州迁至湖南长沙"]]],
     [2008,"中泰证券股份有限公司","齐鲁证券有限公司","2001 年 5 月以山东省齐鲁证券经纪有限公司的名称成立，2004 年 12 月更名为齐鲁证券有限公司。2015 年 9 月整体改制并更名为中泰证券股份有限公司，2020 年 6 月在上交所上市。",[["2007","齐鲁证券承接天同证券经纪业务及相关资产。"]]],
     [2008,"中信建投证券股份有限公司","中信建投证券有限责任公司","2005 年 11 月 2 日由中信证券与中国建银共同出资设立，受让华夏证券的证券业务及相关资产。2016 年在港交所上市，2018 年在上交所上市。",[]],
     [2025,"兴业证券股份有限公司","兴业证券股份有限公司","沿革始于 1991 年设立的福建兴业银行证券业务部。1994 年改组设立福建兴业证券公司，1999 年获批与福建兴业银行脱钩，2000 年完成股份制改造并更为现名，2010 年在上交所上市。",[]],
@@ -3179,7 +3184,7 @@ try {
   const materialCopyCases = [
     {"name":"摩根大通证券（中国）有限公司","present":[["2021-08-25","摩根大通国际金融成为唯一股东，公司转为国内首家外资全资控股券商。"]],"absent":["完成股权工商变更。"],"origin":"2019 年 8 月注册成立。","originOnlyAbsent":"外资全资"},
     {"name":"东莞证券股份有限公司","present":[["2025-06-26","东莞金控与东莞控股合计受让锦龙股份所持 20% 股份，东莞金控成为第一大股东，实际控制人仍为东莞市国资委。"]],"absent":["东莞金控与东莞控股受让锦龙股份所持部分股权，实际控制人不变。"]},
-    {"name":"首创证券股份有限公司","present":[["2022-12-22","在上交所上市。"]],"absent":["首创集团向京投公司划转股份完成过户，控股股东及实际控制人不变。"]},
+    {"name":"首创证券股份有限公司","present":[],"absent":["首创集团向京投公司划转股份完成过户，控股股东及实际控制人不变。"],"origin":"前身首创证券经纪有限责任公司于2000年2月3日获批成立，2020年8月改制为股份公司，2022年12月22日在上交所上市。"},
     {"name":"长城国瑞证券有限公司","present":[["2015-01","中国长城资产增资取得 67% 股权，完成工商变更，公司转为国有控股。"]],"absent":["中国长城资产入主。"]},
     {"name":"大通证券股份有限公司","present":[["2006-12","完成法院主导的破产重整。"]],"absent":["实施重整。"]},
     {"name":"德邦证券股份有限公司","present":[["2024-11-12","完成股权变更，山东财金持股 35%，与其他股东一致行动，成为实际控制人。"]],"absent":["完成相关股权变更。"]},
@@ -3260,6 +3265,69 @@ try {
         if (name === '北京证券有限责任公司') assert.match(await dialog.locator('.detail-reference-notes').innerText(), /与现同名公司是不同法人/);
         await closeCopy();
       }
+    } finally { await copyPage.close(); }
+  }
+  // A dated milestone is displayed once in the appropriate section; material events and identities stay put.
+  const ordinaryCopyCases = [
+    ["山西证券股份有限公司","前身山西省证券公司于 1988 年成立，2008 年 1 月整体改制为股份有限公司。2010 年 11 月 15 日在深交所上市。",["2010-11-15"],[["2013-11","完成格林期货收购；格林期货吸收合并大华期货，更名为格林大华期货。"]]],
+    ["首创证券股份有限公司","前身首创证券经纪有限责任公司于2000年2月3日获批成立，2020年8月改制为股份公司，2022年12月22日在上交所上市。",["2022-12-22"],[]],
+    ["招商证券资产管理有限公司","2015-04-03 在深圳前海注册。2023 年 7 月 24 日获核准公募基金管理业务资格，2024 年 4 月 3 日正式开展公募业务。",["2023-07-24","2024-04-03"],[]],
+    ["国金证券资产管理有限公司","2022-09-28 在上海成立。2023 年 4 月 10 日取得经营证券期货业务许可证，4 月 11 日正式展业。",["2023-04-10","2023-04-11"],[]],
+    ["兴证证券资产管理有限公司","2014-06-09 成立，前身为兴业证券资产管理部。2023 年 11 月 8 日获核准公募基金管理业务资格，2024 年 6 月 20 日正式开展公募业务。",["2023-11-08","2024-06-20"],[]],
+    ["南京证券股份有限公司","1990 年由中国人民银行南京分行发起设立，2018 年 6 月 13 日在上交所上市。",["2018-06-13"],[]],
+    ["方正证券股份有限公司","前身浙江省证券公司于 1988 年获批设立，1994 年改制为浙江证券有限责任公司，2003 年更名为方正证券有限责任公司，2010 年 9 月整体变更为股份有限公司。2011 年 8 月 10 日在上交所上市。",["2011-08-10"],[["2008","吸收合并泰阳证券。"],["2014-08","完成对民族证券的收购，民族证券成为其全资子公司。"]]],
+    ["财通证券股份有限公司","前身浙江财政证券公司成立于 1993 年。2003 年，以其为基础设立财通证券经纪有限责任公司；2009 年 3 月 17 日更名为财通证券有限责任公司，2013 年整体变更为股份有限公司。2017 年 10 月 24 日在上交所上市。",["2017-10-24"],[]],
+    ["华西证券股份有限公司","2000 年 7 月由原四川省证券与四川证券交易中心合并重组设立，2014 年 7 月改制为股份有限公司。2018 年 2 月 5 日在深交所上市。",["2018-02-05"],[]],
+    ["汇丰前海证券有限责任公司","2017 年 8 月 28 日成立，12 月 7 日揭牌开业，为境内首家外资控股的综合类证券公司。",["2017-12-07"],[["2022-04","香港上海汇丰银行将持股增至 90%。"]]],
+    ["金圆统一证券有限公司","2020 年 2 月 17 日获批设立，9 月 25 日揭牌开业，为全国首家两岸合资证券公司。",["2020-09-25"],[]],
+    ["上海东方证券资产管理有限公司","2010 年 7 月在上海登记成立，是首家获证监会批准设立的券商系资产管理公司；2013 年 8 月获批公开募集证券投资基金管理业务资格。",["2013-08"],[]],
+    ["华源证券股份有限公司","前身三江源证券经纪有限公司于 2002 年 12 月设立。2007 年 5 月 28 日更名为天源证券经纪有限公司，2012 年 6 月 26 日更名为天源证券有限公司，2015 年 4 月 1 日更名为九州证券有限公司；2023 年 9 月 18 日更名为华源证券股份有限公司，法人主体不变。",["2023-09-18","2007-05-28","2012-06-26","2015-04-01"],[["2023-01-19","股权变更：股权转让完成工商变更，武汉金融控股集团成为实际控制人。"],["2024-05","业务协议：签约受让北京中植基金销售的部分基金销售业务及相关资产；相关基金销售服务随后分批迁移。"]]],
+  ];
+  for (const viewport of [{ width: 320, height: 800 }, { width: 390, height: 844 }, { width: 1280, height: 900 }]) {
+    const copyPage = await browser.newPage({ viewport });
+    const dialog = copyPage.locator('#issuerDetail');
+    const origin = dialog.locator('.detail-profile-origin');
+    const important = dialog.locator('.detail-important-changes');
+    const loadYear = async (year) => {
+      await copyPage.goto(base + '/tools/broker_rank/?year=' + year);
+      await copyPage.waitForFunction(y => !document.querySelector('#editions').disabled && document.querySelector('#editions').value === String(y), year);
+    };
+    const open = async (name, heading = name, query = name) => {
+      await copyPage.locator('#companySearch').fill(query);
+      const row = copyPage.locator('#resultRows tr').filter({ has: copyPage.getByText(name, { exact: true }) });
+      await row.getByRole('button').click();
+      await dialog.getByRole('heading', { name: heading, exact: true }).waitFor();
+    };
+    const close = async () => {
+      await dialog.getByRole('button', { name: '关闭详情' }).click();
+      await dialog.waitFor({ state: 'hidden' });
+    };
+    try {
+      await loadYear(2025);
+      for (const [name, copy, moved, retained] of ordinaryCopyCases) {
+        await open(name);
+        assert.equal(await origin.innerText(), copy);
+        assert.equal(await dialog.getByText(copy, { exact: true }).count(), 1);
+        for (const date of moved) assert.equal(await important.getByText(date, { exact: true }).count(), 0, name + ' ' + date);
+        for (const [date, text] of retained) {
+          const entry = important.getByText(text, { exact: true });
+          assert.equal(await entry.count(), 1, text);
+          assert.equal(await entry.evaluate(el => el.previousElementSibling.textContent), date);
+        }
+        if (name === '金圆统一证券有限公司') assert.doesNotMatch(await dialog.innerText(), /全牌照/);
+        await close();
+      }
+      await loadYear(2005);
+      await open('三江源证券经纪有限公司', '华源证券股份有限公司', '华源证券');
+      assert.equal(await dialog.getByLabel('详情年度').inputValue(), '2005');
+      assert.equal(await dialog.locator('.detail-selected-alias').innerText(), '当年名称：三江源证券经纪有限公司');
+      assert.equal(await origin.innerText(), ordinaryCopyCases.find(row => row[0] === '华源证券股份有限公司')[1]);
+      await close();
+      await open('天元证券经纪有限责任公司');
+      assert.equal(await origin.count(), 0);
+      assert.match(await important.innerText(), /证监会批准江海证券吸收合并天元证券经纪/);
+      assert.doesNotMatch(await dialog.innerText(), /华源证券|九州证券/);
+      await close();
     } finally { await copyPage.close(); }
   }
   console.log('Mobile ranking tables pass at 320px, 390px and desktop: ' + specs.map(([name]) => name).join(', '));
