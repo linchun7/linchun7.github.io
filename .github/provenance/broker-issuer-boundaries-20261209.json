@@ -1,0 +1,70 @@
+{
+  "updates": [
+    {
+      "issuerId": "issuer-a6c87062c411a4b41bfe2e06",
+      "field": "origin",
+      "sources": [
+        {
+          "url": "https://www.csrc.gov.cn/csrc/c101841/c1022654/content.shtml",
+          "locator": "证监许可〔2015〕95号第一至四项、第十至十一项，落款2015-01-15；分别核准新设三家，旧证券业务可由三家承接。"
+        },
+        {
+          "url": "https://static.cninfo.com.cn/finalpage/2026-04-17/1225116163.PDF#page=26",
+          "locator": "2025年度审计报告物理第26页，公司于2015-01-16在上海登记注册。"
+        },
+        {
+          "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225045474.PDF#page=19",
+          "locator": "集团2025年报物理第19页，原申银万国证券更名为集团，券商是新设证券子公司。"
+        }
+      ]
+    },
+    {
+      "issuerId": "issuer-a4caabf5ce74669f4dc7acaa",
+      "field": "origin",
+      "sources": [
+        {
+          "url": "https://static.cninfo.com.cn/finalpage/2010-02-02/57568834.PDF#page=16",
+          "locator": "华泰证券首次公开发行股票律师工作报告物理第16页，联合证券有限责任公司于2009-09-17更名为华泰联合证券有限责任公司；未新设法人。"
+        }
+      ]
+    },
+    {
+      "issuerId": "issuer-7a47d756b86e27021db4ca36",
+      "field": "origin",
+      "sources": [
+        {
+          "url": "https://www.sse.com.cn/disclosure/bond/announcement/company/c/2021-04-21/4164204092322968722251206.pdf#page=64",
+          "locator": "2021年短期公司债募集说明书第五节一、二（印47–48）：1994年在银行证券业务部基础上改组，1999年脱钩方案核准，2000年增资股改及更名，2010年上交所上市。"
+        }
+      ]
+    },
+    {
+      "issuerId": "sdic-securities",
+      "field": "origin",
+      "sources": [
+        {
+          "url": "https://static.cninfo.com.cn/finalpage/2024-04-26/1219853989.pdf#page=17",
+          "locator": "发行人审计报告物理第17页，公司基本情况：受让三家原券商的证券经纪相关业务。"
+        },
+        {
+          "url": "https://static.sse.com.cn/disclosure/bond/announcement/company/c/new/2026-05-22/245305_20260522_UV45.pdf#page=23",
+          "locator": "发行人2026年第三期公司债募集说明书物理第23页，分别列2006-06-01获准筹建、2006-08-18获准开业与2006-08-22深圳工商登记。"
+        }
+      ]
+    },
+    {
+      "issuerId": "issuer-eb1a99b64a1c7b3ed4323c80",
+      "field": "origin",
+      "sources": [
+        {
+          "url": "https://static.cninfo.com.cn/finalpage/2026-04-30/1225263148.PDF#page=24",
+          "locator": "2025年度财务报表附注物理第24页，公司基本情况：2002-02-28上海注册、原名、2017-12-29工商改制、2020-02-26上交所上市。"
+        },
+        {
+          "url": "https://www.bocichina.com/file/infoAttach/20200605/%E4%B8%AD%E9%93%B6%E8%AF%81%E5%88%B8%E9%A6%96%E6%AC%A1%E5%85%AC%E5%BC%80%E5%8F%91%E8%A1%8C%E8%82%A1%E7%A5%A8%E6%8B%9B%E8%82%A1%E8%AF%B4%E6%98%8E%E4%B9%A6.pdf#page=78",
+          "locator": "发行人首次公开发行招股说明书物理第78页，2002-01-17为证监会核准，与后续工商注册时点区分。"
+        }
+      ]
+    }
+  ]
+}
