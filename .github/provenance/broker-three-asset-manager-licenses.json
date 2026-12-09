@@ -1,0 +1,51 @@
+{
+  "scope": "Three legal entity license milestones only.",
+  "items": [
+    {
+      "id": "issuer-e538b0b394a4fd810cb072a5",
+      "entity": "渤海汇金证券资产管理有限公司",
+      "month": "2016-08",
+      "sources": [
+        {
+          "url": "https://static.sse.com.cn/disclosure/bond/announcement/company/c/3614513793458603631799739.pdf#page=62",
+          "physicalPages": [
+            62
+          ],
+          "basis": "母公司披露子公司在取得营业执照之后，于2016年8月9日取得经营证券期货业务许可证。领证日期不用于认定业务交割或开业。"
+        }
+      ]
+    },
+    {
+      "id": "issuer-d7ec09f080e7c1834b650e66",
+      "entity": "财通证券资产管理有限公司",
+      "month": "2025-03",
+      "sources": [
+        {
+          "url": "https://www.csrc.gov.cn/csrc/c101888/c7544682/content.shtml",
+          "basis": "证监许可〔2025〕465号于2025年3月11日核准财通资管资格；批复另要求筹备通过监管现场检查后才能展业。"
+        }
+      ]
+    },
+    {
+      "id": "issuer-e97e6f61c6dc6a9bb240ef9f",
+      "entity": "浙江浙商证券资产管理有限公司",
+      "month": "2014-08",
+      "sources": [
+        {
+          "url": "https://static.sse.com.cn/disclosure/bond/announcement/company/c/new/2025-04-15/115064_20250415_02OH.pdf#page=14",
+          "physicalPages": [
+            14
+          ],
+          "basis": "母公司法定年报明确2014年8月19日子公司获批，证监许可〔2014〕857号。 "
+        },
+        {
+          "url": "https://www.sse.com.cn/disclosure/fund/announcement/c/new/2024-07-16/508001_20240716_EFRT.pdf#page=65",
+          "physicalPages": [
+            65
+          ],
+          "basis": "子公司基金招募说明书印证获批法人及同一文号。"
+        }
+      ]
+    }
+  ]
+}
