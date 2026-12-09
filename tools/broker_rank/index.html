@@ -291,7 +291,7 @@ th:not([aria-sort]) [data-dir="both"],th[aria-sort=ascending] [data-dir="up"],th
 .broker-dialog-header{position:sticky;top:0;z-index:3;background:#fff;border-bottom:1px solid var(--line);padding:15px 20px}
 .broker-dialog-header h2{margin:0;font-size:19px;line-height:1.3;overflow-wrap:anywhere}
 .broker-dialog-header form{flex-shrink:0}
-#issuerRows{padding:14px 20px 32px;font-size:14px}
+#issuerRows{padding:14px 20px 48px;font-size:14px}
 .detail-context,.detail-selected-alias{margin:0 0 10px;color:var(--muted);overflow-wrap:anywhere}
 .detail-selected-alias{font-size:13px}
 .detail-table-wrap{overflow-x:auto;overscroll-behavior-inline:contain;border:1px solid var(--line);border-radius:7px}
@@ -313,7 +313,7 @@ th:not([aria-sort]) [data-dir="both"],th[aria-sort=ascending] [data-dir="up"],th
 .detail-sources li span{margin-right:10px;color:var(--muted)}
 @media(max-width:590px){
  .broker-dialog-header{padding:12px}.broker-dialog-header h2{font-size:17px}
- #issuerRows{padding:12px 12px max(28px,calc(16px + env(safe-area-inset-bottom)))}
+ #issuerRows{padding:12px 12px calc(44px + env(safe-area-inset-bottom,0px))}
  .detail-table{min-width:440px}
  .detail-table :is(th,td):first-child{position:sticky;left:0;z-index:1;border-right:1px solid var(--line)}
  .detail-table tbody th:first-child{background:white}
