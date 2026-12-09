@@ -1,0 +1,65 @@
+{
+  "scope": "Verified business approval and succession for named asset management legal entities only.",
+  "items": [
+    {
+      "id": "issuer-0831351dbd0f6811f4a8d2f1",
+      "entity": "广发证券资产管理（广东）有限公司",
+      "sources": [
+        {
+          "url": "https://ir.gf.com.cn/rest/file/download?file_id=5535e316d709f9502d0013c8#page=161",
+          "physicalPages": [
+            161
+          ],
+          "basis": "证监许可〔2013〕1610号于筹设时核准子公司QDII资格。"
+        },
+        {
+          "url": "https://ir.gf.com.cn/rest/file/download?file_id=5535e399d709f9502d0013d6#page=11",
+          "physicalPages": [
+            11
+          ],
+          "basis": "2014年三季报披露子公司承接母公司QDII业务。"
+        }
+      ]
+    },
+    {
+      "id": "issuer-758318b2e203c263f028bae7",
+      "entity": "上海国泰海通证券资产管理有限公司",
+      "month": "2020-12",
+      "sources": [
+        {
+          "url": "https://static.sse.com.cn/disclosure/bond/announcement/company/c/2021-04-30/4171960413320774837328650.pdf#page=279",
+          "physicalPages": [
+            40,
+            279
+          ],
+          "basis": "2020年12月批复文号〔2020〕3681，2021年1月经营范围变更；受许人使用当时法名上海国泰君安证券资产管理有限公司。"
+        },
+        {
+          "url": "https://static.cninfo.com.cn/finalpage/2021-05-22/1210046284.PDF#page=12",
+          "physicalPages": [
+            12
+          ],
+          "basis": "年度股东会材料交叉确认2020年末已获批。"
+        }
+      ]
+    },
+    {
+      "id": "issuer-e5c2c4b12e71b2670461f7ae",
+      "entity": "中信证券资产管理有限公司",
+      "month": "2023-11",
+      "sources": [
+        {
+          "url": "https://paper.cnstock.com/html/2023-11/01/content_1838189.htm",
+          "basis": "发行人原公告明确11月1日起管理人变更：大集合产品及符合约定的存续私募计划；不包括社保基金、基本养老保险、企业及职业年金等。"
+        },
+        {
+          "url": "https://www.sse.com.cn/disclosure/fund/announcement/c/new/2023-12-19/508031_20231219_NKV8.pdf#page=23",
+          "physicalPages": [
+            23
+          ],
+          "basis": "法律意见交叉核对实施日期和合法承接范围，不是牌照转让或母公司合并。"
+        }
+      ]
+    }
+  ]
+}

@@ -1037,6 +1037,23 @@ try {
       assert.equal(await license.evaluate(el => el.previousElementSibling.textContent), date);
       await close();
     }
+    await openBrokerFact(2025, '广发证券资产管理（广东）有限公司');
+    assert.equal(await detail.locator('.detail-profile-origin').textContent(), '2014-01-02 成立。筹设时获批合格境内机构投资者（QDII）资格，后承接广发证券相关业务。');
+    await close();
+    for (const [name, date, copy, earlierDates] of [
+      ['上海国泰海通证券资产管理有限公司', '2020-12', '获批开展公募基金管理业务。', ['2025-07-25', '2026-04-30']],
+      ['中信证券资产管理有限公司', '2023-11', '承接中信证券的大集合产品及符合条件的存续私募资产管理计划。', ['2023-10-30']],
+    ]) {
+      await openBrokerFact(2025, name);
+      const changes = detail.locator('.detail-important-changes');
+      const event = changes.getByText(copy, { exact: true });
+      await event.waitFor();
+      assert.equal(await event.count(), 1);
+      assert.equal(await event.evaluate(el => el.previousElementSibling.textContent), date);
+      const dates = await changes.locator('dt').allTextContents();
+      for (const retained of earlierDates) assert.equal(dates.filter(value => value === retained).length, 1);
+      await close();
+    }
     const fields = await open(2014, '上海证券有限责任公司');
     assert.equal(fields['控股股东'], '国泰君安证券');
     const changes = detail.locator('.detail-important-changes');
