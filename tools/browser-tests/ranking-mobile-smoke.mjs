@@ -3045,7 +3045,12 @@ try {
       }
       await page.goto(base + '/tools/broker_rank/?year=2006&metric=revenue&dir=desc');
       await page.waitForFunction(() => !document.querySelector('#editions').disabled && document.querySelector('#editions').value === '2006');
-      assert.ok((await page.locator('#datasetNotes').innerText()).includes('本榜 91 家参与排名、13 家未参与排名。同期行业统计为 104 家，并非逐家对应的名册。'));
+      const fy06Notes = await page.locator('#datasetNotes').innerText();
+      assert.match(fy06Notes, /本榜 91 家参排、13 家仅供查阅。年鉴列示 104 家/);
+      assert.match(fy06Notes, /原中国银河证券有限责任公司列示，不与 2007 年成立的股份公司混用/);
+      const fy06Roster = page.locator('#historicalRosterSource');
+      assert.equal(await fy06Roster.innerText(), '2006 年券商名册（年鉴表 8-15）');
+      assert.equal(await fy06Roster.getAttribute('href'), 'https://www.econ.sdu.edu.cn/jrtzx/info/1432/24857.htm');
     } finally {
       await page.close();
     }
