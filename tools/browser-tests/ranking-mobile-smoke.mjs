@@ -1029,6 +1029,14 @@ try {
       assert.equal(await approval.evaluate(el => el.previousElementSibling.textContent), date);
       await close();
     }
+    for (const [name, date, copy] of [["渤海汇金证券资产管理有限公司","2016-08","取得经营证券期货业务许可证。"],["财通证券资产管理有限公司","2025-03","获批合格境内机构投资者（QDII）资格。"],["浙江浙商证券资产管理有限公司","2014-08","获批开展公募基金管理业务。"]]) {
+      await openBrokerFact(2025, name);
+      const license = detail.locator('.detail-important-changes').getByText(copy, { exact: true });
+      await license.waitFor();
+      assert.equal(await license.count(), 1);
+      assert.equal(await license.evaluate(el => el.previousElementSibling.textContent), date);
+      await close();
+    }
     const fields = await open(2014, '上海证券有限责任公司');
     assert.equal(fields['控股股东'], '国泰君安证券');
     const changes = detail.locator('.detail-important-changes');
