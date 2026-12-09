@@ -1,0 +1,168 @@
+{
+  "updates": [
+    {
+      "id": "issuer-c30f97aec313b24979a4f7ab",
+      "year": 2014,
+      "entity": "兴证证券资产管理有限公司",
+      "evidence": {
+        "file": "2014_兴证证券资产管理有限公司_年度报告_201504301502240.pdf",
+        "sha256": "19f2f76af41f714304d6f39d8e60195b31b80a17958a1e9be1a63e5587c58640",
+        "scope": "公司列（右）；合并列在左。审计期自2014-06-09公司成立日至2014-12-31。",
+        "audit": "德师报(审)字(15)第P0825号，2015-03-11 无保留；物理31页目验事务所印章、两位签盖。",
+        "physicalPages": {
+          "context": 9,
+          "audit": [
+            30,
+            31
+          ],
+          "assetsLiabilities": 32,
+          "equity": 33,
+          "income": 34
+        }
+      },
+      "archiveIndex": "https://jg.sac.net.cn/financePublicityPub",
+      "externalCrossCheck": "https://static.cninfo.com.cn/finalpage/2014-08-21/1200144616.PDF#page=13",
+      "period": [
+        "2014-06-09",
+        "2014-12-31"
+      ],
+      "nativePrecisionCNY": 0.01,
+      "valuesIntegerFen": {
+        "revenue": "16814488719",
+        "profit": "6887208236",
+        "assets": "73495965399",
+        "equity": "63899616954"
+      },
+      "liabilitiesCNY": "95963484.45",
+      "originalScopeCorrection": "Replaces rounded consolidated amounts with the audited right-side company column. Revenue, profit and assets change in scope; equity changes only in precision.",
+      "previousValuesIntegerFen": {
+        "revenue": "25687720000",
+        "profit": "13486870000",
+        "assets": "147183380000",
+        "equity": "63899620000"
+      }
+    },
+    {
+      "id": "issuer-0831351dbd0f6811f4a8d2f1",
+      "year": 2014,
+      "entity": "广发证券资产管理（广东）有限公司",
+      "evidence": {
+        "file": "2014_广发证券资产管理（广东）有限公司_财务报告_201504292351380.pdf",
+        "sha256": "bc8a8051d59093d4267451e234b52a77cbda102cbe08a9bcbb38b6110504db5b",
+        "physicalPages": {
+          "antiForgery": 1,
+          "audit": 4,
+          "assets": 5,
+          "equityLiabilities": 6,
+          "income": 7
+        },
+        "audit": "德师报(审)字(15)第P0418号，德勤华永，2015-03-24，无保留，目验所章和两名注册会计师手签盖章。P1防伪号0202015035005659047；本轮未发起外部防伪查询。",
+        "period": [
+          "2014-01-02",
+          "2014-12-31"
+        ]
+      },
+      "archiveIndex": "https://jg.sac.net.cn/financePublicityPub",
+      "externalCrossCheck": "https://static.cninfo.com.cn/finalpage/2015-02-14/1200638300.PDF#page=29",
+      "period": [
+        "2014-01-02",
+        "2014-12-31"
+      ],
+      "nativePrecisionCNY": 0.01,
+      "valuesIntegerFen": {
+        "revenue": "36327792736",
+        "profit": "19042260217",
+        "assets": "77955302865",
+        "equity": "69703163849"
+      },
+      "liabilitiesCNY": "82521390.16",
+      "previousValuesIntegerFen": {
+        "revenue": "36300000000",
+        "profit": "19000000000",
+        "assets": "78000000000",
+        "equity": "69700000000"
+      }
+    },
+    {
+      "id": "fy2018-csrc-022",
+      "year": 2012,
+      "entity": "东方花旗证券有限公司",
+      "evidence": {
+        "file": "2012_东方证券承销保荐有限公司_审计报告_20130726091146705.pdf（封面原法人东方花旗证券有限公司）",
+        "physicalPages": {
+          "cover": 1,
+          "auditOpinion": 3,
+          "assetsLiabilities": 4,
+          "equity": 5,
+          "income": 6
+        },
+        "audit": "毕马威华振审字第1300224号，2013-04-24，无保留；p3 目验事务所红章、两位注册会计师签字并盖章。",
+        "scope": "2013 年年报列示的 2012 年比较数据与 2012 年签章原报四项逐分相同。",
+        "sha256": "2acbe562d53659690510791be5f4b6377e561d7b695e5d307ceff93ff24f6fa3"
+      },
+      "archiveIndex": "https://jg.sac.net.cn/financePublicityPub",
+      "externalCrossCheck": "https://static.sse.com.cn/bond/bridge2/disclosure/announcement/c/201609/003584_20160928_JT23.pdf#page=66",
+      "period": [
+        "2012-06-04",
+        "2012-12-31"
+      ],
+      "nativePrecisionCNY": 0.01,
+      "valuesIntegerFen": {
+        "revenue": "5856669110",
+        "profit": "-5596336870",
+        "assets": "77301749086",
+        "equity": "74403663130"
+      },
+      "liabilitiesCNY": "28980859.56",
+      "previousValuesIntegerFen": {
+        "revenue": "5856669110",
+        "profit": "-5596336870",
+        "assets": "77301749086",
+        "equity": "74403663130"
+      }
+    },
+    {
+      "id": "issuer-e47045998edac93d49fc2132",
+      "year": 2014,
+      "entity": "齐鲁证券（上海）资产管理有限公司",
+      "evidence": {
+        "file": "2014_中泰证券（上海）资产管理有限公司_财务报告_201504211508120.pdf",
+        "sha256": "7b1a011524e257c51c4249df11285d6f02a469254798e2eb38d88fe0d6d7314e",
+        "physicalPages": {
+          "opinion": [
+            2,
+            3
+          ],
+          "assets": 4,
+          "equityLiabilities": 5,
+          "income": 6
+        },
+        "audit": "信永中和 XYZH/2015JNA30030，2015-03-20 无保留；p3 目验所章和两位签字盖章。",
+        "scope": "原齐鲁（上海）同法人2014首期，为公司单体，报表只有本期无期初可比。"
+      },
+      "archiveIndex": "https://jg.sac.net.cn/financePublicityPub",
+      "externalCrossCheck": [
+        "https://static.cninfo.com.cn/finalpage/2014-12-05/1200441610.PDF#page=10",
+        "https://static.sse.com.cn/disclosure/bond/announcement/company/c/2701210650718332.pdf#page=53"
+      ],
+      "period": [
+        "2014-08-13",
+        "2014-12-31"
+      ],
+      "nativePrecisionCNY": 0.01,
+      "valuesIntegerFen": {
+        "revenue": "3929185623",
+        "profit": "15742855",
+        "assets": "14067095682",
+        "equity": "10040152992"
+      },
+      "liabilitiesCNY": "40269426.90",
+      "previousValuesIntegerFen": {
+        "revenue": "3929190000",
+        "profit": "15740000",
+        "assets": "14067100000",
+        "equity": "10040150000"
+      }
+    }
+  ]
+}
