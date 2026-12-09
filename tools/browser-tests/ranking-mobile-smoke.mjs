@@ -2895,6 +2895,41 @@ try {
           await search.fill('');
         }
       }
+      for (const [year, total, shenzhen, assetManagerRanked] of [
+        [2022, 140, 22, null], [2023, 146, 22, false], [2024, 150, 23, true],
+      ]) {
+        await page.goto(base + '/tools/broker_rank/?year=' + year + '&region=' + encodeURIComponent('广东'));
+        await page.waitForFunction(y => !document.querySelector('#editions').disabled && document.querySelector('#editions').value === String(y), year);
+        assert.equal(await rows.count(), total);
+        assert.equal(await region.inputValue(), '');
+        assert.equal(await region.locator('option[value="广东"]').count(), 0);
+        assert.equal(new URL(page.url()).searchParams.has('region'), false);
+        const wlAsset = '万联证券资产管理（广东）有限公司';
+        const gz = ['万联证券股份有限公司', '中信证券华南股份有限公司', '广发证券股份有限公司', '粤开证券股份有限公司'];
+        if (assetManagerRanked !== null) gz.push(wlAsset);
+        await region.selectOption('深圳');
+        assert.equal(await rows.count(), shenzhen);
+        for (const [city, names] of [
+          ['广州', gz], ['珠海', ['广发证券资产管理（广东）有限公司']], ['东莞', ['东莞证券股份有限公司']],
+        ]) {
+          await region.selectOption(city);
+          assert.deepEqual((await rows.locator('.bank-name').allTextContents()).sort(), [...names].sort());
+          for (const name of names) assert.equal(await company(name).locator('button .row-region').innerText(), city);
+        }
+        await region.selectOption('广州');
+        if (assetManagerRanked !== null) {
+          const row = company(wlAsset);
+          const rank = await row.locator('.rank-value').innerText();
+          if (assetManagerRanked) assert.match(rank, /^\d+$/);
+          else assert.equal(rank, '—');
+          await row.getByRole('button').click();
+          const drawer = page.locator('#issuerDetail[open]');
+          const area = drawer.locator('.detail-company-profile dt').getByText('所在地区', { exact: true });
+          assert.equal(await area.evaluate(e => e.nextElementSibling.textContent), '广州');
+          await drawer.getByRole('button', { name: '关闭详情' }).click();
+          await drawer.waitFor({ state: 'hidden' });
+        } else assert.equal(await company(wlAsset).count(), 0);
+      }
       for (const [year, count, references, shenzhen, gfAssetRank] of [[2015, 125, 6, 19, '79'], [2016, 129, 4, 20, '43']]) {
         for (const [city, cityCount] of [['东莞', 1], ['深圳', shenzhen], ['广东', count]]) {
           await page.goto(base + '/tools/broker_rank/?year=' + year + '&metric=revenue&dir=desc&region=' + encodeURIComponent(city));
