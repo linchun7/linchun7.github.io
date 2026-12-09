@@ -466,11 +466,18 @@ try {
   await dongxing.getByRole('button').click();
   await rosterPage.locator('#issuerDetail[open]').waitFor();
   assert.match(await detail.locator('.detail-reference-notes').innerText(), /2008 年有全年审计数据，采用次年经审计的追溯调整数/);
+  await detail.evaluate(el => {
+    delete el.dataset.testCloseComplete;
+    el.addEventListener('close', () => { el.dataset.testCloseComplete = 'true'; }, { once: true });
+  });
   await detail.getByRole('button', { name: '关闭详情' }).click();
+  await rosterPage.locator('#issuerDetail[data-test-close-complete="true"]').waitFor({ state: 'attached' });
   for (const name of ['信泰证券有限责任公司']) {
-    await rosterPage.locator('#companySearch').fill(name);
+    const search = rosterPage.locator('#companySearch');
+    await search.fill(name);
+    assert.equal(await search.inputValue(), name);
     const lookupRow = resultRows.locator('tr').filter({
-      has: rosterPage.locator('.bank-name').filter({ hasText: name }),
+      has: rosterPage.locator('.bank-name').and(rosterPage.getByText(name, { exact: true })),
     });
     assert.equal(await lookupRow.locator('td').first().innerText(), '—');
     for (const metric of ['revenue', 'profit', 'assets', 'equity']) {
