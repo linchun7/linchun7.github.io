@@ -2751,10 +2751,17 @@ try {
         [2012, '广州', '万联证券有限责任公司', 3, '万联证券股份有限公司'],
         [2012, '惠州', '联讯证券有限责任公司', 1, '粤开证券股份有限公司'],
         [2012, '东莞', '东莞证券有限责任公司', 1, '东莞证券股份有限公司'],
-        [2013, '广州', '万联证券有限责任公司', 2, '万联证券股份有限公司'],
-        [2013, '广州', '广发证券股份有限公司', 2, '广发证券股份有限公司'],
-        [2013, '深圳', '平安证券有限责任公司', 12, '平安证券股份有限公司'],
+        [2013, '广州', '万联证券有限责任公司', 3, '万联证券股份有限公司'],
+        [2013, '广州', '广发证券股份有限公司', 3, '广发证券股份有限公司'],
+        [2013, '深圳', '平安证券有限责任公司', 17, '平安证券股份有限公司'],
         [2013, '惠州', '联讯证券有限责任公司', 1, '粤开证券股份有限公司'],
+        [2013, '东莞', '东莞证券有限责任公司', 1, '东莞证券股份有限公司'],
+        [2013, '深圳', '华泰联合证券有限责任公司', 17, '华泰联合证券有限责任公司'],
+        [2013, '广州', '广州证券有限责任公司', 3, '中信证券华南股份有限公司'],
+        [2013, '深圳', '第一创业证券股份有限公司', 17, '第一创业证券股份有限公司'],
+        [2013, '深圳', '英大证券有限责任公司', 17, '英大证券有限责任公司'],
+        [2013, '深圳', '世纪证券有限责任公司', 17, '世纪证券有限责任公司'],
+        [2013, '深圳', '五矿证券有限公司', 17, '五矿证券有限公司'],
       ]) {
         await page.goto(base + '/tools/broker_rank/?year=' + year + '&region=' + encodeURIComponent(city));
         await page.waitForFunction(y => !document.querySelector('#editions').disabled && document.querySelector('#editions').value === String(y), year);
@@ -2763,6 +2770,7 @@ try {
         assert.equal(await row.locator('.row-region').innerText(), city);
         if (year >= 2011) {
           const rank = await row.locator('.rank-value').innerText();
+          const metrics = year === 2013 ? (await row.locator('td').allTextContents()).slice(2) : null;
           await row.getByRole('button').click();
           const drawer = page.locator('#issuerDetail[open]');
           await drawer.getByRole('heading', { name: heading, exact: true }).waitFor({ state: 'visible' });
@@ -2770,16 +2778,16 @@ try {
           assert.equal(await area.evaluate(e => e.nextElementSibling.textContent), city);
           await drawer.getByRole('button', { name: '关闭详情' }).click();
           await drawer.waitFor({ state: 'hidden' });
-          assert.equal(await region.locator('option[value="广东"]').count(), year === 2013 ? 1 : 0);
-          const alternateCity = year === 2013 ? '广东' : city === '深圳' ? '广州' : '深圳';
+          assert.equal(await region.locator('option[value="广东"]').count(), 0);
+          const alternateCity = city === '深圳' ? '广州' : '深圳';
           await region.selectOption(alternateCity);
           assert.equal(await row.count(), 0);
-          if (year === 2013) assert.equal(await rows.count(), 7);
           await region.selectOption('');
           assert.equal(await row.locator('.rank-value').innerText(), rank);
           assert.equal(await rows.count(), year === 2013 ? 115 : year === 2012 ? 114 : 111);
-          if (name.startsWith('联讯') || name.startsWith('万联') || (year === 2012 && name.startsWith('广州证券'))) {
-            await search.fill(name.startsWith('联讯') ? '粤开证券' : name.startsWith('万联') ? '万联证券股份有限公司' : '中信证券华南');
+          if (metrics) assert.deepEqual((await row.locator('td').allTextContents()).slice(2), metrics);
+          if (name.startsWith('联讯') || name.startsWith('万联') || (year >= 2012 && name.startsWith('广州证券')) || (year === 2013 && name.startsWith('东莞证券'))) {
+            await search.fill(name.startsWith('联讯') ? '粤开证券' : name.startsWith('万联') ? '万联证券股份有限公司' : name.startsWith('东莞证券') ? '东莞证券股份有限公司' : '中信证券华南');
             await row.waitFor({ state: 'visible' });
             await search.fill('');
           }
@@ -2793,10 +2801,12 @@ try {
       }
       await page.goto(base + '/tools/broker_rank/?year=2013&region=' + encodeURIComponent('广东'));
       await page.waitForFunction(() => !document.querySelector('#editions').disabled && document.querySelector('#editions').value === '2013');
-      assert.equal(await region.inputValue(), '广东');
-      assert.equal(await rows.count(), 7);
-      assert.deepEqual(await rows.locator('.row-region').allTextContents(), Array(7).fill('广东'));
-      assert.equal(new URL(page.url()).searchParams.get('region'), '广东');
+      assert.equal(await region.inputValue(), '');
+      assert.equal(await region.locator('option[value="广东"]').count(), 0);
+      assert.equal(await rows.count(), 115);
+      assert.equal(await rows.locator('.rank-value').filter({ hasText: /^—$/ }).count(), 2);
+      assert.equal(new URL(page.url()).searchParams.get('year'), '2013');
+      assert.equal(new URL(page.url()).searchParams.has('region'), false);
       await page.goto(base + '/tools/broker_rank/?year=2012&region=' + encodeURIComponent('广东'));
       await page.waitForFunction(() => !document.querySelector('#editions').disabled && document.querySelector('#editions').value === '2012');
       assert.equal(await region.inputValue(), '');
