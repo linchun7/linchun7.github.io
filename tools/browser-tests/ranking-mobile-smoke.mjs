@@ -2165,6 +2165,15 @@ try {
     [2017, '华林证券股份有限公司', '控股股东', '深圳立业集团', '林立'],
     [2018, '华林证券股份有限公司', '控股股东', '深圳立业集团', '林立'],
     [2019, '华林证券股份有限公司', '控股股东', '深圳立业集团', '林立'],
+    [2015, '东吴证券股份有限公司', '控股股东', '苏州国际发展集团', '苏州市国资委'],
+    [2016, '东吴证券股份有限公司', '控股股东', '苏州国际发展集团', '苏州市国资委'],
+    [2017, '东吴证券股份有限公司', '控股股东', '苏州国际发展集团', '苏州市国资委'],
+    [2019, '华创证券有限责任公司', '全资股东', '华创阳安', null],
+    [2020, '华创证券有限责任公司', '全资股东', '华创阳安', null],
+    [2021, '华创证券有限责任公司', '全资股东', '华创阳安', null],
+    [2021, '兴证证券资产管理有限公司', '全资股东', '兴业证券', null],
+    [2022, '兴证证券资产管理有限公司', '全资股东', '兴业证券', null],
+    [2023, '兴证证券资产管理有限公司', '全资股东', '兴业证券', null],
   ]) {
     await selectBrokerYear(ownershipPage, year);
     await ownershipPage.locator('#companySearch').fill(name);
@@ -2179,6 +2188,7 @@ try {
     assert.equal(await term('实际控制人').count(), controller ? 1 : 0);
     if (controller) assert.equal(await term('实际控制人').evaluate(dt => dt.nextElementSibling.textContent), controller);
     assert.equal(await term('控股股东及实际控制人').count(), 0);
+    if (role === '全资股东') assert.equal(await term('控股股东').count(), 0);
     if (role === '主要股东') assert.equal(await term('控股股东').count(), 0);
     await dialog.getByRole('button', { name: '关闭详情' }).click();
     await dialog.waitFor({ state: 'hidden' });
