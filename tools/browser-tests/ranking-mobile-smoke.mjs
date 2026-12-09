@@ -2773,6 +2773,23 @@ try {
         await drawer.getByRole('button', { name: '关闭详情' }).click();
         await drawer.waitFor({ state: 'hidden' });
       }
+      for (const [name, heading, note] of [
+        ['渤海证券有限责任公司', '渤海证券股份有限公司', '采用次年审计报告中列示的本公司比较数据。'],
+        ['招商证券股份有限公司', '招商证券股份有限公司', '采用次年审计报告中追溯调整后的本公司比较数据。'],
+        ['中国国际金融有限公司', '中国国际金融股份有限公司', '采用次年披露中追溯调整后的本公司比较数据。'],
+        ['国信证券有限责任公司', '国信证券股份有限公司', '采用次年审计报告中追溯调整后的本公司比较数据。'],
+      ]) {
+        const row = company(name);
+        assert.match(await row.locator('.rank-value').innerText(), /^\d+$/);
+        await row.getByRole('button').click();
+        const drawer = page.locator('#issuerDetail[open]');
+        await drawer.getByRole('heading', { name: heading, exact: true }).waitFor({ state: 'visible' });
+        const notes = drawer.locator('.detail-reference-notes li');
+        await notes.getByText('2005 年：' + note, { exact: true }).waitFor({ state: 'visible' });
+        assert.equal(await notes.filter({ hasText: /^2006 年：/ }).count(), 0);
+        await drawer.getByRole('button', { name: '关闭详情' }).click();
+        await drawer.waitFor({ state: 'hidden' });
+      }
       await page.goto(base + '/tools/broker_rank/?year=2006&metric=revenue&dir=desc');
       await page.waitForFunction(() => !document.querySelector('#editions').disabled && document.querySelector('#editions').value === '2006');
       assert.ok((await page.locator('#datasetNotes').innerText()).includes('本榜 91 家参与排名、13 家未参与排名。同期行业统计为 104 家，并非逐家对应的名册。'));
