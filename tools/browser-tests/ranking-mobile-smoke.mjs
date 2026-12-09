@@ -2768,6 +2768,16 @@ try {
         [2014, '惠州', '联讯证券股份有限公司', 1, '粤开证券股份有限公司'],
         [2014, '广州', '万联证券有限责任公司', 3, '万联证券股份有限公司'],
         [2014, '珠海', '广发证券资产管理（广东）有限公司', 1, '广发证券资产管理（广东）有限公司'],
+        [2015, '广州', '广发证券股份有限公司', 3, '广发证券股份有限公司'],
+        [2015, '广州', '广州证券股份有限公司', 3, '中信证券华南股份有限公司'],
+        [2015, '广州', '万联证券有限责任公司', 3, '万联证券股份有限公司'],
+        [2015, '惠州', '联讯证券股份有限公司', 1, '粤开证券股份有限公司'],
+        [2015, '珠海', '广发证券资产管理（广东）有限公司', 1, '广发证券资产管理（广东）有限公司'],
+        [2016, '广州', '广发证券股份有限公司', 3, '广发证券股份有限公司'],
+        [2016, '广州', '广州证券股份有限公司', 3, '中信证券华南股份有限公司'],
+        [2016, '广州', '万联证券有限责任公司', 3, '万联证券股份有限公司'],
+        [2016, '惠州', '联讯证券股份有限公司', 1, '粤开证券股份有限公司'],
+        [2016, '珠海', '广发证券资产管理（广东）有限公司', 1, '广发证券资产管理（广东）有限公司'],
       ]) {
         await page.goto(base + '/tools/broker_rank/?year=' + year + '&region=' + encodeURIComponent(city));
         await page.waitForFunction(y => !document.querySelector('#editions').disabled && document.querySelector('#editions').value === String(y), year);
@@ -2796,7 +2806,7 @@ try {
           assert.equal(await row.count(), 0);
           await region.selectOption('');
           assert.equal(await row.locator('.rank-value').innerText(), rank);
-          assert.equal(await rows.count(), year === 2014 ? 120 : year === 2013 ? 115 : year === 2012 ? 114 : 111);
+          assert.equal(await rows.count(), ({2011: 111, 2012: 114, 2013: 115, 2014: 120, 2015: 125, 2016: 129})[year]);
           if (metrics) assert.deepEqual((await row.locator('td').allTextContents()).slice(2), metrics);
           if (name.startsWith('联讯') || name.startsWith('万联') || (year >= 2012 && name.startsWith('广州证券')) || (year === 2013 && name.startsWith('东莞证券'))) {
             await search.fill(name.startsWith('联讯') ? '粤开证券' : name.startsWith('万联') ? '万联证券股份有限公司' : name.startsWith('东莞证券') ? '东莞证券股份有限公司' : '中信证券华南');
@@ -2805,14 +2815,29 @@ try {
           }
         }
       }
-      for (const [year, area] of [[2009, '广州'], [2015, '广东']]) {
+      for (const [year, area] of [[2009, '广州'], [2017, '广东']]) {
         await page.goto(base + '/tools/broker_rank/?year=' + year + '&region=' + encodeURIComponent(area));
         await page.waitForFunction(y => !document.querySelector('#editions').disabled && document.querySelector('#editions').value === String(y), year);
-        assert.equal(await company('万联证券有限责任公司').locator('.row-region').innerText(), area);
-        if (year === 2015) {
-          assert.equal(await rows.count(), 5);
+        assert.equal(await company(year === 2017 ? '万联证券股份有限公司' : '万联证券有限责任公司').locator('.row-region').innerText(), area);
+        if (year === 2017) {
+          assert.equal(await rows.count(), 6);
           assert.equal(await company('联讯证券股份有限公司').locator('.row-region').innerText(), area);
         }
+      }
+      for (const [year, count, references, shenzhen, gfAssetRank] of [[2015, 125, 6, 19, '79'], [2016, 129, 4, 20, '43']]) {
+        for (const [city, cityCount] of [['东莞', 1], ['深圳', shenzhen], ['广东', count]]) {
+          await page.goto(base + '/tools/broker_rank/?year=' + year + '&metric=revenue&dir=desc&region=' + encodeURIComponent(city));
+          await page.waitForFunction(y => !document.querySelector('#editions').disabled && document.querySelector('#editions').value === String(y), year);
+          assert.equal(await rows.count(), cityCount);
+          assert.equal(await region.inputValue(), city === '广东' ? '' : city);
+        }
+        assert.equal(await region.locator('option[value="广东"]').count(), 0);
+        assert.equal(await rows.locator('.rank-value').filter({ hasText: /^—$/ }).count(), references);
+        assert.equal(new URL(page.url()).searchParams.get('year'), String(year));
+        assert.equal(new URL(page.url()).searchParams.has('region'), false);
+        const assetManager = company('广发证券资产管理（广东）有限公司');
+        assert.equal(await assetManager.locator('.rank-value').innerText(), gfAssetRank);
+        assert.equal(await assetManager.locator('td[data-metric]').filter({ hasText: /^—$/ }).count(), 0);
       }
       await page.goto(base + '/tools/broker_rank/?year=2014&region=' + encodeURIComponent('深圳'));
       await page.waitForFunction(() => !document.querySelector('#editions').disabled && document.querySelector('#editions').value === '2014');
