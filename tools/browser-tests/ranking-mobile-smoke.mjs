@@ -103,6 +103,43 @@ try {
       await page.close();
     }
   }
+  // Corporate events after FY2025 do not change the original entities or their rankings.
+  for (const width of [320, 390, 1280]) {
+    const page = await browser.newPage({ viewport: { width, height: 844 } });
+    try {
+      await page.goto(base + '/tools/broker_rank/?year=2025&metric=revenue&dir=desc');
+      const detail = page.locator('#issuerDetail');
+      const eventText = (date) => detail.locator('.detail-important-changes dt').evaluateAll(
+        (labels, expected) => labels.filter(label => label.textContent === expected)
+          .map(label => label.nextElementSibling.textContent), date);
+      for (const [name, rank, origin, date, statement, extra] of [
+        ['中国国际金融股份有限公司', '14', null, '2026-10-26', '吸收合并：中金公司换股吸收合并东兴证券、信达证券并完成交割；东兴证券、信达证券 A 股已于 10 月 19 日终止上市。', null],
+        ['东兴证券股份有限公司', '28', null, '2026-10-26', '吸收合并：中金公司换股吸收合并东兴证券、信达证券并完成交割；东兴证券、信达证券 A 股已于 10 月 19 日终止上市。', null],
+        ['信达证券股份有限公司', '35', null, '2026-10-26', '吸收合并：中金公司换股吸收合并东兴证券、信达证券并完成交割；东兴证券、信达证券 A 股已于 10 月 19 日终止上市。', null],
+        ['中信证券（山东）有限责任公司', '50', '2004 年 4 月，中信证券受让万通证券股权并增资，万通证券更名为中信万通证券有限责任公司。', null, null, '由中信万通证券更名为中信证券（山东）。'],
+        ['国海证券股份有限公司', '42', null, '2011-08-09', '桂林集琦药业吸收合并原国海证券，存续公司更名为国海证券股份有限公司，原国海证券随后注销。', null],
+      ]) {
+        await page.locator('#companySearch').fill(name);
+        const button = page.getByRole('button', { name, exact: true });
+        await button.waitFor();
+        assert.equal(await page.locator('#resultRows tr').filter({ has: button }).locator('.rank-value').innerText(), rank);
+        await button.click();
+        const positive = date ? detail.getByText(statement, { exact: true }) : detail.locator('.detail-profile-origin').getByText(origin, { exact: true });
+        await positive.waitFor({ state: 'attached' });
+        if (date) assert.deepEqual(await eventText(date), [statement]);
+        if (extra) assert.deepEqual(await eventText('2014-04'), [extra]);
+        if (date === '2026-10-26') {
+          assert.deepEqual(await eventText('2026-10-19'), []);
+          assert.doesNotMatch(await detail.locator('.detail-important-changes').innerText(), /注销/);
+        }
+        assert.equal((await detail.locator('.detail-active-year').locator('th, td').first().textContent()).slice(0, 4), '2025');
+        await detail.getByRole('button', { name: '关闭详情' }).click();
+        await detail.waitFor({ state: 'hidden' });
+      }
+    } finally {
+      await page.close();
+    }
+  }
   const limitedHistory = await browser.newPage();
   try {
     await limitedHistory.goto(base + '/tools/broker_rank/?year=2020');
