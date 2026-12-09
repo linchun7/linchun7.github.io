@@ -1,0 +1,55 @@
+{
+  "scope": "Only the three licensed asset managers and their historical public-fund management approvals.",
+  "items": [
+    {
+      "id": "issuer-56670b093303e7b0a0ca2b32",
+      "entity": "上海东方证券资产管理有限公司",
+      "month": "2013-08",
+      "sources": [
+        {
+          "url": "https://static.cninfo.com.cn/finalpage/2014-12-17/1200471027.PDF#page=11",
+          "physicalPages": [
+            11
+          ],
+          "basis": "证监许可〔2013〕1131号。"
+        },
+        {
+          "url": "https://www.dfham.com/dfhong/introduce/",
+          "basis": "发行人确认2013年8月获批；不与2010年设立混同。"
+        }
+      ]
+    },
+    {
+      "id": "issuer-07cec86fa95749e10d201d66",
+      "entity": "华泰证券（上海）资产管理有限公司",
+      "month": "2016-07",
+      "sources": [
+        {
+          "url": "https://www.csrc.gov.cn/csrc/c101890/c1031370/content.shtml",
+          "basis": "中国证监会2016年7月26日批复，法人为华泰资管，非母公司。"
+        }
+      ]
+    },
+    {
+      "id": "issuer-e47045998edac93d49fc2132",
+      "entity": "中泰证券（上海）资产管理有限公司",
+      "month": "2017-12",
+      "sources": [
+        {
+          "url": "https://static.sse.com.cn/bond/bridge2/disclosure/announcement/c/201909/010547_20190925_F0DX.pdf#page=16",
+          "physicalPages": [
+            16
+          ],
+          "basis": "母公司披露资管子公司2017年12月取得资格，区别于母公司原资管权限。"
+        },
+        {
+          "url": "https://static.cninfo.com.cn/finalpage/2019-12-17/1207172058.PDF#page=24",
+          "physicalPages": [
+            24
+          ],
+          "basis": "资管子公司基金招募说明书确认批复〔2017〕2342号。"
+        }
+      ]
+    }
+  ]
+}

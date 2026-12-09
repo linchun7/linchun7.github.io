@@ -1021,6 +1021,14 @@ try {
     await detail.locator('.detail-company-profile').waitFor();
     assert.equal(await detail.getByText('国家开发银行受让航空证券全部股权，完成工商变更。', { exact: true }).count(), 0);
     await close();
+    for (const [name, date] of [["上海东方证券资产管理有限公司","2013-08"],["华泰证券（上海）资产管理有限公司","2016-07"],["中泰证券（上海）资产管理有限公司","2017-12"]]) {
+      await openBrokerFact(2025, name);
+      const approval = detail.locator('.detail-important-changes').getByText('获批开展公募基金管理业务。', { exact: true });
+      await approval.waitFor();
+      assert.equal(await approval.count(), 1);
+      assert.equal(await approval.evaluate(el => el.previousElementSibling.textContent), date);
+      await close();
+    }
     const fields = await open(2014, '上海证券有限责任公司');
     assert.equal(fields['控股股东'], '国泰君安证券');
     const changes = detail.locator('.detail-important-changes');
