@@ -1387,7 +1387,10 @@ try {
     if (note) assert.match(await detail.locator('.detail-reference-notes').innerText(), note);
     await detail.getByRole('button', { name: '关闭详情' }).click();
   }
-  await rosterPage.locator('#companySearch').fill('');
+  await detail.waitFor({ state: 'hidden' });
+  const rosterSearch = rosterPage.locator('#companySearch');
+  await rosterSearch.fill('');
+  assert.equal(await rosterSearch.inputValue(), '');
   await selectBrokerYear(rosterPage, '2023');
   const metricKeys = ['revenue','profit','assets','equity'];
   const deltas = [
