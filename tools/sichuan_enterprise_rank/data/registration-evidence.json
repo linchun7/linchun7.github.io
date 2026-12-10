@@ -677,6 +677,18 @@
       "note": "原榜省略股份，关联披露的主体及同期营收一致。"
     },
     {
+      "rank": 76,
+      "name": "中国水利水电第十工程局有限公司",
+      "city": "成都",
+      "method": "same-entity-registration-continuity",
+      "source": "https://static.sse.com.cn/bond/bridge2/disclosure/announcement/c/202303/025504_20230314_49X9.pdf#page=44",
+      "corroboration": [
+        "https://static.cninfo.com.cn/finalpage/2020-04-23/1207558374.PDF#page=12",
+        "https://patentimages.storage.googleapis.com/6e/36/2e/ffa344bee6103b/CN113042981A.pdf#page=1"
+      ],
+      "note": "2020法定披露与2022年1月营业执照（9151018120276341XK）同列成都都江堰蒲阳路164号，2021申请人地址也同址，按地级市填写。"
+    },
+    {
       "rank": 77,
       "name": "成都环境投资集团有限公司",
       "city": "成都",
@@ -731,6 +743,19 @@
         "https://static.cninfo.com.cn/finalpage/2018-10-11/1205491776.PDF#page=9"
       ],
       "note": "集团代码 91510500204732502W，纳溪至江阳同市，非上市子公司。"
+    },
+    {
+      "rank": 84,
+      "name": "中国电子科技集团第十研究所",
+      "city": "成都",
+      "method": "same-entity-registration-continuity",
+      "source": "https://static.cninfo.com.cn/finalpage/2021-08-20/1210793951.PDF#page=71",
+      "corroboration": [
+        "https://static.cninfo.com.cn/finalpage/2024-04-26/1219826338.PDF#page=153",
+        "https://disc.static.szse.cn/disc/disk03/finalpage/2025-04-11/d8d17d64-070f-4d20-895b-54b3dc514371.PDF#page=158",
+        "https://static.cninfo.com.cn/finalpage/2025-08-20/1224517292.pdf#page=64"
+      ],
+      "note": "上市公司各期报告的母公司情况指同一事业法人中国电子科技集团公司第十研究所，登记地址成都茶店子东街48号；保留原榜简称，不与天奥上市主体混用。"
     },
     {
       "rank": 85,
@@ -853,6 +878,18 @@
       "method": "issuer-disclosure-register",
       "source": "https://static.cninfo.com.cn/finalpage/2021-03-31/1209490175.PDF#page=8",
       "note": "FY2020同主体年报注册地址。"
+    },
+    {
+      "rank": 100,
+      "name": "成都蓉欧供应链集团有限公司",
+      "city": "成都",
+      "method": "same-entity-registration-continuity",
+      "source": "https://static.cninfo.com.cn/finalpage/2020-03-21/1207391107.PDF#page=1",
+      "corroboration": [
+        "https://cgci.china-tender.com.cn/zbfw/21941.jhtml",
+        "https://www.china-tender.com.cn/zbfw/27148.jhtml"
+      ],
+      "note": "2020法定公告明确青白江区香岛大道1509号，2022和2023原代理公告为同法人委托、同一楼宇；后两者只作登记连续的辅助证据，不与合资公司或成都蓉欧瑞易混用。"
     }
   ],
   "2022": [
@@ -1439,6 +1476,19 @@
       "note": "披露2019年从太原迁往成都。"
     },
     {
+      "rank": 62,
+      "name": "四川盛世元亨国际贸易有限公司",
+      "city": "成都",
+      "method": "same-entity-registration-continuity",
+      "source": "https://static.sse.com.cn/disclosure/bond/announcement/company/c/2020-05-06/3861773494321676596702189.pdf#page=139",
+      "corroboration": [
+        "https://static.cninfo.com.cn/finalpage/2022-08-31/1214481659.pdf#page=18",
+        "https://static.cninfo.com.cn/finalpage/2023-03-16/1216140632.pdf#page=84",
+        "https://cdgaoqi.com/article-list/CDA20221101016?childId=undefined&id=23&oneId=undefined"
+      ],
+      "note": "控股集团财务附注明列该法人注册地成都；后续披露确认四川盛世与其泸州子公司并存，不将后者登记地挪用；2022成都奖励记录只作连续辅助。"
+    },
+    {
       "rank": 63,
       "name": "成都产业投资集团有限公司",
       "city": "成都",
@@ -1714,6 +1764,18 @@
       ]
     },
     {
+      "rank": 89,
+      "name": "成都蓉欧供应链集团有限公司",
+      "city": "成都",
+      "method": "same-entity-registration-continuity",
+      "source": "https://static.cninfo.com.cn/finalpage/2020-03-21/1207391107.PDF#page=1",
+      "corroboration": [
+        "https://cgci.china-tender.com.cn/zbfw/21941.jhtml",
+        "https://www.china-tender.com.cn/zbfw/27148.jhtml"
+      ],
+      "note": "2020法定公告明确青白江区香岛大道1509号，2022和2023原代理公告为同法人委托、同一楼宇；后两者只作登记连续的辅助证据，不与合资公司或成都蓉欧瑞易混用。"
+    },
+    {
       "rank": 90,
       "name": "成都印钞有限公司",
       "city": "成都",
@@ -1785,6 +1847,18 @@
         "https://www.mee.gov.cn/ywdt/gsgg/gongshi/wqgs_1/202104/W020210407349049509399.pdf#page=8"
       ],
       "note": "2022年3月省生态环境厅公开企业报告表分栏载注册地址宜宾273信箱；2018生态环境部许可函载同法人宜宾市马鸣溪，2021生态环境部企业资料仍在宜宾，2021按同市连续，不把项目地点当登记。"
+    },
+    {
+      "rank": 98,
+      "name": "中建电子商务有限责任公司",
+      "city": "成都",
+      "method": "same-entity-registration-continuity",
+      "source": "https://www-stg.yzw.cn/Register",
+      "corroboration": [
+        "https://m-oss.yzw.cn/prd/mobile_devops/published_pvcdoc/cn.yzw.laborx.html",
+        "https://m-oss.yzw.cn/prd/mobile_devops/published_pvcdoc/cn.yzw.bee.html"
+      ],
+      "note": "运营方在注册服务条款及后续产品隐私政策中披露法人注册地址成都青羊；不同年份街道有变化，只核地级市，不取高新区办公地。"
     },
     {
       "rank": 100,
@@ -2318,6 +2392,19 @@
       ]
     },
     {
+      "rank": 61,
+      "name": "四川盛世元亨国际贸易有限公司",
+      "city": "成都",
+      "method": "same-entity-registration-continuity",
+      "source": "https://static.sse.com.cn/disclosure/bond/announcement/company/c/2020-05-06/3861773494321676596702189.pdf#page=139",
+      "corroboration": [
+        "https://static.cninfo.com.cn/finalpage/2022-08-31/1214481659.pdf#page=18",
+        "https://static.cninfo.com.cn/finalpage/2023-03-16/1216140632.pdf#page=84",
+        "https://cdgaoqi.com/article-list/CDA20221101016?childId=undefined&id=23&oneId=undefined"
+      ],
+      "note": "控股集团财务附注明列该法人注册地成都；后续披露确认四川盛世与其泸州子公司并存，不将后者登记地挪用；2022成都奖励记录只作连续辅助。"
+    },
+    {
       "rank": 62,
       "name": "四川新华出版发行集团有限公司",
       "city": "成都",
@@ -2445,6 +2532,19 @@
         "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=10141773&stockid=000858",
         "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?CompanyCode=10000742&gather=1&id=9832270"
       ]
+    },
+    {
+      "rank": 77,
+      "name": "中国电子科技集团第十研究所",
+      "city": "成都",
+      "method": "same-entity-registration-continuity",
+      "source": "https://static.cninfo.com.cn/finalpage/2021-08-20/1210793951.PDF#page=71",
+      "corroboration": [
+        "https://static.cninfo.com.cn/finalpage/2024-04-26/1219826338.PDF#page=153",
+        "https://disc.static.szse.cn/disc/disk03/finalpage/2025-04-11/d8d17d64-070f-4d20-895b-54b3dc514371.PDF#page=158",
+        "https://static.cninfo.com.cn/finalpage/2025-08-20/1224517292.pdf#page=64"
+      ],
+      "note": "上市公司各期报告的母公司情况指同一事业法人中国电子科技集团公司第十研究所，登记地址成都茶店子东街48号；保留原榜简称，不与天奥上市主体混用。"
     },
     {
       "rank": 78,
@@ -3127,6 +3227,18 @@
       "method": "same-entity-registration-continuity"
     },
     {
+      "rank": 55,
+      "name": "通合新能源（金堂）有限公司",
+      "city": "成都",
+      "method": "same-entity-registration-continuity",
+      "source": "https://static.sse.com.cn/stock/disclosure/announcement/c/202207/688599_20220729_DSHC.pdf#page=72",
+      "corroboration": [
+        "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12285103&stockid=688599",
+        "https://epaper.cs.com.cn/zgzqb/html/2021-10/22/nw.D110000zgzqb_20211022_4-B019.htm"
+      ],
+      "note": "天合发行文件登记住所为成都金堂金乐路东段888号，2025年报明确注册地仍是成都；不是通威太阳能（金堂）。"
+    },
+    {
       "rank": 57,
       "name": "四川德康农牧食品集团股份有限公司",
       "city": "成都",
@@ -3288,6 +3400,19 @@
         "https://www.51miit.com/details/20eae0ab245e4fbbb07f0c52f616f0da/"
       ],
       "note": "主体代码91510705MA64X2KW6J。金融尽调原件明确注册在安州区创业服务中心（花荄镇文卫路）但缩写市名；2021商标公示镜像及含2020核准的同码许可档案镜像均以绵阳写全同址。按同城连续而非各年执照，未混支站。"
+    },
+    {
+      "rank": 74,
+      "name": "中国电子科技集团第十研究所",
+      "city": "成都",
+      "method": "same-entity-registration-continuity",
+      "source": "https://static.cninfo.com.cn/finalpage/2021-08-20/1210793951.PDF#page=71",
+      "corroboration": [
+        "https://static.cninfo.com.cn/finalpage/2024-04-26/1219826338.PDF#page=153",
+        "https://disc.static.szse.cn/disc/disk03/finalpage/2025-04-11/d8d17d64-070f-4d20-895b-54b3dc514371.PDF#page=158",
+        "https://static.cninfo.com.cn/finalpage/2025-08-20/1224517292.pdf#page=64"
+      ],
+      "note": "上市公司各期报告的母公司情况指同一事业法人中国电子科技集团公司第十研究所，登记地址成都茶店子东街48号；保留原榜简称，不与天奥上市主体混用。"
     },
     {
       "rank": 75,
@@ -3912,6 +4037,17 @@
       "announcement": "https://www.acfic.org.cn/gdgslgz/sc/bjgslgz/202511/t20251107_322405.html"
     },
     {
+      "rank": 46,
+      "name": "宜宾市美捷通讯科技有限公司",
+      "city": "宜宾",
+      "method": "same-entity-registration-continuity",
+      "source": "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12293334&stockid=000787",
+      "corroboration": [
+        "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=9544355&stockid=000787"
+      ],
+      "note": "天珑科技2025年报附注第七节在其他主体中的权益分列该法人注册地、经营地均为宜宾，2023担保公告明确其宜宾登记地址。"
+    },
+    {
       "rank": 47,
       "name": "四川特驱投资集团有限公司",
       "city": "成都",
@@ -3930,6 +4066,18 @@
       "method": "same-edition-private-ranking-register",
       "source": "https://www.cnpp.cn/focus/3530324.html",
       "announcement": "https://www.acfic.org.cn/gdgslgz/sc/bjgslgz/202511/t20251107_322405.html"
+    },
+    {
+      "rank": 49,
+      "name": "四川华油集团有限责任公司",
+      "city": "成都",
+      "method": "same-entity-registration-continuity",
+      "source": "https://reportdocs.static.szse.cn/UpFiles/rasinfodisc1/202303/RAS_202303_BA9E4FA338884C6EA16D8D5BD2904C0A.pdf#page=64",
+      "corroboration": [
+        "https://static.cninfo.com.cn/finalpage/2021-08-20/1210791143.PDF#page=3",
+        "https://shuidi.cn/company-aa9e7f9cd89180cd978b30c64d4c7ca8.html"
+      ],
+      "note": "深交所补充法律意见与成都燃气公告均以同一全名和统一社会信用代码91510000711899905Y指向成都成华府青路一段3号；后期同码工商快照地址一致，只证明同一法人登记市连续，不用成都周边分支或办公室替代。"
     },
     {
       "rank": 50,
@@ -3998,6 +4146,18 @@
       ],
       "note": "FY2024审计附注明确注册地资阳市，2025-11更新的LEI经同主体统一代码确认注册地址仍资阳、不同街道；按市。",
       "method": "same-entity-registration-continuity"
+    },
+    {
+      "rank": 60,
+      "name": "四川三江新能源供应链科技有限责任公司",
+      "city": "宜宾",
+      "method": "same-entity-registration-continuity",
+      "source": "https://static.sse.com.cn/bond/bridge2/disclosure/announcement/c/202310/035619_20231023_7YA8.pdf#page=185",
+      "corroboration": [
+        "https://www.chinamoney.com.cn/dqs/cm-s-notice-query/fileDownLoad.do?contentId=3109095&mode=open&priority=0#page=76",
+        "https://disc.static.szse.cn/disc/disk03/finalpage/2023-04-28/988853c6-fd4b-4fe3-99b1-121a1564ebdb.PDF#page=96"
+      ],
+      "note": "宜宾发展控股发行文件逐项明确该法人注册地为宜宾；银行间市场发行资料同址，上市股东年报证实2022年完成登记。"
     },
     {
       "rank": 62,
@@ -4150,6 +4310,19 @@
       ],
       "note": "上市子公司募资关系2024、2026均明确母体本身注册地址安昌路17号，统一代码915107032054595010。",
       "method": "same-entity-registration-continuity"
+    },
+    {
+      "rank": 77,
+      "name": "中国电子科技集团第十研究所",
+      "city": "成都",
+      "method": "same-entity-registration-continuity",
+      "source": "https://static.cninfo.com.cn/finalpage/2021-08-20/1210793951.PDF#page=71",
+      "corroboration": [
+        "https://static.cninfo.com.cn/finalpage/2024-04-26/1219826338.PDF#page=153",
+        "https://disc.static.szse.cn/disc/disk03/finalpage/2025-04-11/d8d17d64-070f-4d20-895b-54b3dc514371.PDF#page=158",
+        "https://static.cninfo.com.cn/finalpage/2025-08-20/1224517292.pdf#page=64"
+      ],
+      "note": "上市公司各期报告的母公司情况指同一事业法人中国电子科技集团公司第十研究所，登记地址成都茶店子东街48号；保留原榜简称，不与天奥上市主体混用。"
     },
     {
       "rank": 78,
