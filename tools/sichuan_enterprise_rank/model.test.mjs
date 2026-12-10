@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
-import {compareEdition, formatRevenue, identityKey, key, query, unpackEditions, validateEdition} from './model.mjs';
+import {cityAllLabel, compareEdition, formatRevenue, identityKey, key, query, unpackEditions, validateEdition} from './model.mjs';
 const read = async n => JSON.parse(await readFile(new URL(n,import.meta.url),'utf8'));
 const meta = await read('./data/index.json');
 const datasets = new Map();
@@ -16,6 +16,7 @@ test('five published editions have exact source totals, dates and stable ranks',
     assert.equal(m.fiscalYear,m.edition-1);
     assert.equal(m.count,100);
     assert.equal(m.hasCity,true);
+    assert.equal(cityAllLabel(m),m.edition<2024?'全部注册地':'全部地区');
     if(m.edition<2024)assert.equal(record.rows.filter(r=>r.city).length,m.cityCoverage);
     assert.ok(m.sources.length && m.sources.every(s=>s.url.startsWith('https://')));
     const rows=validateEdition(record.rows,m);

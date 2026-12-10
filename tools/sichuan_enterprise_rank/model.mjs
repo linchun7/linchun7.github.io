@@ -70,4 +70,5 @@ export function unpackEditions(entries, manifest) {
   }));
 }
 export const cityLabel = meta => meta.cityKind === 'registeredSupplement' ? '注册地' : '所在地';
+export const cityAllLabel = meta => meta.cityKind === 'registeredSupplement' ? '全部注册地' : '全部地区';
 export const mainSource = meta => meta.edition === 2025 ? meta.sources.at(-1) : meta.sources[0];
