@@ -12,6 +12,8 @@ const aliasGroups={
     ["湖南鸣鸣很忙商业连锁有限公司(零食很忙、赵一鸣)","湖南鸣鸣很忙商业连锁股份有限公司"], // https://static.cninfo.com.cn/finalpage/2025-05-12/1223526648.PDF
   ],
   sichuan: [
+    ["四川邦泰投资有限责任公司","四川邦泰投资集团有限责任公司"], // Same controlling shareholder of 邦泰置业 (92.59%): https://static.cninfo.com.cn/finalpage/2020-11-09/1208709834.PDF#page=178 and https://www.hkexnews.hk/listedco/listconews/sehk/2025/1219/2025121902467.pdf#page=6
+    ["四川四环锌锗科技有限公司","四川盛屯锌锗科技有限公司"], // https://dataclouds.cninfo.com.cn/shgonggao/2024/2024-08-13/77a158be58a611efa5bffa163e26e5de.pdf#page=4
     ["四川龙蟒矿冶有限责任公司","龙佰四川矿冶有限公司"], // https://static.cninfo.com.cn/finalpage/2023-04-28/1216658824.PDF#page=5
 
     ["成都蛟龙港","成都蛟龙港(成都蛟龙投资有限责任公司，成都蛟龙经济开发有限公司)","成都蛟龙港(成都蛟龙投资有限责任公司、成都蛟龙经济开发有限公司)"], // https://cbgc.scol.com.cn/news/8051914
