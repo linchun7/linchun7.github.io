@@ -190,6 +190,11 @@ try {
       assert.equal(await page.locator('#registrationScope').count(), 0);
       assert.doesNotMatch(await page.locator('.workspace-footer').textContent(), /注册地已核|核对补录/);
       assert.ok((await rows.locator('td[data-col=revenueWan]').allTextContents()).every(value => /^[\d,]+\.\d{2}$/.test(value)));
+      await city.selectOption('攀枝花');
+      await city.selectOption('攀枝花');
+      for (const name of ['中国十九冶集团有限公司','四川川煤华荣能源有限责任公司']) {
+        assert.equal(await rows.getByRole('button',{name,exact:true}).count(),1);
+      }
       await city.selectOption('遂宁');
       assert.ok(await rows.count()>0);
       assert.ok((await rows.locator('[data-col=city]').allTextContents()).every(x=>x==='遂宁'));
