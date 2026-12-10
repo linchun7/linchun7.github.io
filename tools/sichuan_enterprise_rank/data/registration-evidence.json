@@ -1436,6 +1436,18 @@
       "note": "主体代码915100007091680387。2021重组披露列注册地成都；2022-11-18成都市监换同码执照，股份公司改有限责任公司；2025同码同址，原榜名称保留。"
     },
     {
+      "rank": 39,
+      "name": "中嘉汽车制造（成都）有限公司",
+      "city": "成都",
+      "method": "same-entity-registration-continuity",
+      "source": "https://www.sec.gov/Archives/edgar/data/1884082/000119312522066540/d239003dex1024.htm",
+      "corroboration": [
+        "https://lei.bloomberg.com/leis/view/529900OLVW2OUH0LCV55",
+        "https://www.sec.gov/Archives/edgar/data/1884082/000119312522023680/d239003dex1024.htm"
+      ],
+      "note": "2022年SEC公布的EX-10.24所收2018年合约列统一社会信用代码91510112562005858U、旧法定住所成都龙泉驿星光中路18号；同码LEI记录2023-08地址变更，新法定住所成都龙泉驿车城东七路368号。按同城连续认定，不当作2022独立登记原件。"
+    },
+    {
       "rank": 40,
       "name": "中国化学工程第七建设有限公司",
       "city": "成都",
@@ -1550,6 +1562,17 @@
         "https://static.cninfo.com.cn/finalpage/2023-04-01/1216304065.PDF#page=20"
       ],
       "note": "上市公司本体披露注册地攀枝花市东区弄弄坪、无注册地址变更；非控股母公司攀钢集团、西昌钢钒。"
+    },
+    {
+      "rank": 52,
+      "name": "太平人寿保险有限公司四川分公司",
+      "city": "成都",
+      "method": "contemporaneous-legal-domicile",
+      "source": "https://zh.wikisource.org/zh-hans/钟某、张某某2等人身保险合同纠纷民事二审民事判决书",
+      "corroboration": [
+        "https://www.czbank.com/cn/personal/dlbx1/dlbx44/202112/P020241119326692504193.pdf#page=2"
+      ],
+      "note": "成都市中院（2021）川01民终23384号2022-01-28判决上网稿镜像列该精确分公司法定营业场所成都高新区天府大道中段588号；浙商银行代销信息p2同址。不采用下辖中心支公司地址。"
     },
     {
       "rank": 53,
@@ -2384,6 +2407,19 @@
         "https://m.shuidi.cn/company-41aa70fb160ac876217bd63ab8427b01.html"
       ],
       "note": "主体代码91510500MACLDXKB64。评级机构原报告载2023新设及泸州江阳注册地；2025核准的同主体公开登记镜像住所在泸州龙马潭，不能把核准日当迁址日、勿用下属基金或产业投资集团的住所。"
+    },
+    {
+      "rank": 32,
+      "name": "四川新派餐饮管理有限公司",
+      "city": "成都",
+      "method": "contemporaneous-legal-domicile",
+      "source": "https://zh.wikisource.org/zh-hans/广东省广州市番禺区人民法院（2023）粤0113民初3357号民事判决书",
+      "corroboration": [
+        "https://zh.wikisource.org/zh-hans/广州铭晟文化旅游管理有限公司、广州新派餐饮管理有限公司等房屋租赁合同纠纷民事二审民事判决书",
+        "https://www.waiqicha.com/ds/d_1180716055674339098.html",
+        "https://www.hkexnews.hk/listedco/listconews/SEHK/2018/0912/LTN20180912019.pdf#page=26"
+      ],
+      "note": "同期两个不同案件的上网稿镜像都列明该旧名法定住所为成都市简阳市雄州大道南段389号旭海时代广场7层01号，公开工商同址并给信用代码91510100MA61XTL01A；港交所招股书仅确认设立和公司身份。"
     },
     {
       "rank": 33,
