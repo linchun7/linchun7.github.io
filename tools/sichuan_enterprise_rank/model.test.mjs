@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
-import {compareEdition, formatRevenue, key, query, validateEdition} from './model.mjs';
+import {compareEdition, formatRevenue, identityKey, key, query, unpackEditions, validateEdition} from './model.mjs';
 const read = async n => JSON.parse(await readFile(new URL(n,import.meta.url),'utf8'));
 const meta = await read('./data/index.json');
 const datasets = new Map();
@@ -48,4 +48,18 @@ test('filter, stable ranks and unknown deltas last in either direction', ()=>{
     assert.equal(sorted.at(-1).delta,null);
     assert.equal(new Set(sorted.map(r=>r.rank)).size,100);
   }
+});
+
+test('embedded editions preserve source precision and only connect evidenced identity', ()=>{
+  const data=Object.fromEntries(meta.editions.map(m=>[m.edition,datasets.get(m.edition).map(r=>m.hasCity?[r.name,r.revenueHundredYuan,r.city]:[r.name,r.revenueHundredYuan])]));
+  const rows=unpackEditions(data,meta);
+  const result=compareEdition(rows.get(2025),rows.get(2024));
+  assert.equal(query(result,{search:'成都世纪贸易'})[0].name,'成都京东世纪贸易有限公司');
+  assert.equal(query(result,{search:'成都世纪贸易'})[0].delta,0);
+  assert.equal(query(rows.get(2024),{search:'京东世纪'})[0].name,'成都世纪贸易有限公司');
+  assert.equal(identityKey('成都世纪贸易有限公司',2026),'成都世纪贸易有限公司');
+  assert.equal(result.find(r=>r.name==='四川能源发展集团有限责任公司').delta,null);
+  assert.equal(result.find(r=>r.name==='新希望六和股份有限公司').delta,null);
+  assert.notEqual(identityKey('中国东方电气集团有限公司',2021),identityKey('东方电气股份有限公司',2022));
+  assert.deepEqual(rows.get(2025).map(r=>r.revenueHundredYuan),datasets.get(2025).map(r=>r.revenueHundredYuan));
 });
