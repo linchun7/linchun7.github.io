@@ -55,9 +55,9 @@ test("supports verified city filter with no borrowed values or changed rank",()=
 });
 
 test("reading notes match the static page and identify 2026 registration provenance",()=>{
-  const note="按原榜营业收入排序。名次变化仅比较相邻两版的同一上榜主体。";
+  const note="按上年度营业收入排序。名次变化仅比较相邻两版的同一上榜主体。";
   for(const e of editions){
-    assert.equal(sourceNote(e,"sichuan"),note+(e.edition===2026?"2026 年版注册地来自同期分榜和公开资料，不是原综合榜字段。":""));
+    assert.equal(sourceNote(e,"sichuan"),note+(e.edition===2026?"注册地据同期分榜及公开资料补录。":""));
   }
   const html=readFileSync(new URL("index.html",import.meta.url),"utf8");
   assert.ok(html.includes('<p id="datasetNotes">说明：'+sourceNote(latest,"sichuan")+'</p>'));
