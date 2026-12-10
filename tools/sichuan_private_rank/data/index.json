@@ -6,8 +6,10 @@
       "dataYear": 2025,
       "publishedYear": 2026,
       "source": "https://www.sctyzx.gov.cn/tzzx/202610/54322770.html",
-      "columns": [],
-      "notes": "本版原榜未公布注册地。",
+      "columns": [
+        "city"
+      ],
+      "notes": "本版原榜未列注册地，依据同批分榜及公开资料核对补录。",
       "file": "data/2026.json"
     },
     {

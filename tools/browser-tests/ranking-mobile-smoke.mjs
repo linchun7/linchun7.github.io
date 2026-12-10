@@ -49,6 +49,20 @@ const specs = [
   ['sichuan_private_rank', 'editions', 'companySearch', 'revenueWan', 3],
 ];
 try {
+  const privateCityPage = await browser.newPage({ viewport: { width: 1280, height: 844 } });
+  try {
+    await privateCityPage.goto(base + '/tools/sichuan_private_rank/');
+    const city = privateCityPage.locator('#cityFilter');
+    const rows = privateCityPage.locator('#resultRows tr');
+    await city.locator('option[value="宜宾市"]').waitFor({ state: 'attached' });
+    assert.equal(await rows.count(), 100);
+    await city.selectOption('宜宾市');
+    assert.ok(await rows.count() > 0);
+    assert.ok((await rows.locator('[data-col=city]').allTextContents()).every(value => value === '宜宾市'));
+    assert.equal(await rows.getByRole('button', { name: '四川英发睿能科技股份有限公司', exact: true }).count(), 1);
+  } finally {
+    await privateCityPage.close();
+  }
   const sichuanComprehensiveURL = base + '/tools/sichuan_enterprise_rank/';
   const staticSichuan = await browser.newPage({ javaScriptEnabled: false });
   try {

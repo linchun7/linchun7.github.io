@@ -1,0 +1,173 @@
+{
+  "edition": 2026,
+  "scope": "只补充注册市州，不改综合榜名次、企业名或营收。",
+  "sources": {
+    "announcement": "https://www.sctyzx.gov.cn/tzzx/202610/54322770.html",
+    "companionLists": "https://m.maigoo.com/news/755800.html",
+    "manufacturingCrosscheck": "https://www.cnpp.cn/focus/3575315.html"
+  },
+  "companionRanks": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    37,
+    38,
+    39,
+    40,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79,
+    80,
+    81,
+    82,
+    83,
+    84,
+    85,
+    87,
+    88,
+    89,
+    90,
+    91,
+    93,
+    95,
+    96,
+    97,
+    98,
+    99,
+    100
+  ],
+  "individual": {
+    "8": {
+      "city": "成都市",
+      "urls": [
+        "https://di.hkex.com.hk/di/NSForm3A.aspx?ed=25%2F06%2F2026&fn=DA20260625E00307&lang=ZH&sa1=cl&sa2=ns&sc=02419&sced=25%2F06%2F2026&scsd=25%2F06%2F2025&sd=25%2F06%2F2025&sid=451365&src=Main&tk=ds"
+      ]
+    },
+    "24": {
+      "city": "成都市",
+      "urls": [
+        "https://zh.wikisource.org/wiki/%E9%87%91%E5%B7%9D%E7%9D%BF%E9%82%A6%E7%A7%9F%E8%B5%81%E6%9C%8D%E5%8A%A1%E9%83%A8%E4%B8%8E%E5%AD%99%E5%B0%8F%E8%81%AA%E3%80%81%E6%9D%8E%E9%9B%AA%E6%BA%90%E7%AD%89%E7%A7%9F%E8%B5%81%E5%90%88%E5%90%8C%E7%BA%A0%E7%BA%B7%E4%B8%80%E5%AE%A1%E6%B0%91%E4%BA%8B%E5%88%A4%E5%86%B3%E4%B9%A6",
+        "https://ggzyfw.beijing.gov.cn/ztxxtbr/20260601/2215239.html"
+      ]
+    },
+    "36": {
+      "city": "乐山市",
+      "urls": [
+        "https://big5.sse.com.cn/site/cht/www.sse.com.cn/disclosure/listedinfo/announcement/c/new/2026-05-01/603477_20260501_1A67.pdf#page=6"
+      ]
+    },
+    "41": {
+      "city": "成都市",
+      "urls": [
+        "https://qccdata.qichacha.com/ReportData/PDF/56da674eb114279ab742b3fe48e67890.pdf#page=90",
+        "https://www.maigoo.com/company/35226.html"
+      ]
+    },
+    "73": {
+      "city": "宜宾市",
+      "urls": [
+        "https://m.sme-gov.cn/sichuan/news/169134.html",
+        "https://www.maigoo.com/company/35922.html"
+      ]
+    },
+    "86": {
+      "city": "成都市",
+      "urls": [
+        "https://www.swpu.edu.cn/og/info/1028/3847.htm",
+        "https://shuidi.cn/company-036f675debec9f99594e2df2bb7e85da.html",
+        "https://scminex.com/newsinfo/1177190155555962880.html"
+      ]
+    },
+    "92": {
+      "city": "攀枝花市",
+      "urls": [
+        "https://static.cninfo.com.cn/finalpage/2026-12-03/1225703291.PDF#page=8"
+      ]
+    },
+    "94": {
+      "city": "成都市",
+      "urls": [
+        "https://www.urumqi.gov.cn/wlmqs/c119313/202508/cb78d5dd07294c94ace180fdb5e73e56/files/%E7%94%98%E6%B3%89%E5%A0%A1%E7%BB%8F%E5%BC%80%E5%8C%BA%E6%96%B0%E7%96%86%E4%B8%AD%E9%83%A8%E5%90%88%E7%9B%9B%E7%A1%85%E4%B8%9A%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8%E2%80%9C2%C2%B710%E2%80%9D%E5%9D%8D%E5%A1%8C%E4%BA%8B%E6%95%85%E8%B0%83%E6%9F%A5%E6%8A%A5%E5%91%8A.pdf#page=6"
+      ]
+    }
+  },
+  "jointEntry": {
+    "rank": 10,
+    "city": "成都市",
+    "members": [
+      {
+        "name": "成都蛟龙投资有限责任公司",
+        "url": "https://www.mee.gov.cn/xxgk2018/xxgk/xxgk01/202011/W020201123435348803546.pdf#page=749"
+      },
+      {
+        "name": "成都蛟龙经济开发有限公司",
+        "url": "https://www.bse.cn/disclosure/2021/2021-09-28/1632814536_120064.pdf#page=154"
+      }
+    ],
+    "note": "同版服务业榜以两家共同申报一行列成都市；各自公开记录指向双流及青羊，不作单一法人归并。"
+  }
+}
