@@ -2,6 +2,7 @@ import {readFileSync} from "node:fs";
 import assert from "node:assert/strict";
 import {test} from "node:test";
 import {validateIndex,validateRows,queryRows} from "./model.mjs";
+import {priorFor,changeFor,historyFor,companyDisplayName,sourceNote} from "../annual_rankings/comparison.mjs";
 const json=file=>JSON.parse(readFileSync(new URL(file,import.meta.url),"utf8"));
 const index=json("data/index.json");
 const editions=validateIndex(index), latest=editions[0], latestRows=validateRows(json(latest.file),latest);
@@ -51,4 +52,27 @@ test("supports verified city filter with no borrowed values or changed rank",()=
   assert.deepEqual(snapshot.index,index);
   assert.deepEqual(snapshot.documents["2026"],json(latest.file));
   assert.equal([...html.matchAll(/<td data-col="city">/g)].length,100);
+});
+
+test("reading notes match the static page and identify 2026 registration provenance",()=>{
+  const note="按上年度营业收入排序。名次变化仅比较相邻两版的同一上榜主体。";
+  for(const e of editions){
+    assert.equal(sourceNote(e,"sichuan"),note+(e.edition===2026?"注册地据同期分榜及公开资料补录。":""));
+  }
+  const html=readFileSync(new URL("index.html",import.meta.url),"utf8");
+  assert.ok(html.includes('<p id="datasetNotes">说明：'+sourceNote(latest,"sichuan")+'</p>'));
+});
+
+test("continues verified names and joint entries, but does not connect distinct New Hope applicants",()=>{
+  const get=year=>editions.find(e=>e.edition===year);
+  const lookup=year=>json(get(year).file).rows;
+  const e23=get(2023), e25=get(2025), e26=get(2026);
+  const xgimi=lookup(2023).find(r=>r.name==="极米科技股份有限公司");
+  const groupChild=lookup(2025).find(r=>r.name==="新希望六和股份有限公司");
+  const joint=lookup(2026).find(r=>r.name.startsWith("成都蛟龙港("));
+  assert.equal(changeFor(xgimi,priorFor(e23,editions,lookup,"sichuan")).delta,-8);
+  assert.equal(changeFor(groupChild,priorFor(e25,editions,lookup,"sichuan")).delta,null);
+  assert.deepEqual(historyFor(groupChild,e25,editions,lookup,"sichuan").map(x=>x.edition.edition),[2026,2025]);
+  assert.equal(companyDisplayName(joint.name,"sichuan"),"成都蛟龙港");
+  assert.equal(changeFor(joint,priorFor(e26,editions,lookup,"sichuan")).delta,2);
 });

@@ -12,3 +12,9 @@
 - 2021：[四川日报集团原榜报道](https://sichuan.scol.com.cn/ggxw/202110/58305965.html)，[转录](https://www.maigoo.com/news/605942.html)，逐行合计与[发布会报道](https://www.scjjrb.com/2021/10/09/wap_99293148.html)的 11,533.08 亿元吻合。
 
 以后仅为通过完整性校验并核对发布口径的 100 条数据增加版次，增加对应测试基线。运行 `node --test tools/sichuan_private_rank/model.test.mjs`。
+
+## 复核口径
+
+- 每版校验原榜名次 1–100 无缺项、营收按原榜次序不增、金额为整万元；主表换算为亿元，详情显示万元。六版 600 条的结构校验不等于 600 条重新对照发布原榜。
+- 相邻两版按同一上榜主体比较。极米经[发行人公告的历史沿革](https://big5.sse.com.cn/site/cht/www.sse.com.cn/disclosure/listedinfo/announcement/c/new/2024-08-30/688696_20240830_022N.pdf#page=75)确认同一主体更名；[2025 年发布报道](https://cbgc.scol.com.cn/news/6931217)确认由新希望六和替换新希望控股集团申报，不承接集团名次。成都蛟龙港是原榜持续列示的共同申报项，不作单一法人归并。
+- 2026 年补充项只记录注册地市州，不能用办公地址替代；证据分层详见 `data/2026-city-evidence.json`。2021–2025 按各版披露口径保留，不以最新注册地回填往年。
