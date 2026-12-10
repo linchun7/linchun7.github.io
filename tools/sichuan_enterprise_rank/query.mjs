@@ -73,9 +73,6 @@ function paint() {
 function updateSources(meta) {
   const src=mainSource(meta);
   $('datasetSource').replaceChildren('来源：四川省企业联合会、四川省企业家协会 · ',make('a',meta.edition+' 年版榜单',{href:src.url}));
-  const scope=$('registrationScope');
-  scope.hidden=meta.cityKind!=='registeredSupplement';
-  scope.textContent=scope.hidden?'':'注册地已核 '+meta.cityCoverage+' / '+meta.count+' 家，依据公开登记及披露资料补录。';
 }
 function changeYear(year, initial=false) {
   const rows=editions.get(year), meta=metaByYear.get(year);
