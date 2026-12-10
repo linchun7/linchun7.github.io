@@ -1,0 +1,51 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import {compareEdition, formatRevenue, key, query, validateEdition} from './model.mjs';
+const read = async n => JSON.parse(await readFile(new URL(n,import.meta.url),'utf8'));
+const meta = await read('./data/index.json');
+const datasets = new Map();
+const totals = [27923791800,31561432773,36391910400,33748855648,34347062920];
+const cutoffs = [53563400,54188369,56513700,75921700,82397631];
+test('five published editions have exact source totals, dates and stable ranks', async ()=>{
+  assert.deepEqual(meta.editions.map(m=>m.edition), [2021,2022,2023,2024,2025]);
+  assert.equal(meta.latest,2025);
+  for(const [i,m] of meta.editions.entries()){
+    const record = await read('./data/'+m.edition+'.json');
+    assert.equal(record.edition,m.edition);
+    assert.equal(m.fiscalYear,m.edition-1);
+    assert.equal(m.count,100);
+    assert.equal(m.hasCity,m.edition>=2024);
+    assert.ok(m.sources.length && m.sources.every(s=>s.url.startsWith('https://')));
+    const rows=validateEdition(record.rows,m);
+    datasets.set(m.edition,rows);
+    assert.equal(rows.reduce((sum,row)=>sum+row.revenueHundredYuan,0),totals[i]);
+    assert.equal(rows.at(-1).revenueHundredYuan,cutoffs[i]);
+  }
+  assert.equal(datasets.get(2025)[82].revenueHundredYuan,104626320);
+  assert.equal(datasets.get(2025)[98].revenueHundredYuan,83299561);
+});
+test('exact decimal and representation data, conservative yearly links', ()=>{
+  assert.equal(formatRevenue(83299561),'832,995.61');
+  assert.equal(formatRevenue(104626320),'1,046,263.20');
+  assert.equal(formatRevenue(56513700),'565,137');
+  assert.notEqual(key('新希望控股集团有限公司'),key('新希望六和股份有限公司'));
+  assert.equal(key('益海（广汉）粮油饲料有限公司'),key('益海 ( 广汉 ) 粮油饲料有限公司'));
+  const compared=compareEdition(datasets.get(2023),datasets.get(2022));
+  assert.equal(compared.find(r=>r.name==='通威集团有限公司').delta,3);
+  assert.ok(compareEdition(datasets.get(2021),null).every(r=>r.delta===null));
+  assert.ok(compareEdition(datasets.get(2024),datasets.get(2023)).every(r=>r.name!=='蜀道投资集团有限责任公司'));
+});
+test('filter, stable ranks and unknown deltas last in either direction', ()=>{
+  const rows=compareEdition(datasets.get(2025),datasets.get(2024));
+  const search=query(rows,{search:'成都', city:'成都'});
+  assert.ok(search.length>0 && search.every(r=>r.name.includes('成都') && r.city==='成都'));
+  const actual=query(rows,{field:'revenue',direction:'desc'});
+  assert.equal(actual[0].rank,1);
+  assert.equal(actual.at(-1).rank,100);
+  for(const direction of ['asc','desc']){
+    const sorted=query(rows,{field:'delta',direction});
+    assert.equal(sorted.at(-1).delta,null);
+    assert.equal(new Set(sorted.map(r=>r.rank)).size,100);
+  }
+});

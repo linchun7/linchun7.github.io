@@ -1,0 +1,77 @@
+{
+  "latest": 2025,
+  "editions": [
+    {
+      "edition": 2021,
+      "fiscalYear": 2020,
+      "count": 100,
+      "hasCity": false,
+      "sources": [
+        {
+          "label": "四川日报·四川在线刊载完整名单",
+          "url": "https://sichuan.scol.com.cn/ggxw/202112/58379568.html"
+        }
+      ]
+    },
+    {
+      "edition": 2022,
+      "fiscalYear": 2021,
+      "count": 100,
+      "hasCity": false,
+      "sources": [
+        {
+          "label": "四川省企业联合会、四川省企业家协会公告附件 1",
+          "url": "https://www.scecea.org.cn/uploadfile/2022/1216/20221216020221558.pdf#page=3"
+        }
+      ]
+    },
+    {
+      "edition": 2023,
+      "fiscalYear": 2022,
+      "count": 100,
+      "hasCity": false,
+      "sources": [
+        {
+          "label": "四川省企业联合会、四川省企业家协会公告附件 1",
+          "url": "https://www.scecea.org.cn/uploadfile/2024/0102/20240102042937680.pdf#page=3"
+        }
+      ]
+    },
+    {
+      "edition": 2024,
+      "fiscalYear": 2023,
+      "count": 100,
+      "hasCity": true,
+      "sources": [
+        {
+          "label": "四川日报·四川在线发布报道及榜单",
+          "url": "https://sichuan.scol.com.cn/ggxw/202409/82616541.html"
+        },
+        {
+          "label": "完整名单文字版",
+          "url": "https://www.cnpp.cn/focus/3512252.html"
+        }
+      ]
+    },
+    {
+      "edition": 2025,
+      "fiscalYear": 2024,
+      "count": 100,
+      "hasCity": true,
+      "sources": [
+        {
+          "label": "四川省企业联合会、四川省企业家协会发布材料",
+          "url": "https://www.scecea.org.cn/uploadfile/2025/0924/20250924025553678.pdf#page=2"
+        },
+        {
+          "label": "国际在线四川完整名单",
+          "url": "https://sc.cri.cn/2025-10-23/c962ece0-7ba0-9233-fcb3-d32a2be6bbc8.html"
+        },
+        {
+          "label": "四川日报·四川在线原榜图片",
+          "url": "https://sichuan.scol.com.cn/m/ggxw/202510/83142039.html"
+        }
+      ]
+    }
+  ]
+}
