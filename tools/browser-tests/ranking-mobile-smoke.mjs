@@ -80,6 +80,20 @@ try {
     await mining.getByRole('button', {name:'龙佰四川矿冶有限公司', exact:true}).click();
     const priorMiningYear = privateCityPage.locator('#companyDetailBody tr').filter({has:privateCityPage.getByRole('cell',{name:'2020',exact:true})});
     assert.deepEqual(await priorMiningYear.getByRole('cell').allTextContents(), ['2020','79','284,927']);
+    await privateCityPage.locator('#companyDetail form button').click();
+    for (const [year, name, priorDataYear, priorRank, priorRevenue] of [
+      ['2023','四川邦泰投资集团有限责任公司','2021','17','1,716,251'],
+      ['2024','四川盛屯锌锗科技有限公司','2022','56','633,818'],
+    ]) {
+      await privateSearch.fill('');
+      await privateEdition.selectOption(year);
+      await privateSearch.fill(name);
+      assert.equal(await rows.count(), 1);
+      await rows.getByRole('button',{name, exact:true}).click();
+      const prior = privateCityPage.locator('#companyDetailBody tr').filter({has:privateCityPage.getByRole('cell',{name:priorDataYear,exact:true})});
+      assert.deepEqual(await prior.getByRole('cell').allTextContents(), [priorDataYear,priorRank,priorRevenue]);
+      await privateCityPage.locator('#companyDetail form button').click();
+    }
   } finally {
     await privateCityPage.close();
   }
