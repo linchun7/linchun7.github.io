@@ -2,6 +2,7 @@ import {readFileSync} from "node:fs";
 import assert from "node:assert/strict";
 import {test} from "node:test";
 import {validateIndex,validateRows,queryRows} from "./model.mjs";
+import {mount} from "../annual_rankings/static-query.mjs";
 import {priorFor,changeFor,historyFor,companyDisplayName,sourceNote} from "../annual_rankings/comparison.mjs";
 const json=file=>JSON.parse(readFileSync(new URL(file,import.meta.url),"utf8"));
 const index=json("data/index.json");
@@ -75,4 +76,90 @@ test("continues verified names and joint entries, but does not connect distinct 
   assert.deepEqual(historyFor(groupChild,e25,editions,lookup,"sichuan").map(x=>x.edition.edition),[2026,2025]);
   assert.equal(companyDisplayName(joint.name,"sichuan"),"成都蛟龙港");
   assert.equal(changeFor(joint,priorFor(e26,editions,lookup,"sichuan")).delta,2);
+});
+
+test("leaves conflicting registration blank without dropping firms or searching evidence",()=>{
+  const affected=[{edition:2021,rank:14,revenueWan:1669852},{edition:2022,rank:27,revenueWan:1279111}];
+  const name="中国金属资源利用有限公司";
+  const html=readFileSync(new URL("index.html",import.meta.url),"utf8");
+  const snapshot=JSON.parse(html.match(/id="rankingData">(.*?)<\/script>/s)[1]);
+  for(const {edition,rank,revenueWan} of affected){
+    const e=editions.find(x=>x.edition===edition), doc=json(e.file), rows=validateRows(doc,e);
+    assert.deepEqual(snapshot.documents[edition],doc);
+    const [row]=queryRows(rows,name,"rank","asc",e.columns);
+    assert.deepEqual([row.rank,row.name,row.revenueWan,row.city],[rank,name,revenueWan,undefined]);
+    assert.ok(!queryRows(rows,"绵阳市","rank","asc",e.columns).includes(row));
+    for(const direction of ["asc","desc"])assert.equal(queryRows(rows,"","city",direction,e.columns).at(-1),row);
+    for(const city of ["",null,1])assert.throws(()=>validateRows({...doc,rows:rows.map(r=>r===row?{...r,city}:r)},e));
+  }
+});
+
+test("mounts the real query and keeps unknown addresses out of the filter and detail",()=>{
+  function node() {
+    const events={};
+    return {
+      children:[],dataset:{},textContent:"",value:"",firstChild:{},
+      append(...items){this.children.push(...items);},
+      replaceChildren(...items){this.children=items;},
+      addEventListener(name,callback){events[name]=callback;},
+      fire(name){events[name]();},
+      querySelector(){return node();},
+      setAttribute(){},
+      closest(){return node();},
+      createCaption(){return node();},
+      createTHead(){return node();},
+      createTBody(){return node();},
+      insertRow(){const row=node();this.append(row);return row;},
+      insertCell(){const cell=node();this.append(cell);return cell;},
+      showModal(){this.open=true;},
+      get rows(){return this.children;},
+      get cells(){return this.children;},
+      get options(){return this.children;}
+    };
+  }
+  const payload=readFileSync(new URL("index.html",import.meta.url),"utf8").match(/id="rankingData">(.*?)<\/script>/s)[1];
+  const fields=new Map();
+  const get=id=>{if(!fields.has(id))fields.set(id,node());return fields.get(id);};
+  get("rankingData").textContent=payload;
+  get("resultTable").querySelectorAll=()=>[];
+  get("resultRows").append(...Array.from({length:100},()=>{const tr=node();tr.insertCell();tr.insertCell();return tr;}));
+  const docSave=globalThis.document, optSave=globalThis.Option;
+  globalThis.document={getElementById:get,body:{dataset:{rankingName:"四川民营企业100强"}},createElement:node,createTextNode:text=>({textContent:text})};
+  globalThis.Option=function(text,value){this.textContent=text;this.value=value;};
+  try {
+    mount({validateIndex,validateRows,queryRows,kind:"sichuan"});
+    const sel=get("editions"), search=get("companySearch"), filter=get("cityFilter"), results=get("resultRows");
+    assert.equal(sel.value,"2026");
+    for(const edition of ["2021","2022"]){
+      sel.value=edition;sel.fire("change");
+      assert.equal(results.rows.length,100);
+      filter.value="绵阳市";filter.fire("change");
+      assert.ok(results.rows.length>1);
+      assert.ok(results.rows.every(r=>r.cells[1].children[0].children[0].textContent!=="中国金属资源利用有限公司"));
+      filter.value="";filter.fire("change");
+      search.value="中国金属资源利用有限公司";search.fire("input");
+      assert.equal(results.rows.length,1);
+      const cells=results.rows[0].cells;
+      assert.equal(cells.find(x=>x.dataset.col==="city").textContent,"—");
+      cells[1].children[0].fire("click");
+      assert.equal(get("companyDetail").open,true);
+      const facts=get("companyDetailBody").children[0].children;
+      assert.equal(facts[facts.findIndex(x=>x.textContent==="注册地")+1].textContent,"—");
+      search.value="";search.fire("input");
+    }
+  } finally {
+    if(docSave===undefined)delete globalThis.document;else globalThis.document=docSave;
+    if(optSave===undefined)delete globalThis.Option;else globalThis.Option=optSave;
+  }
+});
+
+test("recognizes Longbai mining legal rename without connecting a sibling or Tequ affiliates",()=>{
+  const get=year=>editions.find(e=>e.edition===year), lookup=year=>json(get(year).file).rows;
+  const compare=(year,rank)=>changeFor(lookup(year).find(r=>r.rank===rank),priorFor(get(year),editions,lookup,"sichuan"));
+  assert.equal(compare(2022,80).before.name,"四川龙蟒矿冶有限责任公司");
+  assert.equal(compare(2022,80).delta,-1);
+  assert.equal(compare(2023,70).delta,10);
+  assert.equal(compare(2022,76).before.name,"龙佰四川钛业有限公司");
+  assert.equal(compare(2022,14).delta,null);
+  assert.equal(compare(2023,18).delta,null);
 });

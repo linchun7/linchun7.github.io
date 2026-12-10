@@ -60,6 +60,26 @@ try {
     assert.ok(await rows.count() > 0);
     assert.ok((await rows.locator('[data-col=city]').allTextContents()).every(value => value === '宜宾市'));
     assert.equal(await rows.getByRole('button', { name: '四川英发睿能科技股份有限公司', exact: true }).count(), 1);
+    await city.selectOption('');
+    const privateEdition = privateCityPage.locator('#editions');
+    const privateSearch = privateCityPage.locator('#companySearch');
+    const metal = '中国金属资源利用有限公司';
+    for (const year of ['2021', '2022']) {
+      await privateEdition.selectOption(year);
+      assert.equal(await rows.count(), 100);
+      await city.selectOption('绵阳市');
+      assert.equal(await rows.getByRole('button', {name:metal, exact:true}).count(), 0);
+      await city.selectOption('');
+      await privateSearch.fill(metal);
+      assert.equal(await rows.count(), 1);
+      assert.equal(await rows.first().locator('[data-col=city]').textContent(), '—');
+      await privateSearch.fill('');
+    }
+    await privateSearch.fill('龙佰四川矿冶有限公司');
+    const mining = rows.filter({hasText:'龙佰四川矿冶有限公司'});
+    await mining.getByRole('button', {name:'龙佰四川矿冶有限公司', exact:true}).click();
+    const priorMiningYear = privateCityPage.locator('#companyDetailBody tr').filter({has:privateCityPage.getByRole('cell',{name:'2020',exact:true})});
+    assert.deepEqual(await priorMiningYear.getByRole('cell').allTextContents(), ['2020','79','284,927']);
   } finally {
     await privateCityPage.close();
   }
