@@ -49,6 +49,57 @@ const specs = [
   ['sichuan_private_rank', 'editions', 'companySearch', 'revenueWan', 3],
 ];
 try {
+  const sichuanComprehensiveURL = base + '/tools/sichuan_enterprise_rank/';
+  const staticSichuan = await browser.newPage({ javaScriptEnabled: false });
+  try {
+    await staticSichuan.goto(sichuanComprehensiveURL);
+    assert.equal(await staticSichuan.locator('#resultRows tr').count(), 100);
+    assert.equal(await staticSichuan.locator('#resultRows tr').first().locator('[data-col=name]').textContent(), '通威集团有限公司');
+    assert.match(await staticSichuan.locator('#resultStatus').textContent(), /2025 年版 · 统计 2024 年/);
+    assert.equal(await staticSichuan.locator('link[rel=canonical]').getAttribute('href'), 'https://www.linchun.com.cn/tools/sichuan_enterprise_rank/');
+  } finally {
+    await staticSichuan.close();
+  }
+  for (const width of [390, 1280]) {
+    const page = await browser.newPage({ viewport: { width, height: 844 } });
+    try {
+      await page.goto(sichuanComprehensiveURL);
+      const rows = page.locator('#resultRows tr');
+      const city = page.locator('#cityFilter');
+      const search = page.locator('#companySearch');
+      const edition = page.locator('#editions');
+      await city.locator('option[value="成都"]').waitFor({ state: 'attached' });
+      await city.selectOption('成都');
+      assert.equal(await rows.count(), 64);
+      await city.selectOption('');
+      await search.fill('通威');
+      assert.equal(await rows.count(), 1);
+      await rows.first().getByRole('button', { name: '通威集团有限公司' }).click();
+      await page.waitForFunction(() => document.querySelectorAll('#detailHistory tr').length === 5);
+      assert.match(await page.locator('#detailHistory').textContent(), /24,137,998/);
+      await page.locator('#companyDetails').getByRole('button', { name: '关闭详情' }).click();
+      await page.locator('#companyDetails').waitFor({ state: 'hidden' });
+      await search.fill('');
+      if (width === 390) {
+        const toggle = page.locator('#rank-full-table');
+        await toggle.check();
+        assert.equal(await rows.first().locator('[data-col=delta]').isVisible(), true);
+      }
+      const revenue = page.locator('button[data-sort=revenue]');
+      await revenue.click();
+      assert.equal(await revenue.locator('..').getAttribute('aria-sort'), 'descending');
+      await revenue.click();
+      assert.equal(await rows.first().locator('[data-col=revenueWan]').textContent(), '823,976.31');
+      await edition.selectOption('2023');
+      await page.waitForFunction(() => document.querySelector('#resultStatus').textContent.startsWith('2023 年版'));
+      assert.equal(await rows.count(), 100);
+      assert.equal(await city.isVisible(), false);
+      assert.equal(new URL(page.url()).searchParams.get('year'), '2023');
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), true);
+    } finally {
+      await page.close();
+    }
+  }
   // FY2014 Minzu is discoverable, but its qualified figures only belong in its own annual detail.
   for (const width of [1280, 390]) {
     const page = await browser.newPage({ viewport: { width, height: 844 } });
