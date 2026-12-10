@@ -1,4 +1,4 @@
-import {cityLabel, compareEdition, formatRevenue, historyEvidenceFor, identityKey, mainSource, query, sortFields, unpackEditions} from './model.mjs?v=5';
+import {cityAllLabel, cityLabel, compareEdition, formatRevenue, historyEvidenceFor, identityKey, mainSource, query, sortFields, unpackEditions} from './model.mjs?v=6';
 const $ = id => document.getElementById(id);
 const {manifest,documents} = JSON.parse($('rankManifest').textContent);
 const metaByYear = new Map(manifest.editions.map(meta => [meta.edition, meta]));
@@ -75,7 +75,7 @@ function updateSources(meta) {
   $('datasetSource').replaceChildren('来源：四川省企业联合会、四川省企业家协会 · ',make('a',meta.edition+' 年版榜单',{href:src.url}));
   const scope=$('registrationScope');
   scope.hidden=meta.cityKind!=='registeredSupplement';
-  scope.textContent=scope.hidden?'':'注册地已核 '+meta.cityCoverage+' / '+meta.count+' 家，依据同年公开资料补录。';
+  scope.textContent=scope.hidden?'':'注册地已核 '+meta.cityCoverage+' / '+meta.count+' 家，依据公开登记及披露资料补录。';
 }
 function changeYear(year, initial=false) {
   const rows=editions.get(year), meta=metaByYear.get(year);
@@ -86,7 +86,7 @@ function changeYear(year, initial=false) {
   if (!cities.includes(state.city)) state.city='';
   if (!meta.hasCity && state.field==='city') {state.field='rank';state.direction='asc';}
   const hydrate=initial && year===manifest.latest && state.field==='rank' && state.direction==='asc';
-  if (!hydrate) cityBox.replaceChildren(new Option('全部地区',''),...cities.map(city=>new Option(city,city)));
+  if (!hydrate) cityBox.replaceChildren(new Option(cityAllLabel(meta),''),...cities.map(city=>new Option(city,city)));
   cityBox.value=state.city;
   $('cityColumn').hidden=!meta.hasCity;
   $('cityField').hidden=!meta.hasCity;
