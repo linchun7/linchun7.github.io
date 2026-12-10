@@ -204,6 +204,10 @@ try {
       await city.selectOption('遂宁');
       assert.ok(await rows.count()>0);
       assert.ok((await rows.locator('[data-col=city]').allTextContents()).every(x=>x==='遂宁'));
+      await city.selectOption('成都');
+      const newChengduRow = rows.filter({has:page.getByRole('button',{name:'四川新派餐饮管理有限公司',exact:true})});
+      assert.equal(await newChengduRow.count(), 1);
+      assert.equal(await newChengduRow.locator('[data-col=city]').textContent(), '成都');
       await city.selectOption('');
       assert.equal(new URL(page.url()).searchParams.get('year'), '2023');
       await page.reload();
@@ -219,6 +223,15 @@ try {
         assert.equal(await city.locator('option[value=""]').textContent(), '全部注册地');
         assert.equal(await page.locator('#registrationScope').count(), 0);
         assert.doesNotMatch(await page.locator('.workspace-footer').textContent(), /注册地已核|核对补录/);
+        if (year === '2022') {
+          await city.selectOption('成都');
+          for (const name of ['中嘉汽车制造（成都）有限公司', '太平人寿保险有限公司四川分公司']) {
+            const newChengduRow = rows.filter({has:page.getByRole('button',{name,exact:true})});
+            assert.equal(await newChengduRow.count(), 1);
+            assert.equal(await newChengduRow.locator('[data-col=city]').textContent(), '成都');
+          }
+          await city.selectOption('');
+        }
         await search.fill('凉山矿业股份有限公司');
         assert.equal(await rows.count(), 1);
         assert.equal(await rows.first().locator('[data-col=city]').textContent(), '凉山');
