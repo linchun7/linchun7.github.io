@@ -133,6 +133,17 @@
       "note": "两期发行文件同住所同代码，非母公司成都兴城。"
     },
     {
+      "rank": 14,
+      "name": "四川公路桥梁建设集团有限公司",
+      "city": "成都",
+      "method": "same-entity-registration-continuity",
+      "source": "https://static.sse.com.cn/disclosure/bond/announcement/company/c/3552551010812757.pdf#page=34",
+      "corroboration": [
+        "https://www.cygs.com/upload/file/2023-02-17/6381226847175703905736206.pdf#page=4"
+      ],
+      "note": "2019 上交所募集 p34 与 2023 四川成渝公告 p4，同一本体住所、后件列码 9151000020181190XN，非上市股份公司。"
+    },
+    {
       "rank": 15,
       "name": "中国五冶集团有限公司",
       "city": "成都",
@@ -160,6 +171,40 @@
       "source": "https://static.sse.com.cn/disclosure/bond/announcement/company/c/2021-04-21/4163910625281157662279605.pdf#page=109"
     },
     {
+      "rank": 22,
+      "name": "中国东方电气集团有限公司",
+      "city": "成都",
+      "method": "same-entity-registration-continuity",
+      "source": "https://www.chinamoney.com.cn/dqs/cm-s-notice-query/fileDownLoad.do?contentId=1953815&mode=open&priority=0#page=27",
+      "corroboration": [
+        "https://static.cninfo.com.cn/finalpage/2020-08-28/1208276055.PDF#page=162"
+      ],
+      "note": "本体 FY2020 年报 p27 及 上市子公司中报 p162 明列本体成都蜀汉路，勿套股份公司。"
+    },
+    {
+      "rank": 23,
+      "name": "中铁八局集团有限公司",
+      "city": "成都",
+      "method": "same-entity-registration-continuity",
+      "source": "https://www.crecg.com/eportal/fileDir/chinazt/resource/cms/article/3238/37850/%E4%B8%AD%E5%9B%BD%E4%B8%AD%E9%93%81%EF%BC%9A%E4%B8%AD%E4%BF%A1%E5%BB%BA%E6%8A%95%E8%AF%81%E5%88%B8%E5%85%B3%E4%BA%8E%E4%B8%AD%E5%9B%BD%E4%B8%AD%E9%93%81%E8%82%A1%E4%BB%BD%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8%E5%8F%91%E8%A1%8C%E8%82%A1%E4%BB%BD%E8%B4%AD%E4%B9%B0%E8%B5%84%E4%BA%A7%E4%B9%8B%E7%8B%AC%E7%AB%8B%E8%B4%A2%E5%8A%A1%E9%A1%BE%E9%97%AE%E6%8A%A5%E5%91%8A.pdf#page=435",
+      "corroboration": [
+        "https://www.bjqcc.com/storage/posts/July2021/gPareKeHRffznUNEZwOx.pdf#page=16",
+        "https://ggzy.qingdao.gov.cn/PortalQDManage/ShareResources/CorpInfo?corpGuid=c8289748-d5b5-4733-b783-3c1fcf2222a2"
+      ],
+      "note": "中国中铁独立财务顾问报告与2021披露、青岛公共资源法人资料列同一地址，信用代码91510100201973538N。"
+    },
+    {
+      "rank": 24,
+      "name": "四川广润投资发展集团有限公司",
+      "city": "成都",
+      "method": "same-entity-registration-continuity",
+      "source": "https://static.cninfo.com.cn/finalpage/2021-09-08/1210988088.PDF#page=20",
+      "corroboration": [
+        "https://epaper.cs.com.cn/zgzqb/images/2020-02/29/B027/ZQBXP0270229C.pdf#page=1"
+      ],
+      "note": "2021 巨潮中伦法律意见 p20 及 2020 证券报公告 p1 均为成都青羊区，不把街道当连续。"
+    },
+    {
       "rank": 25,
       "name": "四川九洲投资控股集团有限公司",
       "city": "绵阳",
@@ -182,12 +227,48 @@
       "note": "法人住所为猛追湾街6号，区别于猛追湾街26号的下属公司。"
     },
     {
+      "rank": 28,
+      "name": "中国水利水电第七工程局有限公司",
+      "city": "成都",
+      "method": "same-entity-registration-continuity",
+      "source": "https://static.sse.com.cn/disclosure/bond/announcement/company/c/382462871508636683182445.pdf#page=46",
+      "corroboration": [
+        "https://static.sse.com.cn/bond/bridge2/disclosure/announcement/c/202310/035769_20231025_QBXP.pdf#page=44"
+      ],
+      "note": "2020 上交所自身募集 p46 及 2023 上交所法律意见 p44 同一住所，后件码 91510000201827469M。当前 PR 仅填 2022 #23。"
+    },
+    {
       "rank": 29,
       "name": "宜宾天原集团股份有限公司",
       "city": "宜宾",
       "source": "https://static.cninfo.com.cn/finalpage/2021-04-28/1209829666.PDF#page=134",
       "note": "FY2020年报明确法人住所与统一社会信用代码9151150020885067X6。",
       "method": "issuer-disclosure-register"
+    },
+    {
+      "rank": 30,
+      "name": "中铁二十三局集团有限公司",
+      "city": "成都",
+      "method": "same-entity-registration-continuity",
+      "source": "https://static.cninfo.com.cn/finalpage/2015-09-24/1201629584.PDF#page=2",
+      "corroboration": [
+        "https://jtt.hunan.gov.cn/jtt/xxgk/zdlyxxgk/xyxx/202204/t20220425_22746996.html",
+        "https://lei.bloomberg.com/leis/view/300300HKQOLMTR7PAM96",
+        "https://pdsyx.zfcg.henan.gov.cn/cmsweb81e27e/pdsyx/cgxx/fzfcggg/webinfo/2025/11/1883789.htm",
+        "https://zh.wikisource.org/wiki/%E6%B9%96%E5%8C%97%E7%9C%81%E4%BA%A4%E9%80%9A%E8%A7%84%E5%88%92%E8%AE%BE%E8%AE%A1%E9%99%A2%E8%82%A1%E4%BB%BD%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8%E3%80%81%E4%B8%AD%E9%93%81%E4%BA%8C%E5%8D%81%E4%B8%89%E5%B1%80%E9%9B%86%E5%9B%A2%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8%E6%A3%80%E9%AA%8C%E5%90%88%E5%90%8C%E7%BA%A0%E7%BA%B7%E6%B0%91%E4%BA%8B%E4%B8%80%E5%AE%A1%E6%B0%91%E4%BA%8B%E5%88%A4%E5%86%B3%E4%B9%A6"
+      ],
+      "note": "巨潮历史公告明列成都住所；同期法院文书镜像（2021）川0193民初9606号明列本体成都高新区地址。湖南交通厅2022公告确认同主体代码91510100740338242L；LEI及河南供采同址。"
+    },
+    {
+      "rank": 31,
+      "name": "宜宾丝丽雅集团有限公司",
+      "city": "宜宾",
+      "method": "issuer-disclosure-register",
+      "source": "https://www.sse.com.cn/disclosure/listedinfo/announcement/c/2021-01-20/605077_20210120_1.pdf#page=131",
+      "corroboration": [
+        "https://static.sse.com.cn/bond/bridge2/disclosure/announcement/c/202310/035619_20231023_7YA8.pdf#page=47"
+      ],
+      "note": "2021上交所华康招股书披露该本体住所宜宾市南岸经济技术开发区航天路，2023母公司债券披露同名同址、同体代码9151150020885104X8。"
     },
     {
       "rank": 34,
@@ -256,12 +337,35 @@
       "announcement": "https://sichuan.scol.com.cn/ggxw/202110/58305965.html"
     },
     {
+      "rank": 44,
+      "name": "四川苏宁易购销售有限公司",
+      "city": "成都",
+      "method": "same-entity-registration-continuity",
+      "source": "https://static.cninfo.com.cn/finalpage/2020-08-29/1208325108.PDF#page=146",
+      "corroboration": [
+        "https://static.cninfo.com.cn/finalpage/2022-04-30/1213266282.PDF#page=157"
+      ],
+      "note": "上市母公司2020中期和2021年度会计报表均在旗下企业注册地列明本体成都，不取母公司南京注册地。"
+    },
+    {
       "rank": 45,
       "name": "成都红旗连锁股份有限公司",
       "city": "成都",
       "method": "same-edition-private-ranking-register",
       "source": "https://www.maigoo.com/news/605942.html",
       "announcement": "https://sichuan.scol.com.cn/ggxw/202110/58305965.html"
+    },
+    {
+      "rank": 46,
+      "name": "中建八局西南建设工程有限公司",
+      "city": "成都",
+      "method": "same-entity-registration-continuity",
+      "source": "https://static.sse.com.cn/bond/bridge2/disclosure/announcement/c/202407/047014_20240708_XHEF.pdf#page=64",
+      "corroboration": [
+        "https://www.cbi360.net/hhb/sg_2270843/fy_22353821.html",
+        "https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3719/site/attach/0/f57ba2e7f2704f2e8e645f5a7fc858e5.pdf#page=77"
+      ],
+      "note": "上交所母公司披露注册地，与（2022）川04民终473号公开判决镜像的本体住所成都、统一社会信用代码91510100621887126C吻合；判决确认本体原名四川省泰隆建设集团有限公司，未确定具体更名日。"
     },
     {
       "rank": 51,
@@ -737,6 +841,20 @@
         "https://www.cbi360.net/hhb/sg_738252/gs/"
       ],
       "note": "法人住所为猛追湾街6号，区别于猛追湾街26号的下属公司。"
+    },
+    {
+      "rank": 29,
+      "name": "中铁二十三局集团有限公司",
+      "city": "成都",
+      "method": "same-entity-registration-continuity",
+      "source": "https://static.cninfo.com.cn/finalpage/2015-09-24/1201629584.PDF#page=2",
+      "corroboration": [
+        "https://jtt.hunan.gov.cn/jtt/xxgk/zdlyxxgk/xyxx/202204/t20220425_22746996.html",
+        "https://lei.bloomberg.com/leis/view/300300HKQOLMTR7PAM96",
+        "https://pdsyx.zfcg.henan.gov.cn/cmsweb81e27e/pdsyx/cgxx/fzfcggg/webinfo/2025/11/1883789.htm",
+        "https://zh.wikisource.org/wiki/%E6%B9%96%E5%8C%97%E7%9C%81%E4%BA%A4%E9%80%9A%E8%A7%84%E5%88%92%E8%AE%BE%E8%AE%A1%E9%99%A2%E8%82%A1%E4%BB%BD%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8%E3%80%81%E4%B8%AD%E9%93%81%E4%BA%8C%E5%8D%81%E4%B8%89%E5%B1%80%E9%9B%86%E5%9B%A2%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8%E6%A3%80%E9%AA%8C%E5%90%88%E5%90%8C%E7%BA%A0%E7%BA%B7%E6%B0%91%E4%BA%8B%E4%B8%80%E5%AE%A1%E6%B0%91%E4%BA%8B%E5%88%A4%E5%86%B3%E4%B9%A6"
+      ],
+      "note": "巨潮历史公告明列成都住所；同期法院文书镜像（2021）川0193民初9606号明列本体成都高新区地址。湖南交通厅2022公告确认同主体代码91510100740338242L；LEI及河南供采同址。"
     },
     {
       "rank": 31,
@@ -1300,6 +1418,17 @@
       "note": "法人住所为猛追湾街6号，区别于猛追湾街26号的下属公司。"
     },
     {
+      "rank": 28,
+      "name": "成都城建投资管理集团有限责任公司",
+      "city": "成都",
+      "method": "same-entity-registration-continuity",
+      "source": "https://static.sse.com.cn/disclosure/bond/announcement/company/c/new/2022-10-27/138520_20221027_2_rdD6ykTs.pdf#page=35",
+      "corroboration": [
+        "https://static.sse.com.cn/disclosure/bond/announcement/company/c/new/2023-04-28/115058_20230428_1FCX.pdf#page=17"
+      ],
+      "note": "本体2022上交所募集 p35 及 FY2022审计 p17，不混成都兴城。"
+    },
+    {
       "rank": 29,
       "name": "宜宾丝丽雅集团有限公司",
       "city": "宜宾",
@@ -1786,6 +1915,17 @@
       ],
       "note": "核到统一代码91510105MA7G7X82XF、成都青羊光华北5路266号。2023与2025同址，不取其子公司。",
       "method": "same-entity-registration-continuity"
+    },
+    {
+      "rank": 28,
+      "name": "四川峨胜水泥集团股份有限公司",
+      "city": "乐山",
+      "method": "same-entity-registration-continuity",
+      "source": "https://lei.bloomberg.com/leis/view/300300T8WR6W82QJBR74",
+      "corroboration": [
+        "https://reportdocs.static.szse.cn/UpFiles/rasinfodisc1/202312/RAS_202312_302130F5B8316CAE434CB3BEDD724DB1C1E4AD.pdf#page=108"
+      ],
+      "note": "2023 LEI 与 同期深交所招股披露 p108 均乐山峨眉山市，前者码 91511100207451765J，两个来源分别列绥山镇和九里镇。后续乐山农商行年报列绥山镇。仅填市级。"
     },
     {
       "rank": 29,
@@ -2387,6 +2527,18 @@
       ],
       "note": "核到统一代码91510105MA7G7X82XF、成都青羊光华北5路266号。2023与2025同址，不取其子公司。",
       "method": "same-entity-registration-continuity"
+    },
+    {
+      "rank": 26,
+      "name": "成都京东世纪贸易有限公司",
+      "city": "成都",
+      "method": "same-entity-registration-continuity",
+      "source": "https://resource.emagecompany.com/sichuan/2025sichuanmy100.html",
+      "corroboration": [
+        "https://m.yuxi.gov.cn/yxs/ztb/20240723/1544389.html",
+        "https://www.ccgp.gov.cn/cggg/zygg/zbgg/202607/t20260721_26979175.htm"
+      ],
+      "note": "同版独立业别榜注册地字段及两份政府采购原件交叉印证成都，2025市商务公示转载匹配统一社会信用代码91510107698868804J。仅此全称，不以此补2024榜短名。"
     },
     {
       "rank": 27,
