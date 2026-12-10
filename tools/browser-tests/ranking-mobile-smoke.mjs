@@ -131,7 +131,7 @@ try {
       assert.equal(await city.isVisible(), true);
       assert.equal(await page.locator('#cityFilterLabel').textContent(),'注册地');
       assert.equal(await city.locator('option[value=""]').textContent(),'全部注册地');
-      assert.match(await page.locator('#registrationScope').textContent(), /注册地已核 30 \/ 100/);
+      assert.match(await page.locator('#registrationScope').textContent(), /注册地已核 46 \/ 100/);
       assert.ok((await rows.locator('td[data-col=revenueWan]').allTextContents()).every(value => /^[\d,]+\.\d{2}$/.test(value)));
       await city.selectOption('遂宁');
       assert.ok(await rows.count()>0);
