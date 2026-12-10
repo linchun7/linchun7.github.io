@@ -1,4 +1,4 @@
-import {cityLabel, compareEdition, formatRevenue, historyEvidenceFor, identityKey, mainSource, query, sortFields, unpackEditions} from './model.mjs?v=4';
+import {cityLabel, compareEdition, formatRevenue, historyEvidenceFor, identityKey, mainSource, query, sortFields, unpackEditions} from './model.mjs?v=5';
 const $ = id => document.getElementById(id);
 const {manifest,documents} = JSON.parse($('rankManifest').textContent);
 const metaByYear = new Map(manifest.editions.map(meta => [meta.edition, meta]));

@@ -32,7 +32,7 @@ export const sortFields = Object.freeze(fields);
 export const formatRevenue = value => {
   const whole = Math.trunc(value / 100);
   const cents = value % 100;
-  return whole.toLocaleString('zh-CN') + (cents ? '.' + String(cents).padStart(2, '0') : '');
+  return whole.toLocaleString('zh-CN') + '.' + String(cents).padStart(2, '0');
 };
 export function validateEdition(rows, meta) {
   if (!Array.isArray(rows) || rows.length !== meta.count) throw new Error('Invalid row count');

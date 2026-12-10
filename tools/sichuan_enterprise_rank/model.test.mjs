@@ -29,7 +29,8 @@ test('five published editions have exact source totals, dates and stable ranks',
 test('exact decimal and representation data, conservative yearly links', ()=>{
   assert.equal(formatRevenue(83299561),'832,995.61');
   assert.equal(formatRevenue(104626320),'1,046,263.20');
-  assert.equal(formatRevenue(56513700),'565,137');
+  assert.equal(formatRevenue(56513700),'565,137.00');
+  assert.equal(formatRevenue(100101),'1,001.01');
   assert.notEqual(key('新希望控股集团有限公司'),key('新希望六和股份有限公司'));
   assert.equal(key('益海（广汉）粮油饲料有限公司'),key('益海 ( 广汉 ) 粮油饲料有限公司'));
   const compared=compareEdition(datasets.get(2023),datasets.get(2022));
