@@ -84,7 +84,8 @@ jobs:
   browser:
     if: github.event_name != 'schedule' && !(github.event_name == 'workflow_dispatch' && inputs.run_updates)
     name: 静态工具浏览器测试 (${{ matrix.browser }})
-    runs-on: ubuntu-latest
+    # Keep browser dependencies stable across ubuntu-latest image rollouts.
+    runs-on: ubuntu-24.04
     timeout-minutes: 30
     strategy:
       fail-fast: false
