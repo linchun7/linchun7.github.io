@@ -99,3 +99,19 @@ test('registered city takes precedence over the source locality', async ()=>{
   assert.equal(row.sourceCity,'德阳');
   assert.equal(row.city,'成都');
 });
+
+test('public entry omits registration verification progress in all editions', async ()=>{
+  const readText = path => readFile(new URL(path, import.meta.url), 'utf8');
+  const html = await readText('./index.html');
+  const script = await readText('./query.mjs');
+  assert.doesNotMatch(html + script, /注册地已核|registrationScope|cityCoverage/);
+  assert.match(html, /未确认的以「—」显示/);
+  assert.match(html, /“较上年”由本站计算/);
+  const embedded = JSON.parse(html.match(/<script type="application\/json" id="rankManifest">([^<]+)<\/script>/)[1]);
+  assert.equal(embedded.manifest.editions.length, 5);
+  for (const edition of embedded.manifest.editions) {
+    assert.equal(embedded.documents[edition.edition].length, 100);
+    assert.equal(edition.fiscalYear, edition.edition - 1);
+    assert.ok(!Object.hasOwn(edition, 'cityCoverage'));
+  }
+});
