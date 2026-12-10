@@ -58,12 +58,35 @@
       "note": "早期集团注册披露和后续审计同城，非成都建工。"
     },
     {
+      "rank": 7,
+      "name": "中铁二局集团有限公司",
+      "city": "成都",
+      "method": "same-entity-registration-continuity",
+      "source": "https://www.yangchun.gov.cn/attachment/0/49/49570/744850.pdf#page=118",
+      "corroboration": [
+        "https://ggzy.qingdao.gov.cn/PortalQDManage/ShareResources/CorpInfo?corpGuid=a3bab9c0-2378-4eaa-8b85-536fe610bc46"
+      ],
+      "note": "2021 营业执照登记成都市金牛区通锦路16号，统一代码91510100MA61RKR7X3；政府交易法人档案同址。"
+    },
+    {
       "rank": 8,
       "name": "蓝润集团有限公司",
       "city": "成都",
       "method": "same-edition-private-ranking-register",
       "source": "https://www.maigoo.com/news/605942.html",
       "announcement": "https://sichuan.scol.com.cn/ggxw/202110/58305965.html"
+    },
+    {
+      "rank": 9,
+      "name": "四川华西集团有限公司",
+      "city": "成都",
+      "method": "same-entity-registration-continuity",
+      "source": "https://pdf.dfcfw.com/pdf/H2_AN202212151581119157_1.pdf#page=36",
+      "corroboration": [
+        "https://www.huashi.sc.cn/info/1182/1649.htm",
+        "https://www.huashi.sc.cn/info/1182/6266.htm"
+      ],
+      "note": "2022 发行人募集说明书载明法定住所，2021和2025发行人官网同址。"
     },
     {
       "rank": 10,
@@ -197,6 +220,17 @@
       "method": "same-edition-private-ranking-register",
       "source": "https://www.maigoo.com/news/605942.html",
       "announcement": "https://sichuan.scol.com.cn/ggxw/202110/58305965.html"
+    },
+    {
+      "rank": 40,
+      "name": "中国水利水电第五工程局有限公司",
+      "city": "成都",
+      "method": "same-entity-registration-continuity",
+      "source": "https://static.sse.com.cn/bond/bridge2/disclosure/announcement/c/202303/025504_20230314_49X9.pdf#page=43",
+      "corroboration": [
+        "https://static.sse.com.cn/bond/bridge2/disclosure/announcement/c/202310/035769_20231025_QBXP.pdf#page=42"
+      ],
+      "note": "截至2022-06-30律师核验2020年成都双流营业执照，统一代码91510000205804264E。"
     },
     {
       "rank": 41,
@@ -423,6 +457,14 @@
         "https://zh.wikisource.org/zh-hans/%E5%8D%97%E4%BA%AC%E5%AE%87%E5%88%9B%E7%9F%B3%E5%8C%96%E5%B7%A5%E7%A8%8B%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8%E3%80%81%E4%B8%AD%E5%9B%BD%E6%88%90%E8%BE%BE%E5%B7%A5%E7%A8%8B%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8%E6%89%BF%E6%8F%BD%E5%90%88%E5%90%8C%E7%BA%A0%E7%BA%B7%E6%B0%91%E4%BA%8B%E4%B8%80%E5%AE%A1%E6%B0%91%E4%BA%8B%E5%88%A4%E5%86%B3%E4%B9%A6",
         "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=8916425&stockid=688633"
       ]
+    },
+    {
+      "rank": 99,
+      "name": "四川成渝高速公路股份有限公司",
+      "city": "成都",
+      "method": "issuer-disclosure-register",
+      "source": "https://static.cninfo.com.cn/finalpage/2021-03-31/1209490175.PDF#page=8",
+      "note": "FY2020同主体年报注册地址。"
     }
   ],
   "2022": [
@@ -487,6 +529,18 @@
       ]
     },
     {
+      "rank": 7,
+      "name": "四川华西集团有限公司",
+      "city": "成都",
+      "method": "same-entity-registration-continuity",
+      "source": "https://pdf.dfcfw.com/pdf/H2_AN202212151581119157_1.pdf#page=36",
+      "corroboration": [
+        "https://www.huashi.sc.cn/info/1182/1649.htm",
+        "https://www.huashi.sc.cn/info/1182/6266.htm"
+      ],
+      "note": "2022 发行人募集说明书载明法定住所，2021和2025发行人官网同址。"
+    },
+    {
       "rank": 8,
       "name": "四川公路桥梁建设集团有限公司",
       "city": "成都",
@@ -549,6 +603,17 @@
       ]
     },
     {
+      "rank": 14,
+      "name": "中铁二局集团有限公司",
+      "city": "成都",
+      "method": "same-entity-registration-continuity",
+      "source": "https://www.yangchun.gov.cn/attachment/0/49/49570/744850.pdf#page=118",
+      "corroboration": [
+        "https://ggzy.qingdao.gov.cn/PortalQDManage/ShareResources/CorpInfo?corpGuid=a3bab9c0-2378-4eaa-8b85-536fe610bc46"
+      ],
+      "note": "2021 营业执照登记成都市金牛区通锦路16号，统一代码91510100MA61RKR7X3；政府交易法人档案同址。"
+    },
+    {
       "rank": 15,
       "name": "中国五冶集团有限公司",
       "city": "成都",
@@ -605,6 +670,18 @@
       ]
     },
     {
+      "rank": 21,
+      "name": "中铁八局集团有限公司",
+      "city": "成都",
+      "method": "same-entity-registration-continuity",
+      "source": "https://ggzyfw.beijing.gov.cn/ztxxtbr/20221113/1218680.html",
+      "corroboration": [
+        "https://ggzy.qingdao.gov.cn/PortalQDManage/ShareResources/CorpInfo?corpGuid=c8289748-d5b5-4733-b783-3c1fcf2222a2",
+        "https://gxq.cq.gov.cn/zwgk_202/fdzdgknr/yjya/ydqk/202606/t20260616_15756372.html"
+      ],
+      "note": "2022 北京政府交易主体行政区域，青岛法人机构地址及重庆政府公开调查原件同代码、同城。"
+    },
+    {
       "rank": 24,
       "name": "四川九洲投资控股集团有限公司",
       "city": "绵阳",
@@ -634,6 +711,17 @@
         "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=10141773&stockid=000858"
       ],
       "note": "不同登记街道均在宜宾，不套成都子公司。"
+    },
+    {
+      "rank": 32,
+      "name": "中国水利水电第五工程局有限公司",
+      "city": "成都",
+      "method": "same-entity-registration-continuity",
+      "source": "https://static.sse.com.cn/bond/bridge2/disclosure/announcement/c/202303/025504_20230314_49X9.pdf#page=43",
+      "corroboration": [
+        "https://static.sse.com.cn/bond/bridge2/disclosure/announcement/c/202310/035769_20231025_QBXP.pdf#page=42"
+      ],
+      "note": "截至2022-06-30律师核验2020年成都双流营业执照，统一代码91510000205804264E。"
     },
     {
       "rank": 33,
@@ -730,6 +818,17 @@
       "note": "2020年从成都青羊变更到成都高新区，未跨市；非成都产业资本。"
     },
     {
+      "rank": 65,
+      "name": "中国水利水电第十工程局有限公司",
+      "city": "成都",
+      "method": "same-entity-registration-continuity",
+      "source": "https://static.sse.com.cn/bond/bridge2/disclosure/announcement/c/202303/025504_20230314_49X9.pdf#page=44",
+      "corroboration": [
+        "https://static.sse.com.cn/bond/bridge2/disclosure/announcement/c/202507/7a0b8e_20250705_CJ8Y.pdf#page=48"
+      ],
+      "note": "律师核验2022-01-18都江堰市场监管执照，统一代码9151018120276341XK。都江堰为成都代管县级市。"
+    },
+    {
       "rank": 67,
       "name": "四川和邦生物科技股份有限公司",
       "city": "乐山",
@@ -738,6 +837,14 @@
       "corroboration": [
         "https://stockn.xueqiu.com/SH603077/20220314581538.pdf#page=6"
       ]
+    },
+    {
+      "rank": 68,
+      "name": "四川成渝高速公路股份有限公司",
+      "city": "成都",
+      "method": "issuer-disclosure-register",
+      "source": "https://static.cninfo.com.cn/finalpage/2022-03-31/1212742842.PDF#page=8",
+      "note": "FY2021同主体年报注册地址。"
     },
     {
       "rank": 69,
@@ -968,6 +1075,18 @@
       "note": "上榜主体为电子控股集团，前后同城。"
     },
     {
+      "rank": 7,
+      "name": "四川华西集团有限公司",
+      "city": "成都",
+      "method": "same-entity-registration-continuity",
+      "source": "https://pdf.dfcfw.com/pdf/H2_AN202212151581119157_1.pdf#page=36",
+      "corroboration": [
+        "https://www.huashi.sc.cn/info/1182/1649.htm",
+        "https://www.huashi.sc.cn/info/1182/6266.htm"
+      ],
+      "note": "2022 发行人募集说明书载明法定住所，2021和2025发行人官网同址。"
+    },
+    {
       "rank": 9,
       "name": "泸州老窖集团有限责任公司",
       "city": "泸州",
@@ -1045,6 +1164,17 @@
       "note": "同期法院裁判和政府采购文件相互印证，非青白江分公司。"
     },
     {
+      "rank": 17,
+      "name": "中铁二局集团有限公司",
+      "city": "成都",
+      "method": "same-entity-registration-continuity",
+      "source": "https://www.yangchun.gov.cn/attachment/0/49/49570/744850.pdf#page=118",
+      "corroboration": [
+        "https://ggzy.qingdao.gov.cn/PortalQDManage/ShareResources/CorpInfo?corpGuid=a3bab9c0-2378-4eaa-8b85-536fe610bc46"
+      ],
+      "note": "2021 营业执照登记成都市金牛区通锦路16号，统一代码91510100MA61RKR7X3；政府交易法人档案同址。"
+    },
+    {
       "rank": 18,
       "name": "四川高速公路建设开发集团有限公司",
       "city": "成都",
@@ -1055,6 +1185,18 @@
         "https://static.cninfo.com.cn/finalpage/2022-01-08/1212122217.PDF#page=8"
       ],
       "note": "发行人财务附注明确2018改制更名后的登记地，非蜀道高速。"
+    },
+    {
+      "rank": 20,
+      "name": "中铁八局集团有限公司",
+      "city": "成都",
+      "method": "same-entity-registration-continuity",
+      "source": "https://ggzyfw.beijing.gov.cn/ztxxtbr/20221113/1218680.html",
+      "corroboration": [
+        "https://ggzy.qingdao.gov.cn/PortalQDManage/ShareResources/CorpInfo?corpGuid=c8289748-d5b5-4733-b783-3c1fcf2222a2",
+        "https://gxq.cq.gov.cn/zwgk_202/fdzdgknr/yjya/ydqk/202606/t20260616_15756372.html"
+      ],
+      "note": "2022 北京政府交易主体行政区域，青岛法人机构地址及重庆政府公开调查原件同代码、同城。"
     },
     {
       "rank": 21,
@@ -1130,6 +1272,17 @@
         "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=10141773&stockid=000858"
       ],
       "note": "不同登记街道均在宜宾，不套成都子公司。"
+    },
+    {
+      "rank": 35,
+      "name": "中国水利水电第五工程局有限公司",
+      "city": "成都",
+      "method": "same-entity-registration-continuity",
+      "source": "https://static.sse.com.cn/bond/bridge2/disclosure/announcement/c/202303/025504_20230314_49X9.pdf#page=43",
+      "corroboration": [
+        "https://static.sse.com.cn/bond/bridge2/disclosure/announcement/c/202310/035769_20231025_QBXP.pdf#page=42"
+      ],
+      "note": "截至2022-06-30律师核验2020年成都双流营业执照，统一代码91510000205804264E。"
     },
     {
       "rank": 37,
@@ -1222,6 +1375,17 @@
       "announcement": "https://www.acfic.org.cn/gdgslgz/sc/bjgslgz/202311/t20231109_296181.html"
     },
     {
+      "rank": 70,
+      "name": "中国水利水电第十工程局有限公司",
+      "city": "成都",
+      "method": "same-entity-registration-continuity",
+      "source": "https://static.sse.com.cn/bond/bridge2/disclosure/announcement/c/202303/025504_20230314_49X9.pdf#page=44",
+      "corroboration": [
+        "https://static.sse.com.cn/bond/bridge2/disclosure/announcement/c/202507/7a0b8e_20250705_CJ8Y.pdf#page=48"
+      ],
+      "note": "律师核验2022-01-18都江堰市场监管执照，统一代码9151018120276341XK。都江堰为成都代管县级市。"
+    },
+    {
       "rank": 71,
       "name": "利尔化学股份有限公司",
       "city": "绵阳",
@@ -1230,6 +1394,14 @@
       "corroboration": [
         "https://static.cninfo.com.cn/finalpage/2023-03-02/1216022825.PDF#page=6"
       ]
+    },
+    {
+      "rank": 72,
+      "name": "四川成渝高速公路股份有限公司",
+      "city": "成都",
+      "method": "issuer-disclosure-register",
+      "source": "https://static.cninfo.com.cn/finalpage/2023-03-31/1216279361.PDF#page=9",
+      "note": "FY2022同主体年报注册地址。"
     },
     {
       "rank": 73,
@@ -1442,6 +1614,14 @@
       "note": "营业执照与2025同一主体同址"
     },
     {
+      "rank": 15,
+      "name": "中国东方电气集团有限公司",
+      "city": "成都",
+      "method": "issuer-disclosure-register",
+      "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0912/2024091201694_c.pdf#page=16",
+      "note": "同年上市公司募集书披露集团注册地址成都金牛蜀汉路333号，非股份公司。"
+    },
+    {
       "rank": 16,
       "name": "四川公路桥梁建设集团有限公司",
       "city": "成都",
@@ -1579,12 +1759,32 @@
       "note": "2025法律意见与2022营业执照代码9151018120276341XK同住所，成都市代管都江堰"
     },
     {
+      "rank": 76,
+      "name": "四川川交路桥有限责任公司",
+      "city": "德阳",
+      "method": "same-entity-registration-continuity",
+      "source": "https://file.finance.sina.com.cn/211.154.219.97%3A9494/MRGG/CNSESH_STOCK/2024/2024-7/2024-07-19/10335282.PDF#page=6",
+      "corroboration": [
+        "https://file.finance.sina.com.cn/211.154.219.97%3A9494/MRGG/CNSESH_STOCK/2024/2024-10/2024-10-26/10545788.PDF#page=6",
+        "https://pdf.dfcfw.com/pdf/H2_AN202512121799077010_1.pdf#page=16"
+      ],
+      "note": "2024年7月与10月原披露均列注册地址德阳市广汉市，统一代码91510681717523052W。"
+    },
+    {
       "rank": 87,
       "name": "四川富临实业集团有限公司",
       "city": "绵阳",
       "method": "same-edition-private-ranking-register",
       "source": "https://resource.emagecompany.com/big5/sichuan/2024sichuanmy100.html",
       "announcement": "https://www.sctyzx.gov.cn/tzzx/202410/54310159.html"
+    },
+    {
+      "rank": 90,
+      "name": "四川华鲲振宇智能科技有限责任公司",
+      "city": "成都",
+      "method": "issuer-disclosure-register",
+      "source": "https://static.cninfo.com.cn/finalpage/2024-07-13/1220627344.PDF#page=3",
+      "note": "同年正式披露注册地址与办公地址不同，主体统一代码91510100MA67G71FX6。"
     },
     {
       "rank": 91,
@@ -1738,6 +1938,14 @@
       "announcement": "https://www.acfic.org.cn/gdgslgz/sc/bjgslgz/202511/t20251107_322405.html"
     },
     {
+      "rank": 13,
+      "name": "中国东方电气集团有限公司",
+      "city": "成都",
+      "method": "issuer-disclosure-register",
+      "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0417/2025041701455_c.pdf#page=13",
+      "note": "同年上市公司增发公告披露集团注册地址成都金牛蜀汉路333号，非股份公司。"
+    },
+    {
       "rank": 14,
       "name": "中铁二局集团有限公司",
       "city": "成都",
@@ -1862,6 +2070,17 @@
       "announcement": "https://www.acfic.org.cn/gdgslgz/sc/bjgslgz/202511/t20251107_322405.html"
     },
     {
+      "rank": 70,
+      "name": "四川华鲲振宇智能科技有限责任公司",
+      "city": "成都",
+      "method": "same-entity-registration-continuity",
+      "source": "https://static.sse.com.cn/bond/bridge2/disclosure/announcement/c/202501/052224_20250117_MJ39.pdf#page=152",
+      "corroboration": [
+        "https://static.sse.com.cn/disclosure/bond/announcement/company/c/new/2025-12-01/244313_20251201_6T9K.pdf#page=153"
+      ],
+      "note": "2025前后债券正式披露同登记主体同注册地址。"
+    },
+    {
       "rank": 71,
       "name": "中国水利水电第十工程局有限公司",
       "city": "成都",
@@ -1871,6 +2090,18 @@
         "https://static.sse.com.cn/bond/bridge2/disclosure/announcement/c/202303/025504_20230314_49X9.pdf#page=44"
       ],
       "note": "2025法律意见与2022营业执照代码9151018120276341XK同住所，成都市代管都江堰"
+    },
+    {
+      "rank": 72,
+      "name": "四川高景太阳能科技有限公司",
+      "city": "宜宾",
+      "method": "same-entity-registration-continuity",
+      "source": "https://reportdocs.static.szse.cn/UpFiles/rasinfodisc1/202306/RAS_202306_A36C5850D39A4C4182F182BCA63E8F36.pdf#page=429",
+      "corroboration": [
+        "https://static.cninfo.com.cn/finalpage/2023-09-23/1217930546.PDF#page=12",
+        "https://webadm.suse.edu.cn/_s80/2025/0521/c3533a195076/page.psp"
+      ],
+      "note": "深交所申报原件披露本法人统一代码91511521MABRXF1M9Q及宜宾登记地址；近榜期官方资料证明宜宾仍同。"
     },
     {
       "rank": 84,
