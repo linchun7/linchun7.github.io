@@ -118,7 +118,9 @@ try {
       assert.match(await page.locator('#detailHistory').textContent(),/2024 年版.*四川新派餐饮管理有限公司/s);
       assert.equal(await page.locator('#companyDetails').getByRole('link',{name:'核对依据'}).getAttribute('href'),'https://www.hkexnews.hk/listedco/listconews/sehk/2026/0424/2026042401135_c.pdf#page=10');
       await page.locator('#companyDetails').getByRole('button',{name:'关闭详情'}).click();
+      await page.locator('#companyDetails').waitFor({ state: 'hidden' });
       await search.fill('');
+      await page.waitForFunction(() => document.querySelector('#resultRows').rows.length === 100);
       if (width === 390) {
         const toggle = page.locator('#rank-full-table');
         await toggle.check();
@@ -128,6 +130,7 @@ try {
       await revenue.click();
       assert.equal(await revenue.locator('..').getAttribute('aria-sort'), 'descending');
       await revenue.click();
+      assert.equal(await revenue.locator('..').getAttribute('aria-sort'), 'ascending');
       assert.equal(await rows.first().locator('[data-col=revenueWan]').textContent(), '823,976.31');
       await edition.selectOption('2023');
       await page.waitForFunction(() => document.querySelector('#resultStatus').textContent.startsWith('2023 年版'));
@@ -1538,6 +1541,22 @@ try {
     await rosterPage.locator('#companySearch').fill(former);
     assert.equal(await rowNamed('国金证券股份有限公司').count(), 0);
   }
+  await selectBrokerYear(rosterPage, '2024');
+  await rosterPage.locator('#companySearch').fill('安信资管');
+  for (const [metric, rank, change] of [
+    ['revenue', '115', '↓ 4'],
+    ['profit', '100', '↓ 12'],
+    ['assets', '119', '持平'],
+    ['equity', '112', '持平'],
+  ]) {
+    await rosterPage.locator('#metric').selectOption(metric);
+    const sdic = rowNamed('国投证券资产管理有限公司');
+    assert.equal(await sdic.locator('.rank-value').textContent(), rank);
+    assert.equal(await sdic.locator('.rank-delta').textContent(), change);
+  }
+  await rosterPage.locator('#metric').selectOption('revenue');
+  await rosterPage.locator('#companySearch').fill('');
+  await selectBrokerYear(rosterPage, '2008');
   const xiangcai2016 = inspectBrokerData(dataModel => {
     const rows = dataModel.rows.filter(r => r.year === 2016);
     const row = rows.find(r => r.id === 'issuer-a901968dbaab96fb86e5d02b');
