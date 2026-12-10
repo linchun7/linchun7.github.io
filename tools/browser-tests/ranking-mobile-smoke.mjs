@@ -94,6 +94,22 @@ try {
       assert.deepEqual(await prior.getByRole('cell').allTextContents(), [priorDataYear,priorRank,priorRevenue]);
       await privateCityPage.locator('#companyDetail form button').click();
     }
+    await privateSearch.fill('');
+    await privateEdition.selectOption('2026');
+    for (const [name, delta, priorYears] of [
+      ['益海嘉里(广汉)粮油食品工业有限公司', /↓\s*2/, ['2025','2024','2023','2022','2021']],
+      ['楷德电子工程设计有限公司', /↓\s*23/, ['2025','2024','2022']],
+    ]) {
+      await privateSearch.fill(name);
+      const row = rows.filter({has:privateCityPage.getByRole('button',{name,exact:true})});
+      assert.equal(await row.count(), 1);
+      assert.match(await row.locator('.rank-delta').textContent(), delta);
+      await row.getByRole('button',{name,exact:true}).click();
+      await privateCityPage.locator('#companyDetailBody tr').first().waitFor();
+      const historyYears = await privateCityPage.locator('#companyDetailBody tr td:first-child').allTextContents();
+      assert.deepEqual(historyYears, priorYears);
+      await privateCityPage.locator('#companyDetail form button').click();
+    }
   } finally {
     await privateCityPage.close();
   }
