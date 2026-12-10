@@ -3051,6 +3051,18 @@ try {
       const fy06Roster = page.locator('#historicalRosterSource');
       assert.equal(await fy06Roster.innerText(), '2006 年券商名册（年鉴表 8-15）');
       assert.equal(await fy06Roster.getAttribute('href'), 'https://www.econ.sdu.edu.cn/jrtzx/info/1432/24857.htm');
+      for (const [y, ranks, refs, href, method] of [
+        [2007, 97, 9, 'https://finance.sina.com.cn/stock/data/20080731/21165154334.shtml', /中证协业绩表的 106 家.*证监会另统计年末 106 家/],
+        [2008, 105, 2, 'https://www.csrc.gov.cn/csrc/c101860/c1022458/content.shtml', /次年 3 月证监会公示.*不是 2008 年末名册/],
+        [2009, 105, 1, 'https://www.csrc.gov.cn/csrc/c101860/c1022458/content.shtml', /信泰证券于当年 7 月注销/],
+      ]) {
+        await page.goto(base + '/tools/broker_rank/?year=' + y + '&metric=revenue&dir=desc');
+        await page.waitForFunction(expected => !document.querySelector('#editions').disabled && document.querySelector('#editions').value === expected, String(y));
+        assert.equal(await page.locator('#historicalRosterSource').getAttribute('href'), href);
+        assert.match(await page.locator('#datasetNotes').innerText(), method);
+        assert.equal(await rows.count(), ranks + refs);
+        assert.equal(await rows.locator('.rank-value').filter({ hasText: /^—$/ }).count(), refs);
+      }
     } finally {
       await page.close();
     }
