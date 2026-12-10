@@ -60,6 +60,26 @@ try {
     assert.ok(await rows.count() > 0);
     assert.ok((await rows.locator('[data-col=city]').allTextContents()).every(value => value === '宜宾市'));
     assert.equal(await rows.getByRole('button', { name: '四川英发睿能科技股份有限公司', exact: true }).count(), 1);
+    await city.selectOption('');
+    const privateEdition = privateCityPage.locator('#editions');
+    const privateSearch = privateCityPage.locator('#companySearch');
+    const metal = '中国金属资源利用有限公司';
+    for (const year of ['2021', '2022']) {
+      await privateEdition.selectOption(year);
+      assert.equal(await rows.count(), 100);
+      await city.selectOption('绵阳市');
+      assert.equal(await rows.getByRole('button', {name:metal, exact:true}).count(), 0);
+      await city.selectOption('');
+      await privateSearch.fill(metal);
+      assert.equal(await rows.count(), 1);
+      assert.equal(await rows.first().locator('[data-col=city]').textContent(), '—');
+      await privateSearch.fill('');
+    }
+    await privateSearch.fill('龙佰四川矿冶有限公司');
+    const mining = rows.filter({hasText:'龙佰四川矿冶有限公司'});
+    await mining.getByRole('button', {name:'龙佰四川矿冶有限公司', exact:true}).click();
+    const priorMiningYear = privateCityPage.locator('#companyDetailBody tr').filter({has:privateCityPage.getByRole('cell',{name:'2020',exact:true})});
+    assert.deepEqual(await priorMiningYear.getByRole('cell').allTextContents(), ['2020','79','284,927']);
   } finally {
     await privateCityPage.close();
   }
@@ -80,7 +100,7 @@ try {
     assert.match(await staticSichuan.locator('.workspace-footer').textContent(), /“较上年”由本站计算/);
     const publicRankManifest = JSON.parse(await staticSichuan.locator('#rankManifest').textContent());
     assert.ok(publicRankManifest.manifest.editions.every(edition => !Object.hasOwn(edition, 'cityCoverage')));
-    assert.equal((await staticSichuan.locator('#resultRows td[data-col=city]').allTextContents()).filter(v=>v==='—').length, 46);
+    assert.equal((await staticSichuan.locator('#resultRows td[data-col=city]').allTextContents()).filter(v=>v==='—').length, 45);
     assert.equal(await staticSichuan.locator('link[rel=canonical]').getAttribute('href'), 'https://www.linchun.com.cn/tools/sichuan_enterprise_rank/');
   } finally {
     await staticSichuan.close();
@@ -97,7 +117,8 @@ try {
       const edition = page.locator('#editions');
       await city.locator('option[value="成都"]').waitFor({ state: 'attached' });
       await city.selectOption('成都');
-      assert.equal(await rows.count(), 27);
+      assert.equal(await rows.count(), 28);
+      assert.equal(await rows.getByRole('button', {name:'成都京东世纪贸易有限公司', exact:true}).count(), 1);
       for (const name of ['成都红旗连锁股份有限公司', '成都轨道交通集团有限公司']) {
         assert.equal(await rows.getByRole('button', {name, exact:true}).count(), 1);
       }
