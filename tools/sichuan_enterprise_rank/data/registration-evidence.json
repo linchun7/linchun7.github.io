@@ -368,6 +368,30 @@
       "note": "上交所母公司披露注册地，与（2022）川04民终473号公开判决镜像的本体住所成都、统一社会信用代码91510100621887126C吻合；判决确认本体原名四川省泰隆建设集团有限公司，未确定具体更名日。"
     },
     {
+      "rank": 47,
+      "name": "成都城建投资管理集团有限公司",
+      "city": "成都",
+      "method": "same-entity-registration-continuity",
+      "source": "https://static.sse.com.cn/bond/bridge2/disclosure/announcement/c/202207/020722_20220713_GDG4.pdf#page=7",
+      "corroboration": [
+        "https://resource.emagecompany.com/sichuan/2021chengdu100.html",
+        "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=7994577"
+      ],
+      "note": "2021成都榜转录第30名用法定全称成都城建投资管理集团有限责任公司，营收与省榜第47名逐位一致（1473391万元）；上交所本体披露法定全名、住所与代码91510100765367656U。原榜短名保留，非法律更名。"
+    },
+    {
+      "rank": 48,
+      "name": "成都银行股份有限公司",
+      "city": "成都",
+      "method": "issuer-disclosure-register",
+      "source": "https://static.cninfo.com.cn/finalpage/2021-04-29/1209858976.PDF#page=6",
+      "corroboration": [
+        "https://static.cninfo.com.cn/finalpage/2021-04-29/1209858976.PDF#page=7",
+        "https://www.bocd.com.cn/about-tzzgx-report/585075401043349504.html"
+      ],
+      "note": "本体FY2020年报单列注册地址成都市西御街16号，p7列代码91510100633142770A。"
+    },
+    {
       "rank": 51,
       "name": "中国邮政储蓄银行股份有限公司四川省分行",
       "city": "成都",
@@ -385,6 +409,17 @@
       "city": "成都",
       "method": "issuer-disclosure-register",
       "source": "https://static.sse.com.cn/disclosure/bond/announcement/company/c/2021-08-31/284320719400210220487651.pdf#page=6"
+    },
+    {
+      "rank": 54,
+      "name": "成都农村商业银行股份有限公司",
+      "city": "成都",
+      "method": "issuer-disclosure-register",
+      "source": "https://static.sse.com.cn/disclosure/bond/announcement/company/c/2020-06-12/389373713285021766979546.pdf#page=2",
+      "corroboration": [
+        "https://www.chinamoney.com.cn/dqs/cm-s-notice-query/fileDownLoad.do?contentId=2363632&mode=open&priority=0#page=4"
+      ],
+      "note": "同期产权交易披露标的注册地址为成都武侯区科华中路88号，并由本行年报交叉确认；非成都银行。"
     },
     {
       "rank": 55,
@@ -414,6 +449,17 @@
       "announcement": "https://sichuan.scol.com.cn/ggxw/202110/58305965.html"
     },
     {
+      "rank": 58,
+      "name": "成都京东方光电科技有限公司",
+      "city": "成都",
+      "method": "issuer-disclosure-register",
+      "source": "https://static.cninfo.com.cn/finalpage/2021-04-13/1209675920.PDF#page=145",
+      "corroboration": [
+        "https://static.cninfo.com.cn/finalpage/2020-08-29/1208324685.PDF#page=157"
+      ],
+      "note": "上市母公司FY2020审计及同期中报分列本体注册地成都，非母公司北京。"
+    },
+    {
       "rank": 59,
       "name": "绵阳科技城发展投资（集团）有限公司",
       "city": "绵阳",
@@ -432,6 +478,18 @@
       "note": "同一集团住所均为绵竹市，按当年行政区划归德阳。"
     },
     {
+      "rank": 64,
+      "name": "攀钢集团钒钛资源股份有限公司",
+      "city": "攀枝花",
+      "method": "same-entity-registration-continuity",
+      "source": "https://static.cninfo.com.cn/finalpage/2022-03-29/1212710834.PDF#page=7",
+      "corroboration": [
+        "https://static.cninfo.com.cn/finalpage/2018-08-16/1205290543.PDF#page=14",
+        "https://static.cninfo.com.cn/finalpage/2023-04-01/1216304065.PDF#page=20"
+      ],
+      "note": "上市公司本体披露注册地攀枝花市东区弄弄坪、无注册地址变更；非控股母公司攀钢集团、西昌钢钒。"
+    },
+    {
       "rank": 65,
       "name": "四川宏达（集团）有限公司",
       "city": "德阳",
@@ -448,6 +506,19 @@
         "https://static.sse.com.cn/disclosure/bond/announcement/company/c/new/2023-11-28/240269_20231128_RVRF.pdf#page=1",
         "https://static.sse.com.cn/bond/bridge2/disclosure/announcement/c/202403/041147_20240311_78SP.pdf#page=17"
       ]
+    },
+    {
+      "rank": 72,
+      "name": "四川新华出版发行集团有限公司",
+      "city": "成都",
+      "method": "same-entity-registration-continuity",
+      "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0628/2024062802479_c.pdf#page=6",
+      "corroboration": [
+        "https://paper.cnstock.com/html/2021-12/10/content_1547250.htm",
+        "https://paper.cnstock.com/html/2023-09/16/content_1820842.htm",
+        "https://www.scxhg.com/info.aspx?contentid=1447&t=20"
+      ],
+      "note": "上市子公司新华文轩对控股股东本体在2021/2023关联披露及2024港交所权益变动文件连续列成都青羊区人民南路一段86号。集团有2020更名沿革，但本次不改原榜名称或采信未核实的具体登记日。"
     },
     {
       "rank": 75,
@@ -936,6 +1007,28 @@
       ]
     },
     {
+      "rank": 46,
+      "name": "成都红旗连锁股份有限公司",
+      "city": "成都",
+      "method": "issuer-disclosure-register",
+      "source": "https://static.cninfo.com.cn/finalpage/2022-04-02/1212807235.PDF#page=7",
+      "corroboration": [
+        "https://static.cninfo.com.cn/finalpage/2022-04-02/1212807235.PDF#page=80"
+      ],
+      "note": "本体FY2021年报及审计分别列注册地成都高新西区迪康大道7号。"
+    },
+    {
+      "rank": 48,
+      "name": "成都云图控股股份有限公司",
+      "city": "成都",
+      "method": "issuer-disclosure-register",
+      "source": "https://static.cninfo.com.cn/finalpage/2022-04-15/1212919013.PDF#page=6",
+      "corroboration": [
+        "https://static.cninfo.com.cn/finalpage/2023-04-08/1216356612.PDF#page=6"
+      ],
+      "note": "FY2021本体注册地址成都新都区蜀龙大道；FY2022记录2022年5月24日注册地变更为同区蓉都大道，不以办公青羊区替代。"
+    },
+    {
       "rank": 49,
       "name": "四川省投资集团有限责任公司",
       "city": "成都",
@@ -945,6 +1038,31 @@
         "https://static.cninfo.com.cn/finalpage/2004-11-26/14832364.html"
       ],
       "note": "集团主体明确，历史在成都，多项同城交叉。"
+    },
+    {
+      "rank": 51,
+      "name": "攀钢集团钒钛资源股份有限公司",
+      "city": "攀枝花",
+      "method": "same-entity-registration-continuity",
+      "source": "https://static.cninfo.com.cn/finalpage/2022-03-29/1212710834.PDF#page=7",
+      "corroboration": [
+        "https://static.cninfo.com.cn/finalpage/2018-08-16/1205290543.PDF#page=14",
+        "https://static.cninfo.com.cn/finalpage/2023-04-01/1216304065.PDF#page=20"
+      ],
+      "note": "上市公司本体披露注册地攀枝花市东区弄弄坪、无注册地址变更；非控股母公司攀钢集团、西昌钢钒。"
+    },
+    {
+      "rank": 56,
+      "name": "四川新华出版发行集团有限公司",
+      "city": "成都",
+      "method": "same-entity-registration-continuity",
+      "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0628/2024062802479_c.pdf#page=6",
+      "corroboration": [
+        "https://paper.cnstock.com/html/2021-12/10/content_1547250.htm",
+        "https://paper.cnstock.com/html/2023-09/16/content_1820842.htm",
+        "https://www.scxhg.com/info.aspx?contentid=1447&t=20"
+      ],
+      "note": "上市子公司新华文轩对控股股东本体在2021/2023关联披露及2024港交所权益变动文件连续列成都青羊区人民南路一段86号。集团有2020更名沿革，但本次不改原榜名称或采信未核实的具体登记日。"
     },
     {
       "rank": 59,
@@ -1486,6 +1604,17 @@
       "announcement": "https://www.acfic.org.cn/gdgslgz/sc/bjgslgz/202311/t20231109_296181.html"
     },
     {
+      "rank": 43,
+      "name": "成都云图控股股份有限公司",
+      "city": "成都",
+      "method": "issuer-disclosure-register",
+      "source": "https://static.cninfo.com.cn/finalpage/2023-04-08/1216356612.PDF#page=6",
+      "corroboration": [
+        "https://static.cninfo.com.cn/finalpage/2022-04-15/1212919013.PDF#page=6"
+      ],
+      "note": "FY2022本体注册地址成都新都区蓉都大道；2022年5月发生同城同区登记变更，办公地址另列青羊区。"
+    },
+    {
       "rank": 48,
       "name": "四川德康农牧食品集团股份有限公司",
       "city": "成都",
@@ -1519,6 +1648,19 @@
         "https://static.sse.com.cn/disclosure/bond/announcement/company/c/new/2023-11-28/240269_20231128_RVRF.pdf#page=1",
         "https://static.sse.com.cn/bond/bridge2/disclosure/announcement/c/202403/041147_20240311_78SP.pdf#page=17"
       ]
+    },
+    {
+      "rank": 62,
+      "name": "四川新华出版发行集团有限公司",
+      "city": "成都",
+      "method": "same-entity-registration-continuity",
+      "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0628/2024062802479_c.pdf#page=6",
+      "corroboration": [
+        "https://paper.cnstock.com/html/2021-12/10/content_1547250.htm",
+        "https://paper.cnstock.com/html/2023-09/16/content_1820842.htm",
+        "https://www.scxhg.com/info.aspx?contentid=1447&t=20"
+      ],
+      "note": "上市子公司新华文轩对控股股东本体在2021/2023关联披露及2024港交所权益变动文件连续列成都青羊区人民南路一段86号。集团有2020更名沿革，但本次不改原榜名称或采信未核实的具体登记日。"
     },
     {
       "rank": 63,
@@ -2150,6 +2292,19 @@
       "announcement": "https://www.sctyzx.gov.cn/tzzx/202410/54310159.html"
     },
     {
+      "rank": 66,
+      "name": "四川新华出版发行集团有限公司",
+      "city": "成都",
+      "method": "same-entity-registration-continuity",
+      "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0628/2024062802479_c.pdf#page=6",
+      "corroboration": [
+        "https://paper.cnstock.com/html/2021-12/10/content_1547250.htm",
+        "https://paper.cnstock.com/html/2023-09/16/content_1820842.htm",
+        "https://www.scxhg.com/info.aspx?contentid=1447&t=20"
+      ],
+      "note": "上市子公司新华文轩对控股股东本体在2021/2023关联披露及2024港交所权益变动文件连续列成都青羊区人民南路一段86号。集团有2020更名沿革，但本次不改原榜名称或采信未核实的具体登记日。"
+    },
+    {
       "rank": 67,
       "name": "四川雅化实业集团股份有限公司",
       "city": "雅安",
@@ -2741,6 +2896,19 @@
       ],
       "note": "2024半年度和全年发行人披露注册地址四川德阳珠江东路99号，非其北京母公司。",
       "method": "same-entity-registration-continuity"
+    },
+    {
+      "rank": 69,
+      "name": "四川新华出版发行集团有限公司",
+      "city": "成都",
+      "method": "same-entity-registration-continuity",
+      "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0628/2024062802479_c.pdf#page=6",
+      "corroboration": [
+        "https://paper.cnstock.com/html/2021-12/10/content_1547250.htm",
+        "https://paper.cnstock.com/html/2023-09/16/content_1820842.htm",
+        "https://www.scxhg.com/info.aspx?contentid=1447&t=20"
+      ],
+      "note": "上市子公司新华文轩对控股股东本体在2021/2023关联披露及2024港交所权益变动文件连续列成都青羊区人民南路一段86号。集团有2020更名沿革，但本次不改原榜名称或采信未核实的具体登记日。"
     },
     {
       "rank": 70,
