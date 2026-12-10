@@ -1,4 +1,4 @@
-import {compareEdition, formatRevenue, historyEvidenceFor, identityKey, mainSource, query, sortFields, unpackEditions} from './model.mjs?v=3';
+import {cityLabel, compareEdition, formatRevenue, historyEvidenceFor, identityKey, mainSource, query, sortFields, unpackEditions} from './model.mjs?v=5';
 const $ = id => document.getElementById(id);
 const {manifest,documents} = JSON.parse($('rankManifest').textContent);
 const metaByYear = new Map(manifest.editions.map(meta => [meta.edition, meta]));
@@ -53,7 +53,7 @@ function paint() {
     const b = companyButton(r);
     const delta = r.delta == null ? '—' : r.delta === 0 ? '持平' : (r.delta > 0 ? '↑ ' : '↓ ') + Math.abs(r.delta);
     tr.append(cell(make('span', String(r.rank), {class:'rank-value'}),'rank'), cell(b,'name'));
-    if (meta.hasCity) tr.append(cell(r.city,'city'));
+    if (meta.hasCity) tr.append(cell(r.city||'—','city'));
     tr.append(cell(formatRevenue(r.revenueHundredYuan),'revenueWan'), cell(make('span',delta,{class:'change '+(r.delta > 0 ? 'up' : r.delta < 0 ? 'down' : 'same')}),'delta'));
     rows.append(tr);
   }
@@ -70,6 +70,13 @@ function paint() {
     sortIcon(b,active ? state.direction:'none');
   }
 }
+function updateSources(meta) {
+  const src=mainSource(meta);
+  $('datasetSource').replaceChildren('来源：四川省企业联合会、四川省企业家协会 · ',make('a',meta.edition+' 年版榜单',{href:src.url}));
+  const scope=$('registrationScope');
+  scope.hidden=meta.cityKind!=='registeredSupplement';
+  scope.textContent=scope.hidden?'':'注册地已核 '+meta.cityCoverage+' / '+meta.count+' 家，依据同年公开资料补录。';
+}
 function changeYear(year, initial=false) {
   const rows=editions.get(year), meta=metaByYear.get(year);
   loadedYear=year;
@@ -83,6 +90,9 @@ function changeYear(year, initial=false) {
   cityBox.value=state.city;
   $('cityColumn').hidden=!meta.hasCity;
   $('cityField').hidden=!meta.hasCity;
+  $('cityFilterLabel').textContent=cityLabel(meta);
+  $('cityColumn').querySelector('[data-sort=city]').firstChild.nodeValue=cityLabel(meta)+' ';
+  updateSources(meta);
   searchBox.disabled=false;
   cityBox.disabled=!cities.length;
   headings.forEach(b=>b.disabled=false);
@@ -93,8 +103,6 @@ function changeYear(year, initial=false) {
     [...$('resultRows').rows].forEach((tr,i)=>tr.cells[1].replaceChildren(companyButton(data[i])));
   } else {
     paint();
-    const src=mainSource(meta);
-    $('datasetSource').replaceChildren('数据来源：',make('a',year+' 年原榜',{href:src.url}));
   }
   setUrl();
 }
@@ -108,7 +116,7 @@ function showCompany(row) {
   });
   const facts=make('dl',undefined,{class:'rank-detail-facts'});
   function fact(label,value){facts.append(make('dt',label),make('dd',value));}
-  if(row.city)fact('所在地区',row.city);
+  if(row.city)fact(cityLabel(metaByYear.get(loadedYear)),row.city);
   fact('营业收入（万元）',formatRevenue(row.revenueHundredYuan));
   const body=$('detailBody');
   const table=make('table',undefined,{class:'history-table'});
@@ -116,13 +124,13 @@ function showCompany(row) {
   const names=history.some(x=>x.row.name!==row.name);
   const withCity=history.some(x=>x.row.city);
   const headings=table.createTHead().insertRow();
-  for(const label of ['榜单版次','排名',...(names?['原榜名称']:[]),...(withCity?['所在地区']:[]),'营业收入（万元）'])
+  for(const label of ['榜单版次','排名',...(names?['原榜名称']:[]),...(withCity?['地区']:[]),'营业收入（万元）'])
     headings.append(make('th',label,{scope:'col'}));
   const rows=table.createTBody(); rows.id='detailHistory';
   for(const rec of history){
     const tr=rows.insertRow();
     if(rec.meta.edition===loadedYear)tr.className='current-history-row';
-    for(const value of [rec.meta.edition+' 年版',String(rec.row.rank),...(names?[rec.row.name]:[]),...(withCity?[rec.row.city||'—']:[]),formatRevenue(rec.row.revenueHundredYuan)])tr.insertCell().textContent=value;
+    for(const value of [rec.meta.edition+' 年版',String(rec.row.rank),...(names?[rec.row.name]:[]),...(withCity?[rec.row.city ? rec.row.city+(rec.meta.cityKind==='registeredSupplement'?'（注册地）':'（原榜）') : '—']:[]),formatRevenue(rec.row.revenueHundredYuan)])tr.insertCell().textContent=value;
   }
   const wrap=make('div',undefined,{class:'enterprise-history-wrap'});wrap.append(table);
   body.replaceChildren(facts,wrap);

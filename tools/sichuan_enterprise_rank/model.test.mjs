@@ -15,7 +15,8 @@ test('five published editions have exact source totals, dates and stable ranks',
     assert.equal(record.edition,m.edition);
     assert.equal(m.fiscalYear,m.edition-1);
     assert.equal(m.count,100);
-    assert.equal(m.hasCity,m.edition>=2024);
+    assert.equal(m.hasCity,true);
+    if(m.edition<2024)assert.equal(record.rows.filter(r=>r.city).length,m.cityCoverage);
     assert.ok(m.sources.length && m.sources.every(s=>s.url.startsWith('https://')));
     const rows=validateEdition(record.rows,m);
     datasets.set(m.edition,rows);
@@ -28,7 +29,8 @@ test('five published editions have exact source totals, dates and stable ranks',
 test('exact decimal and representation data, conservative yearly links', ()=>{
   assert.equal(formatRevenue(83299561),'832,995.61');
   assert.equal(formatRevenue(104626320),'1,046,263.20');
-  assert.equal(formatRevenue(56513700),'565,137');
+  assert.equal(formatRevenue(56513700),'565,137.00');
+  assert.equal(formatRevenue(100101),'1,001.01');
   assert.notEqual(key('新希望控股集团有限公司'),key('新希望六和股份有限公司'));
   assert.equal(key('益海（广汉）粮油饲料有限公司'),key('益海 ( 广汉 ) 粮油饲料有限公司'));
   const compared=compareEdition(datasets.get(2023),datasets.get(2022));

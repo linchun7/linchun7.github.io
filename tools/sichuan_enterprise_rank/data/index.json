@@ -5,37 +5,43 @@
       "edition": 2021,
       "fiscalYear": 2020,
       "count": 100,
-      "hasCity": false,
+      "hasCity": true,
       "sources": [
         {
           "label": "四川日报·四川在线刊载完整名单",
           "url": "https://sichuan.scol.com.cn/ggxw/202112/58379568.html"
         }
-      ]
+      ],
+      "cityCoverage": 14,
+      "cityKind": "registeredSupplement"
     },
     {
       "edition": 2022,
       "fiscalYear": 2021,
       "count": 100,
-      "hasCity": false,
+      "hasCity": true,
       "sources": [
         {
           "label": "四川省企业联合会、四川省企业家协会公告附件 1",
           "url": "https://www.scecea.org.cn/uploadfile/2022/1216/20221216020221558.pdf#page=3"
         }
-      ]
+      ],
+      "cityCoverage": 8,
+      "cityKind": "registeredSupplement"
     },
     {
       "edition": 2023,
       "fiscalYear": 2022,
       "count": 100,
-      "hasCity": false,
+      "hasCity": true,
       "sources": [
         {
           "label": "四川省企业联合会、四川省企业家协会公告附件 1",
           "url": "https://www.scecea.org.cn/uploadfile/2024/0102/20240102042937680.pdf#page=3"
         }
-      ]
+      ],
+      "cityCoverage": 22,
+      "cityKind": "registeredSupplement"
     },
     {
       "edition": 2024,
