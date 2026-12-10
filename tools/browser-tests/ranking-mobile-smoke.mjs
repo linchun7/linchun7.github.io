@@ -114,7 +114,9 @@ try {
       assert.match(await page.locator('#detailHistory').textContent(),/2024 年版.*四川新派餐饮管理有限公司/s);
       assert.equal(await page.locator('#companyDetails').getByRole('link',{name:'核对依据'}).getAttribute('href'),'https://www.hkexnews.hk/listedco/listconews/sehk/2026/0424/2026042401135_c.pdf#page=10');
       await page.locator('#companyDetails').getByRole('button',{name:'关闭详情'}).click();
+      await page.locator('#companyDetails').waitFor({ state: 'hidden' });
       await search.fill('');
+      await page.waitForFunction(() => document.querySelector('#resultRows').rows.length === 100);
       if (width === 390) {
         const toggle = page.locator('#rank-full-table');
         await toggle.check();
@@ -124,6 +126,7 @@ try {
       await revenue.click();
       assert.equal(await revenue.locator('..').getAttribute('aria-sort'), 'descending');
       await revenue.click();
+      assert.equal(await revenue.locator('..').getAttribute('aria-sort'), 'ascending');
       assert.equal(await rows.first().locator('[data-col=revenueWan]').textContent(), '823,976.31');
       await edition.selectOption('2023');
       await page.waitForFunction(() => document.querySelector('#resultStatus').textContent.startsWith('2023 年版'));
