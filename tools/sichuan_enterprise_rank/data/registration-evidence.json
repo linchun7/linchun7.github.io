@@ -666,6 +666,17 @@
       "note": "2021年底设立；地址证据不改变榜方营收口径。"
     },
     {
+      "rank": 19,
+      "name": "东方电气股份有限公司",
+      "city": "成都",
+      "method": "issuer-disclosure-register",
+      "source": "https://static.cninfo.com.cn/finalpage/2022-04-16/1212940969.PDF#page=95",
+      "corroboration": [
+        "https://www.dec-ltd.cn/__local/7/72/83/E7AD4A51866BE9C5E6BA44138E9_FB320F40_8E5BC4.pdf?e=.pdf#page=5"
+      ],
+      "note": "2021年度审计附注明确注册地址在成都市高新区西芯大道18号；此为上市股份公司，不套用其母公司集团地址。"
+    },
+    {
       "rank": 20,
       "name": "四川德胜集团钒钛有限公司",
       "city": "乐山",
@@ -688,6 +699,17 @@
         "https://gxq.cq.gov.cn/zwgk_202/fdzdgknr/yjya/ydqk/202606/t20260616_15756372.html"
       ],
       "note": "2022 北京政府交易主体行政区域，青岛法人机构地址及重庆政府公开调查原件同代码、同城。"
+    },
+    {
+      "rank": 23,
+      "name": "中国水利水电第七工程局有限公司",
+      "city": "成都",
+      "method": "same-entity-registration-continuity",
+      "source": "https://static.sse.com.cn/disclosure/bond/announcement/company/c/382462871508636683182445.pdf#page=46",
+      "corroboration": [
+        "https://static.sse.com.cn/bond/bridge2/disclosure/announcement/c/202310/035769_20231025_QBXP.pdf#page=44"
+      ],
+      "note": "2020年该公司债券募集说明书及2023年法律意见列同一住所成都市郫都区郫筒镇北大街成灌东路349号；后者载统一社会信用代码91510000201827469M。"
     },
     {
       "rank": 24,
@@ -1201,6 +1223,17 @@
         "https://static.cninfo.com.cn/finalpage/2022-01-08/1212122217.PDF#page=8"
       ],
       "note": "发行人财务附注明确2018改制更名后的登记地，非蜀道高速。"
+    },
+    {
+      "rank": 19,
+      "name": "中国东方电气集团有限公司",
+      "city": "成都",
+      "method": "issuer-disclosure-register",
+      "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2023/0404/2023040402424_c.pdf#page=4",
+      "corroboration": [
+        "https://static.cninfo.com.cn/finalpage/2023-07-01/1217180004.PDF#page=68"
+      ],
+      "note": "2023年榜单发布前，港交所与巨潮披露均明确该母公司集团注册地址为成都市金牛区蜀汉路333号；不以东方电气股份有限公司代证。"
     },
     {
       "rank": 20,
