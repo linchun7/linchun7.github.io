@@ -75,7 +75,11 @@ try {
     assert.match(await staticSichuan.locator('#resultStatus').textContent(), /2025 年版 · 统计 2024 年/);
     assert.equal(await staticSichuan.locator('#cityFilterLabel').textContent(), '注册地');
     assert.equal(await staticSichuan.locator('#cityFilter option[value=""]').textContent(), '全部注册地');
-    assert.match(await staticSichuan.locator('#registrationScope').textContent(), /注册地已核 50 \/ 100/);
+    assert.equal(await staticSichuan.locator('#registrationScope').count(), 0);
+    assert.doesNotMatch(await staticSichuan.locator('.workspace-footer').textContent(), /注册地已核|核对补录/);
+    assert.match(await staticSichuan.locator('.workspace-footer').textContent(), /“较上年”由本站计算/);
+    const publicRankManifest = JSON.parse(await staticSichuan.locator('#rankManifest').textContent());
+    assert.ok(publicRankManifest.manifest.editions.every(edition => !Object.hasOwn(edition, 'cityCoverage')));
     assert.equal((await staticSichuan.locator('#resultRows td[data-col=city]').allTextContents()).filter(v=>v==='—').length, 50);
     assert.equal(await staticSichuan.locator('link[rel=canonical]').getAttribute('href'), 'https://www.linchun.com.cn/tools/sichuan_enterprise_rank/');
   } finally {
@@ -139,7 +143,8 @@ try {
       assert.equal(await city.isVisible(), true);
       assert.equal(await page.locator('#cityFilterLabel').textContent(),'注册地');
       assert.equal(await city.locator('option[value=""]').textContent(),'全部注册地');
-      assert.match(await page.locator('#registrationScope').textContent(), /注册地已核 52 \/ 100/);
+      assert.equal(await page.locator('#registrationScope').count(), 0);
+      assert.doesNotMatch(await page.locator('.workspace-footer').textContent(), /注册地已核|核对补录/);
       assert.ok((await rows.locator('td[data-col=revenueWan]').allTextContents()).every(value => /^[\d,]+\.\d{2}$/.test(value)));
       await city.selectOption('遂宁');
       assert.ok(await rows.count()>0);
@@ -151,13 +156,14 @@ try {
       await page.waitForFunction(()=>document.querySelector('#resultStatus').textContent.startsWith('2023 年版'));
       assert.deepEqual(rankDataRequests,[]);
       assert.equal(await page.locator('#datasetSource a').count(),1);
-      for (const [year, coverage] of [['2021', 49], ['2022', 53]]) {
+      for (const year of ['2021', '2022']) {
         await edition.selectOption(year);
         await page.waitForFunction(y => document.querySelector('#resultStatus').textContent.startsWith(y + ' 年版'), year);
         assert.equal(await rows.count(), 100);
         assert.equal(await page.locator('#cityFilterLabel').textContent(), '注册地');
         assert.equal(await city.locator('option[value=""]').textContent(), '全部注册地');
-        assert.ok((await page.locator('#registrationScope').textContent()).includes('注册地已核 ' + coverage + ' / 100'));
+        assert.equal(await page.locator('#registrationScope').count(), 0);
+        assert.doesNotMatch(await page.locator('.workspace-footer').textContent(), /注册地已核|核对补录/);
         await search.fill('凉山矿业股份有限公司');
         assert.equal(await rows.count(), 1);
         assert.equal(await rows.first().locator('[data-col=city]').textContent(), '凉山');

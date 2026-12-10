@@ -2,6 +2,7 @@ import {readFile, writeFile} from 'node:fs/promises';
 import {cityAllLabel, cityLabel, compareEdition, formatRevenue, mainSource, unpackEditions} from './model.mjs';
 const read = async name => JSON.parse(await readFile(new URL(name, import.meta.url),'utf8'));
 const manifest = await read('./data/index.json');
+const publicManifest = {...manifest, editions: manifest.editions.map(({cityCoverage, ...edition})=>edition)};
 const newest = manifest.editions.find(y => y.edition === manifest.latest);
 const documents = Object.fromEntries(await Promise.all(manifest.editions.map(async e=>{
   const doc = await read('./data/'+e.edition+'.json');
@@ -37,7 +38,7 @@ const page = `<!doctype html>
 <link rel="stylesheet" href="../annual_rankings/bank-ui-overrides.css?v=7">
 <link rel="stylesheet" href="../annual_rankings/mobile-table.css?v=1">
 <link rel="stylesheet" href="./query.css?v=2">
-<script type="module" src="./query.mjs?v=7"></script>
+<script type="module" src="./query.mjs?v=8"></script>
 <script src="../annual_rankings/mobile-table.js?v=1" defer></script>
 </head>
 <body class="enterprise-ranking sichuan sichuan-all" data-ranking-name="四川企业 100 强">
@@ -67,13 +68,13 @@ ${rowHtml}
 </tbody></table><p id="emptyResult" hidden>没有符合条件的企业。</p></div>
 <div class="workspace-footer">
 <p class="source-summary" id="datasetSource">来源：四川省企业联合会、四川省企业家协会 · <a href="${esc(source.url)}">${newest.edition} 年版榜单</a></p>
-<p id="registrationScope"${newest.cityKind==='registeredSupplement'?'':' hidden'}>${newest.cityKind==='registeredSupplement'?'注册地已核 '+newest.cityCoverage+' / '+newest.count+' 家，依据公开登记及披露资料补录。':''}</p>
-<p>按上一年度营业收入排序。仅比较连续两版上榜的同一主体；已核实的更名可接续，合并形成的新主体不接续。</p>
+<p>注册地据登记及公开披露资料补录；未确认的以「—」显示。</p>
+<p>按对应统计年度的营业收入排名。“较上年”由本站计算，仅比较连续上榜的同一主体；已确认的更名可接续，合并形成的新主体不接续。</p>
 </div></section>
 </main>
 <footer class="page-footer"><p><a href="/">林春写字的地方</a></p></footer>
 <dialog id="companyDetails" class="history-dialog" aria-labelledby="detailTitle"><div class="history-dialog-shell"><header class="history-dialog-header"><div class="history-dialog-title"><h2 id="detailTitle">企业详情</h2><p id="detailMessage"></p></div><form method="dialog"><button class="dialog-close" type="submit" autofocus aria-label="关闭详情" title="关闭">×</button></form></header><div id="detailBody" class="history-dialog-body"></div></div></dialog>
-<script type="application/json" id="rankManifest">${JSON.stringify({manifest,documents}).replace(/</g,'\\u003c')}</script>
+<script type="application/json" id="rankManifest">${JSON.stringify({manifest:publicManifest,documents}).replace(/</g,'\\u003c')}</script>
 </body></html>
 `;
 const path=new URL('./index.html',import.meta.url);
