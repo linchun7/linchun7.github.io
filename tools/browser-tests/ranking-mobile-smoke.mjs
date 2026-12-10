@@ -143,6 +143,18 @@ try {
       await page.waitForFunction(()=>document.querySelector('#resultStatus').textContent.startsWith('2023 年版'));
       assert.deepEqual(rankDataRequests,[]);
       assert.equal(await page.locator('#datasetSource a').count(),1);
+      for (const [year, coverage] of [['2021', 44], ['2022', 46]]) {
+        await edition.selectOption(year);
+        await page.waitForFunction(y => document.querySelector('#resultStatus').textContent.startsWith(y + ' 年版'), year);
+        assert.equal(await rows.count(), 100);
+        assert.equal(await page.locator('#cityFilterLabel').textContent(), '注册地');
+        assert.equal(await city.locator('option[value=""]').textContent(), '全部注册地');
+        assert.ok((await page.locator('#registrationScope').textContent()).includes('注册地已核 ' + coverage + ' / 100'));
+        await search.fill('凉山矿业股份有限公司');
+        assert.equal(await rows.count(), 1);
+        assert.equal(await rows.first().locator('[data-col=city]').textContent(), '凉山');
+        await search.fill('');
+      }
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), true);
     } finally {
       await page.close();
