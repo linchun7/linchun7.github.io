@@ -78,7 +78,8 @@ try {
     await privateSearch.fill('龙佰四川矿冶有限公司');
     const mining = rows.filter({hasText:'龙佰四川矿冶有限公司'});
     await mining.getByRole('button', {name:'龙佰四川矿冶有限公司', exact:true}).click();
-    assert.match(await privateCityPage.locator('#companyDetailBody').textContent(), /四川龙蟒矿冶有限责任公司/);
+    const priorMiningYear = privateCityPage.locator('#companyDetailBody tr').filter({has:privateCityPage.getByRole('cell',{name:'2020',exact:true})});
+    assert.deepEqual(await priorMiningYear.getByRole('cell').allTextContents(), ['2020','79','284,927']);
   } finally {
     await privateCityPage.close();
   }
