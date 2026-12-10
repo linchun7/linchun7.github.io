@@ -79,16 +79,16 @@ test("continues verified names and joint entries, but does not connect distinct 
 });
 
 test("leaves conflicting registration blank without dropping firms or searching evidence",()=>{
-  const evidence=json("_source/registration-evidence.json").records;
+  const affected=[{edition:2021,rank:14,revenueWan:1669852},{edition:2022,rank:27,revenueWan:1279111}];
+  const name="中国金属资源利用有限公司";
   const html=readFileSync(new URL("index.html",import.meta.url),"utf8");
   const snapshot=JSON.parse(html.match(/id="rankingData">(.*?)<\/script>/s)[1]);
-  for(const {edition,rank,name,revenueWan,reportedCity} of evidence){
+  for(const {edition,rank,revenueWan} of affected){
     const e=editions.find(x=>x.edition===edition), doc=json(e.file), rows=validateRows(doc,e);
     assert.deepEqual(snapshot.documents[edition],doc);
     const [row]=queryRows(rows,name,"rank","asc",e.columns);
     assert.deepEqual([row.rank,row.name,row.revenueWan,row.city],[rank,name,revenueWan,undefined]);
-    assert.equal(reportedCity,"绵阳市");
-    assert.ok(!queryRows(rows,reportedCity,"rank","asc",e.columns).includes(row));
+    assert.ok(!queryRows(rows,"绵阳市","rank","asc",e.columns).includes(row));
     for(const direction of ["asc","desc"])assert.equal(queryRows(rows,"","city",direction,e.columns).at(-1),row);
     for(const city of ["",null,1])assert.throws(()=>validateRows({...doc,rows:rows.map(r=>r===row?{...r,city}:r)},e));
   }
