@@ -75,9 +75,9 @@ try {
       assert.equal(await rows.first().locator('[data-col=city]').textContent(), '—');
       await privateSearch.fill('');
     }
-    await privateSearch.fill('龙佰四川矿冶有限责任公司');
-    const mining = rows.filter({hasText:'龙佰四川矿冶有限责任公司'});
-    await mining.getByRole('button', {name:'龙佰四川矿冶有限责任公司', exact:true}).click();
+    await privateSearch.fill('龙佰四川矿冶有限公司');
+    const mining = rows.filter({hasText:'龙佰四川矿冶有限公司'});
+    await mining.getByRole('button', {name:'龙佰四川矿冶有限公司', exact:true}).click();
     assert.match(await privateCityPage.locator('#companyDetailBody').textContent(), /四川龙蟒矿冶有限责任公司/);
   } finally {
     await privateCityPage.close();
