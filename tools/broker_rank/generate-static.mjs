@@ -38,7 +38,12 @@ for(const group of model.detailHistoryGroups??[]){
 const deltas=(y,all)=>{
   const prior=y<=2021?[]:rowMap.get(y-1)??[];
   const oldManager='issuer-0428b57ace6fd9086e72f9e3',newManager='issuer-758318b2e203c263f028bae7';
-  const key=id=>y===2025&&id===oldManager?newManager:id;
+  // FY2024: Anxin Asset Management changed only its legal name to SDIC Asset Management.
+  const oldSdic='issuer-824c63f3c2ae61b1c187e1fe',newSdic='issuer-4b7f26a45b1af07480f929cb';
+  const countId=(rows,id)=>rows.filter(row=>row.id===id).length;
+  const sdicRename=y===2024&&countId(prior,oldSdic)===1&&countId(all,newSdic)===1&&
+    !countId(prior,newSdic)&&!countId(all,oldSdic);
+  const key=id=>y===2025&&id===oldManager?newManager:sdicRename&&id===oldSdic?newSdic:id;
   const oldMap=new Map(prior.map(x=>[key(x.id),x])),nowMap=new Map(all.map(x=>[key(x.id),x]));
   const exceptions=/(国泰|海通证券|国联|民生证券|国盛证券|万和证券|恒泰证券|金融街证券)/;
   const verified=id=>(y===2024&&id==='issuer-7f5b6f5cd0e9af760175daf1')||
