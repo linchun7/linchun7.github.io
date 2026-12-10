@@ -75,8 +75,8 @@ try {
     assert.match(await staticSichuan.locator('#resultStatus').textContent(), /2025 年版 · 统计 2024 年/);
     assert.equal(await staticSichuan.locator('#cityFilterLabel').textContent(), '注册地');
     assert.equal(await staticSichuan.locator('#cityFilter option[value=""]').textContent(), '全部注册地');
-    assert.match(await staticSichuan.locator('#registrationScope').textContent(), /注册地已核 42 \/ 100/);
-    assert.equal((await staticSichuan.locator('#resultRows td[data-col=city]').allTextContents()).filter(v=>v==='—').length, 58);
+    assert.match(await staticSichuan.locator('#registrationScope').textContent(), /注册地已核 50 \/ 100/);
+    assert.equal((await staticSichuan.locator('#resultRows td[data-col=city]').allTextContents()).filter(v=>v==='—').length, 50);
     assert.equal(await staticSichuan.locator('link[rel=canonical]').getAttribute('href'), 'https://www.linchun.com.cn/tools/sichuan_enterprise_rank/');
   } finally {
     await staticSichuan.close();
