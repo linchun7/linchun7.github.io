@@ -20,7 +20,7 @@ export function validateRows(doc,e) {
     if(!r || !Number.isSafeInteger(r.rank) || r.rank<1 || r.rank>100 || ranks.has(r.rank) ||
        typeof r.name!=="string" || !r.name.trim() || names.has(normalize(r.name)) ||
        !Number.isSafeInteger(r.revenueWan) || r.revenueWan<=0 ||
-       !["city","sector"].every(k=>e.columns.includes(k) ? typeof r[k]==="string" && !!r[k].trim() : r[k]===undefined)) throw new Error("invalid company row");
+       !["city","sector"].every(k=>e.columns.includes(k) ? (k==="city" && r[k]===undefined) || (typeof r[k]==="string" && !!r[k].trim()) : r[k]===undefined)) throw new Error("invalid company row");
     ranks.add(r.rank);names.add(normalize(r.name));
   }
   return doc.rows;
