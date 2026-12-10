@@ -1,29 +1,26 @@
-import {compareEdition, formatRevenue, key, query, sortFields, validateEdition} from './model.mjs';
+import {compareEdition, formatRevenue, identityKey, mainSource, query, sortFields, unpackEditions} from './model.mjs?v=2';
 const $ = id => document.getElementById(id);
-const manifest = JSON.parse($('rankManifest').textContent);
+const {manifest,documents} = JSON.parse($('rankManifest').textContent);
 const metaByYear = new Map(manifest.editions.map(meta => [meta.edition, meta]));
-const cache = new Map();
+const editions = unpackEditions(documents,manifest);
 const headings = [...document.querySelectorAll('[data-sort]')];
 const searchBox = $('companySearch'), editionBox = $('editions'), cityBox = $('cityFilter');
 const detail = $('companyDetails');
 const validYear = year => metaByYear.has(year) ? year : manifest.latest;
 const params = new URLSearchParams(location.search);
-let state = { year: validYear(Number(params.get('year'))), search: '', city: '',
+const state = { year: validYear(Number(params.get('year'))), search: '', city: '',
   field: sortFields.includes(params.get('sort')) ? params.get('sort') : 'rank',
   direction: params.get('dir') === 'desc' ? 'desc' : 'asc' };
-let data, loadedYear = manifest.latest, request = 0, detailRequest = 0, opener = null;
-function load(year) {
-  if (!metaByYear.has(year)) return Promise.resolve(null);
-  if (!cache.has(year)) {
-    const task = fetch(new URL('./data/' + year + '.json', import.meta.url))
-      .then(response => { if (!response.ok) throw new Error('Data unavailable'); return response.json(); })
-      .then(value => {
-        if (value.edition !== year) throw new Error('Wrong edition');
-        return validateEdition(value.rows, metaByYear.get(year));
-      }).catch(error => { cache.delete(year); throw error; });
-    cache.set(year, task);
-  }
-  return cache.get(year);
+let data, loadedYear = manifest.latest, opener = null;
+const paths = {
+  none: ['m21 16-4 4-4-4','M17 20V4','m3 8 4-4 4 4','M7 4v16'],
+  asc: ['m5 12 7-7 7 7','M12 19V5'], desc: ['M12 5v14','m19 12-7 7-7-7']
+};
+function sortIcon(button,dir) {
+  const svg=button.querySelector('[data-sort-icon]');
+  if (svg.dataset.dir===dir) return;
+  svg.dataset.dir=dir;
+  svg.replaceChildren(...paths[dir].map(d=>{const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d',d);return p;}));
 }
 function make(tag, content, attrs = {}) {
   const node = document.createElement(tag);
@@ -41,15 +38,19 @@ function setUrl() {
   if (loadedYear === manifest.latest) url.searchParams.delete('year'); else url.searchParams.set('year', loadedYear);
   if (state.field === 'rank') url.searchParams.delete('sort'); else url.searchParams.set('sort', state.field);
   if (state.direction === 'asc') url.searchParams.delete('dir'); else url.searchParams.set('dir', 'desc');
-  history.replaceState(null, '', url);
+  if (url.href !== location.href) history.replaceState(null, '', url);
+}
+function companyButton(r) {
+  const b=make('button',undefined,{type:'button',class:'bank-history-button','data-rank':r.rank,'aria-haspopup':'dialog',title:'查看'+r.name+'历年上榜记录'});
+  b.append(make('span',r.name,{class:'bank-name'}),make('span','›',{class:'history-affordance','aria-hidden':'true'}));
+  return b;
 }
 function paint() {
   if (!data) return;
   const meta = metaByYear.get(loadedYear), items = query(data, state), rows = document.createDocumentFragment();
   for (const r of items) {
     const tr = make('tr');
-    const b = make('button', undefined, {type:'button', class:'bank-history-button', 'data-name':r.name, 'aria-haspopup':'dialog'});
-    b.append(make('span',r.name,{class:'bank-name'}),make('span','›',{class:'history-affordance','aria-hidden':'true'}));
+    const b = companyButton(r);
     const delta = r.delta == null ? '—' : r.delta === 0 ? '持平' : (r.delta > 0 ? '↑ ' : '↓ ') + Math.abs(r.delta);
     tr.append(cell(make('span', String(r.rank), {class:'rank-value'}),'rank'), cell(b,'name'));
     if (meta.hasCity) tr.append(cell(r.city,'city'));
@@ -58,81 +59,84 @@ function paint() {
   }
   $('resultRows').replaceChildren(rows);
   $('emptyResult').hidden = items.length !== 0;
-  $('cityColumn').hidden = !meta.hasCity;
-  $('cityField').hidden = !meta.hasCity;
   const summary = loadedYear + ' 年版 · 统计 ' + meta.fiscalYear + ' 年 · ' + items.length + ' / ' + meta.count + ' 家';
   $('resultStatus').textContent = summary;
   $('tableCaption').textContent = summary;
   $('workspaceTitle').textContent = loadedYear + ' 年版四川企业 100 强';
-  const links = meta.sources.map(s => {
-    const li = make('li');
-    li.append(make('a',s.label,{href:s.url}));
-    return li;
-  });
-  $('sourceLinks').replaceChildren(...links);
   for (const b of headings) {
     const active = b.dataset.sort === state.field;
     if (active) b.parentElement.setAttribute('aria-sort',state.direction === 'asc' ? 'ascending':'descending');
     else b.parentElement.removeAttribute('aria-sort');
+    sortIcon(b,active ? state.direction:'none');
   }
 }
-async function changeYear(year) {
-  const id = ++request;
-  editionBox.disabled = false;
-  $('workspace').setAttribute('aria-busy','true');
-  $('loadError').textContent = '';
-  $('retry').hidden = true;
-  try {
-    const [rows, prior] = await Promise.all([load(year),load(year - 1)]);
-    if (id !== request) return;
-    loadedYear = year;
-    data = compareEdition(rows,prior);
-    state.year = year;
-    const cities = [...new Set(rows.map(r=>r.city).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'zh-CN'));
-    if (!cities.includes(state.city)) state.city='';
-    if (!cities.length && state.field === 'city') {state.field='rank';state.direction='asc';}
-    cityBox.replaceChildren(make('option','全部地区',{value:''}),...cities.map(city=>make('option',city,{value:city})));
-    cityBox.value=state.city;
-    searchBox.disabled=false;
-    cityBox.disabled=!cities.length;
-    headings.forEach(b=>b.disabled=false);
-    editionBox.value=year;
+function changeYear(year, initial=false) {
+  const rows=editions.get(year), meta=metaByYear.get(year);
+  loadedYear=year;
+  state.year=year;
+  data=compareEdition(rows,editions.get(year - 1));
+  const cities=[...new Set(rows.map(r=>r.city).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'zh-CN'));
+  if (!cities.includes(state.city)) state.city='';
+  if (!meta.hasCity && state.field==='city') {state.field='rank';state.direction='asc';}
+  const hydrate=initial && year===manifest.latest && state.field==='rank' && state.direction==='asc';
+  if (!hydrate) cityBox.replaceChildren(new Option('全部地区',''),...cities.map(city=>new Option(city,city)));
+  cityBox.value=state.city;
+  $('cityColumn').hidden=!meta.hasCity;
+  $('cityField').hidden=!meta.hasCity;
+  searchBox.disabled=false;
+  cityBox.disabled=!cities.length;
+  headings.forEach(b=>b.disabled=false);
+  editionBox.value=year;
+  editionBox.disabled=false;
+  if (hydrate) {
+    // First paint is already complete. Upgrade only the name cells, not the table body or heading.
+    [...$('resultRows').rows].forEach((tr,i)=>tr.cells[1].replaceChildren(companyButton(data[i])));
+  } else {
     paint();
-    setUrl();
-  } catch {
-    if (id !== request) return;
-    editionBox.value=loadedYear;
-    $('loadError').textContent='选中版次加载失败。';
-    $('retry').hidden=false;
-    $('retry').dataset.year=String(year);
-  } finally {
-    if (id === request) $('workspace').removeAttribute('aria-busy');
+    const src=mainSource(meta);
+    $('datasetSource').replaceChildren('数据来源：',make('a',year+' 年原榜',{href:src.url}));
   }
+  setUrl();
 }
-async function showCompany(name) {
-  const id = ++detailRequest;
-  $('detailTitle').textContent=name;
-  $('detailMessage').textContent='正在读取历年记录…';
-  $('detailHistory').replaceChildren();
-  $('detailTable').hidden=true;
-  if (!detail.open) detail.showModal();
-  const entries = await Promise.allSettled(manifest.editions.slice().reverse().map(async meta => ({
-    meta, row: (await load(meta.edition)).find(r=>key(r.name)===key(name))
-  })));
-  if (id!==detailRequest || !detail.open) return;
-  const failed = entries.some(e=>e.status==='rejected');
-  const matched = entries.filter(e=>e.status==='fulfilled' && e.value.row);
-  $('detailMessage').textContent=failed ? '部分版次加载失败。仅列已读到的记录。' : '仅按同一企业名称匹配历年记录。';
-  for (const {value:{meta,row}} of matched) {
-    const tr=make('tr');
-    for(const val of [meta.edition + ' 年版', String(row.rank), row.city || '—', formatRevenue(row.revenueHundredYuan)])
-      tr.append(make('td',val));
-    $('detailHistory').append(tr);
+function showCompany(row) {
+  const id=identityKey(row.name,loadedYear);
+  $('detailTitle').textContent=row.name;
+  $('detailMessage').textContent=loadedYear+' 年版 · 第 '+row.rank+' 名';
+  const history=manifest.editions.slice().reverse().flatMap(meta=>{
+    const r=editions.get(meta.edition).find(r=>identityKey(r.name,meta.edition)===id);
+    return r ? [{meta,row:r}] : [];
+  });
+  const facts=make('dl',undefined,{class:'rank-detail-facts'});
+  function fact(label,value){facts.append(make('dt',label),make('dd',value));}
+  if(row.city)fact('所在地区',row.city);
+  fact('营业收入（万元）',formatRevenue(row.revenueHundredYuan));
+  const body=$('detailBody');
+  const table=make('table',undefined,{class:'history-table'});
+  table.createCaption().textContent='历年上榜记录';
+  const names=history.some(x=>x.row.name!==row.name);
+  const withCity=history.some(x=>x.row.city);
+  const headings=table.createTHead().insertRow();
+  for(const label of ['榜单版次','排名',...(names?['原榜名称']:[]),...(withCity?['所在地区']:[]),'营业收入（万元）'])
+    headings.append(make('th',label,{scope:'col'}));
+  const rows=table.createTBody(); rows.id='detailHistory';
+  for(const rec of history){
+    const tr=rows.insertRow();
+    if(rec.meta.edition===loadedYear)tr.className='current-history-row';
+    for(const value of [rec.meta.edition+' 年版',String(rec.row.rank),...(names?[rec.row.name]:[]),...(withCity?[rec.row.city||'—']:[]),formatRevenue(rec.row.revenueHundredYuan)])tr.insertCell().textContent=value;
   }
-  $('detailTable').hidden=matched.length===0;
+  const wrap=make('div',undefined,{class:'enterprise-history-wrap'});wrap.append(table);
+  body.replaceChildren(facts,wrap);
+  if(names){
+    const note=make('p','2024 年综合榜使用不同写法；同统计期的其他榜单与公开披露可交叉确认主体。',{class:'history-source-name'});
+    note.append(' ',make('a','核对依据',{href:'https://www.sctyzx.gov.cn/tzzx/202410/54310159.html'}));body.append(note);
+  }
+  if(id===identityKey('四川能源发展集团有限责任公司')){
+    const note=make('p','2025 年由原川投集团和四川能投集团新设合并，不直接接续原企业排名。',{class:'history-source-name'});
+    note.append(' ',make('a','合并公告',{href:'https://static.sse.com.cn/disclosure/bond/announcement/company/c/new/2025-07-24/185943_20250724_UHFV.pdf#page=2'}));body.append(note);
+  }
+  detail.showModal();
 }
 editionBox.addEventListener('change',()=>changeYear(validYear(+editionBox.value)));
-$('retry').addEventListener('click',e=>changeYear(validYear(+e.currentTarget.dataset.year)));
 searchBox.addEventListener('input',()=>{state.search=searchBox.value;paint();});
 cityBox.addEventListener('change',()=>{state.city=cityBox.value;paint();});
 headings.forEach(button=>button.addEventListener('click',()=>{
@@ -143,8 +147,9 @@ headings.forEach(button=>button.addEventListener('click',()=>{
   setUrl();
 }));
 $('resultRows').addEventListener('click',event=>{
-  const btn=event.target.closest('button[data-name]');
-  if(btn){opener=btn;showCompany(btn.dataset.name);}
+  const btn=event.target.closest('button[data-rank]');
+  const row=btn&&data.find(r=>r.rank===+btn.dataset.rank);
+  if(row){opener=btn;showCompany(row);}
 });
-detail.addEventListener('close',()=>{detailRequest++;opener?.focus();opener=null;});
-changeYear(state.year);
+detail.addEventListener('close',()=>{if(opener?.isConnected)opener.focus();opener=null;});
+changeYear(state.year,true);
