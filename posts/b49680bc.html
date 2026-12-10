@@ -15,16 +15,17 @@
   
   
   
-  <meta name="description" content="在 macOS 系统调试网页，发现各浏览器的强制刷新快捷键是有区别的，总结如下： 1、Safari、Opera Command (⌘) + Option (⌥) + R   2、Google Chrome、Mozilla Firefox、Microsoft Edge Command (⌘) + Shift (⇧) + R">
+  <meta name="description" content="Mac 普通刷新用 ⌘R；Safari 从源重新载入用 ⌥⌘R，Chrome、Edge、Firefox 和 Opera 忽略缓存重新载入用 ⇧⌘R。">
 <meta property="og:type" content="article">
-<meta property="og:title" content="如何在 Mac 上的 Safari、Opera、Chrome、Firefox 和 Edge 浏览器中强制硬刷新">
+<meta property="og:title" content="Mac 浏览器怎么强制刷新？Safari、Chrome、Edge、Firefox 和 Opera 快捷键">
 <meta property="og:url" content="https://www.linchun.com.cn/posts/b49680bc.html">
 <meta property="og:site_name" content="林春写字的地方">
-<meta property="og:description" content="在 macOS 系统调试网页，发现各浏览器的强制刷新快捷键是有区别的，总结如下： 1、Safari、Opera Command (⌘) + Option (⌥) + R   2、Google Chrome、Mozilla Firefox、Microsoft Edge Command (⌘) + Shift (⇧) + R">
+<meta property="og:description" content="Mac 普通刷新用 ⌘R；Safari 从源重新载入用 ⌥⌘R，Chrome、Edge、Firefox 和 Opera 忽略缓存重新载入用 ⇧⌘R。">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://www.linchun.com.cn/pictures/hard_refresh_1.webp">
 <meta property="og:image" content="https://www.linchun.com.cn/pictures/hard_refresh_2.webp">
 <meta property="article:published_time" content="2022-05-15T11:27:44.000Z">
+<meta property="article:modified_time" content="2026-12-10T01:25:00.000Z">
 <meta property="article:author" content="linchun">
 <meta property="article:tag" content="Mac">
 <meta property="article:tag" content="浏览器">
@@ -50,7 +51,7 @@
     
   
 
-  <title>如何在 Mac 上的 Safari、Opera、Chrome、Firefox 和 Edge 浏览器中强制硬刷新</title>
+  <title>Mac 浏览器怎么强制刷新？Safari、Chrome、Edge、Firefox 和 Opera 快捷键</title>
   <!-- Google Analytics -->
 
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-K2S9L4CHNP"></script>
@@ -70,7 +71,7 @@
 
   
   
-<meta name="generator" content="Hexo 8.1.2">  <meta name="linchun-release" content="355f7d75d0b714c49616e0b743b23539ec4c34b3">
+<meta name="generator" content="Hexo 8.1.2">  <meta name="linchun-release" content="2ea26dbe042035f2db5672cb136f326d983c5ff9">
 </head>
 
 <body class="max-width mx-auto px3 ltr">
@@ -167,7 +168,7 @@
 <ul class="share-links">
   <li><a class="icon" target="_blank" rel="noopener noreferrer"
          aria-label="分享到 QQ 空间"
-         href="https://sns.qzone.qq.com/cgi-bin/qzshare/cgi_qzshare_onekey?url=https%3A%2F%2Fwww.linchun.com.cn%2Fposts%2Fb49680bc.html&title=%E5%A6%82%E4%BD%95%E5%9C%A8%20Mac%20%E4%B8%8A%E7%9A%84%20Safari%E3%80%81Opera%E3%80%81Chrome%E3%80%81Firefox%20%E5%92%8C%20Edge%20%E6%B5%8F%E8%A7%88%E5%99%A8%E4%B8%AD%E5%BC%BA%E5%88%B6%E7%A1%AC%E5%88%B7%E6%96%B0">
+         href="https://sns.qzone.qq.com/cgi-bin/qzshare/cgi_qzshare_onekey?url=https%3A%2F%2Fwww.linchun.com.cn%2Fposts%2Fb49680bc.html&title=Mac%20%E6%B5%8F%E8%A7%88%E5%99%A8%E6%80%8E%E4%B9%88%E5%BC%BA%E5%88%B6%E5%88%B7%E6%96%B0%EF%BC%9FSafari%E3%80%81Chrome%E3%80%81Edge%E3%80%81Firefox%20%E5%92%8C%20Opera%20%E5%BF%AB%E6%8D%B7%E9%94%AE">
 
 
 <svg class="icon-svg" aria-hidden="true" focusable="false">
@@ -176,7 +177,7 @@
 </a></li>
   <li><a class="icon" target="_blank" rel="noopener noreferrer"
          aria-label="分享到微博"
-         href="https://service.weibo.com/share/share.php?url=https%3A%2F%2Fwww.linchun.com.cn%2Fposts%2Fb49680bc.html&title=%E5%A6%82%E4%BD%95%E5%9C%A8%20Mac%20%E4%B8%8A%E7%9A%84%20Safari%E3%80%81Opera%E3%80%81Chrome%E3%80%81Firefox%20%E5%92%8C%20Edge%20%E6%B5%8F%E8%A7%88%E5%99%A8%E4%B8%AD%E5%BC%BA%E5%88%B6%E7%A1%AC%E5%88%B7%E6%96%B0">
+         href="https://service.weibo.com/share/share.php?url=https%3A%2F%2Fwww.linchun.com.cn%2Fposts%2Fb49680bc.html&title=Mac%20%E6%B5%8F%E8%A7%88%E5%99%A8%E6%80%8E%E4%B9%88%E5%BC%BA%E5%88%B6%E5%88%B7%E6%96%B0%EF%BC%9FSafari%E3%80%81Chrome%E3%80%81Edge%E3%80%81Firefox%20%E5%92%8C%20Opera%20%E5%BF%AB%E6%8D%B7%E9%94%AE">
 
 
 <svg class="icon-svg" aria-hidden="true" focusable="false">
@@ -185,7 +186,7 @@
 </a></li>
   <li><a class="icon" target="_blank" rel="noopener noreferrer"
          aria-label="分享到 X"
-         href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fwww.linchun.com.cn%2Fposts%2Fb49680bc.html&text=%E5%A6%82%E4%BD%95%E5%9C%A8%20Mac%20%E4%B8%8A%E7%9A%84%20Safari%E3%80%81Opera%E3%80%81Chrome%E3%80%81Firefox%20%E5%92%8C%20Edge%20%E6%B5%8F%E8%A7%88%E5%99%A8%E4%B8%AD%E5%BC%BA%E5%88%B6%E7%A1%AC%E5%88%B7%E6%96%B0">
+         href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fwww.linchun.com.cn%2Fposts%2Fb49680bc.html&text=Mac%20%E6%B5%8F%E8%A7%88%E5%99%A8%E6%80%8E%E4%B9%88%E5%BC%BA%E5%88%B6%E5%88%B7%E6%96%B0%EF%BC%9FSafari%E3%80%81Chrome%E3%80%81Edge%E3%80%81Firefox%20%E5%92%8C%20Opera%20%E5%BF%AB%E6%8D%B7%E9%94%AE">
 
 
 <svg class="icon-svg" aria-hidden="true" focusable="false">
@@ -193,7 +194,7 @@
 </svg>
 </a></li>
   <li><a class="icon" aria-label="通过邮件分享"
-         href="mailto:?subject=%E5%A6%82%E4%BD%95%E5%9C%A8%20Mac%20%E4%B8%8A%E7%9A%84%20Safari%E3%80%81Opera%E3%80%81Chrome%E3%80%81Firefox%20%E5%92%8C%20Edge%20%E6%B5%8F%E8%A7%88%E5%99%A8%E4%B8%AD%E5%BC%BA%E5%88%B6%E7%A1%AC%E5%88%B7%E6%96%B0&body=https%3A%2F%2Fwww.linchun.com.cn%2Fposts%2Fb49680bc.html">
+         href="mailto:?subject=Mac%20%E6%B5%8F%E8%A7%88%E5%99%A8%E6%80%8E%E4%B9%88%E5%BC%BA%E5%88%B6%E5%88%B7%E6%96%B0%EF%BC%9FSafari%E3%80%81Chrome%E3%80%81Edge%E3%80%81Firefox%20%E5%92%8C%20Opera%20%E5%BF%AB%E6%8D%B7%E9%94%AE&body=https%3A%2F%2Fwww.linchun.com.cn%2Fposts%2Fb49680bc.html">
 
 
 <svg class="icon-svg" aria-hidden="true" focusable="false">
@@ -204,7 +205,7 @@
 
     </div>
     <div id="toc">
-      
+      <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E9%94%AE%E4%BD%8D%E5%9B%BE"><span class="toc-number">1.</span> <span class="toc-text">键位图</span></a></li></ol>
     </div>
   </div>
 </aside>
@@ -216,7 +217,7 @@
     <article class="post h-entry" itemscope itemtype="https://schema.org/BlogPosting">
   <header>
     
-  <h1 class="posttitle p-name" itemprop="name headline">如何在 Mac 上的 Safari、Opera、Chrome、Firefox 和 Edge 浏览器中强制硬刷新</h1>
+  <h1 class="posttitle p-name" itemprop="name headline">Mac 浏览器怎么强制刷新？Safari、Chrome、Edge、Firefox 和 Opera 快捷键</h1>
 
 
     <div class="meta">
@@ -228,6 +229,8 @@
   <div class="postdate">
     
       <time class="dt-published" datetime="2022-05-15T11:27:44.000Z" itemprop="datePublished">2022-05-15</time>
+      
+        <span class="updated-label"> · 更新 </span><time class="dt-updated" datetime="2026-12-10T01:25:00.000Z" itemprop="dateModified">2026-12-10</time>
       
     
   </div>
@@ -264,15 +267,47 @@
   
 
   <div class="content e-content" itemprop="articleBody">
-    <p>在 macOS 系统调试网页，发现各浏览器的强制刷新快捷键是有区别的，总结如下：</p>
-<p>1、Safari、Opera</p>
-<p><strong><u>Command (⌘) + Option (⌥) + R</u></strong></p>
-<img src="../pictures/hard_refresh_1.webp" alt="Command、Option 和 R 键盘示意图" width="648" height="261" loading="lazy" decoding="async">
+    <p>在 Mac 上，普通刷新用 <strong>⌘ R</strong>。网页改过却仍显示旧内容时，可按下面对应浏览器的快捷键重新载入，尽量不复用本次加载的缓存。</p>
+<table>
+<thead>
+<tr>
+<th>浏览器</th>
+<th>强制刷新快捷键</th>
+<th>官方说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Safari</td>
+<td><strong>⌥ ⌘ R</strong>（从源重新载入）</td>
+<td><a target="_blank" rel="noopener" href="https://webkit.org/blog/7497/release-notes-for-safari-technology-preview-27/">WebKit 说明</a></td>
+</tr>
+<tr>
+<td>Chrome</td>
+<td><strong>⇧ ⌘ R</strong></td>
+<td><a target="_blank" rel="noopener" href="https://support.google.com/chrome/answer/157179">Chrome 快捷键</a></td>
+</tr>
+<tr>
+<td>Edge</td>
+<td><strong>⇧ ⌘ R</strong></td>
+<td><a target="_blank" rel="noopener" href="https://support.microsoft.com/en-us/edge/keyboard-shortcuts-in-microsoft-edge">Edge 快捷键</a></td>
+</tr>
+<tr>
+<td>Firefox</td>
+<td><strong>⇧ ⌘ R</strong></td>
+<td><a target="_blank" rel="noopener" href="https://support.mozilla.org/en-US/kb/keyboard-shortcuts-perform-firefox-tasks-quickly">Firefox 快捷键</a></td>
+</tr>
+<tr>
+<td>Opera</td>
+<td><strong>⇧ ⌘ R</strong></td>
+<td><a target="_blank" rel="noopener" href="https://help.opera.com/en/faq/">Opera 常见问题</a></td>
+</tr>
+</tbody></table>
+<p>Safari 不要用 <strong>⇧ ⌘ R</strong> 来硬刷新，它是<a target="_blank" rel="noopener" href="https://support.apple.com/guide/safari/keyboard-shortcuts-and-gestures-cpsh003/mac">阅读器快捷键</a>。硬刷新只影响当前网页这次载入，不会把浏览器历史、Cookie 或整个缓存都清掉。</p>
+<h2 id="键位图"><a href="#键位图" class="headerlink" title="键位图"></a>键位图</h2><p>Safari 从源重新载入使用 <strong>⌥ ⌘ R</strong>：</p>
+<img src="../pictures/hard_refresh_1.webp" alt="Safari 使用 Command、Option 和 R 的键位图" width="648" height="261" loading="lazy" decoding="async">
 
-<p>2、Google Chrome、Mozilla Firefox、Microsoft Edge</p>
-<p><strong><u>Command (⌘) + Shift (⇧) + R</u></strong></p>
-<img src="../pictures/hard_refresh_2.webp" alt="Command、Shift 和 R 键盘示意图" width="648" height="260" loading="lazy" decoding="async">
-
+<p>Chrome、Edge、Firefox 和 Opera 使用 <strong>⇧ ⌘ R</strong>：</p>
+<img src="../pictures/hard_refresh_2.webp" alt="Chrome、Edge、Firefox 和 Opera 使用 Command、Shift 和 R 的键位图" width="648" height="260" loading="lazy" decoding="async">
 
   </div>
 </article>
@@ -302,7 +337,7 @@
     </div>
 
     <div id="toc-footer" hidden>
-      
+      <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E9%94%AE%E4%BD%8D%E5%9B%BE"><span class="toc-number">1.</span> <span class="toc-text">键位图</span></a></li></ol>
     </div>
 
     <div id="share-footer" hidden>
@@ -311,7 +346,7 @@
 <ul class="share-links">
   <li><a class="icon" target="_blank" rel="noopener noreferrer"
          aria-label="分享到 QQ 空间"
-         href="https://sns.qzone.qq.com/cgi-bin/qzshare/cgi_qzshare_onekey?url=https%3A%2F%2Fwww.linchun.com.cn%2Fposts%2Fb49680bc.html&title=%E5%A6%82%E4%BD%95%E5%9C%A8%20Mac%20%E4%B8%8A%E7%9A%84%20Safari%E3%80%81Opera%E3%80%81Chrome%E3%80%81Firefox%20%E5%92%8C%20Edge%20%E6%B5%8F%E8%A7%88%E5%99%A8%E4%B8%AD%E5%BC%BA%E5%88%B6%E7%A1%AC%E5%88%B7%E6%96%B0">
+         href="https://sns.qzone.qq.com/cgi-bin/qzshare/cgi_qzshare_onekey?url=https%3A%2F%2Fwww.linchun.com.cn%2Fposts%2Fb49680bc.html&title=Mac%20%E6%B5%8F%E8%A7%88%E5%99%A8%E6%80%8E%E4%B9%88%E5%BC%BA%E5%88%B6%E5%88%B7%E6%96%B0%EF%BC%9FSafari%E3%80%81Chrome%E3%80%81Edge%E3%80%81Firefox%20%E5%92%8C%20Opera%20%E5%BF%AB%E6%8D%B7%E9%94%AE">
 
 
 <svg class="icon-svg icon-lg" aria-hidden="true" focusable="false">
@@ -320,7 +355,7 @@
 </a></li>
   <li><a class="icon" target="_blank" rel="noopener noreferrer"
          aria-label="分享到微博"
-         href="https://service.weibo.com/share/share.php?url=https%3A%2F%2Fwww.linchun.com.cn%2Fposts%2Fb49680bc.html&title=%E5%A6%82%E4%BD%95%E5%9C%A8%20Mac%20%E4%B8%8A%E7%9A%84%20Safari%E3%80%81Opera%E3%80%81Chrome%E3%80%81Firefox%20%E5%92%8C%20Edge%20%E6%B5%8F%E8%A7%88%E5%99%A8%E4%B8%AD%E5%BC%BA%E5%88%B6%E7%A1%AC%E5%88%B7%E6%96%B0">
+         href="https://service.weibo.com/share/share.php?url=https%3A%2F%2Fwww.linchun.com.cn%2Fposts%2Fb49680bc.html&title=Mac%20%E6%B5%8F%E8%A7%88%E5%99%A8%E6%80%8E%E4%B9%88%E5%BC%BA%E5%88%B6%E5%88%B7%E6%96%B0%EF%BC%9FSafari%E3%80%81Chrome%E3%80%81Edge%E3%80%81Firefox%20%E5%92%8C%20Opera%20%E5%BF%AB%E6%8D%B7%E9%94%AE">
 
 
 <svg class="icon-svg icon-lg" aria-hidden="true" focusable="false">
@@ -329,7 +364,7 @@
 </a></li>
   <li><a class="icon" target="_blank" rel="noopener noreferrer"
          aria-label="分享到 X"
-         href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fwww.linchun.com.cn%2Fposts%2Fb49680bc.html&text=%E5%A6%82%E4%BD%95%E5%9C%A8%20Mac%20%E4%B8%8A%E7%9A%84%20Safari%E3%80%81Opera%E3%80%81Chrome%E3%80%81Firefox%20%E5%92%8C%20Edge%20%E6%B5%8F%E8%A7%88%E5%99%A8%E4%B8%AD%E5%BC%BA%E5%88%B6%E7%A1%AC%E5%88%B7%E6%96%B0">
+         href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fwww.linchun.com.cn%2Fposts%2Fb49680bc.html&text=Mac%20%E6%B5%8F%E8%A7%88%E5%99%A8%E6%80%8E%E4%B9%88%E5%BC%BA%E5%88%B6%E5%88%B7%E6%96%B0%EF%BC%9FSafari%E3%80%81Chrome%E3%80%81Edge%E3%80%81Firefox%20%E5%92%8C%20Opera%20%E5%BF%AB%E6%8D%B7%E9%94%AE">
 
 
 <svg class="icon-svg icon-lg" aria-hidden="true" focusable="false">
@@ -337,7 +372,7 @@
 </svg>
 </a></li>
   <li><a class="icon" aria-label="通过邮件分享"
-         href="mailto:?subject=%E5%A6%82%E4%BD%95%E5%9C%A8%20Mac%20%E4%B8%8A%E7%9A%84%20Safari%E3%80%81Opera%E3%80%81Chrome%E3%80%81Firefox%20%E5%92%8C%20Edge%20%E6%B5%8F%E8%A7%88%E5%99%A8%E4%B8%AD%E5%BC%BA%E5%88%B6%E7%A1%AC%E5%88%B7%E6%96%B0&body=https%3A%2F%2Fwww.linchun.com.cn%2Fposts%2Fb49680bc.html">
+         href="mailto:?subject=Mac%20%E6%B5%8F%E8%A7%88%E5%99%A8%E6%80%8E%E4%B9%88%E5%BC%BA%E5%88%B6%E5%88%B7%E6%96%B0%EF%BC%9FSafari%E3%80%81Chrome%E3%80%81Edge%E3%80%81Firefox%20%E5%92%8C%20Opera%20%E5%BF%AB%E6%8D%B7%E9%94%AE&body=https%3A%2F%2Fwww.linchun.com.cn%2Fposts%2Fb49680bc.html">
 
 
 <svg class="icon-svg icon-lg" aria-hidden="true" focusable="false">

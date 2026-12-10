@@ -15,14 +15,15 @@
   
   
   
-  <meta name="description" content="Luhn 算法（也称为 “模 10 算法”、“LUHN 公式”、“Modulus 10” 算法等）是一种校验和算法，该算法由 IBM 科学家汉斯・彼得・卢恩创造，常用于验证银行卡号、信用卡号、社保号码、IMEI 号码等标识号码的有效性。 以下是一段 Python 中 Luhn 算法的实现代码： 123456789101112def luhn_algorithm(card_number):    #">
+  <meta name="description" content="用 Python 实现 Luhn（模 10）校验，处理空串和非数字输入，并说明校验通过与真实卡号有效的区别。">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Luhn 算法（银行卡号码校验算法）Python 代码">
+<meta property="og:title" content="Luhn 校验算法：Python 实现与示例">
 <meta property="og:url" content="https://www.linchun.com.cn/posts/ccd4478c.html">
 <meta property="og:site_name" content="林春写字的地方">
-<meta property="og:description" content="Luhn 算法（也称为 “模 10 算法”、“LUHN 公式”、“Modulus 10” 算法等）是一种校验和算法，该算法由 IBM 科学家汉斯・彼得・卢恩创造，常用于验证银行卡号、信用卡号、社保号码、IMEI 号码等标识号码的有效性。 以下是一段 Python 中 Luhn 算法的实现代码： 123456789101112def luhn_algorithm(card_number):    #">
+<meta property="og:description" content="用 Python 实现 Luhn（模 10）校验，处理空串和非数字输入，并说明校验通过与真实卡号有效的区别。">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2023-03-03T13:06:47.000Z">
+<meta property="article:modified_time" content="2026-12-10T01:34:00.000Z">
 <meta property="article:author" content="linchun">
 <meta property="article:tag" content="Luhn 算法">
 <meta name="twitter:card" content="summary">
@@ -46,7 +47,7 @@
     
   
 
-  <title>Luhn 算法（银行卡号码校验算法）Python 代码</title>
+  <title>Luhn 校验算法：Python 实现与示例</title>
   <!-- Google Analytics -->
 
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-K2S9L4CHNP"></script>
@@ -66,7 +67,7 @@
 
   
   
-<meta name="generator" content="Hexo 8.1.2">  <meta name="linchun-release" content="355f7d75d0b714c49616e0b743b23539ec4c34b3">
+<meta name="generator" content="Hexo 8.1.2">  <meta name="linchun-release" content="2ea26dbe042035f2db5672cb136f326d983c5ff9">
 </head>
 
 <body class="max-width mx-auto px3 ltr">
@@ -163,7 +164,7 @@
 <ul class="share-links">
   <li><a class="icon" target="_blank" rel="noopener noreferrer"
          aria-label="分享到 QQ 空间"
-         href="https://sns.qzone.qq.com/cgi-bin/qzshare/cgi_qzshare_onekey?url=https%3A%2F%2Fwww.linchun.com.cn%2Fposts%2Fccd4478c.html&title=Luhn%20%E7%AE%97%E6%B3%95%EF%BC%88%E9%93%B6%E8%A1%8C%E5%8D%A1%E5%8F%B7%E7%A0%81%E6%A0%A1%E9%AA%8C%E7%AE%97%E6%B3%95%EF%BC%89Python%20%E4%BB%A3%E7%A0%81">
+         href="https://sns.qzone.qq.com/cgi-bin/qzshare/cgi_qzshare_onekey?url=https%3A%2F%2Fwww.linchun.com.cn%2Fposts%2Fccd4478c.html&title=Luhn%20%E6%A0%A1%E9%AA%8C%E7%AE%97%E6%B3%95%EF%BC%9APython%20%E5%AE%9E%E7%8E%B0%E4%B8%8E%E7%A4%BA%E4%BE%8B">
 
 
 <svg class="icon-svg" aria-hidden="true" focusable="false">
@@ -172,7 +173,7 @@
 </a></li>
   <li><a class="icon" target="_blank" rel="noopener noreferrer"
          aria-label="分享到微博"
-         href="https://service.weibo.com/share/share.php?url=https%3A%2F%2Fwww.linchun.com.cn%2Fposts%2Fccd4478c.html&title=Luhn%20%E7%AE%97%E6%B3%95%EF%BC%88%E9%93%B6%E8%A1%8C%E5%8D%A1%E5%8F%B7%E7%A0%81%E6%A0%A1%E9%AA%8C%E7%AE%97%E6%B3%95%EF%BC%89Python%20%E4%BB%A3%E7%A0%81">
+         href="https://service.weibo.com/share/share.php?url=https%3A%2F%2Fwww.linchun.com.cn%2Fposts%2Fccd4478c.html&title=Luhn%20%E6%A0%A1%E9%AA%8C%E7%AE%97%E6%B3%95%EF%BC%9APython%20%E5%AE%9E%E7%8E%B0%E4%B8%8E%E7%A4%BA%E4%BE%8B">
 
 
 <svg class="icon-svg" aria-hidden="true" focusable="false">
@@ -181,7 +182,7 @@
 </a></li>
   <li><a class="icon" target="_blank" rel="noopener noreferrer"
          aria-label="分享到 X"
-         href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fwww.linchun.com.cn%2Fposts%2Fccd4478c.html&text=Luhn%20%E7%AE%97%E6%B3%95%EF%BC%88%E9%93%B6%E8%A1%8C%E5%8D%A1%E5%8F%B7%E7%A0%81%E6%A0%A1%E9%AA%8C%E7%AE%97%E6%B3%95%EF%BC%89Python%20%E4%BB%A3%E7%A0%81">
+         href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fwww.linchun.com.cn%2Fposts%2Fccd4478c.html&text=Luhn%20%E6%A0%A1%E9%AA%8C%E7%AE%97%E6%B3%95%EF%BC%9APython%20%E5%AE%9E%E7%8E%B0%E4%B8%8E%E7%A4%BA%E4%BE%8B">
 
 
 <svg class="icon-svg" aria-hidden="true" focusable="false">
@@ -189,7 +190,7 @@
 </svg>
 </a></li>
   <li><a class="icon" aria-label="通过邮件分享"
-         href="mailto:?subject=Luhn%20%E7%AE%97%E6%B3%95%EF%BC%88%E9%93%B6%E8%A1%8C%E5%8D%A1%E5%8F%B7%E7%A0%81%E6%A0%A1%E9%AA%8C%E7%AE%97%E6%B3%95%EF%BC%89Python%20%E4%BB%A3%E7%A0%81&body=https%3A%2F%2Fwww.linchun.com.cn%2Fposts%2Fccd4478c.html">
+         href="mailto:?subject=Luhn%20%E6%A0%A1%E9%AA%8C%E7%AE%97%E6%B3%95%EF%BC%9APython%20%E5%AE%9E%E7%8E%B0%E4%B8%8E%E7%A4%BA%E4%BE%8B&body=https%3A%2F%2Fwww.linchun.com.cn%2Fposts%2Fccd4478c.html">
 
 
 <svg class="icon-svg" aria-hidden="true" focusable="false">
@@ -200,7 +201,7 @@
 
     </div>
     <div id="toc">
-      
+      <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#Python-%E5%AE%9E%E7%8E%B0"><span class="toc-number">1.</span> <span class="toc-text">Python 实现</span></a></li></ol>
     </div>
   </div>
 </aside>
@@ -212,7 +213,7 @@
     <article class="post h-entry" itemscope itemtype="https://schema.org/BlogPosting">
   <header>
     
-  <h1 class="posttitle p-name" itemprop="name headline">Luhn 算法（银行卡号码校验算法）Python 代码</h1>
+  <h1 class="posttitle p-name" itemprop="name headline">Luhn 校验算法：Python 实现与示例</h1>
 
 
     <div class="meta">
@@ -224,6 +225,8 @@
   <div class="postdate">
     
       <time class="dt-published" datetime="2023-03-03T13:06:47.000Z" itemprop="datePublished">2023-03-03</time>
+      
+        <span class="updated-label"> · 更新 </span><time class="dt-updated" datetime="2026-12-10T01:34:00.000Z" itemprop="dateModified">2026-12-10</time>
       
     
   </div>
@@ -260,13 +263,11 @@
   
 
   <div class="content e-content" itemprop="articleBody">
-    <p>Luhn 算法（也称为 “模 10 算法”、“LUHN 公式”、“Modulus 10” 算法等）是一种校验和算法，该算法由 IBM 科学家汉斯・彼得・卢恩创造，常用于验证银行卡号、信用卡号、社保号码、IMEI 号码等标识号码的有效性。</p>
-<p>以下是一段 Python 中 Luhn 算法的实现代码：</p>
-<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">def</span> <span class="title function_">luhn_algorithm</span>(<span class="params">card_number</span>):</span><br><span class="line">    <span class="comment"># 从倒数第二个数字开始，步长为2，将所有偶数位数字乘以2</span></span><br><span class="line">    digits = [<span class="built_in">int</span>(x) <span class="keyword">for</span> x <span class="keyword">in</span> <span class="built_in">str</span>(card_number)]</span><br><span class="line">    <span class="keyword">for</span> i <span class="keyword">in</span> <span class="built_in">range</span>(<span class="built_in">len</span>(digits) - <span class="number">2</span>, -<span class="number">1</span>, -<span class="number">2</span>):</span><br><span class="line">        digits[i] *= <span class="number">2</span></span><br><span class="line">        <span class="comment"># 如果乘以2的结果大于9，将两个数字相加</span></span><br><span class="line">        <span class="keyword">if</span> digits[i] &gt; <span class="number">9</span>:</span><br><span class="line">            digits[i] = <span class="built_in">sum</span>(<span class="built_in">int</span>(d) <span class="keyword">for</span> d <span class="keyword">in</span> <span class="built_in">str</span>(digits[i]))</span><br><span class="line">    <span class="comment"># 将所有数字相加</span></span><br><span class="line">    total = <span class="built_in">sum</span>(digits)</span><br><span class="line">    <span class="comment"># 如果总和可以被10整除，那么就是有效的卡号</span></span><br><span class="line">    <span class="keyword">return</span> total % <span class="number">10</span> == <span class="number">0</span></span><br></pre></td></tr></table></figure>
+    <p>Luhn（模 10）算法通过校验位检查一串数字是否符合约定，常见于支付卡号等编号。它可以发现许多录入错误，但<strong>通过不代表号码真实存在、已发卡或可用于交易</strong>。算法出处见<a target="_blank" rel="noopener" href="https://patents.google.com/patent/US2950048A/en">汉斯·彼得·卢恩的原专利</a>。</p>
+<h2 id="Python-实现"><a href="#Python-实现" class="headerlink" title="Python 实现"></a>Python 实现</h2><p>号码用字符串传入，避免丢掉前导零。此函数接受非空的半角数字串；不会把空格、横线或字母当作数字。</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">def</span> <span class="title function_">luhn_check</span>(<span class="params">number: <span class="built_in">str</span></span>) -&gt; <span class="built_in">bool</span>:</span><br><span class="line">    <span class="keyword">if</span> <span class="keyword">not</span> number <span class="keyword">or</span> <span class="keyword">not</span> number.isascii() <span class="keyword">or</span> <span class="keyword">not</span> number.isdecimal():</span><br><span class="line">        <span class="keyword">return</span> <span class="literal">False</span></span><br><span class="line"></span><br><span class="line">    total = <span class="number">0</span></span><br><span class="line">    <span class="keyword">for</span> position, digit <span class="keyword">in</span> <span class="built_in">enumerate</span>(<span class="built_in">reversed</span>(number)):</span><br><span class="line">        value = <span class="built_in">int</span>(digit)</span><br><span class="line">        <span class="keyword">if</span> position % <span class="number">2</span>:</span><br><span class="line">            value *= <span class="number">2</span></span><br><span class="line">            <span class="keyword">if</span> value &gt; <span class="number">9</span>:</span><br><span class="line">                value -= <span class="number">9</span></span><br><span class="line">        total += value</span><br><span class="line">    <span class="keyword">return</span> total % <span class="number">10</span> == <span class="number">0</span></span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="comment"># 算法演示用的数字串，不是支付卡号。</span></span><br><span class="line"><span class="keyword">assert</span> luhn_check(<span class="string">&quot;79927398713&quot;</span>)</span><br><span class="line"><span class="keyword">assert</span> <span class="keyword">not</span> luhn_check(<span class="string">&quot;79927398714&quot;</span>)</span><br><span class="line"><span class="keyword">assert</span> <span class="keyword">not</span> luhn_check(<span class="string">&quot;&quot;</span>)</span><br><span class="line"><span class="keyword">assert</span> <span class="keyword">not</span> luhn_check(<span class="string">&quot;12A3&quot;</span>)</span><br></pre></td></tr></table></figure>
 
-<p>使用示例：</p>
-<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 测试</span></span><br><span class="line">card_number = <span class="string">&quot;6214663801888888&quot;</span></span><br><span class="line"><span class="built_in">print</span>(luhn_algorithm(card_number))  <span class="comment"># True</span></span><br><span class="line"></span><br><span class="line">card_number = <span class="string">&quot;6214663808888888&quot;</span></span><br><span class="line"><span class="built_in">print</span>(luhn_algorithm(card_number))  <span class="comment"># False</span></span><br></pre></td></tr></table></figure>
-
+<p>从最右边的校验位往左数，每隔一位乘 2，超过 9 就减 9；最后检查总和是否能被 10 整除。全零之类的串也可能通过算术校验，不能仅凭此函数判断编号是否符合某种业务规则。</p>
 
   </div>
 </article>
@@ -296,7 +297,7 @@
     </div>
 
     <div id="toc-footer" hidden>
-      
+      <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#Python-%E5%AE%9E%E7%8E%B0"><span class="toc-number">1.</span> <span class="toc-text">Python 实现</span></a></li></ol>
     </div>
 
     <div id="share-footer" hidden>
@@ -305,7 +306,7 @@
 <ul class="share-links">
   <li><a class="icon" target="_blank" rel="noopener noreferrer"
          aria-label="分享到 QQ 空间"
-         href="https://sns.qzone.qq.com/cgi-bin/qzshare/cgi_qzshare_onekey?url=https%3A%2F%2Fwww.linchun.com.cn%2Fposts%2Fccd4478c.html&title=Luhn%20%E7%AE%97%E6%B3%95%EF%BC%88%E9%93%B6%E8%A1%8C%E5%8D%A1%E5%8F%B7%E7%A0%81%E6%A0%A1%E9%AA%8C%E7%AE%97%E6%B3%95%EF%BC%89Python%20%E4%BB%A3%E7%A0%81">
+         href="https://sns.qzone.qq.com/cgi-bin/qzshare/cgi_qzshare_onekey?url=https%3A%2F%2Fwww.linchun.com.cn%2Fposts%2Fccd4478c.html&title=Luhn%20%E6%A0%A1%E9%AA%8C%E7%AE%97%E6%B3%95%EF%BC%9APython%20%E5%AE%9E%E7%8E%B0%E4%B8%8E%E7%A4%BA%E4%BE%8B">
 
 
 <svg class="icon-svg icon-lg" aria-hidden="true" focusable="false">
@@ -314,7 +315,7 @@
 </a></li>
   <li><a class="icon" target="_blank" rel="noopener noreferrer"
          aria-label="分享到微博"
-         href="https://service.weibo.com/share/share.php?url=https%3A%2F%2Fwww.linchun.com.cn%2Fposts%2Fccd4478c.html&title=Luhn%20%E7%AE%97%E6%B3%95%EF%BC%88%E9%93%B6%E8%A1%8C%E5%8D%A1%E5%8F%B7%E7%A0%81%E6%A0%A1%E9%AA%8C%E7%AE%97%E6%B3%95%EF%BC%89Python%20%E4%BB%A3%E7%A0%81">
+         href="https://service.weibo.com/share/share.php?url=https%3A%2F%2Fwww.linchun.com.cn%2Fposts%2Fccd4478c.html&title=Luhn%20%E6%A0%A1%E9%AA%8C%E7%AE%97%E6%B3%95%EF%BC%9APython%20%E5%AE%9E%E7%8E%B0%E4%B8%8E%E7%A4%BA%E4%BE%8B">
 
 
 <svg class="icon-svg icon-lg" aria-hidden="true" focusable="false">
@@ -323,7 +324,7 @@
 </a></li>
   <li><a class="icon" target="_blank" rel="noopener noreferrer"
          aria-label="分享到 X"
-         href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fwww.linchun.com.cn%2Fposts%2Fccd4478c.html&text=Luhn%20%E7%AE%97%E6%B3%95%EF%BC%88%E9%93%B6%E8%A1%8C%E5%8D%A1%E5%8F%B7%E7%A0%81%E6%A0%A1%E9%AA%8C%E7%AE%97%E6%B3%95%EF%BC%89Python%20%E4%BB%A3%E7%A0%81">
+         href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fwww.linchun.com.cn%2Fposts%2Fccd4478c.html&text=Luhn%20%E6%A0%A1%E9%AA%8C%E7%AE%97%E6%B3%95%EF%BC%9APython%20%E5%AE%9E%E7%8E%B0%E4%B8%8E%E7%A4%BA%E4%BE%8B">
 
 
 <svg class="icon-svg icon-lg" aria-hidden="true" focusable="false">
@@ -331,7 +332,7 @@
 </svg>
 </a></li>
   <li><a class="icon" aria-label="通过邮件分享"
-         href="mailto:?subject=Luhn%20%E7%AE%97%E6%B3%95%EF%BC%88%E9%93%B6%E8%A1%8C%E5%8D%A1%E5%8F%B7%E7%A0%81%E6%A0%A1%E9%AA%8C%E7%AE%97%E6%B3%95%EF%BC%89Python%20%E4%BB%A3%E7%A0%81&body=https%3A%2F%2Fwww.linchun.com.cn%2Fposts%2Fccd4478c.html">
+         href="mailto:?subject=Luhn%20%E6%A0%A1%E9%AA%8C%E7%AE%97%E6%B3%95%EF%BC%9APython%20%E5%AE%9E%E7%8E%B0%E4%B8%8E%E7%A4%BA%E4%BE%8B&body=https%3A%2F%2Fwww.linchun.com.cn%2Fposts%2Fccd4478c.html">
 
 
 <svg class="icon-svg icon-lg" aria-hidden="true" focusable="false">

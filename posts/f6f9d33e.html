@@ -15,14 +15,15 @@
   
   
   
-  <meta name="description" content="直接点击链接：数字转人民币大写金额 即可使用。 功能很简单，输入数字，即可生成人民币大写金额。 互联网上此类工具多如牛毛，但总有些地方不符合自己的使用习惯。 于是使用 https:&#x2F;&#x2F;github.com&#x2F;cnwhy&#x2F;nzh 开源项目，简单做了一个页面，满足平时的的一些使用要求。">
+  <meta name="description" content="输入数字转成中文人民币大写金额，支持整数、负数、科学计数法及最多两位小数，并可复制结果。">
 <meta property="og:type" content="article">
-<meta property="og:title" content="数字转人民币大写金额">
+<meta property="og:title" content="数字转人民币大写金额：支持到分">
 <meta property="og:url" content="https://www.linchun.com.cn/posts/f6f9d33e.html">
 <meta property="og:site_name" content="林春写字的地方">
-<meta property="og:description" content="直接点击链接：数字转人民币大写金额 即可使用。 功能很简单，输入数字，即可生成人民币大写金额。 互联网上此类工具多如牛毛，但总有些地方不符合自己的使用习惯。 于是使用 https:&#x2F;&#x2F;github.com&#x2F;cnwhy&#x2F;nzh 开源项目，简单做了一个页面，满足平时的的一些使用要求。">
+<meta property="og:description" content="输入数字转成中文人民币大写金额，支持整数、负数、科学计数法及最多两位小数，并可复制结果。">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2023-08-20T09:40:07.000Z">
+<meta property="article:modified_time" content="2026-12-10T01:34:00.000Z">
 <meta property="article:author" content="linchun">
 <meta property="article:tag" content="人民币大写">
 <meta property="article:tag" content="金额转换">
@@ -47,7 +48,7 @@
     
   
 
-  <title>数字转人民币大写金额</title>
+  <title>数字转人民币大写金额：支持到分</title>
   <!-- Google Analytics -->
 
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-K2S9L4CHNP"></script>
@@ -67,7 +68,7 @@
 
   
   
-<meta name="generator" content="Hexo 8.1.2">  <meta name="linchun-release" content="355f7d75d0b714c49616e0b743b23539ec4c34b3">
+<meta name="generator" content="Hexo 8.1.2">  <meta name="linchun-release" content="2ea26dbe042035f2db5672cb136f326d983c5ff9">
 </head>
 
 <body class="max-width mx-auto px3 ltr">
@@ -164,7 +165,7 @@
 <ul class="share-links">
   <li><a class="icon" target="_blank" rel="noopener noreferrer"
          aria-label="分享到 QQ 空间"
-         href="https://sns.qzone.qq.com/cgi-bin/qzshare/cgi_qzshare_onekey?url=https%3A%2F%2Fwww.linchun.com.cn%2Fposts%2Ff6f9d33e.html&title=%E6%95%B0%E5%AD%97%E8%BD%AC%E4%BA%BA%E6%B0%91%E5%B8%81%E5%A4%A7%E5%86%99%E9%87%91%E9%A2%9D">
+         href="https://sns.qzone.qq.com/cgi-bin/qzshare/cgi_qzshare_onekey?url=https%3A%2F%2Fwww.linchun.com.cn%2Fposts%2Ff6f9d33e.html&title=%E6%95%B0%E5%AD%97%E8%BD%AC%E4%BA%BA%E6%B0%91%E5%B8%81%E5%A4%A7%E5%86%99%E9%87%91%E9%A2%9D%EF%BC%9A%E6%94%AF%E6%8C%81%E5%88%B0%E5%88%86">
 
 
 <svg class="icon-svg" aria-hidden="true" focusable="false">
@@ -173,7 +174,7 @@
 </a></li>
   <li><a class="icon" target="_blank" rel="noopener noreferrer"
          aria-label="分享到微博"
-         href="https://service.weibo.com/share/share.php?url=https%3A%2F%2Fwww.linchun.com.cn%2Fposts%2Ff6f9d33e.html&title=%E6%95%B0%E5%AD%97%E8%BD%AC%E4%BA%BA%E6%B0%91%E5%B8%81%E5%A4%A7%E5%86%99%E9%87%91%E9%A2%9D">
+         href="https://service.weibo.com/share/share.php?url=https%3A%2F%2Fwww.linchun.com.cn%2Fposts%2Ff6f9d33e.html&title=%E6%95%B0%E5%AD%97%E8%BD%AC%E4%BA%BA%E6%B0%91%E5%B8%81%E5%A4%A7%E5%86%99%E9%87%91%E9%A2%9D%EF%BC%9A%E6%94%AF%E6%8C%81%E5%88%B0%E5%88%86">
 
 
 <svg class="icon-svg" aria-hidden="true" focusable="false">
@@ -182,7 +183,7 @@
 </a></li>
   <li><a class="icon" target="_blank" rel="noopener noreferrer"
          aria-label="分享到 X"
-         href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fwww.linchun.com.cn%2Fposts%2Ff6f9d33e.html&text=%E6%95%B0%E5%AD%97%E8%BD%AC%E4%BA%BA%E6%B0%91%E5%B8%81%E5%A4%A7%E5%86%99%E9%87%91%E9%A2%9D">
+         href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fwww.linchun.com.cn%2Fposts%2Ff6f9d33e.html&text=%E6%95%B0%E5%AD%97%E8%BD%AC%E4%BA%BA%E6%B0%91%E5%B8%81%E5%A4%A7%E5%86%99%E9%87%91%E9%A2%9D%EF%BC%9A%E6%94%AF%E6%8C%81%E5%88%B0%E5%88%86">
 
 
 <svg class="icon-svg" aria-hidden="true" focusable="false">
@@ -190,7 +191,7 @@
 </svg>
 </a></li>
   <li><a class="icon" aria-label="通过邮件分享"
-         href="mailto:?subject=%E6%95%B0%E5%AD%97%E8%BD%AC%E4%BA%BA%E6%B0%91%E5%B8%81%E5%A4%A7%E5%86%99%E9%87%91%E9%A2%9D&body=https%3A%2F%2Fwww.linchun.com.cn%2Fposts%2Ff6f9d33e.html">
+         href="mailto:?subject=%E6%95%B0%E5%AD%97%E8%BD%AC%E4%BA%BA%E6%B0%91%E5%B8%81%E5%A4%A7%E5%86%99%E9%87%91%E9%A2%9D%EF%BC%9A%E6%94%AF%E6%8C%81%E5%88%B0%E5%88%86&body=https%3A%2F%2Fwww.linchun.com.cn%2Fposts%2Ff6f9d33e.html">
 
 
 <svg class="icon-svg" aria-hidden="true" focusable="false">
@@ -213,7 +214,7 @@
     <article class="post h-entry" itemscope itemtype="https://schema.org/BlogPosting">
   <header>
     
-  <h1 class="posttitle p-name" itemprop="name headline">数字转人民币大写金额</h1>
+  <h1 class="posttitle p-name" itemprop="name headline">数字转人民币大写金额：支持到分</h1>
 
 
     <div class="meta">
@@ -225,6 +226,8 @@
   <div class="postdate">
     
       <time class="dt-published" datetime="2023-08-20T09:40:07.000Z" itemprop="datePublished">2023-08-20</time>
+      
+        <span class="updated-label"> · 更新 </span><time class="dt-updated" datetime="2026-12-10T01:34:00.000Z" itemprop="dateModified">2026-12-10</time>
       
     
   </div>
@@ -261,10 +264,10 @@
   
 
   <div class="content e-content" itemprop="articleBody">
-    <p>直接点击链接：<strong><a href="/tools/rmb_converter/">数字转人民币大写金额</a></strong> 即可使用。</p>
-<p>功能很简单，输入数字，即可生成人民币大写金额。</p>
-<p>互联网上此类工具多如牛毛，但总有些地方不符合自己的使用习惯。</p>
-<p>于是使用 <a target="_blank" rel="noopener" href="https://github.com/cnwhy/nzh">https://github.com/cnwhy/nzh</a> 开源项目，简单做了一个页面，满足平时的的一些使用要求。</p>
+    <p><strong><a href="/tools/rmb_converter/">打开数字转人民币大写金额工具</a></strong></p>
+<p>输入金额后即可复制中文大写结果。支持整数、负数、科学计数法，以及最多两位小数。超过两位小数会提示调整精度，不会替你决定舍入方式。</p>
+<p>例如，<code>123.45</code> 对应「壹佰贰拾叁元肆角伍分」。复制到合同、票据等文件前，请再核对金额和接收单位要求的格式。</p>
+<p>工具使用 <a target="_blank" rel="noopener" href="https://github.com/cnwhy/nzh">Nzh</a> 进行汉字数字转换。</p>
 
   </div>
 </article>
@@ -303,7 +306,7 @@
 <ul class="share-links">
   <li><a class="icon" target="_blank" rel="noopener noreferrer"
          aria-label="分享到 QQ 空间"
-         href="https://sns.qzone.qq.com/cgi-bin/qzshare/cgi_qzshare_onekey?url=https%3A%2F%2Fwww.linchun.com.cn%2Fposts%2Ff6f9d33e.html&title=%E6%95%B0%E5%AD%97%E8%BD%AC%E4%BA%BA%E6%B0%91%E5%B8%81%E5%A4%A7%E5%86%99%E9%87%91%E9%A2%9D">
+         href="https://sns.qzone.qq.com/cgi-bin/qzshare/cgi_qzshare_onekey?url=https%3A%2F%2Fwww.linchun.com.cn%2Fposts%2Ff6f9d33e.html&title=%E6%95%B0%E5%AD%97%E8%BD%AC%E4%BA%BA%E6%B0%91%E5%B8%81%E5%A4%A7%E5%86%99%E9%87%91%E9%A2%9D%EF%BC%9A%E6%94%AF%E6%8C%81%E5%88%B0%E5%88%86">
 
 
 <svg class="icon-svg icon-lg" aria-hidden="true" focusable="false">
@@ -312,7 +315,7 @@
 </a></li>
   <li><a class="icon" target="_blank" rel="noopener noreferrer"
          aria-label="分享到微博"
-         href="https://service.weibo.com/share/share.php?url=https%3A%2F%2Fwww.linchun.com.cn%2Fposts%2Ff6f9d33e.html&title=%E6%95%B0%E5%AD%97%E8%BD%AC%E4%BA%BA%E6%B0%91%E5%B8%81%E5%A4%A7%E5%86%99%E9%87%91%E9%A2%9D">
+         href="https://service.weibo.com/share/share.php?url=https%3A%2F%2Fwww.linchun.com.cn%2Fposts%2Ff6f9d33e.html&title=%E6%95%B0%E5%AD%97%E8%BD%AC%E4%BA%BA%E6%B0%91%E5%B8%81%E5%A4%A7%E5%86%99%E9%87%91%E9%A2%9D%EF%BC%9A%E6%94%AF%E6%8C%81%E5%88%B0%E5%88%86">
 
 
 <svg class="icon-svg icon-lg" aria-hidden="true" focusable="false">
@@ -321,7 +324,7 @@
 </a></li>
   <li><a class="icon" target="_blank" rel="noopener noreferrer"
          aria-label="分享到 X"
-         href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fwww.linchun.com.cn%2Fposts%2Ff6f9d33e.html&text=%E6%95%B0%E5%AD%97%E8%BD%AC%E4%BA%BA%E6%B0%91%E5%B8%81%E5%A4%A7%E5%86%99%E9%87%91%E9%A2%9D">
+         href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fwww.linchun.com.cn%2Fposts%2Ff6f9d33e.html&text=%E6%95%B0%E5%AD%97%E8%BD%AC%E4%BA%BA%E6%B0%91%E5%B8%81%E5%A4%A7%E5%86%99%E9%87%91%E9%A2%9D%EF%BC%9A%E6%94%AF%E6%8C%81%E5%88%B0%E5%88%86">
 
 
 <svg class="icon-svg icon-lg" aria-hidden="true" focusable="false">
@@ -329,7 +332,7 @@
 </svg>
 </a></li>
   <li><a class="icon" aria-label="通过邮件分享"
-         href="mailto:?subject=%E6%95%B0%E5%AD%97%E8%BD%AC%E4%BA%BA%E6%B0%91%E5%B8%81%E5%A4%A7%E5%86%99%E9%87%91%E9%A2%9D&body=https%3A%2F%2Fwww.linchun.com.cn%2Fposts%2Ff6f9d33e.html">
+         href="mailto:?subject=%E6%95%B0%E5%AD%97%E8%BD%AC%E4%BA%BA%E6%B0%91%E5%B8%81%E5%A4%A7%E5%86%99%E9%87%91%E9%A2%9D%EF%BC%9A%E6%94%AF%E6%8C%81%E5%88%B0%E5%88%86&body=https%3A%2F%2Fwww.linchun.com.cn%2Fposts%2Ff6f9d33e.html">
 
 
 <svg class="icon-svg icon-lg" aria-hidden="true" focusable="false">

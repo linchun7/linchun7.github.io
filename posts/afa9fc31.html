@@ -15,14 +15,15 @@
   
   
   
-  <meta name="description" content="工具链接：中英文加空格工具 这个工具基于 pangu.js，用于在中文与半角英文、数字之间自动补充合适的空格。 常用排版规则 中文与英文之间增加空格：使用 GitHub 登录。 中文与数字之间增加空格：今天买了 3 个 U 盘。 数字与单位之间增加空格：10 Gbps、2 TB；百分比和度数例外，如 15%、233°。 全角中文标点与相邻文字之间不额外加空格：刚刚买了一部 iPhone，好开心！">
+  <meta name="description" content="在线调整普通文本的中英文间距和标点，保留原文供对照；代码、链接及单位请人工核对。">
 <meta property="og:type" content="article">
-<meta property="og:title" content="中英文加空格工具">
+<meta property="og:title" content="中英文加空格工具：中文、英文和数字混排">
 <meta property="og:url" content="https://www.linchun.com.cn/posts/afa9fc31.html">
 <meta property="og:site_name" content="林春写字的地方">
-<meta property="og:description" content="工具链接：中英文加空格工具 这个工具基于 pangu.js，用于在中文与半角英文、数字之间自动补充合适的空格。 常用排版规则 中文与英文之间增加空格：使用 GitHub 登录。 中文与数字之间增加空格：今天买了 3 个 U 盘。 数字与单位之间增加空格：10 Gbps、2 TB；百分比和度数例外，如 15%、233°。 全角中文标点与相邻文字之间不额外加空格：刚刚买了一部 iPhone，好开心！">
+<meta property="og:description" content="在线调整普通文本的中英文间距和标点，保留原文供对照；代码、链接及单位请人工核对。">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2023-08-21T14:35:35.000Z">
+<meta property="article:modified_time" content="2026-12-10T01:34:00.000Z">
 <meta property="article:author" content="linchun">
 <meta property="article:tag" content="排版">
 <meta property="article:tag" content="空格">
@@ -47,7 +48,7 @@
     
   
 
-  <title>中英文加空格工具</title>
+  <title>中英文加空格工具：中文、英文和数字混排</title>
   <!-- Google Analytics -->
 
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-K2S9L4CHNP"></script>
@@ -67,7 +68,7 @@
 
   
   
-<meta name="generator" content="Hexo 8.1.2">  <meta name="linchun-release" content="355f7d75d0b714c49616e0b743b23539ec4c34b3">
+<meta name="generator" content="Hexo 8.1.2">  <meta name="linchun-release" content="2ea26dbe042035f2db5672cb136f326d983c5ff9">
 </head>
 
 <body class="max-width mx-auto px3 ltr">
@@ -164,7 +165,7 @@
 <ul class="share-links">
   <li><a class="icon" target="_blank" rel="noopener noreferrer"
          aria-label="分享到 QQ 空间"
-         href="https://sns.qzone.qq.com/cgi-bin/qzshare/cgi_qzshare_onekey?url=https%3A%2F%2Fwww.linchun.com.cn%2Fposts%2Fafa9fc31.html&title=%E4%B8%AD%E8%8B%B1%E6%96%87%E5%8A%A0%E7%A9%BA%E6%A0%BC%E5%B7%A5%E5%85%B7">
+         href="https://sns.qzone.qq.com/cgi-bin/qzshare/cgi_qzshare_onekey?url=https%3A%2F%2Fwww.linchun.com.cn%2Fposts%2Fafa9fc31.html&title=%E4%B8%AD%E8%8B%B1%E6%96%87%E5%8A%A0%E7%A9%BA%E6%A0%BC%E5%B7%A5%E5%85%B7%EF%BC%9A%E4%B8%AD%E6%96%87%E3%80%81%E8%8B%B1%E6%96%87%E5%92%8C%E6%95%B0%E5%AD%97%E6%B7%B7%E6%8E%92">
 
 
 <svg class="icon-svg" aria-hidden="true" focusable="false">
@@ -173,7 +174,7 @@
 </a></li>
   <li><a class="icon" target="_blank" rel="noopener noreferrer"
          aria-label="分享到微博"
-         href="https://service.weibo.com/share/share.php?url=https%3A%2F%2Fwww.linchun.com.cn%2Fposts%2Fafa9fc31.html&title=%E4%B8%AD%E8%8B%B1%E6%96%87%E5%8A%A0%E7%A9%BA%E6%A0%BC%E5%B7%A5%E5%85%B7">
+         href="https://service.weibo.com/share/share.php?url=https%3A%2F%2Fwww.linchun.com.cn%2Fposts%2Fafa9fc31.html&title=%E4%B8%AD%E8%8B%B1%E6%96%87%E5%8A%A0%E7%A9%BA%E6%A0%BC%E5%B7%A5%E5%85%B7%EF%BC%9A%E4%B8%AD%E6%96%87%E3%80%81%E8%8B%B1%E6%96%87%E5%92%8C%E6%95%B0%E5%AD%97%E6%B7%B7%E6%8E%92">
 
 
 <svg class="icon-svg" aria-hidden="true" focusable="false">
@@ -182,7 +183,7 @@
 </a></li>
   <li><a class="icon" target="_blank" rel="noopener noreferrer"
          aria-label="分享到 X"
-         href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fwww.linchun.com.cn%2Fposts%2Fafa9fc31.html&text=%E4%B8%AD%E8%8B%B1%E6%96%87%E5%8A%A0%E7%A9%BA%E6%A0%BC%E5%B7%A5%E5%85%B7">
+         href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fwww.linchun.com.cn%2Fposts%2Fafa9fc31.html&text=%E4%B8%AD%E8%8B%B1%E6%96%87%E5%8A%A0%E7%A9%BA%E6%A0%BC%E5%B7%A5%E5%85%B7%EF%BC%9A%E4%B8%AD%E6%96%87%E3%80%81%E8%8B%B1%E6%96%87%E5%92%8C%E6%95%B0%E5%AD%97%E6%B7%B7%E6%8E%92">
 
 
 <svg class="icon-svg" aria-hidden="true" focusable="false">
@@ -190,7 +191,7 @@
 </svg>
 </a></li>
   <li><a class="icon" aria-label="通过邮件分享"
-         href="mailto:?subject=%E4%B8%AD%E8%8B%B1%E6%96%87%E5%8A%A0%E7%A9%BA%E6%A0%BC%E5%B7%A5%E5%85%B7&body=https%3A%2F%2Fwww.linchun.com.cn%2Fposts%2Fafa9fc31.html">
+         href="mailto:?subject=%E4%B8%AD%E8%8B%B1%E6%96%87%E5%8A%A0%E7%A9%BA%E6%A0%BC%E5%B7%A5%E5%85%B7%EF%BC%9A%E4%B8%AD%E6%96%87%E3%80%81%E8%8B%B1%E6%96%87%E5%92%8C%E6%95%B0%E5%AD%97%E6%B7%B7%E6%8E%92&body=https%3A%2F%2Fwww.linchun.com.cn%2Fposts%2Fafa9fc31.html">
 
 
 <svg class="icon-svg" aria-hidden="true" focusable="false">
@@ -201,7 +202,7 @@
 
     </div>
     <div id="toc">
-      <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%B8%B8%E7%94%A8%E6%8E%92%E7%89%88%E8%A7%84%E5%88%99"><span class="toc-number">1.</span> <span class="toc-text">常用排版规则</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%A4%BA%E4%BE%8B"><span class="toc-number">2.</span> <span class="toc-text">示例</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%8F%82%E8%80%83"><span class="toc-number">3.</span> <span class="toc-text">参考</span></a></li></ol>
+      
     </div>
   </div>
 </aside>
@@ -213,7 +214,7 @@
     <article class="post h-entry" itemscope itemtype="https://schema.org/BlogPosting">
   <header>
     
-  <h1 class="posttitle p-name" itemprop="name headline">中英文加空格工具</h1>
+  <h1 class="posttitle p-name" itemprop="name headline">中英文加空格工具：中文、英文和数字混排</h1>
 
 
     <div class="meta">
@@ -225,6 +226,8 @@
   <div class="postdate">
     
       <time class="dt-published" datetime="2023-08-21T14:35:35.000Z" itemprop="datePublished">2023-08-21</time>
+      
+        <span class="updated-label"> · 更新 </span><time class="dt-updated" datetime="2026-12-10T01:34:00.000Z" itemprop="dateModified">2026-12-10</time>
       
     
   </div>
@@ -261,25 +264,10 @@
   
 
   <div class="content e-content" itemprop="articleBody">
-    <p>工具链接：<strong><a href="/tools/space/">中英文加空格工具</a></strong></p>
-<p>这个工具基于 <a target="_blank" rel="noopener" href="https://github.com/vinta/pangu.js">pangu.js</a>，用于在中文与半角英文、数字之间自动补充合适的空格。</p>
-<h2 id="常用排版规则"><a href="#常用排版规则" class="headerlink" title="常用排版规则"></a>常用排版规则</h2><ul>
-<li>中文与英文之间增加空格：<code>使用 GitHub 登录</code>。</li>
-<li>中文与数字之间增加空格：<code>今天买了 3 个 U 盘</code>。</li>
-<li>数字与单位之间增加空格：<code>10 Gbps</code>、<code>2 TB</code>；百分比和度数例外，如 <code>15%</code>、<code>233°</code>。</li>
-<li>全角中文标点与相邻文字之间不额外加空格：<code>刚刚买了一部 iPhone，好开心！</code></li>
-<li>专有名词使用官方大小写，例如 <code>GitHub</code>、<code>JavaScript</code>、<code>iOS</code>、<code>macOS</code>。</li>
-</ul>
-<h2 id="示例"><a href="#示例" class="headerlink" title="示例"></a>示例</h2><p>错误：<code>使用GitHub登录</code></p>
-<p>正确：<code>使用 GitHub 登录</code></p>
-<p>错误：<code>今天买了3个U盘</code></p>
-<p>正确：<code>今天买了 3 个 U 盘</code></p>
-<p>错误：<code>宽带10Gbps，硬盘2TB</code></p>
-<p>正确：<code>宽带 10 Gbps，硬盘 2 TB</code></p>
-<h2 id="参考"><a href="#参考" class="headerlink" title="参考"></a>参考</h2><ul>
-<li><a target="_blank" rel="noopener" href="https://github.com/vinta/pangu.js">pangu.js</a></li>
-<li><a target="_blank" rel="noopener" href="https://github.com/aaranxu/chinese-copywriting-guidelines">中文文案排版指南</a></li>
-</ul>
+    <p><strong><a href="/tools/space/">打开中英文加空格工具</a></strong></p>
+<p>粘贴普通文本，工具会用 <a target="_blank" rel="noopener" href="https://github.com/vinta/pangu.js">Pangu.js</a>调整中英文、数字之间的间距，也可能调整部分标点。结果旁保留原文，复制前可以对照。</p>
+<p>例如，可把 <code>使用GitHub登录</code> 排成 <code>使用 GitHub 登录</code>，把 <code>今天买了3个U盘</code> 排成 <code>今天买了 3 个 U 盘</code>。这是一种易读的混排样式，不代表不加空格必然写错。</p>
+<p><code>10 Gbps</code>、<code>2 TB</code> 等数字与单位的写法要按场景复核，不承诺工具自动处理所有单位或品牌名。代码、Markdown 和结构化文本请保留原文；复杂链接可以用尖括号包裹后再处理。</p>
 
   </div>
 </article>
@@ -309,7 +297,7 @@
     </div>
 
     <div id="toc-footer" hidden>
-      <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%B8%B8%E7%94%A8%E6%8E%92%E7%89%88%E8%A7%84%E5%88%99"><span class="toc-number">1.</span> <span class="toc-text">常用排版规则</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%A4%BA%E4%BE%8B"><span class="toc-number">2.</span> <span class="toc-text">示例</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%8F%82%E8%80%83"><span class="toc-number">3.</span> <span class="toc-text">参考</span></a></li></ol>
+      
     </div>
 
     <div id="share-footer" hidden>
@@ -318,7 +306,7 @@
 <ul class="share-links">
   <li><a class="icon" target="_blank" rel="noopener noreferrer"
          aria-label="分享到 QQ 空间"
-         href="https://sns.qzone.qq.com/cgi-bin/qzshare/cgi_qzshare_onekey?url=https%3A%2F%2Fwww.linchun.com.cn%2Fposts%2Fafa9fc31.html&title=%E4%B8%AD%E8%8B%B1%E6%96%87%E5%8A%A0%E7%A9%BA%E6%A0%BC%E5%B7%A5%E5%85%B7">
+         href="https://sns.qzone.qq.com/cgi-bin/qzshare/cgi_qzshare_onekey?url=https%3A%2F%2Fwww.linchun.com.cn%2Fposts%2Fafa9fc31.html&title=%E4%B8%AD%E8%8B%B1%E6%96%87%E5%8A%A0%E7%A9%BA%E6%A0%BC%E5%B7%A5%E5%85%B7%EF%BC%9A%E4%B8%AD%E6%96%87%E3%80%81%E8%8B%B1%E6%96%87%E5%92%8C%E6%95%B0%E5%AD%97%E6%B7%B7%E6%8E%92">
 
 
 <svg class="icon-svg icon-lg" aria-hidden="true" focusable="false">
@@ -327,7 +315,7 @@
 </a></li>
   <li><a class="icon" target="_blank" rel="noopener noreferrer"
          aria-label="分享到微博"
-         href="https://service.weibo.com/share/share.php?url=https%3A%2F%2Fwww.linchun.com.cn%2Fposts%2Fafa9fc31.html&title=%E4%B8%AD%E8%8B%B1%E6%96%87%E5%8A%A0%E7%A9%BA%E6%A0%BC%E5%B7%A5%E5%85%B7">
+         href="https://service.weibo.com/share/share.php?url=https%3A%2F%2Fwww.linchun.com.cn%2Fposts%2Fafa9fc31.html&title=%E4%B8%AD%E8%8B%B1%E6%96%87%E5%8A%A0%E7%A9%BA%E6%A0%BC%E5%B7%A5%E5%85%B7%EF%BC%9A%E4%B8%AD%E6%96%87%E3%80%81%E8%8B%B1%E6%96%87%E5%92%8C%E6%95%B0%E5%AD%97%E6%B7%B7%E6%8E%92">
 
 
 <svg class="icon-svg icon-lg" aria-hidden="true" focusable="false">
@@ -336,7 +324,7 @@
 </a></li>
   <li><a class="icon" target="_blank" rel="noopener noreferrer"
          aria-label="分享到 X"
-         href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fwww.linchun.com.cn%2Fposts%2Fafa9fc31.html&text=%E4%B8%AD%E8%8B%B1%E6%96%87%E5%8A%A0%E7%A9%BA%E6%A0%BC%E5%B7%A5%E5%85%B7">
+         href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fwww.linchun.com.cn%2Fposts%2Fafa9fc31.html&text=%E4%B8%AD%E8%8B%B1%E6%96%87%E5%8A%A0%E7%A9%BA%E6%A0%BC%E5%B7%A5%E5%85%B7%EF%BC%9A%E4%B8%AD%E6%96%87%E3%80%81%E8%8B%B1%E6%96%87%E5%92%8C%E6%95%B0%E5%AD%97%E6%B7%B7%E6%8E%92">
 
 
 <svg class="icon-svg icon-lg" aria-hidden="true" focusable="false">
@@ -344,7 +332,7 @@
 </svg>
 </a></li>
   <li><a class="icon" aria-label="通过邮件分享"
-         href="mailto:?subject=%E4%B8%AD%E8%8B%B1%E6%96%87%E5%8A%A0%E7%A9%BA%E6%A0%BC%E5%B7%A5%E5%85%B7&body=https%3A%2F%2Fwww.linchun.com.cn%2Fposts%2Fafa9fc31.html">
+         href="mailto:?subject=%E4%B8%AD%E8%8B%B1%E6%96%87%E5%8A%A0%E7%A9%BA%E6%A0%BC%E5%B7%A5%E5%85%B7%EF%BC%9A%E4%B8%AD%E6%96%87%E3%80%81%E8%8B%B1%E6%96%87%E5%92%8C%E6%95%B0%E5%AD%97%E6%B7%B7%E6%8E%92&body=https%3A%2F%2Fwww.linchun.com.cn%2Fposts%2Fafa9fc31.html">
 
 
 <svg class="icon-svg icon-lg" aria-hidden="true" focusable="false">
