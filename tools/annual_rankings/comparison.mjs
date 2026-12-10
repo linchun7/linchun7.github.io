@@ -12,6 +12,8 @@ const aliasGroups={
     ["湖南鸣鸣很忙商业连锁有限公司(零食很忙、赵一鸣)","湖南鸣鸣很忙商业连锁股份有限公司"], // https://static.cninfo.com.cn/finalpage/2025-05-12/1223526648.PDF
   ],
   sichuan: [
+    ["四川龙蟒矿冶有限责任公司","龙佰四川矿冶有限公司"], // https://static.cninfo.com.cn/finalpage/2023-04-28/1216658824.PDF#page=5
+
     ["成都蛟龙港","成都蛟龙港(成都蛟龙投资有限责任公司，成都蛟龙经济开发有限公司)","成都蛟龙港(成都蛟龙投资有限责任公司、成都蛟龙经济开发有限公司)"], // https://cbgc.scol.com.cn/news/8051914
     ["成都极米科技股份有限公司","极米科技股份有限公司"], // https://www.sse.com.cn/disclosure/listedinfo/announcement/c/new/2024-08-30/688696_20240830_022N.pdf
     ["成都冶金实验厂有限公司","成都治金实验厂有限公司"], // https://www.scrzhc.com/page91?article_id=13045&pagenum=all
