@@ -1786,6 +1786,17 @@
       "announcement": "https://www.sctyzx.gov.cn/tzzx/202410/54310159.html"
     },
     {
+      "rank": 34,
+      "name": "泸州发展控股集团有限公司",
+      "city": "泸州",
+      "source": "https://www.lhratings.com/reports/B026634-P75617-2024.pdf#page=7",
+      "corroboration": [
+        "https://static.cninfo.com.cn/finalpage/2023-06-14/1217065950.PDF#page=4"
+      ],
+      "note": "2024跟踪评级明确泸州江阳注册地址；报告同主体FY2023营收314.85亿吻合2024榜。非泸州产业发展投资集团；2025的注册时点暂另追。",
+      "method": "same-entity-registration-continuity"
+    },
+    {
       "rank": 37,
       "name": "四川安吉物流集团有限公司",
       "city": "宜宾",
@@ -1795,6 +1806,28 @@
         "https://paper.cnstock.com/html/2024-02/19/content_1877861.htm"
       ],
       "note": "FY2024上市公司披露集团法人住所，2024公告同址"
+    },
+    {
+      "rank": 38,
+      "name": "四川省宜宾普什集团有限公司",
+      "city": "宜宾",
+      "source": "https://static.cninfo.com.cn/finalpage/2024-12-06/1221941132.PDF#page=3",
+      "corroboration": [
+        "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=11001236&stockid=000858"
+      ],
+      "note": "宜宾纸业当年交易披露目标关联方本身住所，五粮液2025关联独立复核同址。",
+      "method": "same-entity-registration-continuity"
+    },
+    {
+      "rank": 39,
+      "name": "中国十九冶集团有限公司",
+      "city": "攀枝花",
+      "source": "https://www.cgws.com/cczq/amc/cpzq/zxlc/RSGYL4_7255/cpgg/202505/W020250513618079555993.pdf#page=15",
+      "corroboration": [
+        "https://www.cgws.com/cczq/amc/cpzq/zxlc/RSGYL4_7239/cpgg/202505/W020250513619465485387.pdf#page=18"
+      ],
+      "note": "2024评级明列攀枝花市东区；FY2023审计附注列在攀枝花市市场监管登记，不套成都办公地。",
+      "method": "same-entity-registration-continuity"
     },
     {
       "rank": 40,
@@ -1856,6 +1889,41 @@
       "announcement": "https://www.sctyzx.gov.cn/tzzx/202410/54310159.html"
     },
     {
+      "rank": 54,
+      "name": "资阳发展投资集团有限公司",
+      "city": "资阳",
+      "source": "https://www.dscq.com/bidDetails/6cda4c5aec8740be8f165bf5dcf8b9db.shtml",
+      "corroboration": [
+        "https://qxb-pdf-osscache.qixin.com/AnBaseinfo/b9a5365bdd0cb661cb629a6eb648651f.pdf#page=34"
+      ],
+      "note": "2024西南联交所转让方本主体营业地址线 + 年度审计附注明列资阳市雁江区注册地址、统一代码91512000MA63U50LXM。交易所应核转让方标题，不引用它的国家出资企业。",
+      "method": "same-entity-registration-continuity"
+    },
+    {
+      "rank": 60,
+      "name": "绵阳科技城发展投资（集团）有限公司",
+      "city": "绵阳",
+      "source": "https://static.sse.com.cn/bond/bridge2/disclosure/announcement/c/202403/042149_20240312_YZOU.pdf#page=85",
+      "corroboration": [
+        "https://www.sse.com.cn/disclosure/bond/announcement/company/c/new/2025-04-30/241401_20250430_94UB.pdf#page=6"
+      ],
+      "note": "同年发行人债券书列科教创业园区住所，后续审计续证，非科创投子公司。",
+      "method": "same-entity-registration-continuity"
+    },
+    {
+      "rank": 61,
+      "name": "四川铁骑力士实业有限公司",
+      "city": "绵阳",
+      "source": "https://www.ndrc.gov.cn/hdjl/wsgsjdc/202411/P020241119412082465044.pdf#page=70",
+      "corroboration": [
+        "https://pdf.dfcfw.com/pdf/H2_AN201907021337055805_1.pdf#page=1",
+        "https://www.ndrc.gov.cn/xwdt/tzgg/202511/P020251118546569542111.pdf#page=71",
+        "https://lei.info/30030025N1VY9TKZHW83"
+      ],
+      "note": "国家发改委2024农产品配额申请公示第1228项的企业注册地址列与2025同统一代码91510700620961021P、同地址；2019挂牌权益报告原件同法人同住所，夹证绵阳。2024发改委公示晚于榜单约两个月，注明而不称榜前。 2023-12同统一代码LEI登记表亦明列同一绵阳地址。",
+      "method": "same-entity-registration-continuity"
+    },
+    {
       "rank": 63,
       "name": "成都建国汽车贸易有限公司",
       "city": "成都",
@@ -1888,6 +1956,18 @@
       "note": "FY2023年报法人注册地与总部均武侯祠大街252号"
     },
     {
+      "rank": 69,
+      "name": "国机重型装备集团股份有限公司",
+      "city": "德阳",
+      "source": "https://notice.10jqka.com.cn/api/pdf/8cdf7d088aa8f130_1745315911/%E5%9B%BD%E6%9C%BA%E9%87%8D%E8%A3%85%EF%BC%9A%E5%9B%BD%E6%9C%BA%E9%87%8D%E8%A3%852024%E5%B9%B4%E5%B9%B4%E5%BA%A6%E6%8A%A5%E5%91%8A.pdf#page=91",
+      "corroboration": [
+        "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=10413365&stockid=601399",
+        "https://static.cninfo.com.cn/finalpage/2026-04-14/1225098438.PDF#page=74"
+      ],
+      "note": "2024半年度和全年发行人披露注册地址四川德阳珠江东路99号，非其北京母公司。",
+      "method": "same-entity-registration-continuity"
+    },
+    {
       "rank": 71,
       "name": "中国水利水电第十工程局有限公司",
       "city": "成都",
@@ -1911,12 +1991,58 @@
       "note": "2024年7月与10月原披露均列注册地址德阳市广汉市，统一代码91510681717523052W。"
     },
     {
+      "rank": 81,
+      "name": "绵阳市商业银行股份有限公司",
+      "city": "绵阳",
+      "source": "https://paper.cnstock.com/html/2024-04/25/content_1903958.htm",
+      "corroboration": [
+        "https://www.chinamoney.com.cn/dqs/cm-s-notice-query/fileDownLoad.do?contentId=3247055&mode=save&priority=0#page=16",
+        "https://pweb.mycc-bank.com/pweb/mobile/PrivacyPolicy.html"
+      ],
+      "note": "五矿资本2024-04-25正式公告，榜前明确同主体注册地及办公住所；FY2024本行审计同证。",
+      "method": "same-entity-registration-continuity"
+    },
+    {
+      "rank": 82,
+      "name": "四川省宜宾环球集团有限公司",
+      "city": "宜宾",
+      "source": "https://static.cninfo.com.cn/finalpage/2024-04-29/1219873654.PDF#page=7",
+      "corroboration": [
+        "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=11001236&stockid=000858",
+        "https://disc.static.szse.cn/disc/disk03/finalpage/2025-04-25/e3d5f9f2-5171-44a0-ab5e-311b8fb39e34.PDF#page=8"
+      ],
+      "note": "2024-04-29交易所关联交易公告榜前明确自身住所，320室，与宜宾纸业2024-02同址。",
+      "method": "same-entity-registration-continuity"
+    },
+    {
+      "rank": 84,
+      "name": "绵阳市投资控股（集团）有限公司",
+      "city": "绵阳",
+      "source": "https://www.sse.com.cn/disclosure/bond/announcement/company/c/new/2024-06-25/185090_20240625_D1NB.pdf#page=9",
+      "corroboration": [
+        "https://static.sse.com.cn/bond/bridge2/disclosure/announcement/c/202309/022619_20230914_EDV7.pdf#page=35"
+      ],
+      "note": "2024跟踪评级及2023募集说明书均明列涪城路76号。",
+      "method": "same-entity-registration-continuity"
+    },
+    {
       "rank": 87,
       "name": "四川富临实业集团有限公司",
       "city": "绵阳",
       "method": "same-edition-private-ranking-register",
       "source": "https://resource.emagecompany.com/big5/sichuan/2024sichuanmy100.html",
       "announcement": "https://www.sctyzx.gov.cn/tzzx/202410/54310159.html"
+    },
+    {
+      "rank": 89,
+      "name": "凉山矿业股份有限公司",
+      "city": "凉山",
+      "source": "https://disc.static.szse.cn/download/disc/disk03/finalpage/2025-05-24/fd141ffb-c67f-4349-855d-8cf1339e3841.pdf#page=45",
+      "corroboration": [
+        "https://static.cninfo.com.cn/finalpage/2023-11-14/1218326463.PDF#page=9"
+      ],
+      "note": "2023巨潮及2025深交所重组报告同主体绿水镇注册地；会理县/市之别不改变凉山市州口径。",
+      "method": "same-entity-registration-continuity"
     },
     {
       "rank": 90,
@@ -1933,6 +2059,17 @@
       "method": "issuer-disclosure-register",
       "source": "https://disc.static.szse.cn/disc/disk03/finalpage/2024-03-27/6e16c3c0-2a53-4a7f-9298-d391bb2cbd1b.PDF#page=6",
       "note": "FY2023年报，2021-12-16深圳迁至成都市双流区"
+    },
+    {
+      "rank": 93,
+      "name": "利尔化学股份有限公司",
+      "city": "绵阳",
+      "source": "https://static.cninfo.com.cn/finalpage/2024-03-23/1219386344.PDF#page=6",
+      "corroboration": [
+        "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=9890698&stockid=002258"
+      ],
+      "note": "FY2023发行人当期年报：绵阳经开区注册地址无变化；不套成都其他办公地址。",
+      "method": "same-entity-registration-continuity"
     },
     {
       "rank": 94,
@@ -2287,6 +2424,17 @@
       "announcement": "https://www.acfic.org.cn/gdgslgz/sc/bjgslgz/202511/t20251107_322405.html"
     },
     {
+      "rank": 59,
+      "name": "资阳发展投资集团有限公司",
+      "city": "资阳",
+      "source": "https://qxb-pdf-osscache.qixin.com/AnBaseinfo/b9a5365bdd0cb661cb629a6eb648651f.pdf#page=34",
+      "corroboration": [
+        "https://lei.bloomberg.com/leis/view/83680084PN73HBN4VC40"
+      ],
+      "note": "FY2024审计附注明确注册地资阳市，2025-11更新的LEI经同主体统一代码确认注册地址仍资阳、不同街道；按市。",
+      "method": "same-entity-registration-continuity"
+    },
+    {
       "rank": 62,
       "name": "宜宾天原集团股份有限公司",
       "city": "宜宾",
@@ -2312,6 +2460,29 @@
       "method": "same-edition-private-ranking-register",
       "source": "https://www.cnpp.cn/focus/3530324.html",
       "announcement": "https://www.acfic.org.cn/gdgslgz/sc/bjgslgz/202511/t20251107_322405.html"
+    },
+    {
+      "rank": 67,
+      "name": "绵阳科技城发展投资（集团）有限公司",
+      "city": "绵阳",
+      "source": "https://static.sse.com.cn/disclosure/bond/announcement/company/c/new/2025-06-25/243179_20250625_D3XF.pdf#page=34",
+      "corroboration": [
+        "https://www.sse.com.cn/disclosure/bond/announcement/company/c/new/2025-04-30/241401_20250430_94UB.pdf#page=6"
+      ],
+      "note": "同年发行人募集说明书与FY2024年报均明列绵阳的注册地址。",
+      "method": "same-entity-registration-continuity"
+    },
+    {
+      "rank": 68,
+      "name": "国机重型装备集团股份有限公司",
+      "city": "德阳",
+      "source": "https://notice.10jqka.com.cn/api/pdf/8cdf7d088aa8f130_1745315911/%E5%9B%BD%E6%9C%BA%E9%87%8D%E8%A3%85%EF%BC%9A%E5%9B%BD%E6%9C%BA%E9%87%8D%E8%A3%852024%E5%B9%B4%E5%B9%B4%E5%BA%A6%E6%8A%A5%E5%91%8A.pdf#page=91",
+      "corroboration": [
+        "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=10413365&stockid=601399",
+        "https://static.cninfo.com.cn/finalpage/2026-04-14/1225098438.PDF#page=74"
+      ],
+      "note": "2024半年度和全年发行人披露注册地址四川德阳珠江东路99号，非其北京母公司。",
+      "method": "same-entity-registration-continuity"
     },
     {
       "rank": 70,
@@ -2348,12 +2519,56 @@
       "note": "深交所申报原件披露本法人统一代码91511521MABRXF1M9Q及宜宾登记地址；近榜期官方资料证明宜宾仍同。"
     },
     {
+      "rank": 76,
+      "name": "四川富临实业集团有限公司",
+      "city": "绵阳",
+      "source": "https://static.cninfo.com.cn/finalpage/2024-12-17/1222048947.PDF#page=4",
+      "corroboration": [
+        "https://static.cninfo.com.cn/finalpage/2026-07-08/1225414519.PDF#page=14"
+      ],
+      "note": "上市子公司募资关系2024、2026均明确母体本身注册地址安昌路17号，统一代码915107032054595010。",
+      "method": "same-entity-registration-continuity"
+    },
+    {
+      "rank": 78,
+      "name": "宜宾天原包装有限责任公司",
+      "city": "宜宾",
+      "source": "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=10775858&stockid=002386",
+      "corroboration": [
+        "https://file.finance.sina.com.cn/211.154.219.97%3A9494/MRGG/CNSESZ_STOCK/2024/2024-2/2024-02-28/9845189.PDF#page=7"
+      ],
+      "note": "2025上市公告明确子公司自身注册地址（宜宾港路北段），2024之前是市内另一地址；不用天原集团住所。",
+      "method": "same-entity-registration-continuity"
+    },
+    {
+      "rank": 79,
+      "name": "绵阳市商业银行股份有限公司",
+      "city": "绵阳",
+      "source": "https://www.chinamoney.com.cn/dqs/cm-s-notice-query/fileDownLoad.do?contentId=3247055&mode=save&priority=0#page=16",
+      "corroboration": [
+        "https://pweb.mycc-bank.com/pweb/mobile/PrivacyPolicy.html"
+      ],
+      "note": "FY2024的银行审计登记地址绵阳市涪城区临园路西段文竹街3号，银行官网同址。",
+      "method": "same-entity-registration-continuity"
+    },
+    {
       "rank": 84,
       "name": "四川成渝高速公路股份有限公司",
       "city": "成都",
       "method": "issuer-disclosure-register",
       "source": "https://static.cninfo.com.cn/finalpage/2024-03-28/1219430206.PDF#page=165",
       "note": "FY2023年报法人注册地与总部均武侯祠大街252号"
+    },
+    {
+      "rank": 88,
+      "name": "凉山矿业股份有限公司",
+      "city": "凉山",
+      "source": "https://disc.static.szse.cn/download/disc/disk03/finalpage/2025-05-24/fd141ffb-c67f-4349-855d-8cf1339e3841.pdf#page=45",
+      "corroboration": [
+        "https://static.cninfo.com.cn/finalpage/2023-11-14/1218326463.PDF#page=9"
+      ],
+      "note": "2023巨潮及2025深交所重组报告同主体绿水镇注册地；会理县/市之别不改变凉山市州口径。",
+      "method": "same-entity-registration-continuity"
     },
     {
       "rank": 90,
@@ -2378,6 +2593,17 @@
       "method": "same-edition-private-ranking-register",
       "source": "https://www.cnpp.cn/focus/3530324.html",
       "announcement": "https://www.acfic.org.cn/gdgslgz/sc/bjgslgz/202511/t20251107_322405.html"
+    },
+    {
+      "rank": 98,
+      "name": "泸州市兴泸投资集团有限公司",
+      "city": "泸州",
+      "source": "https://static.sse.com.cn/disclosure/bond/announcement/company/c/new/2025-08-29/185073_20250829_U28Q.pdf#page=6",
+      "corroboration": [
+        "https://static.sse.com.cn/disclosure/bond/announcement/company/c/new/2026-04-30/245042_20260430_Q28D.pdf#page=6"
+      ],
+      "note": "发行人同年中报及后续同址，非兴泸水务。",
+      "method": "same-entity-registration-continuity"
     }
   ]
 }
