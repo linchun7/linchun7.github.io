@@ -4,7 +4,24 @@ export const key = value => value.normalize('NFKC').replace(/\s+/gu, '');
 // Only documented alternate listings are normalized; unrelated group and subsidiary records stay separate.
 const aliases = new Map([
   ['2024:'+key('成都世纪贸易有限公司'), key('成都京东世纪贸易有限公司')],
+  [2021+':'+key('四川省交通建设集团股份有限公司'), key('四川省交通建设集团有限责任公司')],
+  [2022+':'+key('四川省交通建设集团股份有限公司'), key('四川省交通建设集团有限责任公司')],
+  [2021+':'+key('四川新派餐饮管理有限公司'), key('四川新派餐饮管理集团有限公司')],
+  [2023+':'+key('四川新派餐饮管理有限公司'), key('四川新派餐饮管理集团有限公司')],
+  [2024+':'+key('四川新派餐饮管理有限公司'), key('四川新派餐饮管理集团有限公司')],
+  [2021+':'+key('成都城建投资管理集团有限公司'), key('成都城建投资管理集团有限责任公司')],
+  [2021+':'+key('国机重型装备集团有限公司'), key('国机重型装备集团股份有限公司')],
+  [2021+':'+key('四川邦泰投资有限责任公司'), key('四川邦泰投资集团有限责任公司')],
 ]);
+const identityEvidence = new Map([
+  [key('成都京东世纪贸易有限公司'), ['2024 年原榜写法不同，已用同统计期披露核对。', 'https://www.sctyzx.gov.cn/tzzx/202410/54310159.html']],
+  [key('四川省交通建设集团有限责任公司'), ['2022 年 11 月更名为四川省交通建设集团有限责任公司。', 'https://static.cninfo.com.cn/finalpage/2025-06-28/1224015954.PDF#page=1']],
+  [key('四川新派餐饮管理集团有限公司'), ['海底捞历年年报确认新旧名称属于同一家子公司。', 'https://www.hkexnews.hk/listedco/listconews/sehk/2026/0424/2026042401135_c.pdf#page=10']],
+  [key('成都城建投资管理集团有限责任公司'), ['同一企业在榜单和公开披露中使用了不同写法。', 'https://static.sse.com.cn/disclosure/bond/announcement/company/c/new/2026-04-30/244026_20260430_ZISZ.pdf#page=11']],
+  [key('国机重型装备集团股份有限公司'), ['早期榜单使用简写，发行人当期披露采用全称。', 'https://www.sinomach-he.cn/xwzx/zzxw/202412/t20241214_489414.html']],
+  [key('四川邦泰投资集团有限责任公司'), ['同一统计期的综合榜和民企榜写法不同，公布的营业收入一致。', 'https://www.scecea.org.cn/uploadfile/2022/1216/20221216020221558.pdf#page=4']],
+]);
+export const historyEvidenceFor = id => identityEvidence.get(id);
 export const identityKey = (name, edition) => aliases.get(edition+':'+key(name)) ?? key(name);
 export function historicalNameMatches(name, search, edition) {
   const needle = key(search).toLowerCase(), id = identityKey(name, edition);

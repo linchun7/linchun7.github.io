@@ -87,6 +87,13 @@ try {
       await rows.first().getByRole('button',{name:'成都京东世纪贸易有限公司'}).click();
       assert.match(await page.locator('#detailHistory').textContent(),/2024 年版.*成都世纪贸易有限公司/s);
       await page.locator('#companyDetails').getByRole('button',{name:'关闭详情'}).click();
+      await search.fill('四川新派餐饮管理有限公司');
+      assert.equal(await rows.count(),1);
+      assert.match(await rows.first().locator('[data-col=delta]').textContent(),/↓\s*2/);
+      await rows.first().getByRole('button',{name:'四川新派餐饮管理集团有限公司',exact:true}).click();
+      assert.match(await page.locator('#detailHistory').textContent(),/2024 年版.*四川新派餐饮管理有限公司/s);
+      assert.equal(await page.locator('#companyDetails').getByRole('link',{name:'核对依据'}).getAttribute('href'),'https://www.hkexnews.hk/listedco/listconews/sehk/2026/0424/2026042401135_c.pdf#page=10');
+      await page.locator('#companyDetails').getByRole('button',{name:'关闭详情'}).click();
       await search.fill('');
       if (width === 390) {
         const toggle = page.locator('#rank-full-table');

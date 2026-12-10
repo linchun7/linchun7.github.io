@@ -1,4 +1,4 @@
-import {compareEdition, formatRevenue, identityKey, mainSource, query, sortFields, unpackEditions} from './model.mjs?v=2';
+import {compareEdition, formatRevenue, historyEvidenceFor, identityKey, mainSource, query, sortFields, unpackEditions} from './model.mjs?v=3';
 const $ = id => document.getElementById(id);
 const {manifest,documents} = JSON.parse($('rankManifest').textContent);
 const metaByYear = new Map(manifest.editions.map(meta => [meta.edition, meta]));
@@ -126,9 +126,11 @@ function showCompany(row) {
   }
   const wrap=make('div',undefined,{class:'enterprise-history-wrap'});wrap.append(table);
   body.replaceChildren(facts,wrap);
-  if(names){
-    const note=make('p','2024 年综合榜使用不同写法；同统计期的其他榜单与公开披露可交叉确认主体。',{class:'history-source-name'});
-    note.append(' ',make('a','核对依据',{href:'https://www.sctyzx.gov.cn/tzzx/202410/54310159.html'}));body.append(note);
+  const evidence=names && historyEvidenceFor(id);
+  if(evidence){
+    const [description,url]=evidence;
+    const note=make('p',description,{class:'history-source-name'});
+    note.append(' ',make('a','核对依据',{href:url}));body.append(note);
   }
   if(id===identityKey('四川能源发展集团有限责任公司')){
     const note=make('p','2025 年由原川投集团和四川能投集团新设合并，不直接接续原企业排名。',{class:'history-source-name'});
