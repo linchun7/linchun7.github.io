@@ -37,7 +37,7 @@ const page = `<!doctype html>
 <link rel="stylesheet" href="../annual_rankings/bank-ui-overrides.css?v=7">
 <link rel="stylesheet" href="../annual_rankings/mobile-table.css?v=1">
 <link rel="stylesheet" href="./query.css?v=2">
-<script type="module" src="./query.mjs?v=2"></script>
+<script type="module" src="./query.mjs?v=3"></script>
 <script src="../annual_rankings/mobile-table.js?v=1" defer></script>
 </head>
 <body class="enterprise-ranking sichuan sichuan-all" data-ranking-name="四川企业 100 强">
