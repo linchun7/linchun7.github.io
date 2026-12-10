@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import {test} from "node:test";
 import {validateIndex,validateRows,queryRows} from "./model.mjs";
 import {mount} from "../annual_rankings/static-query.mjs";
-import {priorFor,changeFor,historyFor,companyDisplayName,sourceNote} from "../annual_rankings/comparison.mjs";
+import {entityKey,priorFor,changeFor,historyFor,companyDisplayName,sourceNote} from "../annual_rankings/comparison.mjs";
 const json=file=>JSON.parse(readFileSync(new URL(file,import.meta.url),"utf8"));
 const index=json("data/index.json");
 const editions=validateIndex(index), latest=editions[0], latestRows=validateRows(json(latest.file),latest);
@@ -162,4 +162,26 @@ test("recognizes Longbai mining legal rename without connecting a sibling or Teq
   assert.equal(compare(2022,76).before.name,"龙佰四川钛业有限公司");
   assert.equal(compare(2022,14).delta,null);
   assert.equal(compare(2023,18).delta,null);
+});
+
+test("matches two corroborated renames but not separately registered group companies",()=>{
+  const get=year=>editions.find(e=>e.edition===year), lookup=year=>json(get(year).file).rows;
+  const cases=[
+    ["四川邦泰投资有限责任公司","四川邦泰投资集团有限责任公司",2023,41,17,-24,[13,26,20,41,17,21],
+      ["四川邦泰置业有限公司"]],
+    ["四川四环锌锗科技有限公司","四川盛屯锌锗科技有限公司",2024,62,56,-6,[46,47,62,56,53,43],
+      ["汉源四环锌锗科技有限公司","汉源盛屯锌锗科技有限公司","四环国际贸易有限公司","盛屯锌锗国际贸易(四川)有限公司"]]
+  ];
+  for(const [oldName,newName,year,rank,priorRank,delta,historyRanks,otherNames] of cases){
+    const e=get(year), row=lookup(year).find(r=>r.rank===rank);
+    assert.equal(row.name,newName);
+    assert.equal(entityKey(oldName,"sichuan"),entityKey(newName,"sichuan"));
+    assert.notEqual(entityKey(oldName,"chain"),entityKey(newName,"chain"));
+    const previous=changeFor(row,priorFor(e,editions,lookup,"sichuan"));
+    assert.deepEqual([previous.before.name,previous.before.rank,previous.delta],[oldName,priorRank,delta]);
+    const history=historyFor(row,e,editions,lookup,"sichuan");
+    assert.deepEqual(history.map(entry=>[entry.edition.edition,entry.row.rank]),
+      historyRanks.map((r,i)=>[2026-i,r]));
+    for(const other of otherNames)assert.notEqual(entityKey(other,"sichuan"),entityKey(newName,"sichuan"));
+  }
 });
