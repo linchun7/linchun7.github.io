@@ -643,6 +643,8 @@ try {
   assert.equal(ranks2010.length, 108);
   assert.equal(ranks2010.filter(x => x !== '—').length, 106);
   assert.deepEqual(ranks2010.slice(106), ['—', '—']);
+  const coverage2010 = await rosterPage.locator('#datasetNotes').innerText();
+  assert.match(coverage2010, /106 家参与排名，另列 2 家.*证监会行业统计为 106 家.*107 份附件，其中 1 份为次年报告/);
   await rosterPage.locator('#regionFilter').selectOption('上海');
   for (const [manager, month] of [
     ['上海东方证券资产管理有限公司', 7],
@@ -656,6 +658,7 @@ try {
     assert.match(await rosterPage.locator('#resultStatus').innerText(), /找到 0 家有排名 · 1 家仅供查阅/);
     assert.equal(await lookupManager.locator('td').first().innerText(), '—');
     assert.equal(await lookupManager.locator('td[data-metric="revenue"]').innerText(), '—');
+    assert.equal(await rosterPage.locator('#datasetNotes').innerText(), coverage2010);
     await lookupManager.getByRole('button').click();
     await rosterPage.locator('#issuerDetail[open]').waitFor();
     assert.match(await detail.locator('.detail-reference-notes').innerText(), new RegExp(`2010 年 ${month} 月开业，首年经营不足全年`));
@@ -694,6 +697,7 @@ try {
   assert.equal(ranks2011.length, 111);
   assert.equal(ranks2011.filter(x => x !== '—').length, 108);
   assert.deepEqual(ranks2011.slice(108), ['—', '—', '—']);
+  assert.match(await rosterPage.locator('#datasetNotes').innerText(), /108 家参与排名，另列 3 家.*2011 年末全国共有 109 家.*未逐家列名/);
   const manager2011 = inspectBrokerData(dataModel => {
     const data = dataModel;
     const matching = x => x.year === 2011 && x.id === 'issuer-0428b57ace6fd9086e72f9e3';
@@ -1917,6 +1921,7 @@ try {
   assert.doesNotMatch(await rosterPage.locator('#resultStatus').innerText(), /找到/);
   for (const [year, name, period] of expectedShortRoster) {
     await setBrokerView(year, name);
+    if (year === 2021) assert.match(await rosterPage.locator('#datasetNotes').innerText(), /本表收录 140 家，其中 139 家参与排名。星展证券首期财报不足全年，仅供查阅。/);
     const match = rowNamed(name);
     assert.equal(await match.count(), 1);
     assert.deepEqual(await match.locator('td[data-metric]').allTextContents(), ['—','—','—','—']);
