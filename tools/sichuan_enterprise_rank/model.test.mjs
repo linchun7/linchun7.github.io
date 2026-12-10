@@ -79,3 +79,15 @@ test('documented history names resolve both ways and missing editions are not br
   assert.equal(query(rows.get(2021),{search:'国机重型装备集团股份有限公司'})[0].rank,75);
   assert.equal(latest.find(r=>r.rank===52).delta,null);
 });
+
+
+test('each supplemented registration is traceable to the same ranked row', async () => {
+  const evidence = await read('./data/registration-evidence.json');
+  for (const m of meta.editions.filter(entry => entry.cityKind === 'registeredSupplement')) {
+    const rows = (await read('./data/' + m.edition + '.json')).rows;
+    const entries = evidence[m.edition];
+    assert.equal(entries.length, m.cityCoverage);
+    assert.deepEqual(entries.map(entry => [entry.rank, entry.name, entry.city]), rows.filter(row => row.city).map(row => [row.rank, row.name, row.city]));
+    assert.ok(entries.every(entry => entry.source.startsWith('https://')));
+  }
+});

@@ -74,6 +74,54 @@
       "announcement": "https://sichuan.scol.com.cn/ggxw/202110/58305965.html"
     },
     {
+      "rank": 11,
+      "name": "泸州老窖集团有限责任公司",
+      "city": "泸州",
+      "method": "same-entity-registration-continuity",
+      "source": "https://epaper.cs.com.cn/zgzqb/html/2021-05/29/nw.D110000zgzqb_20210529_2-B027.htm",
+      "corroboration": [
+        "https://static.sse.com.cn/disclosure/bond/announcement/company/c/new/2023-04-28/138569_20230428_KGEZ.pdf#page=22",
+        "https://static.cninfo.com.cn/finalpage/2023-08-31/1217728789.pdf#page=7",
+        "https://static.cninfo.com.cn/finalpage/2024-07-09/1220587177.pdf#page=1"
+      ],
+      "note": "集团自身披露，非上市股份公司；2024年江阳迁龙马潭仍属泸州。"
+    },
+    {
+      "rank": 12,
+      "name": "四川省能源投资集团有限责任公司",
+      "city": "成都",
+      "method": "same-entity-registration-continuity",
+      "source": "https://static.sse.com.cn/bond/bridge2/disclosure/announcement/c/202309/034102_20230925_WILV.pdf#page=9",
+      "corroboration": [
+        "https://qccdata.qichacha.com/ReportData/PDF/5337c24ea23da622f174c6ee0734fc4c.pdf#page=27",
+        "https://epaper.cs.com.cn/zgzqb/html/2022-06/23/nw.D110000zgzqb_20220623_2-B068.htm"
+      ],
+      "note": "原四川能投，非后来新设合并的四川能源发展集团。"
+    },
+    {
+      "rank": 13,
+      "name": "成都建工集团有限公司",
+      "city": "成都",
+      "method": "same-entity-registration-continuity",
+      "source": "https://static.sse.com.cn/bond/bridge2/disclosure/announcement/c/202108/017739_20210824_Y2R5.pdf#page=6",
+      "corroboration": [
+        "https://static.sse.com.cn/disclosure/bond/announcement/company/c/new/2023-07-07/115628_20230707_6OTW.pdf#page=34"
+      ],
+      "note": "两期发行文件同住所同代码，非母公司成都兴城。"
+    },
+    {
+      "rank": 15,
+      "name": "中国五冶集团有限公司",
+      "city": "成都",
+      "method": "same-entity-registration-continuity",
+      "source": "https://zh.wikisource.org/zh-hans/%E5%9B%9B%E5%B7%9D%E7%9C%81%E6%88%90%E9%83%BD%E5%B8%82%E9%9D%92%E7%99%BD%E6%B1%9F%E5%8C%BA%E4%BA%BA%E6%B0%91%E6%B3%95%E9%99%A2%EF%BC%882023%EF%BC%89%E5%B7%9D0113%E6%B0%91%E5%88%9D65%E5%8F%B7%E6%B0%91%E4%BA%8B%E5%88%A4%E5%86%B3%E4%B9%A6",
+      "corroboration": [
+        "https://pdsyx.zfcg.henan.gov.cn/cmsweb81e27e/pdsyx/cgxx/fzfcggg/webinfo/2025/11/1883789.htm",
+        "https://zh.wikisource.org/wiki/%E5%9B%9B%E5%B7%9D%E7%9C%81%E6%88%90%E9%83%BD%E5%B8%82%E4%B8%AD%E7%BA%A7%E4%BA%BA%E6%B0%91%E6%B3%95%E9%99%A2%EF%BC%882022%EF%BC%89%E5%B7%9D01%E6%B0%91%E7%BB%8816475%E5%8F%B7%E6%B0%91%E4%BA%8B%E5%88%A4%E5%86%B3%E4%B9%A6"
+      ],
+      "note": "同期法院裁判和政府采购文件相互印证，非青白江分公司。"
+    },
+    {
       "rank": 17,
       "name": "四川德胜集团钒钛有限公司",
       "city": "乐山",
@@ -97,6 +145,42 @@
       "corroboration": [
         "https://static.sse.com.cn/stock/disclosure/announcement/c/202212/001275_20221205_6N1I.pdf#page=74"
       ]
+    },
+    {
+      "rank": 27,
+      "name": "中国石油集团川庆钻探工程有限公司",
+      "city": "成都",
+      "method": "same-entity-registration-continuity",
+      "source": "https://zh.wikisource.org/zh-hans/%E6%96%B0%E7%96%86%E7%BB%B4%E5%90%BE%E5%B0%94%E8%87%AA%E6%B2%BB%E5%8C%BA%E5%BA%93%E5%B0%94%E5%8B%92%E5%B8%82%E4%BA%BA%E6%B0%91%E6%B3%95%E9%99%A2%EF%BC%882022%EF%BC%89%E6%96%B02801%E6%B0%91%E5%88%9D1272%E5%8F%B7%E6%B0%91%E4%BA%8B%E5%88%A4%E5%86%B3%E4%B9%A6",
+      "corroboration": [
+        "https://rst.sc.gov.cn/rst/gsgg/2022/12/12/2039b075476c4739abf95a863e92fa54/files/65fcbbea570047b1b222d05b6ba80ebf.pdf#page=108",
+        "https://www.cbi360.net/hhb/sg_738252/gs/"
+      ],
+      "note": "法人住所为猛追湾街6号，区别于猛追湾街26号的下属公司。"
+    },
+    {
+      "rank": 34,
+      "name": "四川高速公路建设开发集团有限公司",
+      "city": "成都",
+      "method": "same-entity-registration-continuity",
+      "source": "https://static.sse.com.cn/disclosure/bond/announcement/company/c/new/2023-07-03/188097_20230703_7JEY.pdf#page=19",
+      "corroboration": [
+        "https://dataclouds.cninfo.com.cn/shgonggao/2021/2021-11-23/b89bdfb64b9a11ec8978fa163e26e5de.pdf#page=61",
+        "https://static.cninfo.com.cn/finalpage/2022-01-08/1212122217.PDF#page=8"
+      ],
+      "note": "发行人财务附注明确2018改制更名后的登记地，非蜀道高速。"
+    },
+    {
+      "rank": 36,
+      "name": "四川省宜宾普什集团有限公司",
+      "city": "宜宾",
+      "method": "same-entity-registration-continuity",
+      "source": "https://static.cninfo.com.cn/finalpage/2014-03-25/63719042.PDF#page=35",
+      "corroboration": [
+        "https://disc.static.szse.cn/disc/disk03/finalpage/2024-04-26/90906c42-cfb5-45d7-962c-d30a6336d433.PDF#page=7",
+        "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=10141773&stockid=000858"
+      ],
+      "note": "不同登记街道均在宜宾，不套成都子公司。"
     },
     {
       "rank": 38,
@@ -165,6 +249,17 @@
       "announcement": "https://sichuan.scol.com.cn/ggxw/202110/58305965.html"
     },
     {
+      "rank": 56,
+      "name": "德阳发展控股集团有限公司",
+      "city": "德阳",
+      "method": "same-entity-registration-continuity",
+      "source": "https://static.cninfo.com.cn/finalpage/2021-03-01/1209315094.PDF#page=2",
+      "corroboration": [
+        "https://static.sse.com.cn/disclosure/bond/announcement/corporate/c/new/2025-04-30/270060_20250430_XPCQ.pdf#page=17",
+        "https://www.shclearing.com.cn/xxpl/fxpl/scp/202306/t20230616_1254861.html"
+      ]
+    },
+    {
       "rank": 57,
       "name": "成都建国汽车贸易有限公司",
       "city": "成都",
@@ -180,6 +275,35 @@
       "source": "https://www.sse.com.cn/disclosure/bond/announcement/corporate/c/2021-08-28/2843181500004010863304974.pdf#page=6"
     },
     {
+      "rank": 62,
+      "name": "四川剑南春集团有限责任公司",
+      "city": "德阳",
+      "method": "same-entity-registration-continuity",
+      "source": "https://cn.govopendata.com/caipanwenshu/2016/03/03/15007f2f-8896-483c-8c71-a21f1516262f/",
+      "corroboration": [
+        "https://zh.wikisource.org/wiki/%E5%9B%9B%E5%B7%9D%E7%9C%81%E7%BB%B5%E7%AB%B9%E5%B8%82%E4%BA%BA%E6%B0%91%E6%B3%95%E9%99%A2%EF%BC%882023%EF%BC%89%E5%B7%9D0683%E6%B0%91%E5%88%9D1985%E5%8F%B7%E6%B0%91%E4%BA%8B%E5%88%A4%E5%86%B3%E4%B9%A6"
+      ],
+      "note": "同一集团住所均为绵竹市，按当年行政区划归德阳。"
+    },
+    {
+      "rank": 65,
+      "name": "四川宏达（集团）有限公司",
+      "city": "德阳",
+      "method": "same-entity-registration-continuity",
+      "source": "https://pccz.court.gov.cn/pcajxxw/pcgg/ggxq?id=BED7F16555759B8472542D330352B3EA"
+    },
+    {
+      "rank": 70,
+      "name": "成都轨道交通集团有限公司",
+      "city": "成都",
+      "method": "same-entity-registration-continuity",
+      "source": "https://static.sse.com.cn/bond/bridge2/disclosure/announcement/c/202203/019761_20220324_RSJY.pdf#page=79",
+      "corroboration": [
+        "https://static.sse.com.cn/disclosure/bond/announcement/company/c/new/2023-11-28/240269_20231128_RVRF.pdf#page=1",
+        "https://static.sse.com.cn/bond/bridge2/disclosure/announcement/c/202403/041147_20240311_78SP.pdf#page=17"
+      ]
+    },
+    {
       "rank": 75,
       "name": "国机重型装备集团有限公司",
       "city": "德阳",
@@ -189,6 +313,39 @@
         "https://static.sse.com.cn/disclosure/bond/announcement/company/c/2022-01-24/4404136019974710530971653.pdf#page=42"
       ],
       "note": "原榜省略股份，关联披露的主体及同期营收一致。"
+    },
+    {
+      "rank": 77,
+      "name": "成都环境投资集团有限公司",
+      "city": "成都",
+      "method": "same-entity-registration-continuity",
+      "source": "https://finance.sina.cn/2021-12-25/detail-ikyamrmz1055993.d.html?wm=3049_0015",
+      "corroboration": [
+        "https://epaper.cs.com.cn/zgzqb/images/2022-04/22/B191/zqB19122.pdf#page=1"
+      ]
+    },
+    {
+      "rank": 78,
+      "name": "四川省宜宾环球集团有限公司",
+      "city": "宜宾",
+      "method": "same-entity-registration-continuity",
+      "source": "https://www.cbi360.net/hhb/sg_520840/fy_819504951386181.html",
+      "corroboration": [
+        "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=10141773&stockid=000858",
+        "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?CompanyCode=10000742&gather=1&id=9832270"
+      ]
+    },
+    {
+      "rank": 80,
+      "name": "成都产业投资集团有限公司",
+      "city": "成都",
+      "method": "same-entity-registration-continuity",
+      "source": "https://static.sse.com.cn/disclosure/bond/announcement/company/c/new/2025-03-07/242462_20250307_PUV5.pdf#page=32",
+      "corroboration": [
+        "https://static.sse.com.cn/disclosure/bond/announcement/corporate/c/new/2025-04-30/152766_20250430_7N9U.pdf#page=6",
+        "https://static.sse.com.cn/disclosure/bond/announcement/corporate/c/2021-11-18/4346307226322384501178250.pdf"
+      ],
+      "note": "2020年从成都青羊变更到成都高新区，未跨市；非成都产业资本。"
     },
     {
       "rank": 83,
@@ -202,12 +359,44 @@
       "note": "集团代码 91510500204732502W，纳溪至江阳同市，非上市子公司。"
     },
     {
+      "rank": 87,
+      "name": "四川长宁天然气开发有限责任公司",
+      "city": "宜宾",
+      "method": "same-entity-registration-continuity",
+      "source": "https://static.cninfo.com.cn/finalpage/2023-03-31/1216301279.PDF#page=1",
+      "corroboration": [
+        "https://www.lawinsider.com/zh/contracts/blsQR1hODtJ",
+        "https://www.chachazhan.com/company/01HDBXY07KCBJMAAEXEZB0Y2R3"
+      ]
+    },
+    {
       "rank": 92,
       "name": "四川蓝剑饮品集团有限公司",
       "city": "德阳",
       "method": "same-edition-private-ranking-register",
       "source": "https://www.maigoo.com/news/605942.html",
       "announcement": "https://sichuan.scol.com.cn/ggxw/202110/58305965.html"
+    },
+    {
+      "rank": 93,
+      "name": "成都益民投资集团有限公司",
+      "city": "成都",
+      "method": "same-entity-registration-continuity",
+      "source": "https://qxb-pdf-osscache.qixin.com/AnBaseinfo/a4e77e86adc0265c2aac0bee6b6c9482.pdf#page=26",
+      "corroboration": [
+        "https://www.shclearing.com.cn/xxpl/dfzx/mtn_571/202403/t20240308_1381092.html"
+      ]
+    },
+    {
+      "rank": 94,
+      "name": "凉山矿业股份有限公司",
+      "city": "凉山",
+      "method": "same-entity-registration-continuity",
+      "source": "https://static.cninfo.com.cn/finalpage/2020-12-15/1208900218.PDF#page=13",
+      "corroboration": [
+        "https://static.cninfo.com.cn/finalpage/2023-12-13/1218592821.PDF#page=6",
+        "https://static.cninfo.com.cn/finalpage/2025-05-24/1223648443.pdf#page=45"
+      ]
     },
     {
       "rank": 95,
@@ -223,6 +412,17 @@
       "city": "泸州",
       "method": "issuer-disclosure-register",
       "source": "https://epaper.cs.com.cn/zgzqb/html/2021-05/29/nw.D110000zgzqb_20210529_2-B027.htm"
+    },
+    {
+      "rank": 98,
+      "name": "中国成达工程有限公司",
+      "city": "成都",
+      "method": "same-entity-registration-continuity",
+      "source": "https://static.sse.com.cn/stock/disclosure/announcement/c/202410/600935_20241011_DNLS.pdf#page=17",
+      "corroboration": [
+        "https://zh.wikisource.org/zh-hans/%E5%8D%97%E4%BA%AC%E5%AE%87%E5%88%9B%E7%9F%B3%E5%8C%96%E5%B7%A5%E7%A8%8B%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8%E3%80%81%E4%B8%AD%E5%9B%BD%E6%88%90%E8%BE%BE%E5%B7%A5%E7%A8%8B%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8%E6%89%BF%E6%8F%BD%E5%90%88%E5%90%8C%E7%BA%A0%E7%BA%B7%E6%B0%91%E4%BA%8B%E4%B8%80%E5%AE%A1%E6%B0%91%E4%BA%8B%E5%88%A4%E5%86%B3%E4%B9%A6",
+        "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=8916425&stockid=688633"
+      ]
     }
   ],
   "2022": [
@@ -287,6 +487,44 @@
       ]
     },
     {
+      "rank": 8,
+      "name": "四川公路桥梁建设集团有限公司",
+      "city": "成都",
+      "method": "same-entity-registration-continuity",
+      "source": "https://epaper.cs.com.cn/zgzqb/html/2023-05/18/nw.D110000zgzqb_20230518_8-B040.htm",
+      "corroboration": [
+        "https://static.cninfo.com.cn/finalpage/2025-07-26/1224300693.PDF#page=15",
+        "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=11254147&stockid=601107",
+        "https://epaper.cs.com.cn/zgzqb/html/2022-06/30/nw.D110000zgzqb_20220630_9-B029.htm"
+      ],
+      "note": "上市母公司披露该全资子公司法定住所，不混两者或项目法人。"
+    },
+    {
+      "rank": 9,
+      "name": "泸州老窖集团有限责任公司",
+      "city": "泸州",
+      "method": "same-entity-registration-continuity",
+      "source": "https://epaper.cs.com.cn/zgzqb/html/2021-05/29/nw.D110000zgzqb_20210529_2-B027.htm",
+      "corroboration": [
+        "https://static.sse.com.cn/disclosure/bond/announcement/company/c/new/2023-04-28/138569_20230428_KGEZ.pdf#page=22",
+        "https://static.cninfo.com.cn/finalpage/2023-08-31/1217728789.pdf#page=7",
+        "https://static.cninfo.com.cn/finalpage/2024-07-09/1220587177.pdf#page=1"
+      ],
+      "note": "集团自身披露，非上市股份公司；2024年江阳迁龙马潭仍属泸州。"
+    },
+    {
+      "rank": 11,
+      "name": "四川省能源投资集团有限责任公司",
+      "city": "成都",
+      "method": "same-entity-registration-continuity",
+      "source": "https://static.sse.com.cn/bond/bridge2/disclosure/announcement/c/202309/034102_20230925_WILV.pdf#page=9",
+      "corroboration": [
+        "https://qccdata.qichacha.com/ReportData/PDF/5337c24ea23da622f174c6ee0734fc4c.pdf#page=27",
+        "https://epaper.cs.com.cn/zgzqb/html/2022-06/23/nw.D110000zgzqb_20220623_2-B068.htm"
+      ],
+      "note": "原四川能投，非后来新设合并的四川能源发展集团。"
+    },
+    {
       "rank": 12,
       "name": "蓝润集团有限公司",
       "city": "成都",
@@ -311,12 +549,48 @@
       ]
     },
     {
+      "rank": 15,
+      "name": "中国五冶集团有限公司",
+      "city": "成都",
+      "method": "same-entity-registration-continuity",
+      "source": "https://zh.wikisource.org/zh-hans/%E5%9B%9B%E5%B7%9D%E7%9C%81%E6%88%90%E9%83%BD%E5%B8%82%E9%9D%92%E7%99%BD%E6%B1%9F%E5%8C%BA%E4%BA%BA%E6%B0%91%E6%B3%95%E9%99%A2%EF%BC%882023%EF%BC%89%E5%B7%9D0113%E6%B0%91%E5%88%9D65%E5%8F%B7%E6%B0%91%E4%BA%8B%E5%88%A4%E5%86%B3%E4%B9%A6",
+      "corroboration": [
+        "https://pdsyx.zfcg.henan.gov.cn/cmsweb81e27e/pdsyx/cgxx/fzfcggg/webinfo/2025/11/1883789.htm",
+        "https://zh.wikisource.org/wiki/%E5%9B%9B%E5%B7%9D%E7%9C%81%E6%88%90%E9%83%BD%E5%B8%82%E4%B8%AD%E7%BA%A7%E4%BA%BA%E6%B0%91%E6%B3%95%E9%99%A2%EF%BC%882022%EF%BC%89%E5%B7%9D01%E6%B0%91%E7%BB%8816475%E5%8F%B7%E6%B0%91%E4%BA%8B%E5%88%A4%E5%86%B3%E4%B9%A6"
+      ],
+      "note": "同期法院裁判和政府采购文件相互印证，非青白江分公司。"
+    },
+    {
       "rank": 16,
       "name": "中国石油天然气股份有限公司西南油气田分公司",
       "city": "成都",
       "method": "issuer-disclosure-register",
       "source": "https://file.finance.sina.com.cn/211.154.219.97%3A9494/MRGG/CNSESZ_STOCK/2022/2022-8/2022-08-26/8473508.PDF#page=2",
       "note": "发行人披露镜像明确是西南油气田分公司，不是四川销售分公司。"
+    },
+    {
+      "rank": 17,
+      "name": "四川高速公路建设开发集团有限公司",
+      "city": "成都",
+      "method": "same-entity-registration-continuity",
+      "source": "https://static.sse.com.cn/disclosure/bond/announcement/company/c/new/2023-07-03/188097_20230703_7JEY.pdf#page=19",
+      "corroboration": [
+        "https://dataclouds.cninfo.com.cn/shgonggao/2021/2021-11-23/b89bdfb64b9a11ec8978fa163e26e5de.pdf#page=61",
+        "https://static.cninfo.com.cn/finalpage/2022-01-08/1212122217.PDF#page=8"
+      ],
+      "note": "发行人财务附注明确2018改制更名后的登记地，非蜀道高速。"
+    },
+    {
+      "rank": 18,
+      "name": "四川蜀道物流集团有限公司",
+      "city": "成都",
+      "method": "same-entity-registration-continuity",
+      "source": "https://finance.sina.com.cn/roll/2022-06-14/doc-imizmscu6662948.shtml",
+      "corroboration": [
+        "https://epaper.stcn.com/con/202212/31/content_2418597.html",
+        "https://static.cninfo.com.cn/finalpage/2025-12-13/1224875037.PDF#page=10"
+      ],
+      "note": "2021年底设立；地址证据不改变榜方营收口径。"
     },
     {
       "rank": 20,
@@ -336,6 +610,42 @@
       "city": "绵阳",
       "method": "issuer-disclosure-register",
       "source": "https://static.sse.com.cn/stock/disclosure/announcement/c/202212/001275_20221205_6N1I.pdf#page=74"
+    },
+    {
+      "rank": 27,
+      "name": "中国石油集团川庆钻探工程有限公司",
+      "city": "成都",
+      "method": "same-entity-registration-continuity",
+      "source": "https://zh.wikisource.org/zh-hans/%E6%96%B0%E7%96%86%E7%BB%B4%E5%90%BE%E5%B0%94%E8%87%AA%E6%B2%BB%E5%8C%BA%E5%BA%93%E5%B0%94%E5%8B%92%E5%B8%82%E4%BA%BA%E6%B0%91%E6%B3%95%E9%99%A2%EF%BC%882022%EF%BC%89%E6%96%B02801%E6%B0%91%E5%88%9D1272%E5%8F%B7%E6%B0%91%E4%BA%8B%E5%88%A4%E5%86%B3%E4%B9%A6",
+      "corroboration": [
+        "https://rst.sc.gov.cn/rst/gsgg/2022/12/12/2039b075476c4739abf95a863e92fa54/files/65fcbbea570047b1b222d05b6ba80ebf.pdf#page=108",
+        "https://www.cbi360.net/hhb/sg_738252/gs/"
+      ],
+      "note": "法人住所为猛追湾街6号，区别于猛追湾街26号的下属公司。"
+    },
+    {
+      "rank": 31,
+      "name": "四川省宜宾普什集团有限公司",
+      "city": "宜宾",
+      "method": "same-entity-registration-continuity",
+      "source": "https://static.cninfo.com.cn/finalpage/2014-03-25/63719042.PDF#page=35",
+      "corroboration": [
+        "https://disc.static.szse.cn/disc/disk03/finalpage/2024-04-26/90906c42-cfb5-45d7-962c-d30a6336d433.PDF#page=7",
+        "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=10141773&stockid=000858"
+      ],
+      "note": "不同登记街道均在宜宾，不套成都子公司。"
+    },
+    {
+      "rank": 33,
+      "name": "四川省乐山市福华农科投资集团有限责任公司",
+      "city": "乐山",
+      "method": "same-entity-registration-continuity",
+      "source": "https://static.cninfo.com.cn/finalpage/2025-05-24/1223648059.PDF#page=10",
+      "corroboration": [
+        "https://www.jsac.com.cn/uploadfile/202105/f300ca93937d799.pdf#page=2",
+        "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=11140088&stockid=600356",
+        "https://cniis.aastocks.com/CNSESH_STOCK/2025/2025-7/2025-07-31/11270421.pdf#page=7"
+      ]
     },
     {
       "rank": 34,
@@ -408,6 +718,18 @@
       "note": "披露2019年从太原迁往成都。"
     },
     {
+      "rank": 63,
+      "name": "成都产业投资集团有限公司",
+      "city": "成都",
+      "method": "same-entity-registration-continuity",
+      "source": "https://static.sse.com.cn/disclosure/bond/announcement/company/c/new/2025-03-07/242462_20250307_PUV5.pdf#page=32",
+      "corroboration": [
+        "https://static.sse.com.cn/disclosure/bond/announcement/corporate/c/new/2025-04-30/152766_20250430_7N9U.pdf#page=6",
+        "https://static.sse.com.cn/disclosure/bond/announcement/corporate/c/2021-11-18/4346307226322384501178250.pdf"
+      ],
+      "note": "2020年从成都青羊变更到成都高新区，未跨市；非成都产业资本。"
+    },
+    {
       "rank": 67,
       "name": "四川和邦生物科技股份有限公司",
       "city": "乐山",
@@ -415,6 +737,39 @@
       "source": "https://english.sse.com.cn/markets/dataservice/xbrl/companyinfo/?stock_id=603077",
       "corroboration": [
         "https://stockn.xueqiu.com/SH603077/20220314581538.pdf#page=6"
+      ]
+    },
+    {
+      "rank": 69,
+      "name": "四川省宜宾环球集团有限公司",
+      "city": "宜宾",
+      "method": "same-entity-registration-continuity",
+      "source": "https://www.cbi360.net/hhb/sg_520840/fy_819504951386181.html",
+      "corroboration": [
+        "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=10141773&stockid=000858",
+        "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?CompanyCode=10000742&gather=1&id=9832270"
+      ]
+    },
+    {
+      "rank": 70,
+      "name": "凉山矿业股份有限公司",
+      "city": "凉山",
+      "method": "same-entity-registration-continuity",
+      "source": "https://static.cninfo.com.cn/finalpage/2020-12-15/1208900218.PDF#page=13",
+      "corroboration": [
+        "https://static.cninfo.com.cn/finalpage/2023-12-13/1218592821.PDF#page=6",
+        "https://static.cninfo.com.cn/finalpage/2025-05-24/1223648443.pdf#page=45"
+      ]
+    },
+    {
+      "rank": 73,
+      "name": "四川久远投资控股集团有限公司",
+      "city": "绵阳",
+      "method": "same-entity-registration-continuity",
+      "source": "https://vip.stock.finance.sina.com.cn/corp/view/vISSUE_RaiseExplanationDetail.php?id=336433&stockid=002258",
+      "corroboration": [
+        "https://static.cninfo.com.cn/finalpage/2024-08-28/1220999707.PDF#page=168",
+        "https://static.cninfo.com.cn/finalpage/2026-07-30/1225447525.PDF#page=1"
       ]
     },
     {
@@ -482,6 +837,59 @@
       "source": "https://dataclouds.cninfo.com.cn/shgonggao/2022/2022-04-29/0d8f69aec6e611ecb50cfa163e26e5de.pdf#page=6"
     },
     {
+      "rank": 81,
+      "name": "中国成达工程有限公司",
+      "city": "成都",
+      "method": "same-entity-registration-continuity",
+      "source": "https://static.sse.com.cn/stock/disclosure/announcement/c/202410/600935_20241011_DNLS.pdf#page=17",
+      "corroboration": [
+        "https://zh.wikisource.org/zh-hans/%E5%8D%97%E4%BA%AC%E5%AE%87%E5%88%9B%E7%9F%B3%E5%8C%96%E5%B7%A5%E7%A8%8B%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8%E3%80%81%E4%B8%AD%E5%9B%BD%E6%88%90%E8%BE%BE%E5%B7%A5%E7%A8%8B%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8%E6%89%BF%E6%8F%BD%E5%90%88%E5%90%8C%E7%BA%A0%E7%BA%B7%E6%B0%91%E4%BA%8B%E4%B8%80%E5%AE%A1%E6%B0%91%E4%BA%8B%E5%88%A4%E5%86%B3%E4%B9%A6",
+        "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=8916425&stockid=688633"
+      ]
+    },
+    {
+      "rank": 84,
+      "name": "四川长宁天然气开发有限责任公司",
+      "city": "宜宾",
+      "method": "same-entity-registration-continuity",
+      "source": "https://static.cninfo.com.cn/finalpage/2023-03-31/1216301279.PDF#page=1",
+      "corroboration": [
+        "https://www.lawinsider.com/zh/contracts/blsQR1hODtJ",
+        "https://www.chachazhan.com/company/01HDBXY07KCBJMAAEXEZB0Y2R3"
+      ]
+    },
+    {
+      "rank": 86,
+      "name": "成都轨道交通集团有限公司",
+      "city": "成都",
+      "method": "same-entity-registration-continuity",
+      "source": "https://static.sse.com.cn/bond/bridge2/disclosure/announcement/c/202203/019761_20220324_RSJY.pdf#page=79",
+      "corroboration": [
+        "https://static.sse.com.cn/disclosure/bond/announcement/company/c/new/2023-11-28/240269_20231128_RVRF.pdf#page=1",
+        "https://static.sse.com.cn/bond/bridge2/disclosure/announcement/c/202403/041147_20240311_78SP.pdf#page=17"
+      ]
+    },
+    {
+      "rank": 87,
+      "name": "利尔化学股份有限公司",
+      "city": "绵阳",
+      "method": "same-entity-registration-continuity",
+      "source": "https://static.cninfo.com.cn/finalpage/2022-09-10/1214575459.PDF#page=2",
+      "corroboration": [
+        "https://static.cninfo.com.cn/finalpage/2023-03-02/1216022825.PDF#page=6"
+      ]
+    },
+    {
+      "rank": 88,
+      "name": "四川富临实业集团有限公司",
+      "city": "绵阳",
+      "method": "same-entity-registration-continuity",
+      "source": "https://static.cninfo.com.cn/finalpage/2021-09-17/1211096761.PDF#page=3",
+      "corroboration": [
+        "https://static.cninfo.com.cn/finalpage/2023-12-27/1218734096.PDF#page=3"
+      ]
+    },
+    {
       "rank": 92,
       "name": "泸州市兴泸投资集团有限公司",
       "city": "泸州",
@@ -497,6 +905,17 @@
       "corroboration": [
         "https://static.cninfo.com.cn/finalpage/2022-01-19/1212209322.PDF#page=1"
       ]
+    },
+    {
+      "rank": 100,
+      "name": "四川空分设备（集团）有限责任公司",
+      "city": "成都",
+      "method": "same-entity-registration-continuity",
+      "source": "https://static.sse.com.cn/stock/disclosure/announcement/c/202306/001357_20230615_AWP2.pdf#page=95",
+      "corroboration": [
+        "https://scb.nea.gov.cn/xxgk/xzxk/202310/t20231009_134927.html"
+      ],
+      "note": "按当期辖区，简阳归成都而非资阳旧代码。"
     }
   ],
   "2023": [
@@ -549,6 +968,55 @@
       "note": "上榜主体为电子控股集团，前后同城。"
     },
     {
+      "rank": 9,
+      "name": "泸州老窖集团有限责任公司",
+      "city": "泸州",
+      "method": "same-entity-registration-continuity",
+      "source": "https://epaper.cs.com.cn/zgzqb/html/2021-05/29/nw.D110000zgzqb_20210529_2-B027.htm",
+      "corroboration": [
+        "https://static.sse.com.cn/disclosure/bond/announcement/company/c/new/2023-04-28/138569_20230428_KGEZ.pdf#page=22",
+        "https://static.cninfo.com.cn/finalpage/2023-08-31/1217728789.pdf#page=7",
+        "https://static.cninfo.com.cn/finalpage/2024-07-09/1220587177.pdf#page=1"
+      ],
+      "note": "集团自身披露，非上市股份公司；2024年江阳迁龙马潭仍属泸州。"
+    },
+    {
+      "rank": 10,
+      "name": "成都建工集团有限公司",
+      "city": "成都",
+      "method": "same-entity-registration-continuity",
+      "source": "https://static.sse.com.cn/bond/bridge2/disclosure/announcement/c/202108/017739_20210824_Y2R5.pdf#page=6",
+      "corroboration": [
+        "https://static.sse.com.cn/disclosure/bond/announcement/company/c/new/2023-07-07/115628_20230707_6OTW.pdf#page=34"
+      ],
+      "note": "两期发行文件同住所同代码，非母公司成都兴城。"
+    },
+    {
+      "rank": 11,
+      "name": "四川省能源投资集团有限责任公司",
+      "city": "成都",
+      "method": "same-entity-registration-continuity",
+      "source": "https://static.sse.com.cn/bond/bridge2/disclosure/announcement/c/202309/034102_20230925_WILV.pdf#page=9",
+      "corroboration": [
+        "https://qccdata.qichacha.com/ReportData/PDF/5337c24ea23da622f174c6ee0734fc4c.pdf#page=27",
+        "https://epaper.cs.com.cn/zgzqb/html/2022-06/23/nw.D110000zgzqb_20220623_2-B068.htm"
+      ],
+      "note": "原四川能投，非后来新设合并的四川能源发展集团。"
+    },
+    {
+      "rank": 12,
+      "name": "四川公路桥梁建设集团有限公司",
+      "city": "成都",
+      "method": "same-entity-registration-continuity",
+      "source": "https://epaper.cs.com.cn/zgzqb/html/2023-05/18/nw.D110000zgzqb_20230518_8-B040.htm",
+      "corroboration": [
+        "https://static.cninfo.com.cn/finalpage/2025-07-26/1224300693.PDF#page=15",
+        "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=11254147&stockid=601107",
+        "https://epaper.cs.com.cn/zgzqb/html/2022-06/30/nw.D110000zgzqb_20220630_9-B029.htm"
+      ],
+      "note": "上市母公司披露该全资子公司法定住所，不混两者或项目法人。"
+    },
+    {
       "rank": 13,
       "name": "四川省川威集团有限公司",
       "city": "内江",
@@ -563,6 +1031,30 @@
       "method": "same-edition-private-ranking-register",
       "source": "https://resource.emagecompany.com/sichuan/2023scmy100qiang.html",
       "announcement": "https://www.acfic.org.cn/gdgslgz/sc/bjgslgz/202311/t20231109_296181.html"
+    },
+    {
+      "rank": 15,
+      "name": "中国五冶集团有限公司",
+      "city": "成都",
+      "method": "same-entity-registration-continuity",
+      "source": "https://zh.wikisource.org/zh-hans/%E5%9B%9B%E5%B7%9D%E7%9C%81%E6%88%90%E9%83%BD%E5%B8%82%E9%9D%92%E7%99%BD%E6%B1%9F%E5%8C%BA%E4%BA%BA%E6%B0%91%E6%B3%95%E9%99%A2%EF%BC%882023%EF%BC%89%E5%B7%9D0113%E6%B0%91%E5%88%9D65%E5%8F%B7%E6%B0%91%E4%BA%8B%E5%88%A4%E5%86%B3%E4%B9%A6",
+      "corroboration": [
+        "https://pdsyx.zfcg.henan.gov.cn/cmsweb81e27e/pdsyx/cgxx/fzfcggg/webinfo/2025/11/1883789.htm",
+        "https://zh.wikisource.org/wiki/%E5%9B%9B%E5%B7%9D%E7%9C%81%E6%88%90%E9%83%BD%E5%B8%82%E4%B8%AD%E7%BA%A7%E4%BA%BA%E6%B0%91%E6%B3%95%E9%99%A2%EF%BC%882022%EF%BC%89%E5%B7%9D01%E6%B0%91%E7%BB%8816475%E5%8F%B7%E6%B0%91%E4%BA%8B%E5%88%A4%E5%86%B3%E4%B9%A6"
+      ],
+      "note": "同期法院裁判和政府采购文件相互印证，非青白江分公司。"
+    },
+    {
+      "rank": 18,
+      "name": "四川高速公路建设开发集团有限公司",
+      "city": "成都",
+      "method": "same-entity-registration-continuity",
+      "source": "https://static.sse.com.cn/disclosure/bond/announcement/company/c/new/2023-07-03/188097_20230703_7JEY.pdf#page=19",
+      "corroboration": [
+        "https://dataclouds.cninfo.com.cn/shgonggao/2021/2021-11-23/b89bdfb64b9a11ec8978fa163e26e5de.pdf#page=61",
+        "https://static.cninfo.com.cn/finalpage/2022-01-08/1212122217.PDF#page=8"
+      ],
+      "note": "发行人财务附注明确2018改制更名后的登记地，非蜀道高速。"
     },
     {
       "rank": 21,
@@ -603,6 +1095,41 @@
       "city": "宜宾",
       "method": "issuer-disclosure-register",
       "source": "https://static.cninfo.com.cn/finalpage/2023-04-29/1216692341.PDF#page=6"
+    },
+    {
+      "rank": 27,
+      "name": "中国石油集团川庆钻探工程有限公司",
+      "city": "成都",
+      "method": "same-entity-registration-continuity",
+      "source": "https://zh.wikisource.org/zh-hans/%E6%96%B0%E7%96%86%E7%BB%B4%E5%90%BE%E5%B0%94%E8%87%AA%E6%B2%BB%E5%8C%BA%E5%BA%93%E5%B0%94%E5%8B%92%E5%B8%82%E4%BA%BA%E6%B0%91%E6%B3%95%E9%99%A2%EF%BC%882022%EF%BC%89%E6%96%B02801%E6%B0%91%E5%88%9D1272%E5%8F%B7%E6%B0%91%E4%BA%8B%E5%88%A4%E5%86%B3%E4%B9%A6",
+      "corroboration": [
+        "https://rst.sc.gov.cn/rst/gsgg/2022/12/12/2039b075476c4739abf95a863e92fa54/files/65fcbbea570047b1b222d05b6ba80ebf.pdf#page=108",
+        "https://www.cbi360.net/hhb/sg_738252/gs/"
+      ],
+      "note": "法人住所为猛追湾街6号，区别于猛追湾街26号的下属公司。"
+    },
+    {
+      "rank": 29,
+      "name": "宜宾丝丽雅集团有限公司",
+      "city": "宜宾",
+      "method": "same-entity-registration-continuity",
+      "source": "https://static.sse.com.cn/bond/bridge2/disclosure/announcement/c/202310/035619_20231023_7YA8.pdf#page=47",
+      "corroboration": [
+        "https://disc.static.szse.cn/disc/disk03/finalpage/2026-01-17/495c4830-4565-45d9-8e06-27eb10c09a87.PDF#page=9"
+      ],
+      "note": "2023年母公司交易所文件列同名集团注册地与统一代码。"
+    },
+    {
+      "rank": 34,
+      "name": "四川省宜宾普什集团有限公司",
+      "city": "宜宾",
+      "method": "same-entity-registration-continuity",
+      "source": "https://static.cninfo.com.cn/finalpage/2014-03-25/63719042.PDF#page=35",
+      "corroboration": [
+        "https://disc.static.szse.cn/disc/disk03/finalpage/2024-04-26/90906c42-cfb5-45d7-962c-d30a6336d433.PDF#page=7",
+        "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=10141773&stockid=000858"
+      ],
+      "note": "不同登记街道均在宜宾，不套成都子公司。"
     },
     {
       "rank": 37,
@@ -652,6 +1179,25 @@
       "announcement": "https://www.acfic.org.cn/gdgslgz/sc/bjgslgz/202311/t20231109_296181.html"
     },
     {
+      "rank": 60,
+      "name": "成都轨道交通集团有限公司",
+      "city": "成都",
+      "method": "same-entity-registration-continuity",
+      "source": "https://static.sse.com.cn/bond/bridge2/disclosure/announcement/c/202203/019761_20220324_RSJY.pdf#page=79",
+      "corroboration": [
+        "https://static.sse.com.cn/disclosure/bond/announcement/company/c/new/2023-11-28/240269_20231128_RVRF.pdf#page=1",
+        "https://static.sse.com.cn/bond/bridge2/disclosure/announcement/c/202403/041147_20240311_78SP.pdf#page=17"
+      ]
+    },
+    {
+      "rank": 63,
+      "name": "资阳发展投资集团有限公司",
+      "city": "资阳",
+      "method": "same-entity-registration-continuity",
+      "source": "https://www.dscq.com/bidDetails/6cda4c5aec8740be8f165bf5dcf8b9db.shtml",
+      "note": "产权交易登记及审计核同一集团，非子公司及实际经营场所。"
+    },
+    {
       "rank": 64,
       "name": "四川致远锂业有限公司",
       "city": "德阳",
@@ -676,11 +1222,43 @@
       "announcement": "https://www.acfic.org.cn/gdgslgz/sc/bjgslgz/202311/t20231109_296181.html"
     },
     {
+      "rank": 71,
+      "name": "利尔化学股份有限公司",
+      "city": "绵阳",
+      "method": "same-entity-registration-continuity",
+      "source": "https://static.cninfo.com.cn/finalpage/2022-09-10/1214575459.PDF#page=2",
+      "corroboration": [
+        "https://static.cninfo.com.cn/finalpage/2023-03-02/1216022825.PDF#page=6"
+      ]
+    },
+    {
       "rank": 73,
       "name": "国机重型装备集团股份有限公司",
       "city": "德阳",
       "method": "issuer-disclosure-register",
       "source": "https://dataclouds.cninfo.com.cn/shgonggao/2022/2022-07-30/70b190f80fe211ed8090fa163e26e5de.pdf#page=4"
+    },
+    {
+      "rank": 75,
+      "name": "四川省宜宾环球集团有限公司",
+      "city": "宜宾",
+      "method": "same-entity-registration-continuity",
+      "source": "https://www.cbi360.net/hhb/sg_520840/fy_819504951386181.html",
+      "corroboration": [
+        "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=10141773&stockid=000858",
+        "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?CompanyCode=10000742&gather=1&id=9832270"
+      ]
+    },
+    {
+      "rank": 79,
+      "name": "凉山矿业股份有限公司",
+      "city": "凉山",
+      "method": "same-entity-registration-continuity",
+      "source": "https://static.cninfo.com.cn/finalpage/2020-12-15/1208900218.PDF#page=13",
+      "corroboration": [
+        "https://static.cninfo.com.cn/finalpage/2023-12-13/1218592821.PDF#page=6",
+        "https://static.cninfo.com.cn/finalpage/2025-05-24/1223648443.pdf#page=45"
+      ]
     },
     {
       "rank": 80,
@@ -706,6 +1284,17 @@
       "note": "集团代码 91510500204732502W，纳溪至江阳同市，非上市子公司。"
     },
     {
+      "rank": 84,
+      "name": "中国成达工程有限公司",
+      "city": "成都",
+      "method": "same-entity-registration-continuity",
+      "source": "https://static.sse.com.cn/stock/disclosure/announcement/c/202410/600935_20241011_DNLS.pdf#page=17",
+      "corroboration": [
+        "https://zh.wikisource.org/zh-hans/%E5%8D%97%E4%BA%AC%E5%AE%87%E5%88%9B%E7%9F%B3%E5%8C%96%E5%B7%A5%E7%A8%8B%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8%E3%80%81%E4%B8%AD%E5%9B%BD%E6%88%90%E8%BE%BE%E5%B7%A5%E7%A8%8B%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8%E6%89%BF%E6%8F%BD%E5%90%88%E5%90%8C%E7%BA%A0%E7%BA%B7%E6%B0%91%E4%BA%8B%E4%B8%80%E5%AE%A1%E6%B0%91%E4%BA%8B%E5%88%A4%E5%86%B3%E4%B9%A6",
+        "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=8916425&stockid=688633"
+      ]
+    },
+    {
       "rank": 85,
       "name": "四川省高宇集团有限公司",
       "city": "成都",
@@ -720,6 +1309,17 @@
       "method": "same-edition-private-ranking-register",
       "source": "https://resource.emagecompany.com/sichuan/2023scmy100qiang.html",
       "announcement": "https://www.acfic.org.cn/gdgslgz/sc/bjgslgz/202311/t20231109_296181.html"
+    },
+    {
+      "rank": 91,
+      "name": "四川长宁天然气开发有限责任公司",
+      "city": "宜宾",
+      "method": "same-entity-registration-continuity",
+      "source": "https://static.cninfo.com.cn/finalpage/2023-03-31/1216301279.PDF#page=1",
+      "corroboration": [
+        "https://www.lawinsider.com/zh/contracts/blsQR1hODtJ",
+        "https://www.chachazhan.com/company/01HDBXY07KCBJMAAEXEZB0Y2R3"
+      ]
     },
     {
       "rank": 92,

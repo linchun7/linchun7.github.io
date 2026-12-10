@@ -114,7 +114,9 @@ try {
       assert.match(await page.locator('#detailHistory').textContent(),/2024 年版.*四川新派餐饮管理有限公司/s);
       assert.equal(await page.locator('#companyDetails').getByRole('link',{name:'核对依据'}).getAttribute('href'),'https://www.hkexnews.hk/listedco/listconews/sehk/2026/0424/2026042401135_c.pdf#page=10');
       await page.locator('#companyDetails').getByRole('button',{name:'关闭详情'}).click();
+      await page.locator('#companyDetails').waitFor({ state: 'hidden' });
       await search.fill('');
+      await page.waitForFunction(() => document.querySelector('#resultRows').rows.length === 100);
       if (width === 390) {
         const toggle = page.locator('#rank-full-table');
         await toggle.check();
@@ -124,6 +126,7 @@ try {
       await revenue.click();
       assert.equal(await revenue.locator('..').getAttribute('aria-sort'), 'descending');
       await revenue.click();
+      assert.equal(await revenue.locator('..').getAttribute('aria-sort'), 'ascending');
       assert.equal(await rows.first().locator('[data-col=revenueWan]').textContent(), '823,976.31');
       await edition.selectOption('2023');
       await page.waitForFunction(() => document.querySelector('#resultStatus').textContent.startsWith('2023 年版'));
@@ -131,7 +134,7 @@ try {
       assert.equal(await city.isVisible(), true);
       assert.equal(await page.locator('#cityFilterLabel').textContent(),'注册地');
       assert.equal(await city.locator('option[value=""]').textContent(),'全部注册地');
-      assert.match(await page.locator('#registrationScope').textContent(), /注册地已核 30 \/ 100/);
+      assert.match(await page.locator('#registrationScope').textContent(), /注册地已核 46 \/ 100/);
       assert.ok((await rows.locator('td[data-col=revenueWan]').allTextContents()).every(value => /^[\d,]+\.\d{2}$/.test(value)));
       await city.selectOption('遂宁');
       assert.ok(await rows.count()>0);
@@ -143,6 +146,18 @@ try {
       await page.waitForFunction(()=>document.querySelector('#resultStatus').textContent.startsWith('2023 年版'));
       assert.deepEqual(rankDataRequests,[]);
       assert.equal(await page.locator('#datasetSource a').count(),1);
+      for (const [year, coverage] of [['2021', 44], ['2022', 46]]) {
+        await edition.selectOption(year);
+        await page.waitForFunction(y => document.querySelector('#resultStatus').textContent.startsWith(y + ' 年版'), year);
+        assert.equal(await rows.count(), 100);
+        assert.equal(await page.locator('#cityFilterLabel').textContent(), '注册地');
+        assert.equal(await city.locator('option[value=""]').textContent(), '全部注册地');
+        assert.ok((await page.locator('#registrationScope').textContent()).includes('注册地已核 ' + coverage + ' / 100'));
+        await search.fill('凉山矿业股份有限公司');
+        assert.equal(await rows.count(), 1);
+        assert.equal(await rows.first().locator('[data-col=city]').textContent(), '凉山');
+        await search.fill('');
+      }
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), true);
     } finally {
       await page.close();
