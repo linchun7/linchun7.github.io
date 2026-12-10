@@ -114,7 +114,7 @@ try {
     assert.match(await staticSichuan.locator('.workspace-footer').textContent(), /“较上年”由本站计算/);
     const publicRankManifest = JSON.parse(await staticSichuan.locator('#rankManifest').textContent());
     assert.ok(publicRankManifest.manifest.editions.every(edition => !Object.hasOwn(edition, 'cityCoverage')));
-    assert.equal((await staticSichuan.locator('#resultRows td[data-col=city]').allTextContents()).filter(v=>v==='—').length, 44);
+    assert.equal((await staticSichuan.locator('#resultRows td[data-col=city]').allTextContents()).filter(v=>v==='—').length, 42);
     assert.equal(await staticSichuan.locator('link[rel=canonical]').getAttribute('href'), 'https://www.linchun.com.cn/tools/sichuan_enterprise_rank/');
   } finally {
     await staticSichuan.close();
@@ -131,7 +131,8 @@ try {
       const edition = page.locator('#editions');
       await city.locator('option[value="成都"]').waitFor({ state: 'attached' });
       await city.selectOption('成都');
-      assert.equal(await rows.count(), 29);
+      assert.equal(await rows.count(), 31);
+      assert.equal(await rows.getByRole('button',{name:'中国电建集团成都勘测设计研究院有限公司',exact:true}).count(),1);
       assert.equal(await rows.getByRole('button', {name:'四川新华出版发行集团有限公司', exact:true}).count(), 1);
       assert.equal(await rows.getByRole('button', {name:'成都京东世纪贸易有限公司', exact:true}).count(), 1);
       for (const name of ['成都红旗连锁股份有限公司', '成都轨道交通集团有限公司']) {
