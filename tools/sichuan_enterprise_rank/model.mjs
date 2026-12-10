@@ -41,7 +41,7 @@ export function validateEdition(rows, meta) {
     if (r.rank !== i + 1 || typeof r.name !== 'string' || !key(r.name) || seen.has(identityKey(r.name, meta.edition))
       || !Number.isSafeInteger(r.revenueHundredYuan) || r.revenueHundredYuan <= 0
       || (i && r.revenueHundredYuan > rows[i - 1].revenueHundredYuan)
-      || (meta.hasCity ? typeof r.city !== 'string' || !r.city.trim() : r.city !== undefined))
+      || (meta.hasCity ? !(typeof r.city === 'string' && r.city.trim() || meta.cityKind === 'registeredSupplement' && r.city === null) : r.city !== undefined))
       throw new Error('Invalid ranking row ' + (i + 1));
     seen.add(identityKey(r.name, meta.edition));
   });
@@ -69,4 +69,5 @@ export function unpackEditions(entries, manifest) {
     return [meta.edition,validateEdition(raw.map(([name,revenueHundredYuan,city],i)=>({rank:i+1,edition:meta.edition,name,revenueHundredYuan,...(meta.hasCity?{city}:{})})),meta)];
   }));
 }
+export const cityLabel = meta => meta.cityKind === 'registeredSupplement' ? '注册地' : '所在地';
 export const mainSource = meta => meta.edition === 2025 ? meta.sources.at(-1) : meta.sources[0];

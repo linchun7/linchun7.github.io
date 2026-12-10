@@ -15,7 +15,8 @@ test('five published editions have exact source totals, dates and stable ranks',
     assert.equal(record.edition,m.edition);
     assert.equal(m.fiscalYear,m.edition-1);
     assert.equal(m.count,100);
-    assert.equal(m.hasCity,m.edition>=2024);
+    assert.equal(m.hasCity,true);
+    if(m.edition<2024)assert.equal(record.rows.filter(r=>r.city).length,m.cityCoverage);
     assert.ok(m.sources.length && m.sources.every(s=>s.url.startsWith('https://')));
     const rows=validateEdition(record.rows,m);
     datasets.set(m.edition,rows);

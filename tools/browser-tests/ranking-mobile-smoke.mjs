@@ -108,7 +108,13 @@ try {
       await edition.selectOption('2023');
       await page.waitForFunction(() => document.querySelector('#resultStatus').textContent.startsWith('2023 年版'));
       assert.equal(await rows.count(), 100);
-      assert.equal(await city.isVisible(), false);
+      assert.equal(await city.isVisible(), true);
+      assert.equal(await page.locator('#cityFilterLabel').textContent(),'注册地');
+      assert.match(await page.locator('#registrationScope').textContent(), /注册地已核 22 \/ 100/);
+      await city.selectOption('遂宁');
+      assert.ok(await rows.count()>0);
+      assert.ok((await rows.locator('[data-col=city]').allTextContents()).every(x=>x==='遂宁'));
+      await city.selectOption('');
       assert.equal(new URL(page.url()).searchParams.get('year'), '2023');
       await page.reload();
       await edition.locator('option:checked').waitFor({state:'attached'});

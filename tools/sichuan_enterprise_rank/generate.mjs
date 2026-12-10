@@ -1,5 +1,5 @@
 import {readFile, writeFile} from 'node:fs/promises';
-import {compareEdition, formatRevenue, mainSource, unpackEditions} from './model.mjs';
+import {cityLabel, compareEdition, formatRevenue, mainSource, unpackEditions} from './model.mjs';
 const read = async name => JSON.parse(await readFile(new URL(name, import.meta.url),'utf8'));
 const manifest = await read('./data/index.json');
 const newest = manifest.editions.find(y => y.edition === manifest.latest);
@@ -21,7 +21,7 @@ const cityOptions = '<option value="">全部地区</option>'+[...new Set((editio
 const rowHtml = rows.map(r => {
   const delta = r.delta==null?'—':r.delta===0?'持平':(r.delta>0?'↑ ':'↓ ')+Math.abs(r.delta);
   return '<tr><td data-col="rank"><span class="rank-value">'+r.rank+'</span></td><td data-col="name">'+esc(r.name)+'</td>'
-  +(newest.hasCity?'<td data-col="city">'+esc(r.city)+'</td>':'')+'<td data-col="revenueWan">'+formatRevenue(r.revenueHundredYuan)
+  +(newest.hasCity?'<td data-col="city">'+esc(r.city||'—')+'</td>':'')+'<td data-col="revenueWan">'+formatRevenue(r.revenueHundredYuan)
   +'</td><td data-col="delta" class="rank-delta"><span class="change '+(r.delta>0?'up':r.delta<0?'down':'same')+'">'+delta+'</span></td></tr>';
 }).join('\n');
 const options = manifest.editions.slice().reverse().map(m=>'<option'+(m.edition===manifest.latest?' selected':'')+' value="'+m.edition+'">'+m.edition+' 年版</option>').join('');
@@ -37,7 +37,7 @@ const page = `<!doctype html>
 <link rel="stylesheet" href="../annual_rankings/bank-ui-overrides.css?v=7">
 <link rel="stylesheet" href="../annual_rankings/mobile-table.css?v=1">
 <link rel="stylesheet" href="./query.css?v=2">
-<script type="module" src="./query.mjs?v=3"></script>
+<script type="module" src="./query.mjs?v=4"></script>
 <script src="../annual_rankings/mobile-table.js?v=1" defer></script>
 </head>
 <body class="enterprise-ranking sichuan sichuan-all" data-ranking-name="四川企业 100 强">
@@ -51,7 +51,7 @@ const page = `<!doctype html>
 <div class="workspace-toolbar"><div class="workspace-heading"><h1 id="workspaceTitle">${manifest.latest} 年版四川企业 100 强</h1><p id="resultStatus" role="status">${summary}</p></div>
 <div class="filters" aria-label="榜单筛选">
 <label class="filter-field year-field" for="editions"><span class="filter-label">榜单版次</span><span class="field-control"><svg  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg><select id="editions" disabled>${options}</select></span></label>
-<label class="filter-field" id="cityField"${newest.hasCity?'':' hidden'} for="cityFilter"><span class="filter-label">所在地区</span><span class="field-control"><svg  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 10-8 10S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2"/></svg><select id="cityFilter" disabled>${cityOptions}</select></span></label>
+<label class="filter-field" id="cityField"${newest.hasCity?'':' hidden'} for="cityFilter"><span id="cityFilterLabel" class="filter-label">${cityLabel(newest)}</span><span class="field-control"><svg  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 10-8 10S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2"/></svg><select id="cityFilter" disabled>${cityOptions}</select></span></label>
 <label class="filter-field search-field" for="companySearch"><span class="filter-label">搜索企业</span><span class="field-control"><svg  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input id="companySearch" type="search" autocomplete="off" placeholder="搜索企业名称" disabled></span></label></div></div>
 <noscript><p class="noscript-notice">下方为最新榜单。启用 JavaScript 后可切换版次、搜索及排序。</p></noscript>
 <label class="rank-mobile-mode"><input type="checkbox" id="rank-full-table">完整表格</label>
@@ -59,15 +59,16 @@ const page = `<!doctype html>
 <table class="bank-table enterprise-table"><caption class="visually-hidden" id="tableCaption">${summary}</caption><thead><tr>
 ${header('rank','排名','data-col="rank" aria-sort="ascending"')}
 ${header('name','企业名称','data-col="name"')}
-${header('city','所在地区','data-col="city" id="cityColumn"'+(newest.hasCity?'':' hidden'))}
+${header('city',cityLabel(newest),'data-col="city" id="cityColumn"'+(newest.hasCity?'':' hidden'))}
 ${header('revenue','营业收入（万元）','data-col="revenueWan"')}
 ${header('delta','较上年','data-col="delta"')}
 </tr></thead><tbody id="resultRows">
 ${rowHtml}
 </tbody></table><p id="emptyResult" hidden>没有符合条件的企业。</p></div>
 <div class="workspace-footer">
-<p class="source-summary" id="datasetSource">数据来源：<a href="${esc(source.url)}">${newest.edition} 年原榜</a></p>
-<p>由四川省企业联合会、四川省企业家协会发布，按申报企业上一年度营业收入排序。未披露地区不补填；变更主体不直接比较名次。</p>
+<p class="source-summary" id="datasetSource">来源：四川省企业联合会、四川省企业家协会 · <a href="${esc(source.url)}">${newest.edition} 年版榜单</a></p>
+<p id="registrationScope" hidden></p>
+<p>按上一年度营业收入排序。仅比较连续两版上榜的同一主体；已核实的更名可接续，合并形成的新主体不接续。</p>
 </div></section>
 </main>
 <footer class="page-footer"><p><a href="/">林春写字的地方</a></p></footer>
