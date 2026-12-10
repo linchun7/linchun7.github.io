@@ -1358,24 +1358,50 @@
       "rank": 2,
       "name": "通威集团有限公司",
       "city": "成都",
-      "method": "same-edition-private-ranking-register",
-      "source": "https://resource.emagecompany.com/big5/sichuan/2024sichuanmy100.html",
-      "announcement": "https://www.sctyzx.gov.cn/tzzx/202410/54310159.html"
+      "method": "issuer-disclosure-register",
+      "source": "https://static.cninfo.com.cn/finalpage/2025-02-06/1222460228.PDF#page=2",
+      "note": "2025-02 法律意见，营业执照与国家公示同查，91510000207312079C"
     },
     {
       "rank": 3,
       "name": "四川长虹电子控股集团有限公司",
       "city": "绵阳",
-      "method": "issuer-disclosure-register",
-      "source": "https://epaper.cs.com.cn/zgzqb/html/2025-03/25/nw.D110000zgzqb_20250325_5-A16.htm",
-      "note": "指控股集团，不是上市子公司。"
+      "method": "same-entity-registration-continuity",
+      "source": "https://static.cninfo.com.cn/finalpage/2023-12-22/1218686263.PDF#page=30",
+      "corroboration": [
+        "https://static.cninfo.com.cn/finalpage/2026-10-10/1225600092.PDF#page=4"
+      ],
+      "note": "2023与2026同住所同登记主体"
+    },
+    {
+      "rank": 4,
+      "name": "四川华西集团有限公司",
+      "city": "成都",
+      "method": "same-entity-registration-continuity",
+      "source": "https://pdf.dfcfw.com/pdf/H2_AN202212151581119157_1.pdf#page=36",
+      "corroboration": [
+        "https://www.huashi.sc.cn/info/1182/6266.htm"
+      ],
+      "note": "发行人住所，2025官网同一精确地址；2025第三期募集说明书PDF第108页是其子公司，不能作此主体证据"
     },
     {
       "rank": 5,
       "name": "泸州老窖集团有限责任公司",
       "city": "泸州",
+      "method": "same-entity-registration-continuity",
+      "source": "https://static.cninfo.com.cn/finalpage/2024-07-09/1220587177.pdf#page=1",
+      "corroboration": [
+        "https://static.sse.com.cn/disclosure/bond/announcement/company/c/new/2023-04-28/138569_20230428_KGEZ.pdf#page=22"
+      ],
+      "note": "2024公司发行封面住所，另有2023上交所直接披露"
+    },
+    {
+      "rank": 8,
+      "name": "中国五冶集团有限公司",
+      "city": "成都",
       "method": "issuer-disclosure-register",
-      "source": "https://static.cninfo.com.cn/finalpage/2025-04-02/1222990336.PDF#page=21"
+      "source": "https://pdsyx.zfcg.henan.gov.cn/cmsweb81e27e/pdsyx/cgxx/fzfcggg/webinfo/2025/11/1883789.htm",
+      "note": "2025政府采购该统一法人，历史司法同住所华西坝"
     },
     {
       "rank": 9,
@@ -1394,12 +1420,53 @@
       "announcement": "https://www.sctyzx.gov.cn/tzzx/202410/54310159.html"
     },
     {
+      "rank": 13,
+      "name": "攀钢集团有限公司",
+      "city": "攀枝花",
+      "method": "same-entity-registration-continuity",
+      "source": "https://static.cninfo.com.cn/finalpage/2022-12-12/1215325261.PDF#page=115",
+      "corroboration": [
+        "https://www.pzhsteel.com.cn/base/listPage?id=175&parentId=58"
+      ],
+      "note": "股东登记材料精确主体，2025官网同地"
+    },
+    {
+      "rank": 14,
+      "name": "中铁二局集团有限公司",
+      "city": "成都",
+      "method": "same-entity-registration-continuity",
+      "source": "https://www.yangchun.gov.cn/attachment/0/49/49570/744850.pdf#page=118",
+      "corroboration": [
+        "https://jyzx.yunfu.gov.cn/api/stamperAddress/uploadedFiles/2025/11/24/4844f5f85197418ea50a2186ef0cb236.pdf#page=9"
+      ],
+      "note": "营业执照与2025同一主体同址"
+    },
+    {
+      "rank": 16,
+      "name": "四川公路桥梁建设集团有限公司",
+      "city": "成都",
+      "method": "issuer-disclosure-register",
+      "source": "https://static.cninfo.com.cn/finalpage/2025-07-26/1224300693.PDF#page=15",
+      "note": "收购标的住所，双流区西航港街道；非上市四川路桥基础建设集团"
+    },
+    {
       "rank": 17,
       "name": "四川德胜集团钒钛有限公司",
       "city": "乐山",
-      "method": "same-edition-private-ranking-register",
-      "source": "https://resource.emagecompany.com/big5/sichuan/2024sichuanmy100.html",
-      "announcement": "https://www.sctyzx.gov.cn/tzzx/202410/54310159.html"
+      "method": "issuer-disclosure-register",
+      "source": "https://static.cninfo.com.cn/finalpage/2023-07-18/1217316229.PDF#page=25",
+      "note": "发行认购主体住所；2026更名不回写往年"
+    },
+    {
+      "rank": 18,
+      "name": "四川九洲投资控股集团有限公司",
+      "city": "绵阳",
+      "method": "same-entity-registration-continuity",
+      "source": "https://static.sse.com.cn/stock/disclosure/announcement/c/202212/001275_20221205_6N1I.pdf#page=74",
+      "corroboration": [
+        "https://static.cninfo.com.cn/finalpage/2026-09-01/1225538493.PDF#page=2"
+      ],
+      "note": "上市申报问询对照2026上市公告同控股集团住所"
     },
     {
       "rank": 32,
@@ -1408,6 +1475,25 @@
       "method": "same-edition-private-ranking-register",
       "source": "https://resource.emagecompany.com/big5/sichuan/2024sichuanmy100.html",
       "announcement": "https://www.sctyzx.gov.cn/tzzx/202410/54310159.html"
+    },
+    {
+      "rank": 37,
+      "name": "四川安吉物流集团有限公司",
+      "city": "宜宾",
+      "method": "same-entity-registration-continuity",
+      "source": "https://disc.static.szse.cn/disc/disk03/finalpage/2025-04-25/e3d5f9f2-5171-44a0-ab5e-311b8fb39e34.PDF#page=8",
+      "corroboration": [
+        "https://paper.cnstock.com/html/2024-02/19/content_1877861.htm"
+      ],
+      "note": "FY2024上市公司披露集团法人住所，2024公告同址"
+    },
+    {
+      "rank": 40,
+      "name": "中国水利水电第五工程局有限公司",
+      "city": "成都",
+      "method": "issuer-disclosure-register",
+      "source": "https://static.sse.com.cn/bond/bridge2/disclosure/announcement/c/202310/035769_20231025_QBXP.pdf#page=42",
+      "note": "2023-10上市披露法律意见、同主体统一代码住所"
     },
     {
       "rank": 43,
@@ -1474,12 +1560,39 @@
       "announcement": "https://www.sctyzx.gov.cn/tzzx/202410/54310159.html"
     },
     {
+      "rank": 68,
+      "name": "四川成渝高速公路股份有限公司",
+      "city": "成都",
+      "method": "issuer-disclosure-register",
+      "source": "https://static.cninfo.com.cn/finalpage/2024-03-28/1219430206.PDF#page=165",
+      "note": "FY2023年报法人注册地与总部均武侯祠大街252号"
+    },
+    {
+      "rank": 71,
+      "name": "中国水利水电第十工程局有限公司",
+      "city": "成都",
+      "method": "same-entity-registration-continuity",
+      "source": "https://static.sse.com.cn/bond/bridge2/disclosure/announcement/c/202507/7a0b8e_20250705_CJ8Y.pdf#page=48",
+      "corroboration": [
+        "https://static.sse.com.cn/bond/bridge2/disclosure/announcement/c/202303/025504_20230314_49X9.pdf#page=44"
+      ],
+      "note": "2025法律意见与2022营业执照代码9151018120276341XK同住所，成都市代管都江堰"
+    },
+    {
       "rank": 87,
       "name": "四川富临实业集团有限公司",
       "city": "绵阳",
       "method": "same-edition-private-ranking-register",
       "source": "https://resource.emagecompany.com/big5/sichuan/2024sichuanmy100.html",
       "announcement": "https://www.sctyzx.gov.cn/tzzx/202410/54310159.html"
+    },
+    {
+      "rank": 91,
+      "name": "盛新锂能集团股份有限公司",
+      "city": "成都",
+      "method": "issuer-disclosure-register",
+      "source": "https://disc.static.szse.cn/disc/disk03/finalpage/2024-03-27/6e16c3c0-2a53-4a7f-9298-d391bb2cbd1b.PDF#page=6",
+      "note": "FY2023年报，2021-12-16深圳迁至成都市双流区"
     },
     {
       "rank": 94,
@@ -1496,6 +1609,18 @@
       "method": "same-edition-private-ranking-register",
       "source": "https://resource.emagecompany.com/big5/sichuan/2024sichuanmy100.html",
       "announcement": "https://www.sctyzx.gov.cn/tzzx/202410/54310159.html"
+    },
+    {
+      "rank": 96,
+      "name": "四川发展龙蟒股份有限公司",
+      "city": "成都",
+      "method": "same-entity-registration-continuity",
+      "source": "https://static.cninfo.com.cn/finalpage/2024-04-23/1219739276.PDF#page=30",
+      "corroboration": [
+        "https://paper.cnstock.com/html/2024-03/30/content_1892740.htm"
+      ],
+      "note": "原榜德阳是生产基地之一；FY2023审计按营业执照9151000063314141XG：金牛区蜀西路42号",
+      "originalCity": "德阳"
     },
     {
       "rank": 97,
@@ -1519,32 +1644,36 @@
       "rank": 1,
       "name": "通威集团有限公司",
       "city": "成都",
-      "method": "same-edition-private-ranking-register",
-      "source": "https://www.cnpp.cn/focus/3530324.html",
-      "announcement": "https://www.acfic.org.cn/gdgslgz/sc/bjgslgz/202511/t20251107_322405.html"
+      "method": "issuer-disclosure-register",
+      "source": "https://static.cninfo.com.cn/finalpage/2025-02-06/1222460228.PDF#page=2",
+      "note": "2025-02 法律意见，营业执照与国家公示同查，91510000207312079C"
     },
     {
       "rank": 2,
       "name": "四川省宜宾五粮液集团有限公司",
       "city": "宜宾",
       "method": "issuer-disclosure-register",
-      "source": "https://static.cninfo.com.cn/finalpage/2025-10-14/1224710016.PDF#page=5"
+      "source": "https://static.cninfo.com.cn/finalpage/2025-10-14/1224710016.PDF#page=5",
+      "note": "上市公司披露股东自身住所；非五粮液股份"
     },
     {
       "rank": 3,
       "name": "四川长虹电子控股集团有限公司",
       "city": "绵阳",
-      "method": "issuer-disclosure-register",
-      "source": "https://epaper.cs.com.cn/zgzqb/html/2025-03/25/nw.D110000zgzqb_20250325_5-A16.htm",
-      "note": "指控股集团，不是上市子公司。"
+      "method": "same-entity-registration-continuity",
+      "source": "https://static.cninfo.com.cn/finalpage/2023-12-22/1218686263.PDF#page=30",
+      "corroboration": [
+        "https://static.cninfo.com.cn/finalpage/2026-10-10/1225600092.PDF#page=4"
+      ],
+      "note": "2023与2026同住所同登记主体"
     },
     {
       "rank": 4,
       "name": "四川能源发展集团有限责任公司",
       "city": "成都",
       "method": "issuer-disclosure-register",
-      "source": "https://static.cninfo.com.cn/finalpage/2025-03-01/1222675835.PDF#page=5",
-      "note": "2025新设，按榜上实体登记，不使用2024财年倒推法人。"
+      "source": "https://static.cninfo.com.cn/finalpage/2026-07-08/1225415100.PDF#page=48",
+      "note": "2025-02-25成立、91510100MAEBRC2R6L，和2024榜四川省能源投资集团有限责任公司独立"
     },
     {
       "rank": 5,
@@ -1558,16 +1687,31 @@
       "rank": 6,
       "name": "新希望六和股份有限公司",
       "city": "绵阳",
-      "method": "same-edition-private-ranking-register",
-      "source": "https://www.cnpp.cn/focus/3530324.html",
-      "announcement": "https://www.acfic.org.cn/gdgslgz/sc/bjgslgz/202511/t20251107_322405.html"
+      "method": "issuer-disclosure-register",
+      "source": "https://static.cninfo.com.cn/finalpage/2025-04-26/1223314071.PDF#page=13",
+      "note": "FY2024年报注册地址，成都为总部办公地；非新希望控股"
     },
     {
       "rank": 7,
       "name": "泸州老窖集团有限责任公司",
       "city": "泸州",
-      "method": "issuer-disclosure-register",
-      "source": "https://disc.static.szse.cn/disc/disk03/finalpage/2026-04-29/68f70253-3e80-4700-98be-64b2fcc732f0.PDF#page=5"
+      "method": "same-entity-registration-continuity",
+      "source": "https://static.cninfo.com.cn/finalpage/2024-07-09/1220587177.pdf#page=1",
+      "corroboration": [
+        "https://static.sse.com.cn/disclosure/bond/announcement/company/c/new/2023-04-28/138569_20230428_KGEZ.pdf#page=22"
+      ],
+      "note": "2024公司发行封面住所，另有2023上交所直接披露"
+    },
+    {
+      "rank": 8,
+      "name": "四川华西集团有限公司",
+      "city": "成都",
+      "method": "same-entity-registration-continuity",
+      "source": "https://pdf.dfcfw.com/pdf/H2_AN202212151581119157_1.pdf#page=36",
+      "corroboration": [
+        "https://www.huashi.sc.cn/info/1182/6266.htm"
+      ],
+      "note": "发行人住所，2025官网同一精确地址；2025第三期募集说明书PDF第108页是其子公司，不能作此主体证据"
     },
     {
       "rank": 9,
@@ -1578,6 +1722,14 @@
       "announcement": "https://www.acfic.org.cn/gdgslgz/sc/bjgslgz/202511/t20251107_322405.html"
     },
     {
+      "rank": 11,
+      "name": "中国五冶集团有限公司",
+      "city": "成都",
+      "method": "issuer-disclosure-register",
+      "source": "https://pdsyx.zfcg.henan.gov.cn/cmsweb81e27e/pdsyx/cgxx/fzfcggg/webinfo/2025/11/1883789.htm",
+      "note": "2025政府采购该统一法人，历史司法同住所华西坝"
+    },
+    {
       "rank": 12,
       "name": "蓝润集团有限公司",
       "city": "成都",
@@ -1586,12 +1738,72 @@
       "announcement": "https://www.acfic.org.cn/gdgslgz/sc/bjgslgz/202511/t20251107_322405.html"
     },
     {
+      "rank": 14,
+      "name": "中铁二局集团有限公司",
+      "city": "成都",
+      "method": "same-entity-registration-continuity",
+      "source": "https://www.yangchun.gov.cn/attachment/0/49/49570/744850.pdf#page=118",
+      "corroboration": [
+        "https://jyzx.yunfu.gov.cn/api/stamperAddress/uploadedFiles/2025/11/24/4844f5f85197418ea50a2186ef0cb236.pdf#page=9"
+      ],
+      "note": "营业执照与2025同一主体同址"
+    },
+    {
+      "rank": 15,
+      "name": "攀钢集团有限公司",
+      "city": "攀枝花",
+      "method": "same-entity-registration-continuity",
+      "source": "https://static.cninfo.com.cn/finalpage/2022-12-12/1215325261.PDF#page=115",
+      "corroboration": [
+        "https://www.pzhsteel.com.cn/base/listPage?id=175&parentId=58"
+      ],
+      "note": "股东登记材料精确主体，2025官网同地"
+    },
+    {
+      "rank": 16,
+      "name": "四川公路桥梁建设集团有限公司",
+      "city": "成都",
+      "method": "issuer-disclosure-register",
+      "source": "https://static.cninfo.com.cn/finalpage/2025-07-26/1224300693.PDF#page=15",
+      "note": "收购标的住所，双流区西航港街道；非上市四川路桥基础建设集团"
+    },
+    {
+      "rank": 18,
+      "name": "成都交子金融控股集团有限公司",
+      "city": "成都",
+      "method": "same-entity-registration-continuity",
+      "source": "https://static.cninfo.com.cn/finalpage/2026-06-30/1225400656.PDF#page=7",
+      "corroboration": [
+        "https://static.cninfo.com.cn/finalpage/2026-04-23/1225154091.PDF#page=6"
+      ],
+      "note": "2025受托报告注册地址高新孵化园"
+    },
+    {
       "rank": 19,
       "name": "四川德胜集团钒钛有限公司",
       "city": "乐山",
-      "method": "same-edition-private-ranking-register",
-      "source": "https://www.cnpp.cn/focus/3530324.html",
-      "announcement": "https://www.acfic.org.cn/gdgslgz/sc/bjgslgz/202511/t20251107_322405.html"
+      "method": "issuer-disclosure-register",
+      "source": "https://static.cninfo.com.cn/finalpage/2023-07-18/1217316229.PDF#page=25",
+      "note": "发行认购主体住所；2026更名不回写往年"
+    },
+    {
+      "rank": 20,
+      "name": "四川九洲投资控股集团有限公司",
+      "city": "绵阳",
+      "method": "same-entity-registration-continuity",
+      "source": "https://static.sse.com.cn/stock/disclosure/announcement/c/202212/001275_20221205_6N1I.pdf#page=74",
+      "corroboration": [
+        "https://static.cninfo.com.cn/finalpage/2026-09-01/1225538493.PDF#page=2"
+      ],
+      "note": "上市申报问询对照2026上市公告同控股集团住所"
+    },
+    {
+      "rank": 40,
+      "name": "中国水利水电第五工程局有限公司",
+      "city": "成都",
+      "method": "issuer-disclosure-register",
+      "source": "https://static.sse.com.cn/bond/bridge2/disclosure/announcement/c/202310/035769_20231025_QBXP.pdf#page=42",
+      "note": "2023-10上市披露法律意见、同主体统一代码住所"
     },
     {
       "rank": 43,
@@ -1648,6 +1860,25 @@
       "method": "same-edition-private-ranking-register",
       "source": "https://www.cnpp.cn/focus/3530324.html",
       "announcement": "https://www.acfic.org.cn/gdgslgz/sc/bjgslgz/202511/t20251107_322405.html"
+    },
+    {
+      "rank": 71,
+      "name": "中国水利水电第十工程局有限公司",
+      "city": "成都",
+      "method": "same-entity-registration-continuity",
+      "source": "https://static.sse.com.cn/bond/bridge2/disclosure/announcement/c/202507/7a0b8e_20250705_CJ8Y.pdf#page=48",
+      "corroboration": [
+        "https://static.sse.com.cn/bond/bridge2/disclosure/announcement/c/202303/025504_20230314_49X9.pdf#page=44"
+      ],
+      "note": "2025法律意见与2022营业执照代码9151018120276341XK同住所，成都市代管都江堰"
+    },
+    {
+      "rank": 84,
+      "name": "四川成渝高速公路股份有限公司",
+      "city": "成都",
+      "method": "issuer-disclosure-register",
+      "source": "https://static.cninfo.com.cn/finalpage/2024-03-28/1219430206.PDF#page=165",
+      "note": "FY2023年报法人注册地与总部均武侯祠大街252号"
     },
     {
       "rank": 90,

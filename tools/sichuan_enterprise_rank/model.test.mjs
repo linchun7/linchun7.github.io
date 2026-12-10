@@ -92,3 +92,10 @@ test('each supplemented registration is traceable to the same ranked row', async
     assert.ok(entries.every(entry => entry.source.startsWith('https://')));
   }
 });
+
+test('registered city takes precedence over the source locality', async ()=>{
+  const row=(await read('./data/2024.json')).rows[95];
+  assert.equal(row.name,'四川发展龙蟒股份有限公司');
+  assert.equal(row.sourceCity,'德阳');
+  assert.equal(row.city,'成都');
+});
