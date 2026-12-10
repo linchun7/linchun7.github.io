@@ -182,6 +182,14 @@
       "note": "法人住所为猛追湾街6号，区别于猛追湾街26号的下属公司。"
     },
     {
+      "rank": 29,
+      "name": "宜宾天原集团股份有限公司",
+      "city": "宜宾",
+      "source": "https://static.cninfo.com.cn/finalpage/2021-04-28/1209829666.PDF#page=134",
+      "note": "FY2020年报明确法人住所与统一社会信用代码9151150020885067X6。",
+      "method": "issuer-disclosure-register"
+    },
+    {
       "rank": 34,
       "name": "四川高速公路建设开发集团有限公司",
       "city": "成都",
@@ -687,6 +695,14 @@
       "city": "绵阳",
       "method": "issuer-disclosure-register",
       "source": "https://static.sse.com.cn/stock/disclosure/announcement/c/202212/001275_20221205_6N1I.pdf#page=74"
+    },
+    {
+      "rank": 26,
+      "name": "宜宾天原集团股份有限公司",
+      "city": "宜宾",
+      "source": "https://static.cninfo.com.cn/finalpage/2022-04-29/1213204354.PDF#page=7",
+      "note": "FY2021年报列同主体宜宾注册地址；2017年变更也在宜宾市内。",
+      "method": "issuer-disclosure-register"
     },
     {
       "rank": 27,
@@ -1568,6 +1584,15 @@
       "note": "2024公司发行封面住所，另有2023上交所直接披露"
     },
     {
+      "rank": 7,
+      "name": "四川省能源投资集团有限责任公司",
+      "city": "成都",
+      "source": "https://static.sse.com.cn/disclosure/bond/announcement/company/c/new/2025-01-07/185642_20250107_142M.pdf#page=3",
+      "corroboration": [],
+      "note": "2025-01-07上交所受托公告引用2024-12-30合并协议，明确旧法人注册地成都青羊；非新设四川能源发展集团。",
+      "method": "issuer-disclosure-register"
+    },
+    {
       "rank": 8,
       "name": "中国五冶集团有限公司",
       "city": "成都",
@@ -1590,6 +1615,29 @@
       "method": "same-edition-private-ranking-register",
       "source": "https://resource.emagecompany.com/big5/sichuan/2024sichuanmy100.html",
       "announcement": "https://www.sctyzx.gov.cn/tzzx/202410/54310159.html"
+    },
+    {
+      "rank": 11,
+      "name": "成都建工集团有限公司",
+      "city": "成都",
+      "source": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=10772850",
+      "corroboration": [
+        "https://static.sse.com.cn/disclosure/bond/announcement/company/c/new/2026-08-28/243795_20260828_FNEZ.pdf#page=6",
+        "https://ggzy.qingdao.gov.cn/PortalQDManage/ShareResources/CorpInfo?corpGuid=a807b187-3cc3-4304-9848-63db366ef872"
+      ],
+      "note": "关联交易公告精确主体住所青羊八宝街111号，与发行人中期报告和青岛法人登记一致。",
+      "method": "same-entity-registration-continuity"
+    },
+    {
+      "rank": 12,
+      "name": "航空工业成都飞机工业（集团）有限责任公司",
+      "city": "成都",
+      "source": "https://epaper.cs.com.cn/zgzqb/html/2024-02/07/nw.D110000zgzqb_20240207_5-B068.htm",
+      "corroboration": [
+        "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=11854403"
+      ],
+      "note": "原榜采用航空工业品牌前缀；同年权益披露为航空工业成飞、登记名称成都飞机工业（集团）有限责任公司；二者同指，非航空工业母集团或股份公司。",
+      "method": "same-entity-registration-continuity"
     },
     {
       "rank": 13,
@@ -1649,6 +1697,87 @@
       "note": "上市申报问询对照2026上市公告同控股集团住所"
     },
     {
+      "rank": 19,
+      "name": "四川高速公路建设开发集团有限公司",
+      "city": "成都",
+      "source": "https://static.cninfo.com.cn/finalpage/2025-12-13/1224875037.PDF#page=13",
+      "corroboration": [
+        "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=9750259&stockid=600039",
+        "https://static.sse.com.cn/disclosure/bond/announcement/company/c/new/2023-07-03/188097_20230703_7JEY.pdf#page=19"
+      ],
+      "note": "正式上市公司关联披露，与2023上交所资料同主体，统一代码915100002018174123，成都武侯二环路西一段90号。",
+      "method": "same-entity-registration-continuity"
+    },
+    {
+      "rank": 20,
+      "name": "中铁八局集团有限公司",
+      "city": "成都",
+      "source": "https://pdsyx.zfcg.henan.gov.cn/cmsweb81e27e/pdsyx/cgxx/fzfcggg/webinfo/2025/11/1883789.htm",
+      "corroboration": [
+        "https://ggzy.qingdao.gov.cn/PortalQDManage/ShareResources/CorpInfo?corpGuid=c8289748-d5b5-4733-b783-3c1fcf2222a2",
+        "https://ggzyfw.beijing.gov.cn/ztxxtbr/20221113/1218680.html"
+      ],
+      "note": "河南政府采购公告列准确注册地，成都市金牛区金科东路68号；青岛政府同主体代码、法人机构地址。证据增强，区别此前只见行政区域。",
+      "method": "same-entity-registration-continuity"
+    },
+    {
+      "rank": 23,
+      "name": "四川省交通建设集团有限责任公司",
+      "city": "成都",
+      "source": "https://paper.cnstock.com/html/2024-08/31/content_1962247.htm",
+      "corroboration": [
+        "https://finance.sina.com.cn/jjxw/2024-08-31/doc-incmntap9659104.shtml"
+      ],
+      "note": "四川路桥同年披露法定注册于成都市武侯区；不同于广汉的川交路桥。",
+      "method": "same-entity-registration-continuity"
+    },
+    {
+      "rank": 25,
+      "name": "宜宾丝丽雅集团有限公司",
+      "city": "宜宾",
+      "source": "https://epaper.stcn.com/con/202402/28/content_2595194.html",
+      "corroboration": [
+        "https://static.sse.com.cn/bond/bridge2/disclosure/announcement/c/202310/035619_20231023_7YA8.pdf#page=47"
+      ],
+      "note": "2024 关联交易上市公告明确注册地，2023上交所债券披露同主体代码9151150020885104X8及同住所。非纺织贸易公司。",
+      "method": "same-entity-registration-continuity"
+    },
+    {
+      "rank": 27,
+      "name": "四川蜀道物流集团有限公司",
+      "city": "成都",
+      "source": "https://static.cninfo.com.cn/finalpage/2025-12-13/1224875037.PDF#page=10",
+      "corroboration": [
+        "https://paper.cnstock.com/html/2023-12/29/content_1860693.htm",
+        "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=10662659&stockid=600039"
+      ],
+      "note": "核到统一代码91510105MA7G7X82XF、成都青羊光华北5路266号。2023与2025同址，不取其子公司。",
+      "method": "same-entity-registration-continuity"
+    },
+    {
+      "rank": 29,
+      "name": "四川省酒业集团有限责任公司",
+      "city": "泸州",
+      "source": "https://pdf.dfcfw.com/pdf/H2_AN202311221612031647_1.pdf#page=189",
+      "corroboration": [
+        "https://qxb-pdf-osscache.qixin.com/AnBaseinfo/15b0e0c07a225b9860b518bdb804751a.pdf#page=16"
+      ],
+      "note": "2023 同名控股投资企业发行人募集说明书与2026同一企业审计附注明确注册地泸州龙马潭，同街址。",
+      "method": "same-entity-registration-continuity"
+    },
+    {
+      "rank": 30,
+      "name": "德阳发展控股集团有限公司",
+      "city": "德阳",
+      "source": "https://static.sse.com.cn/disclosure/bond/announcement/corporate/c/new/2025-04-30/270060_20250430_XPCQ.pdf#page=17",
+      "corroboration": [
+        "https://np-snotice.eastmoney.com/pdf/H2_AN202308021593158364_1.pdf#page=32",
+        "https://static.cninfo.com.cn/finalpage/2021-03-01/1209315094.PDF#page=2"
+      ],
+      "note": "发行人FY2024审计附注，注册地址太湖路9号；旧披露地址用城内其他街道。只确认市级德阳，不声称街道连续。",
+      "method": "same-entity-registration-continuity"
+    },
+    {
       "rank": 32,
       "name": "成都蛟龙港",
       "city": "成都",
@@ -1698,6 +1827,17 @@
       "method": "same-edition-private-ranking-register",
       "source": "https://resource.emagecompany.com/big5/sichuan/2024sichuanmy100.html",
       "announcement": "https://www.sctyzx.gov.cn/tzzx/202410/54310159.html"
+    },
+    {
+      "rank": 50,
+      "name": "宜宾天原集团股份有限公司",
+      "city": "宜宾",
+      "source": "https://disc.static.szse.cn/disc/disk03/finalpage/2025-04-24/3236f0b5-a171-441f-9729-08f30bb8844c.PDF#page=9",
+      "corroboration": [
+        "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=10134823&stockid=002386"
+      ],
+      "note": "FY2023及FY2024年报，原件均列注册地址宜宾临港经济技术开发区港园路西段61号，并记2017同市迁址。",
+      "method": "same-entity-registration-continuity"
     },
     {
       "rank": 51,
@@ -1976,6 +2116,18 @@
       "note": "收购标的住所，双流区西航港街道；非上市四川路桥基础建设集团"
     },
     {
+      "rank": 17,
+      "name": "四川高速公路建设开发集团有限公司",
+      "city": "成都",
+      "source": "https://static.cninfo.com.cn/finalpage/2025-12-13/1224875037.PDF#page=13",
+      "corroboration": [
+        "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=9750259&stockid=600039",
+        "https://static.sse.com.cn/disclosure/bond/announcement/company/c/new/2023-07-03/188097_20230703_7JEY.pdf#page=19"
+      ],
+      "note": "正式上市公司关联披露，与2023上交所资料同主体，统一代码915100002018174123，成都武侯二环路西一段90号。",
+      "method": "same-entity-registration-continuity"
+    },
+    {
       "rank": 18,
       "name": "成都交子金融控股集团有限公司",
       "city": "成都",
@@ -2004,6 +2156,87 @@
         "https://static.cninfo.com.cn/finalpage/2026-09-01/1225538493.PDF#page=2"
       ],
       "note": "上市申报问询对照2026上市公告同控股集团住所"
+    },
+    {
+      "rank": 21,
+      "name": "成都建工集团有限公司",
+      "city": "成都",
+      "source": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=10772850",
+      "corroboration": [
+        "https://static.sse.com.cn/disclosure/bond/announcement/company/c/new/2026-08-28/243795_20260828_FNEZ.pdf#page=6",
+        "https://ggzy.qingdao.gov.cn/PortalQDManage/ShareResources/CorpInfo?corpGuid=a807b187-3cc3-4304-9848-63db366ef872"
+      ],
+      "note": "关联交易公告精确主体住所青羊八宝街111号，与发行人中期报告和青岛法人登记一致。",
+      "method": "same-entity-registration-continuity"
+    },
+    {
+      "rank": 22,
+      "name": "四川蜀道物流集团有限公司",
+      "city": "成都",
+      "source": "https://static.cninfo.com.cn/finalpage/2025-12-13/1224875037.PDF#page=10",
+      "corroboration": [
+        "https://paper.cnstock.com/html/2023-12/29/content_1860693.htm",
+        "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=10662659&stockid=600039"
+      ],
+      "note": "核到统一代码91510105MA7G7X82XF、成都青羊光华北5路266号。2023与2025同址，不取其子公司。",
+      "method": "same-entity-registration-continuity"
+    },
+    {
+      "rank": 27,
+      "name": "四川省酒业集团有限责任公司",
+      "city": "泸州",
+      "source": "https://pdf.dfcfw.com/pdf/H2_AN202311221612031647_1.pdf#page=189",
+      "corroboration": [
+        "https://qxb-pdf-osscache.qixin.com/AnBaseinfo/15b0e0c07a225b9860b518bdb804751a.pdf#page=16"
+      ],
+      "note": "2023 同名控股投资企业发行人募集说明书与2026同一企业审计附注明确注册地泸州龙马潭，同街址。",
+      "method": "same-entity-registration-continuity"
+    },
+    {
+      "rank": 30,
+      "name": "中铁八局集团有限公司",
+      "city": "成都",
+      "source": "https://pdsyx.zfcg.henan.gov.cn/cmsweb81e27e/pdsyx/cgxx/fzfcggg/webinfo/2025/11/1883789.htm",
+      "corroboration": [
+        "https://ggzy.qingdao.gov.cn/PortalQDManage/ShareResources/CorpInfo?corpGuid=c8289748-d5b5-4733-b783-3c1fcf2222a2",
+        "https://ggzyfw.beijing.gov.cn/ztxxtbr/20221113/1218680.html"
+      ],
+      "note": "河南政府采购公告列准确注册地，成都市金牛区金科东路68号；青岛政府同主体代码、法人机构地址。证据增强，区别此前只见行政区域。",
+      "method": "same-entity-registration-continuity"
+    },
+    {
+      "rank": 31,
+      "name": "四川航空股份有限公司",
+      "city": "成都",
+      "source": "https://www.sichuanair.com/about-registration-info.html",
+      "corroboration": [
+        "https://epaper.stcn.com/att/202312/30/935fa1e6-891c-4a40-9bfb-801890a6c372.pdf#page=1"
+      ],
+      "note": "四川航空官网工商登记与2023南航增资交易公告一致，成都双流国际机场航空大厦；非四川航空集团。",
+      "method": "same-entity-registration-continuity"
+    },
+    {
+      "rank": 33,
+      "name": "四川省交通建设集团有限责任公司",
+      "city": "成都",
+      "source": "https://paper.cnstock.com/html/2025-07/23/content_2097182.htm",
+      "corroboration": [
+        "https://paper.cnstock.com/html/2024-08/31/content_1962247.htm"
+      ],
+      "note": "四川成渝同年交易公告载注册地成都武侯，并给出与榜单一致的FY2024营收量级。",
+      "method": "same-entity-registration-continuity"
+    },
+    {
+      "rank": 39,
+      "name": "德阳发展控股集团有限公司",
+      "city": "德阳",
+      "source": "https://static.sse.com.cn/disclosure/bond/announcement/corporate/c/new/2025-04-30/270060_20250430_XPCQ.pdf#page=17",
+      "corroboration": [
+        "https://np-snotice.eastmoney.com/pdf/H2_AN202308021593158364_1.pdf#page=32",
+        "https://static.cninfo.com.cn/finalpage/2021-03-01/1209315094.PDF#page=2"
+      ],
+      "note": "发行人FY2024审计附注，注册地址太湖路9号；旧披露地址用城内其他街道。只确认市级德阳，不声称街道连续。",
+      "method": "same-entity-registration-continuity"
     },
     {
       "rank": 40,
@@ -2052,6 +2285,17 @@
       "method": "same-edition-private-ranking-register",
       "source": "https://www.cnpp.cn/focus/3530324.html",
       "announcement": "https://www.acfic.org.cn/gdgslgz/sc/bjgslgz/202511/t20251107_322405.html"
+    },
+    {
+      "rank": 62,
+      "name": "宜宾天原集团股份有限公司",
+      "city": "宜宾",
+      "source": "https://disc.static.szse.cn/disc/disk03/finalpage/2025-04-24/3236f0b5-a171-441f-9729-08f30bb8844c.PDF#page=9",
+      "corroboration": [
+        "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=10134823&stockid=002386"
+      ],
+      "note": "FY2023及FY2024年报，原件均列注册地址宜宾临港经济技术开发区港园路西段61号，并记2017同市迁址。",
+      "method": "same-entity-registration-continuity"
     },
     {
       "rank": 63,
