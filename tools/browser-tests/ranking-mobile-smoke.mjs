@@ -427,6 +427,7 @@ try {
       await close();
       await selectBrokerYear(page, 2023);
       await open('东方证券承销保荐有限公司');
+      assert.equal(await detail.locator('.detail-profile-origin').innerText(), '2012 年 6 月由东方证券与花旗亚洲合资设立，原名东方花旗证券；2020 年成为东方证券全资子公司并更名。2024 年 9 月，客户和业务并入东方证券。');
       assert.deepEqual(await eventText('2024-09-02'), []);
       await close();
       await page.locator('#companySearch').fill('');
@@ -885,6 +886,7 @@ try {
     const dialog = rosterPage.locator('#issuerDetail[open]');
     await dialog.waitFor();
     const merger = '公司当年完成吸收合并，财务口径与其他公司不可比。';
+    if (name === '长江证券股份有限公司') assert.equal(await dialog.locator('.detail-profile-origin').innerText(), '业务前身湖北证券于 1991 年成立，2000 年更名为长江证券有限责任公司。2007 年 12 月，已在深交所上市的石炼化吸收合并原长江证券，存续公司更名为长江证券股份有限公司。');
     assert.equal(await dialog.locator('.detail-reference-notes li').getByText('2007 年：'+merger+' '+sourceNote, { exact: true }).count(), 1);
     assert.equal(await dialog.locator('.detail-company-profile').getByText(merger, { exact: false }).count(), 0);
     assert.equal(await dialog.locator('.detail-financials .detail-reference-notes').count(), 1);
@@ -1276,14 +1278,14 @@ try {
     assert.match(await detail.locator(".detail-profile-origin").textContent(), /前身金信证券于 2002 年 5 月成立。2006 年 8 月，金信证券完成工商更名，改称浙商证券有限责任公司。2017 年在上交所上市。/);
     assert.equal(await detail.locator(".detail-important-changes").getByText(/在上交所上市/).count(), 0);
     await close();
-    for (const [year, name, date, copy] of [[2020,"湘财证券股份有限公司","2020-06","哈高科（现湘财股份）完成股份过户，成为控股股东。"],[2015,"安信证券股份有限公司","2015-02","中纺投资（现国投资本）及其子公司完成股份过户，中纺投资成为控股股东。"],[2013,"中山证券有限责任公司","2013-09","锦龙股份完成首批股权过户，成为控股股东。"]]) {
+    for (const [year, name, date, copy] of [[2020,"湘财证券股份有限公司","2020-06","哈高科（现湘财股份）完成股份过户，成为控股股东。"],[2015,"安信证券股份有限公司","2015-02-13","中纺投资（现国投资本）及其全资子公司完成安信证券全部股份过户，中纺投资成为直接控股股东。"],[2013,"中山证券有限责任公司","2013-09","锦龙股份完成首批股权过户，成为控股股东。"]]) {
       await open(year, name);
       const transfer = detail.locator(".detail-important-changes").getByText(copy, { exact: true });
       assert.equal(await transfer.count(), 1);
       assert.equal(await transfer.evaluate(el => el.previousElementSibling.textContent), date);
       await close();
     }
-    for (const [year, name, copy] of [[2025,"国泰海通证券股份有限公司","原国泰君安 1999 年成立，2015 年在上交所上市，2017 年在港交所上市；2025 年更名为国泰海通。"],[2015,"东海证券股份有限公司","前身常州市证券公司于1993年1月领取营业执照，2003年更名为东海证券。2015 年在新三板挂牌。"]]) {
+    for (const [year, name, copy] of [[2025,"国泰海通证券股份有限公司","原国泰君安 1999 年成立，2015 年在上交所上市，2017 年在港交所上市；2025 年更名为国泰海通。"],[2015,"东海证券股份有限公司","前身常州市证券公司于 1993 年登记成立，后改制为常州证券有限责任公司。2003 年更名为东海证券，2013 年整体变更为股份有限公司，2015 年在新三板挂牌。"]]) {
       await open(year, name);
       assert.ok((await detail.locator(".detail-profile-origin").textContent()).includes(copy));
       await close();
@@ -1316,7 +1318,7 @@ try {
     assert.match(await detail.locator(".detail-profile-origin").textContent(), /2006 年更名为国金证券有限责任公司/);
     assert.doesNotMatch(await detail.locator(".detail-profile-origin").textContent(), /已在上交所上市的成都建投/);
     await close();
-    for (const [year, name, copy] of [[2025,"广发证券股份有限公司","证券业务始于 1991 年设立的广东发展银行证券业务部，后组建广东广发证券公司。1999 年获准成为国内首批综合类证券公司之一，2001 年原广发证券完成股份制改造。2010 年，已在深交所上市的延边公路吸收合并原广发证券，存续公司更为现名，原广发证券注销。2015 年在港交所上市。"],[2025,"华泰证券股份有限公司","前身江苏省证券公司于 1991 年开业。1998 年工商更名为江苏证券有限责任公司，1999 年更名为华泰证券有限责任公司，2007 年整体变更为股份有限公司。2010 年在上交所上市，2015 年在港交所上市。2019 年发行沪伦通首只全球存托凭证（GDR），在伦交所挂牌。"],[2015,"东吴证券股份有限公司","前身苏州证券公司于 1993 年 4 月登记成立。2002 年 4 月工商更名为东吴证券有限责任公司，2010 年 5 月完成工商变更，整体改制为股份有限公司。2011 年 12 月在上交所上市。"],[2015,"平安证券有限责任公司","前身为 1991 年成立的平安保险证券业务部。1996 年 7 月由平安信托发起设立，原名平安证券有限责任公司；2016 年 9 月改制并更为现名。"]]) {
+    for (const [year, name, copy] of [[2025,"广发证券股份有限公司","证券业务始于 1991 年设立的广东发展银行证券业务部，后组建广东广发证券公司。1999 年获准成为国内首批综合类证券公司之一，2001 年原广发证券完成股份制改造。2010 年，已在深交所上市的延边公路吸收合并原广发证券，存续公司更为现名，原广发证券注销。2015 年在港交所上市。"],[2025,"华泰证券股份有限公司","前身江苏省证券公司于 1991 年开业。1998 年获准更名为江苏证券有限责任公司，1999 年更名为华泰证券有限责任公司，2007 年整体变更为股份有限公司。2010 年在上交所上市，2015 年在港交所上市。2019 年发行沪伦通首只全球存托凭证（GDR），在伦交所挂牌。"],[2015,"东吴证券股份有限公司","前身苏州证券公司于 1993 年 4 月登记成立。2002 年 4 月工商更名为东吴证券有限责任公司，2010 年 5 月完成工商变更，整体改制为股份有限公司。2011 年 12 月在上交所上市。"],[2015,"平安证券有限责任公司","前身为 1991 年成立的平安保险证券业务部。1996 年 7 月由平安信托发起设立，原名平安证券有限责任公司；2016 年 9 月改制并更为现名。"]]) {
       await selectBrokerYear(evidencePage, year);
       await evidencePage.locator("#companySearch").fill(name);
       await evidencePage.getByRole("button", { name, exact: true }).click();
@@ -1416,7 +1418,7 @@ try {
       await close();
     }
     await openBrokerFact(2011, "华泰联合证券有限责任公司");
-    const branchTransfer = detail.locator(".detail-important-changes").getByText("母公司华泰证券获准收购华泰联合证券的 77 家证券营业部。", { exact: true });
+    const branchTransfer = detail.locator(".detail-important-changes").getByText("77 家证券营业部转入母公司华泰证券，华泰联合承接母公司的相关投行业务。", { exact: true });
     await branchTransfer.waitFor();
     assert.equal(await branchTransfer.count(), 1);
     assert.equal(await branchTransfer.evaluate(el => el.previousElementSibling.textContent), "2011-09");
@@ -1850,7 +1852,7 @@ try {
     [2025,"申万宏源证券有限公司","申万宏源证券有限公司","2015 年 1 月在上海登记设立，承接原申银万国与宏源证券的部分证券业务。宏源证券前身宏源信托于 1994 年在深交所上市，2000 年改组为宏源证券。",[["2015-01","申银万国吸收合并宏源证券后更名为申万宏源集团。"]]],
     [2025,"招商证券股份有限公司","招商证券股份有限公司","前身为招商银行证券业务部，1993 年登记为企业法人。后称招银证券、国通证券，2002 年更为现名。2009 年在上交所上市，2016 年在港交所上市。",[]],
     [2025,"国信证券股份有限公司","国信证券股份有限公司","1994 年 6 月，深圳国投证券有限公司领取营业执照；1997 年更名为国信证券有限公司，2000 年更名为国信证券有限责任公司，2008 年改制为股份有限公司。2014 年在深交所上市。",[["2025-08-26","万和证券"]]],
-    [2025,"华泰证券股份有限公司","华泰证券股份有限公司","前身江苏省证券公司于 1991 年开业。1998 年工商更名为江苏证券有限责任公司，1999 年更名为华泰证券有限责任公司，2007 年整体变更为股份有限公司。2010 年在上交所上市，2015 年在港交所上市。2019 年发行沪伦通首只全球存托凭证（GDR），在伦交所挂牌。",[]],
+    [2025,"华泰证券股份有限公司","华泰证券股份有限公司","前身江苏省证券公司于 1991 年开业。1998 年获准更名为江苏证券有限责任公司，1999 年更名为华泰证券有限责任公司，2007 年整体变更为股份有限公司。2010 年在上交所上市，2015 年在港交所上市。2019 年发行沪伦通首只全球存托凭证（GDR），在伦交所挂牌。",[]],
     [2025,"世纪证券有限责任公司","世纪证券有限责任公司","1990 年，前身江西省证券公司在南昌获批成立。2001 年 7 月，经证监会批准更名为世纪证券有限责任公司，注册地由南昌迁至深圳。",[]],
     [2025,"中国国际金融股份有限公司","中国国际金融股份有限公司","1995 年 7 月以中国国际金融有限公司的名称成立（国内首家中外合资投资银行）。2015 年 6 月整体变更为股份有限公司，同年在港交所上市，2020 年在上交所上市。",[["2017-03-21","完成股东变更登记，原中投证券（现中金财富）成为中金公司全资子公司。"]]],
     [2025,"国元证券股份有限公司","国元证券股份有限公司","原国元证券有限责任公司于 2001 年 10 月登记。2007 年，上市公司北京化二吸收合并原国元证券有限责任公司，存续公司更名为国元证券股份有限公司，同年 10 月在深交所复牌。",[]],
