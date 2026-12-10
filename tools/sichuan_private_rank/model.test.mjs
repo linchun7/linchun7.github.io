@@ -185,3 +185,29 @@ test("matches two corroborated renames but not separately registered group compa
     for(const other of otherNames)assert.notEqual(entityKey(other,"sichuan"),entityKey(newName,"sichuan"));
   }
 });
+
+test("keeps the verified Yihai and Kaide histories scoped to the Sichuan private ranking",()=>{
+  const lookup=year=>{const e=editions.find(item=>item.edition===year);return validateRows(json(e.file),e);};
+  const cases=[
+    ["益海(广汉)粮油饲料有限公司","益海嘉里(广汉)粮油食品工业有限公司",[[2026,83],[2025,81],[2024,70],[2023,53],[2022,56]],["↓ 2","↓ 11","↓ 17","↑ 3","-"]],
+    ["中建凯德电子工程设计有限公司","楷德电子工程设计有限公司",[[2026,94],[2025,71],[2023,91]],["↓ 23","-","-"]],
+  ];
+  for(const [oldName,newName,expectedHistory,labels] of cases){
+    assert.equal(entityKey(oldName,"sichuan"),entityKey(newName,"sichuan"));
+    for(const kind of ["chain","supermarket","sichuan-enterprise"]){
+      assert.notEqual(entityKey(oldName,kind),entityKey(newName,kind));
+    }
+    for(const [i,[year,rank]] of expectedHistory.entries()){
+      const e=editions.find(item=>item.edition===year);
+      const row=lookup(year).find(item=>item.rank===rank);
+      assert.equal(changeFor(row,priorFor(e,editions,lookup,"sichuan")).label,labels[i]);
+      const history=historyFor(row,e,editions,lookup,"sichuan");
+      assert.deepEqual(history.map(item=>[item.edition.edition,item.row.rank]),expectedHistory);
+      assert.equal(history[0].row.name,newName);
+      assert.equal(history.at(-1).row.name,oldName);
+    }
+  }
+  const html=readFileSync(new URL("index.html",import.meta.url),"utf8");
+  assert.match(html,/益海嘉里\(广汉\)粮油食品工业有限公司<\/td>[^\n]+>↓ 2<\/span>/);
+  assert.match(html,/楷德电子工程设计有限公司<\/td>[^\n]+>↓ 23<\/span>/);
+});
