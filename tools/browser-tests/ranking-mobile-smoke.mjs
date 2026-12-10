@@ -63,6 +63,8 @@ try {
   for (const width of [390, 1280]) {
     const page = await browser.newPage({ viewport: { width, height: 844 } });
     try {
+      const rankDataRequests = [];
+      page.on('request',request=>{if (/sichuan_enterprise_rank\/data\//.test(request.url())) rankDataRequests.push(request.url());});
       await page.goto(sichuanComprehensiveURL);
       const rows = page.locator('#resultRows tr');
       const city = page.locator('#cityFilter');
@@ -79,6 +81,12 @@ try {
       assert.match(await page.locator('#detailHistory').textContent(), /24,137,998/);
       await page.locator('#companyDetails').getByRole('button', { name: '关闭详情' }).click();
       await page.locator('#companyDetails').waitFor({ state: 'hidden' });
+      await search.fill('成都世纪贸易');
+      assert.equal(await rows.count(),1);
+      assert.equal(await rows.first().locator('[data-col=delta]').textContent(),'持平');
+      await rows.first().getByRole('button',{name:'成都京东世纪贸易有限公司'}).click();
+      assert.match(await page.locator('#detailHistory').textContent(),/2024 年版.*成都世纪贸易有限公司/s);
+      await page.locator('#companyDetails').getByRole('button',{name:'关闭详情'}).click();
       await search.fill('');
       if (width === 390) {
         const toggle = page.locator('#rank-full-table');
@@ -95,6 +103,11 @@ try {
       assert.equal(await rows.count(), 100);
       assert.equal(await city.isVisible(), false);
       assert.equal(new URL(page.url()).searchParams.get('year'), '2023');
+      await page.reload();
+      await edition.locator('option:checked').waitFor({state:'attached'});
+      await page.waitForFunction(()=>document.querySelector('#resultStatus').textContent.startsWith('2023 年版'));
+      assert.deepEqual(rankDataRequests,[]);
+      assert.equal(await page.locator('#datasetSource a').count(),1);
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), true);
     } finally {
       await page.close();
