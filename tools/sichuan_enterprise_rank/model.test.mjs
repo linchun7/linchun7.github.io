@@ -16,8 +16,9 @@ test('five published editions have exact source totals, dates and stable ranks',
     assert.equal(m.fiscalYear,m.edition-1);
     assert.equal(m.count,100);
     assert.equal(m.hasCity,true);
-    assert.equal(cityAllLabel(m),m.edition<2024?'全部注册地':'全部地区');
-    if(m.edition<2024)assert.equal(record.rows.filter(r=>r.city).length,m.cityCoverage);
+    assert.equal(cityAllLabel(m),'全部注册地');
+    assert.equal(record.rows.filter(r=>r.city).length,m.cityCoverage);
+    if(m.edition>=2024)assert.ok(record.rows.every(r=>typeof r.sourceCity==='string' && r.sourceCity));
     assert.ok(m.sources.length && m.sources.every(s=>s.url.startsWith('https://')));
     const rows=validateEdition(record.rows,m);
     datasets.set(m.edition,rows);
@@ -90,4 +91,11 @@ test('each supplemented registration is traceable to the same ranked row', async
     assert.deepEqual(entries.map(entry => [entry.rank, entry.name, entry.city]), rows.filter(row => row.city).map(row => [row.rank, row.name, row.city]));
     assert.ok(entries.every(entry => entry.source.startsWith('https://')));
   }
+});
+
+test('registered city takes precedence over the source locality', async ()=>{
+  const row=(await read('./data/2024.json')).rows[95];
+  assert.equal(row.name,'四川发展龙蟒股份有限公司');
+  assert.equal(row.sourceCity,'德阳');
+  assert.equal(row.city,'成都');
 });
