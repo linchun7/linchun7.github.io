@@ -1,102 +1,705 @@
-{"edition":2025,"rows":[
-{"rank":1,"name":"通威集团有限公司","city":"成都","revenueHundredYuan":2413799800},
-{"rank":2,"name":"四川省宜宾五粮液集团有限公司","city":"宜宾","revenueHundredYuan":1952967700},
-{"rank":3,"name":"四川长虹电子控股集团有限公司","city":"绵阳","revenueHundredYuan":1526747400},
-{"rank":4,"name":"四川能源发展集团有限责任公司","city":"成都","revenueHundredYuan":1174576772},
-{"rank":5,"name":"其亚集团有限公司","city":"成都","revenueHundredYuan":1103587253},
-{"rank":6,"name":"新希望六和股份有限公司","city":"绵阳","revenueHundredYuan":1030629623},
-{"rank":7,"name":"泸州老窖集团有限责任公司","city":"泸州","revenueHundredYuan":1004528360},
-{"rank":8,"name":"四川华西集团有限公司","city":"成都","revenueHundredYuan":1001034780},
-{"rank":9,"name":"四川省川威集团有限公司","city":"内江","revenueHundredYuan":887176000},
-{"rank":10,"name":"中国石油天然气股份有限公司四川销售分公司","city":"成都","revenueHundredYuan":883034277},
-{"rank":11,"name":"中国五冶集团有限公司","city":"成都","revenueHundredYuan":800393845},
-{"rank":12,"name":"蓝润集团有限公司","city":"成都","revenueHundredYuan":785570932},
-{"rank":13,"name":"中国东方电气集团有限公司","city":"成都","revenueHundredYuan":755554123},
-{"rank":14,"name":"中铁二局集团有限公司","city":"成都","revenueHundredYuan":670966630},
-{"rank":15,"name":"攀钢集团有限公司","city":"攀枝花","revenueHundredYuan":658323546},
-{"rank":16,"name":"四川公路桥梁建设集团有限公司","city":"成都","revenueHundredYuan":567248675},
-{"rank":17,"name":"四川高速公路建设开发集团有限公司","city":"成都","revenueHundredYuan":564107770},
-{"rank":18,"name":"成都交子金融控股集团有限公司","city":"成都","revenueHundredYuan":541925426},
-{"rank":19,"name":"四川德胜集团钒钛有限公司","city":"乐山","revenueHundredYuan":510545100},
-{"rank":20,"name":"四川九洲投资控股集团有限公司","city":"绵阳","revenueHundredYuan":500101300},
-{"rank":21,"name":"成都建工集团有限公司","city":"成都","revenueHundredYuan":489202245},
-{"rank":22,"name":"四川蜀道物流集团有限公司","city":"成都","revenueHundredYuan":424290935},
-{"rank":23,"name":"四川中烟工业有限责任公司","city":"成都","revenueHundredYuan":421072106},
-{"rank":24,"name":"四川新派餐饮管理集团有限公司","city":"成都","revenueHundredYuan":413491030},
-{"rank":25,"name":"中国石油集团川庆钻探工程有限公司","city":"成都","revenueHundredYuan":411883046},
-{"rank":26,"name":"成都京东世纪贸易有限公司","city":"成都","revenueHundredYuan":405470898},
-{"rank":27,"name":"四川省酒业集团有限责任公司","city":"泸州","revenueHundredYuan":380110200},
-{"rank":28,"name":"成都蛟龙港","city":"成都","revenueHundredYuan":367318800},
-{"rank":29,"name":"中国石油天然气股份有限公司西南化工销售分公司","city":"成都","revenueHundredYuan":367068809},
-{"rank":30,"name":"中铁八局集团有限公司","city":"成都","revenueHundredYuan":354182393},
-{"rank":31,"name":"四川航空股份有限公司","city":"成都","revenueHundredYuan":331745621},
-{"rank":32,"name":"中国水利水电第七工程局有限公司","city":"成都","revenueHundredYuan":326174620},
-{"rank":33,"name":"四川省交通建设集团有限责任公司","city":"成都","revenueHundredYuan":322329316},
-{"rank":34,"name":"信息产业电子第十一设计研究院科技工程股份有限公司","city":"成都","revenueHundredYuan":307981300},
-{"rank":35,"name":"中国化学工程第七建设有限公司","city":"成都","revenueHundredYuan":293460361},
-{"rank":36,"name":"四川省烟草公司成都市公司","city":"成都","revenueHundredYuan":291317396},
-{"rank":37,"name":"泸州发展控股集团有限公司","city":"泸州","revenueHundredYuan":286841719},
-{"rank":38,"name":"中铁二十三局集团有限公司","city":"成都","revenueHundredYuan":271368910},
-{"rank":39,"name":"德阳发展控股集团有限公司","city":"德阳","revenueHundredYuan":239693986},
-{"rank":40,"name":"中国水利水电第五工程局有限公司","city":"成都","revenueHundredYuan":226227000},
-{"rank":41,"name":"四川德康农牧食品集团股份有限公司","city":"成都","revenueHundredYuan":224672525},
-{"rank":42,"name":"中建八局西南建设工程有限公司","city":"成都","revenueHundredYuan":220346926},
-{"rank":43,"name":"四川科伦药业股份有限公司","city":"成都","revenueHundredYuan":218124145},
-{"rank":44,"name":"中国十九冶集团有限公司","city":"攀枝花","revenueHundredYuan":216703460},
-{"rank":45,"name":"攀枝花钢城集团有限公司","city":"攀枝花","revenueHundredYuan":215343112},
-{"rank":46,"name":"宜宾市美捷通讯科技有限公司","city":"宜宾","revenueHundredYuan":210450497},
-{"rank":47,"name":"四川特驱投资集团有限公司","city":"成都","revenueHundredYuan":204408592},
-{"rank":48,"name":"成都云图控股股份有限公司","city":"成都","revenueHundredYuan":203811825},
-{"rank":49,"name":"四川华油集团有限责任公司","city":"成都","revenueHundredYuan":202749500},
-{"rank":50,"name":"中国电建集团成都勘测设计研究院有限公司","city":"成都","revenueHundredYuan":195785147},
-{"rank":51,"name":"绵阳京东方光电科技有限公司","city":"绵阳","revenueHundredYuan":186735143},
-{"rank":52,"name":"中建三局集团有限公司西南分公司","city":"成都","revenueHundredYuan":183993240},
-{"rank":53,"name":"陕西延长石油集团四川销售有限公司","city":"成都","revenueHundredYuan":175393435},
-{"rank":54,"name":"成都红旗连锁股份有限公司","city":"成都","revenueHundredYuan":170164500},
-{"rank":55,"name":"太平人寿保险有限公司四川分公司","city":"成都","revenueHundredYuan":162814328},
-{"rank":56,"name":"成都建国汽车贸易有限公司","city":"成都","revenueHundredYuan":160662258},
-{"rank":57,"name":"中国电子科技集团公司第二十九研究所","city":"成都","revenueHundredYuan":155921249},
-{"rank":58,"name":"四川铁骑力士实业有限公司","city":"绵阳","revenueHundredYuan":149365451},
-{"rank":59,"name":"资阳发展投资集团有限公司","city":"资阳","revenueHundredYuan":146627222},
-{"rank":60,"name":"四川三江新能源供应链科技有限责任公司","city":"宜宾","revenueHundredYuan":146099240},
-{"rank":61,"name":"中国华电集团有限公司四川分公司","city":"成都","revenueHundredYuan":144229200},
-{"rank":62,"name":"宜宾天原集团股份有限公司","city":"宜宾","revenueHundredYuan":133670900},
-{"rank":63,"name":"四川邦泰投资集团有限责任公司","city":"成都","revenueHundredYuan":131166400},
-{"rank":64,"name":"四川省达州钢铁集团有限责任公司","city":"达州","revenueHundredYuan":130050921},
-{"rank":65,"name":"四川省烟草公司凉山州公司","city":"凉山","revenueHundredYuan":129188071},
-{"rank":66,"name":"蜀道交通服务集团有限责任公司","city":"成都","revenueHundredYuan":128759423},
-{"rank":67,"name":"绵阳科技城发展投资（集团）有限公司","city":"绵阳","revenueHundredYuan":127990505},
-{"rank":68,"name":"国机重型装备集团股份有限公司","city":"德阳","revenueHundredYuan":126742627},
-{"rank":69,"name":"四川新华出版发行集团有限公司","city":"成都","revenueHundredYuan":126467100},
-{"rank":70,"name":"四川华鲲振宇智能科技有限责任公司","city":"成都","revenueHundredYuan":126391224},
-{"rank":71,"name":"中国水利水电第十工程局有限公司","city":"成都","revenueHundredYuan":123490138},
-{"rank":72,"name":"四川高景太阳能科技有限公司","city":"宜宾","revenueHundredYuan":121782046},
-{"rank":73,"name":"四川省供销农资集团有限公司","city":"成都","revenueHundredYuan":120739630},
-{"rank":74,"name":"成都轨道交通集团有限公司","city":"成都","revenueHundredYuan":117381897},
-{"rank":75,"name":"成都天府新区投资集团有限公司","city":"成都","revenueHundredYuan":114946182},
-{"rank":76,"name":"四川富临实业集团有限公司","city":"绵阳","revenueHundredYuan":111706855},
-{"rank":77,"name":"中国电子科技集团第十研究所","city":"成都","revenueHundredYuan":110755331},
-{"rank":78,"name":"宜宾天原包装有限责任公司","city":"宜宾","revenueHundredYuan":110127958},
-{"rank":79,"name":"绵阳市商业银行股份有限公司","city":"绵阳","revenueHundredYuan":109227977},
-{"rank":80,"name":"四川省旅游投资集团有限责任公司","city":"成都","revenueHundredYuan":109037444},
-{"rank":81,"name":"成都交通投资集团有限公司","city":"成都","revenueHundredYuan":108942946},
-{"rank":82,"name":"中国成达工程有限公司","city":"成都","revenueHundredYuan":106535496},
-{"rank":83,"name":"泸州鑫阳钒钛钢铁有限公司","city":"泸州","revenueHundredYuan":104626320},
-{"rank":84,"name":"四川成渝高速公路股份有限公司","city":"成都","revenueHundredYuan":103621747},
-{"rank":85,"name":"中国电力工程顾问集团西南电力设计院有限公司","city":"成都","revenueHundredYuan":100755133},
-{"rank":86,"name":"四川川煤华荣能源有限责任公司","city":"攀枝花","revenueHundredYuan":98215900},
-{"rank":87,"name":"国家能源集团四川发电有限公司","city":"成都","revenueHundredYuan":95843374},
-{"rank":88,"name":"凉山矿业股份有限公司","city":"凉山","revenueHundredYuan":95615665},
-{"rank":89,"name":"中核建中核燃料元件有限公司","city":"宜宾","revenueHundredYuan":93075000},
-{"rank":90,"name":"四川省乐山市福华农科投资集团有限责任公司","city":"乐山","revenueHundredYuan":92896357},
-{"rank":91,"name":"绵阳惠科光电科技有限公司","city":"绵阳","revenueHundredYuan":92819405},
-{"rank":92,"name":"四川省高宇集团有限公司","city":"成都","revenueHundredYuan":92272855},
-{"rank":93,"name":"雅安君禾铜业有限公司","city":"雅安","revenueHundredYuan":90267228},
-{"rank":94,"name":"四川港投港口集团有限公司","city":"泸州","revenueHundredYuan":89620257},
-{"rank":95,"name":"四川省交通运输集团有限责任公司","city":"成都","revenueHundredYuan":88183840},
-{"rank":96,"name":"四川省通信产业服务有限公司","city":"成都","revenueHundredYuan":88000200},
-{"rank":97,"name":"延长壳牌（四川）石油有限公司","city":"成都","revenueHundredYuan":86328680},
-{"rank":98,"name":"泸州市兴泸投资集团有限公司","city":"泸州","revenueHundredYuan":85671698},
-{"rank":99,"name":"中邮人寿保险股份有限公司四川分公司","city":"成都","revenueHundredYuan":83299561},
-{"rank":100,"name":"四川越盛能源集团有限公司","city":"成都","revenueHundredYuan":82397631}
-]}
+{
+  "edition": 2025,
+  "rows": [
+    {
+      "rank": 1,
+      "name": "通威集团有限公司",
+      "city": "成都",
+      "revenueHundredYuan": 2413799800,
+      "sourceCity": "成都"
+    },
+    {
+      "rank": 2,
+      "name": "四川省宜宾五粮液集团有限公司",
+      "city": "宜宾",
+      "revenueHundredYuan": 1952967700,
+      "sourceCity": "宜宾"
+    },
+    {
+      "rank": 3,
+      "name": "四川长虹电子控股集团有限公司",
+      "city": "绵阳",
+      "revenueHundredYuan": 1526747400,
+      "sourceCity": "绵阳"
+    },
+    {
+      "rank": 4,
+      "name": "四川能源发展集团有限责任公司",
+      "city": "成都",
+      "revenueHundredYuan": 1174576772,
+      "sourceCity": "成都"
+    },
+    {
+      "rank": 5,
+      "name": "其亚集团有限公司",
+      "city": "成都",
+      "revenueHundredYuan": 1103587253,
+      "sourceCity": "成都"
+    },
+    {
+      "rank": 6,
+      "name": "新希望六和股份有限公司",
+      "city": "绵阳",
+      "revenueHundredYuan": 1030629623,
+      "sourceCity": "绵阳"
+    },
+    {
+      "rank": 7,
+      "name": "泸州老窖集团有限责任公司",
+      "city": "泸州",
+      "revenueHundredYuan": 1004528360,
+      "sourceCity": "泸州"
+    },
+    {
+      "rank": 8,
+      "name": "四川华西集团有限公司",
+      "city": null,
+      "revenueHundredYuan": 1001034780,
+      "sourceCity": "成都"
+    },
+    {
+      "rank": 9,
+      "name": "四川省川威集团有限公司",
+      "city": "内江",
+      "revenueHundredYuan": 887176000,
+      "sourceCity": "内江"
+    },
+    {
+      "rank": 10,
+      "name": "中国石油天然气股份有限公司四川销售分公司",
+      "city": null,
+      "revenueHundredYuan": 883034277,
+      "sourceCity": "成都"
+    },
+    {
+      "rank": 11,
+      "name": "中国五冶集团有限公司",
+      "city": null,
+      "revenueHundredYuan": 800393845,
+      "sourceCity": "成都"
+    },
+    {
+      "rank": 12,
+      "name": "蓝润集团有限公司",
+      "city": "成都",
+      "revenueHundredYuan": 785570932,
+      "sourceCity": "成都"
+    },
+    {
+      "rank": 13,
+      "name": "中国东方电气集团有限公司",
+      "city": null,
+      "revenueHundredYuan": 755554123,
+      "sourceCity": "成都"
+    },
+    {
+      "rank": 14,
+      "name": "中铁二局集团有限公司",
+      "city": null,
+      "revenueHundredYuan": 670966630,
+      "sourceCity": "成都"
+    },
+    {
+      "rank": 15,
+      "name": "攀钢集团有限公司",
+      "city": null,
+      "revenueHundredYuan": 658323546,
+      "sourceCity": "攀枝花"
+    },
+    {
+      "rank": 16,
+      "name": "四川公路桥梁建设集团有限公司",
+      "city": null,
+      "revenueHundredYuan": 567248675,
+      "sourceCity": "成都"
+    },
+    {
+      "rank": 17,
+      "name": "四川高速公路建设开发集团有限公司",
+      "city": null,
+      "revenueHundredYuan": 564107770,
+      "sourceCity": "成都"
+    },
+    {
+      "rank": 18,
+      "name": "成都交子金融控股集团有限公司",
+      "city": null,
+      "revenueHundredYuan": 541925426,
+      "sourceCity": "成都"
+    },
+    {
+      "rank": 19,
+      "name": "四川德胜集团钒钛有限公司",
+      "city": "乐山",
+      "revenueHundredYuan": 510545100,
+      "sourceCity": "乐山"
+    },
+    {
+      "rank": 20,
+      "name": "四川九洲投资控股集团有限公司",
+      "city": null,
+      "revenueHundredYuan": 500101300,
+      "sourceCity": "绵阳"
+    },
+    {
+      "rank": 21,
+      "name": "成都建工集团有限公司",
+      "city": null,
+      "revenueHundredYuan": 489202245,
+      "sourceCity": "成都"
+    },
+    {
+      "rank": 22,
+      "name": "四川蜀道物流集团有限公司",
+      "city": null,
+      "revenueHundredYuan": 424290935,
+      "sourceCity": "成都"
+    },
+    {
+      "rank": 23,
+      "name": "四川中烟工业有限责任公司",
+      "city": null,
+      "revenueHundredYuan": 421072106,
+      "sourceCity": "成都"
+    },
+    {
+      "rank": 24,
+      "name": "四川新派餐饮管理集团有限公司",
+      "city": null,
+      "revenueHundredYuan": 413491030,
+      "sourceCity": "成都"
+    },
+    {
+      "rank": 25,
+      "name": "中国石油集团川庆钻探工程有限公司",
+      "city": null,
+      "revenueHundredYuan": 411883046,
+      "sourceCity": "成都"
+    },
+    {
+      "rank": 26,
+      "name": "成都京东世纪贸易有限公司",
+      "city": null,
+      "revenueHundredYuan": 405470898,
+      "sourceCity": "成都"
+    },
+    {
+      "rank": 27,
+      "name": "四川省酒业集团有限责任公司",
+      "city": null,
+      "revenueHundredYuan": 380110200,
+      "sourceCity": "泸州"
+    },
+    {
+      "rank": 28,
+      "name": "成都蛟龙港",
+      "city": null,
+      "revenueHundredYuan": 367318800,
+      "sourceCity": "成都"
+    },
+    {
+      "rank": 29,
+      "name": "中国石油天然气股份有限公司西南化工销售分公司",
+      "city": null,
+      "revenueHundredYuan": 367068809,
+      "sourceCity": "成都"
+    },
+    {
+      "rank": 30,
+      "name": "中铁八局集团有限公司",
+      "city": null,
+      "revenueHundredYuan": 354182393,
+      "sourceCity": "成都"
+    },
+    {
+      "rank": 31,
+      "name": "四川航空股份有限公司",
+      "city": null,
+      "revenueHundredYuan": 331745621,
+      "sourceCity": "成都"
+    },
+    {
+      "rank": 32,
+      "name": "中国水利水电第七工程局有限公司",
+      "city": null,
+      "revenueHundredYuan": 326174620,
+      "sourceCity": "成都"
+    },
+    {
+      "rank": 33,
+      "name": "四川省交通建设集团有限责任公司",
+      "city": null,
+      "revenueHundredYuan": 322329316,
+      "sourceCity": "成都"
+    },
+    {
+      "rank": 34,
+      "name": "信息产业电子第十一设计研究院科技工程股份有限公司",
+      "city": null,
+      "revenueHundredYuan": 307981300,
+      "sourceCity": "成都"
+    },
+    {
+      "rank": 35,
+      "name": "中国化学工程第七建设有限公司",
+      "city": null,
+      "revenueHundredYuan": 293460361,
+      "sourceCity": "成都"
+    },
+    {
+      "rank": 36,
+      "name": "四川省烟草公司成都市公司",
+      "city": null,
+      "revenueHundredYuan": 291317396,
+      "sourceCity": "成都"
+    },
+    {
+      "rank": 37,
+      "name": "泸州发展控股集团有限公司",
+      "city": null,
+      "revenueHundredYuan": 286841719,
+      "sourceCity": "泸州"
+    },
+    {
+      "rank": 38,
+      "name": "中铁二十三局集团有限公司",
+      "city": null,
+      "revenueHundredYuan": 271368910,
+      "sourceCity": "成都"
+    },
+    {
+      "rank": 39,
+      "name": "德阳发展控股集团有限公司",
+      "city": null,
+      "revenueHundredYuan": 239693986,
+      "sourceCity": "德阳"
+    },
+    {
+      "rank": 40,
+      "name": "中国水利水电第五工程局有限公司",
+      "city": null,
+      "revenueHundredYuan": 226227000,
+      "sourceCity": "成都"
+    },
+    {
+      "rank": 41,
+      "name": "四川德康农牧食品集团股份有限公司",
+      "city": null,
+      "revenueHundredYuan": 224672525,
+      "sourceCity": "成都"
+    },
+    {
+      "rank": 42,
+      "name": "中建八局西南建设工程有限公司",
+      "city": null,
+      "revenueHundredYuan": 220346926,
+      "sourceCity": "成都"
+    },
+    {
+      "rank": 43,
+      "name": "四川科伦药业股份有限公司",
+      "city": "成都",
+      "revenueHundredYuan": 218124145,
+      "sourceCity": "成都"
+    },
+    {
+      "rank": 44,
+      "name": "中国十九冶集团有限公司",
+      "city": "攀枝花",
+      "revenueHundredYuan": 216703460,
+      "sourceCity": "攀枝花"
+    },
+    {
+      "rank": 45,
+      "name": "攀枝花钢城集团有限公司",
+      "city": "攀枝花",
+      "revenueHundredYuan": 215343112,
+      "sourceCity": "攀枝花"
+    },
+    {
+      "rank": 46,
+      "name": "宜宾市美捷通讯科技有限公司",
+      "city": null,
+      "revenueHundredYuan": 210450497,
+      "sourceCity": "宜宾"
+    },
+    {
+      "rank": 47,
+      "name": "四川特驱投资集团有限公司",
+      "city": null,
+      "revenueHundredYuan": 204408592,
+      "sourceCity": "成都"
+    },
+    {
+      "rank": 48,
+      "name": "成都云图控股股份有限公司",
+      "city": "成都",
+      "revenueHundredYuan": 203811825,
+      "sourceCity": "成都"
+    },
+    {
+      "rank": 49,
+      "name": "四川华油集团有限责任公司",
+      "city": null,
+      "revenueHundredYuan": 202749500,
+      "sourceCity": "成都"
+    },
+    {
+      "rank": 50,
+      "name": "中国电建集团成都勘测设计研究院有限公司",
+      "city": null,
+      "revenueHundredYuan": 195785147,
+      "sourceCity": "成都"
+    },
+    {
+      "rank": 51,
+      "name": "绵阳京东方光电科技有限公司",
+      "city": null,
+      "revenueHundredYuan": 186735143,
+      "sourceCity": "绵阳"
+    },
+    {
+      "rank": 52,
+      "name": "中建三局集团有限公司西南分公司",
+      "city": null,
+      "revenueHundredYuan": 183993240,
+      "sourceCity": "成都"
+    },
+    {
+      "rank": 53,
+      "name": "陕西延长石油集团四川销售有限公司",
+      "city": null,
+      "revenueHundredYuan": 175393435,
+      "sourceCity": "成都"
+    },
+    {
+      "rank": 54,
+      "name": "成都红旗连锁股份有限公司",
+      "city": null,
+      "revenueHundredYuan": 170164500,
+      "sourceCity": "成都"
+    },
+    {
+      "rank": 55,
+      "name": "太平人寿保险有限公司四川分公司",
+      "city": null,
+      "revenueHundredYuan": 162814328,
+      "sourceCity": "成都"
+    },
+    {
+      "rank": 56,
+      "name": "成都建国汽车贸易有限公司",
+      "city": null,
+      "revenueHundredYuan": 160662258,
+      "sourceCity": "成都"
+    },
+    {
+      "rank": 57,
+      "name": "中国电子科技集团公司第二十九研究所",
+      "city": null,
+      "revenueHundredYuan": 155921249,
+      "sourceCity": "成都"
+    },
+    {
+      "rank": 58,
+      "name": "四川铁骑力士实业有限公司",
+      "city": "绵阳",
+      "revenueHundredYuan": 149365451,
+      "sourceCity": "绵阳"
+    },
+    {
+      "rank": 59,
+      "name": "资阳发展投资集团有限公司",
+      "city": null,
+      "revenueHundredYuan": 146627222,
+      "sourceCity": "资阳"
+    },
+    {
+      "rank": 60,
+      "name": "四川三江新能源供应链科技有限责任公司",
+      "city": null,
+      "revenueHundredYuan": 146099240,
+      "sourceCity": "宜宾"
+    },
+    {
+      "rank": 61,
+      "name": "中国华电集团有限公司四川分公司",
+      "city": null,
+      "revenueHundredYuan": 144229200,
+      "sourceCity": "成都"
+    },
+    {
+      "rank": 62,
+      "name": "宜宾天原集团股份有限公司",
+      "city": null,
+      "revenueHundredYuan": 133670900,
+      "sourceCity": "宜宾"
+    },
+    {
+      "rank": 63,
+      "name": "四川邦泰投资集团有限责任公司",
+      "city": "成都",
+      "revenueHundredYuan": 131166400,
+      "sourceCity": "成都"
+    },
+    {
+      "rank": 64,
+      "name": "四川省达州钢铁集团有限责任公司",
+      "city": "达州",
+      "revenueHundredYuan": 130050921,
+      "sourceCity": "达州"
+    },
+    {
+      "rank": 65,
+      "name": "四川省烟草公司凉山州公司",
+      "city": null,
+      "revenueHundredYuan": 129188071,
+      "sourceCity": "凉山"
+    },
+    {
+      "rank": 66,
+      "name": "蜀道交通服务集团有限责任公司",
+      "city": null,
+      "revenueHundredYuan": 128759423,
+      "sourceCity": "成都"
+    },
+    {
+      "rank": 67,
+      "name": "绵阳科技城发展投资（集团）有限公司",
+      "city": null,
+      "revenueHundredYuan": 127990505,
+      "sourceCity": "绵阳"
+    },
+    {
+      "rank": 68,
+      "name": "国机重型装备集团股份有限公司",
+      "city": null,
+      "revenueHundredYuan": 126742627,
+      "sourceCity": "德阳"
+    },
+    {
+      "rank": 69,
+      "name": "四川新华出版发行集团有限公司",
+      "city": null,
+      "revenueHundredYuan": 126467100,
+      "sourceCity": "成都"
+    },
+    {
+      "rank": 70,
+      "name": "四川华鲲振宇智能科技有限责任公司",
+      "city": null,
+      "revenueHundredYuan": 126391224,
+      "sourceCity": "成都"
+    },
+    {
+      "rank": 71,
+      "name": "中国水利水电第十工程局有限公司",
+      "city": null,
+      "revenueHundredYuan": 123490138,
+      "sourceCity": "成都"
+    },
+    {
+      "rank": 72,
+      "name": "四川高景太阳能科技有限公司",
+      "city": null,
+      "revenueHundredYuan": 121782046,
+      "sourceCity": "宜宾"
+    },
+    {
+      "rank": 73,
+      "name": "四川省供销农资集团有限公司",
+      "city": null,
+      "revenueHundredYuan": 120739630,
+      "sourceCity": "成都"
+    },
+    {
+      "rank": 74,
+      "name": "成都轨道交通集团有限公司",
+      "city": null,
+      "revenueHundredYuan": 117381897,
+      "sourceCity": "成都"
+    },
+    {
+      "rank": 75,
+      "name": "成都天府新区投资集团有限公司",
+      "city": null,
+      "revenueHundredYuan": 114946182,
+      "sourceCity": "成都"
+    },
+    {
+      "rank": 76,
+      "name": "四川富临实业集团有限公司",
+      "city": null,
+      "revenueHundredYuan": 111706855,
+      "sourceCity": "绵阳"
+    },
+    {
+      "rank": 77,
+      "name": "中国电子科技集团第十研究所",
+      "city": null,
+      "revenueHundredYuan": 110755331,
+      "sourceCity": "成都"
+    },
+    {
+      "rank": 78,
+      "name": "宜宾天原包装有限责任公司",
+      "city": null,
+      "revenueHundredYuan": 110127958,
+      "sourceCity": "宜宾"
+    },
+    {
+      "rank": 79,
+      "name": "绵阳市商业银行股份有限公司",
+      "city": null,
+      "revenueHundredYuan": 109227977,
+      "sourceCity": "绵阳"
+    },
+    {
+      "rank": 80,
+      "name": "四川省旅游投资集团有限责任公司",
+      "city": null,
+      "revenueHundredYuan": 109037444,
+      "sourceCity": "成都"
+    },
+    {
+      "rank": 81,
+      "name": "成都交通投资集团有限公司",
+      "city": null,
+      "revenueHundredYuan": 108942946,
+      "sourceCity": "成都"
+    },
+    {
+      "rank": 82,
+      "name": "中国成达工程有限公司",
+      "city": null,
+      "revenueHundredYuan": 106535496,
+      "sourceCity": "成都"
+    },
+    {
+      "rank": 83,
+      "name": "泸州鑫阳钒钛钢铁有限公司",
+      "city": null,
+      "revenueHundredYuan": 104626320,
+      "sourceCity": "泸州"
+    },
+    {
+      "rank": 84,
+      "name": "四川成渝高速公路股份有限公司",
+      "city": null,
+      "revenueHundredYuan": 103621747,
+      "sourceCity": "成都"
+    },
+    {
+      "rank": 85,
+      "name": "中国电力工程顾问集团西南电力设计院有限公司",
+      "city": null,
+      "revenueHundredYuan": 100755133,
+      "sourceCity": "成都"
+    },
+    {
+      "rank": 86,
+      "name": "四川川煤华荣能源有限责任公司",
+      "city": null,
+      "revenueHundredYuan": 98215900,
+      "sourceCity": "攀枝花"
+    },
+    {
+      "rank": 87,
+      "name": "国家能源集团四川发电有限公司",
+      "city": null,
+      "revenueHundredYuan": 95843374,
+      "sourceCity": "成都"
+    },
+    {
+      "rank": 88,
+      "name": "凉山矿业股份有限公司",
+      "city": null,
+      "revenueHundredYuan": 95615665,
+      "sourceCity": "凉山"
+    },
+    {
+      "rank": 89,
+      "name": "中核建中核燃料元件有限公司",
+      "city": null,
+      "revenueHundredYuan": 93075000,
+      "sourceCity": "宜宾"
+    },
+    {
+      "rank": 90,
+      "name": "四川省乐山市福华农科投资集团有限责任公司",
+      "city": "乐山",
+      "revenueHundredYuan": 92896357,
+      "sourceCity": "乐山"
+    },
+    {
+      "rank": 91,
+      "name": "绵阳惠科光电科技有限公司",
+      "city": "绵阳",
+      "revenueHundredYuan": 92819405,
+      "sourceCity": "绵阳"
+    },
+    {
+      "rank": 92,
+      "name": "四川省高宇集团有限公司",
+      "city": null,
+      "revenueHundredYuan": 92272855,
+      "sourceCity": "成都"
+    },
+    {
+      "rank": 93,
+      "name": "雅安君禾铜业有限公司",
+      "city": "雅安",
+      "revenueHundredYuan": 90267228,
+      "sourceCity": "雅安"
+    },
+    {
+      "rank": 94,
+      "name": "四川港投港口集团有限公司",
+      "city": null,
+      "revenueHundredYuan": 89620257,
+      "sourceCity": "泸州"
+    },
+    {
+      "rank": 95,
+      "name": "四川省交通运输集团有限责任公司",
+      "city": null,
+      "revenueHundredYuan": 88183840,
+      "sourceCity": "成都"
+    },
+    {
+      "rank": 96,
+      "name": "四川省通信产业服务有限公司",
+      "city": null,
+      "revenueHundredYuan": 88000200,
+      "sourceCity": "成都"
+    },
+    {
+      "rank": 97,
+      "name": "延长壳牌（四川）石油有限公司",
+      "city": null,
+      "revenueHundredYuan": 86328680,
+      "sourceCity": "成都"
+    },
+    {
+      "rank": 98,
+      "name": "泸州市兴泸投资集团有限公司",
+      "city": null,
+      "revenueHundredYuan": 85671698,
+      "sourceCity": "泸州"
+    },
+    {
+      "rank": 99,
+      "name": "中邮人寿保险股份有限公司四川分公司",
+      "city": null,
+      "revenueHundredYuan": 83299561,
+      "sourceCity": "成都"
+    },
+    {
+      "rank": 100,
+      "name": "四川越盛能源集团有限公司",
+      "city": null,
+      "revenueHundredYuan": 82397631,
+      "sourceCity": "成都"
+    }
+  ]
+}

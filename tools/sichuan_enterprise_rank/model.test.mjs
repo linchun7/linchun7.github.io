@@ -16,8 +16,9 @@ test('five published editions have exact source totals, dates and stable ranks',
     assert.equal(m.fiscalYear,m.edition-1);
     assert.equal(m.count,100);
     assert.equal(m.hasCity,true);
-    assert.equal(cityAllLabel(m),m.edition<2024?'全部注册地':'全部地区');
-    if(m.edition<2024)assert.equal(record.rows.filter(r=>r.city).length,m.cityCoverage);
+    assert.equal(cityAllLabel(m),'全部注册地');
+    assert.equal(record.rows.filter(r=>r.city).length,m.cityCoverage);
+    if(m.edition>=2024)assert.ok(record.rows.every(r=>typeof r.sourceCity==='string' && r.sourceCity));
     assert.ok(m.sources.length && m.sources.every(s=>s.url.startsWith('https://')));
     const rows=validateEdition(record.rows,m);
     datasets.set(m.edition,rows);
