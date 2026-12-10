@@ -63,3 +63,16 @@ test('embedded editions preserve source precision and only connect evidenced ide
   assert.notEqual(identityKey('中国东方电气集团有限公司',2021),identityKey('东方电气股份有限公司',2022));
   assert.deepEqual(rows.get(2025).map(r=>r.revenueHundredYuan),datasets.get(2025).map(r=>r.revenueHundredYuan));
 });
+
+test('documented history names resolve both ways and missing editions are not bridged for rank change', ()=>{
+  const data=Object.fromEntries(meta.editions.map(m=>[m.edition,datasets.get(m.edition).map(r=>m.hasCity?[r.name,r.revenueHundredYuan,r.city]:[r.name,r.revenueHundredYuan])]));
+  const rows=unpackEditions(data,meta), latest=compareEdition(rows.get(2025),rows.get(2024));
+  assert.equal(query(latest,{search:'四川新派餐饮管理有限公司'})[0].delta,-2);
+  assert.equal(query(rows.get(2021),{search:'四川新派餐饮管理集团有限公司'})[0].name,'四川新派餐饮管理有限公司');
+  assert.equal(query(rows.get(2022),{search:'四川省交通建设集团有限责任公司'})[0].rank,38);
+  assert.equal(query(compareEdition(rows.get(2024),rows.get(2023)),{search:'四川省交通建设集团股份有限公司'})[0].delta,null);
+  assert.equal(query(compareEdition(rows.get(2022),rows.get(2021)),{search:'四川邦泰投资有限责任公司'})[0].delta,18);
+  assert.equal(query(rows.get(2021),{search:'成都城建投资管理集团有限责任公司'})[0].rank,47);
+  assert.equal(query(rows.get(2021),{search:'国机重型装备集团股份有限公司'})[0].rank,75);
+  assert.equal(latest.find(r=>r.rank===52).delta,null);
+});
