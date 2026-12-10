@@ -666,6 +666,17 @@
       "note": "2021年底设立；地址证据不改变榜方营收口径。"
     },
     {
+      "rank": 19,
+      "name": "东方电气股份有限公司",
+      "city": "成都",
+      "method": "issuer-disclosure-register",
+      "source": "https://static.cninfo.com.cn/finalpage/2022-04-16/1212940969.PDF#page=95",
+      "corroboration": [
+        "https://www.dec-ltd.cn/__local/7/72/83/E7AD4A51866BE9C5E6BA44138E9_FB320F40_8E5BC4.pdf?e=.pdf#page=5"
+      ],
+      "note": "2021年度审计附注明确注册地址在成都市高新区西芯大道18号；此为上市股份公司，不套用其母公司集团地址。"
+    },
+    {
       "rank": 20,
       "name": "四川德胜集团钒钛有限公司",
       "city": "乐山",
@@ -688,6 +699,17 @@
         "https://gxq.cq.gov.cn/zwgk_202/fdzdgknr/yjya/ydqk/202606/t20260616_15756372.html"
       ],
       "note": "2022 北京政府交易主体行政区域，青岛法人机构地址及重庆政府公开调查原件同代码、同城。"
+    },
+    {
+      "rank": 23,
+      "name": "中国水利水电第七工程局有限公司",
+      "city": "成都",
+      "method": "same-entity-registration-continuity",
+      "source": "https://static.sse.com.cn/disclosure/bond/announcement/company/c/382462871508636683182445.pdf#page=46",
+      "corroboration": [
+        "https://static.sse.com.cn/bond/bridge2/disclosure/announcement/c/202310/035769_20231025_QBXP.pdf#page=44"
+      ],
+      "note": "2020年该公司债券募集说明书及2023年法律意见列同一住所成都市郫都区郫筒镇北大街成灌东路349号；后者载统一社会信用代码91510000201827469M。"
     },
     {
       "rank": 24,
@@ -1201,6 +1223,17 @@
         "https://static.cninfo.com.cn/finalpage/2022-01-08/1212122217.PDF#page=8"
       ],
       "note": "发行人财务附注明确2018改制更名后的登记地，非蜀道高速。"
+    },
+    {
+      "rank": 19,
+      "name": "中国东方电气集团有限公司",
+      "city": "成都",
+      "method": "issuer-disclosure-register",
+      "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2023/0404/2023040402424_c.pdf#page=4",
+      "corroboration": [
+        "https://static.cninfo.com.cn/finalpage/2023-07-01/1217180004.PDF#page=68"
+      ],
+      "note": "2023年榜单发布前，港交所与巨潮披露均明确该母公司集团注册地址为成都市金牛区蜀汉路333号；不以东方电气股份有限公司代证。"
     },
     {
       "rank": 20,
@@ -1778,6 +1811,18 @@
       "method": "same-entity-registration-continuity"
     },
     {
+      "rank": 31,
+      "name": "信息产业电子第十一设计研究院科技工程股份有限公司",
+      "city": "成都",
+      "source": "https://static.cninfo.com.cn/finalpage/2025-01-14/1222321218.PDF#page=2",
+      "corroboration": [
+        "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=10424641&stockid=600667",
+        "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=10995808"
+      ],
+      "note": "2024中报和年度上市母公司披露本子公司本身的成都双林路251号法定住所，2025交易文件明确‘注册地址’和本体统一代码915101002019764990。",
+      "method": "same-entity-registration-continuity"
+    },
+    {
       "rank": 32,
       "name": "成都蛟龙港",
       "city": "成都",
@@ -1794,6 +1839,19 @@
         "https://static.cninfo.com.cn/finalpage/2023-06-14/1217065950.PDF#page=4"
       ],
       "note": "2024跟踪评级明确泸州江阳注册地址；报告同主体FY2023营收314.85亿吻合2024榜。非泸州产业发展投资集团；2025的注册时点暂另追。",
+      "method": "same-entity-registration-continuity"
+    },
+    {
+      "rank": 35,
+      "name": "中铁二十三局集团有限公司",
+      "city": "成都",
+      "source": "https://pdf.dfcfw.com/pdf/H2_AN202412231641400688_1.pdf#page=2",
+      "corroboration": [
+        "https://pdsyx.zfcg.henan.gov.cn/cmsweb81e27e/pdsyx/cgxx/fzfcggg/webinfo/2025/11/1883789.htm",
+        "https://lei.bloomberg.com/leis/view/300300HKQOLMTR7PAM96",
+        "https://gcjs.ggzyjy.weihai.cn/wz/PortalQDManage/ShareResources/CorpInfo?corpGuid=1ca5405d-a5bc-4409-b184-c34055cd7379"
+      ],
+      "note": "2024-02建立的LEI及威海公共交易法人资料与蜀道装备2024-12公告为同一名称、代码91510100740338242L及成都高新区注册地址，另有2025采购同址。",
       "method": "same-entity-registration-continuity"
     },
     {
@@ -1897,6 +1955,18 @@
         "https://qxb-pdf-osscache.qixin.com/AnBaseinfo/b9a5365bdd0cb661cb629a6eb648651f.pdf#page=34"
       ],
       "note": "2024西南联交所转让方本主体营业地址线 + 年度审计附注明列资阳市雁江区注册地址、统一代码91512000MA63U50LXM。交易所应核转让方标题，不引用它的国家出资企业。",
+      "method": "same-entity-registration-continuity"
+    },
+    {
+      "rank": 58,
+      "name": "成都轨道交通集团有限公司",
+      "city": "成都",
+      "source": "https://static.sse.com.cn/disclosure/bond/announcement/company/c/new/2024-01-16/240490_20240116_GZF3.pdf#page=31",
+      "corroboration": [
+        "https://static.sse.com.cn/disclosure/bond/announcement/company/c/new/2024-07-09/241177_20240709_PZWK.pdf#page=7",
+        "https://static.sse.com.cn/disclosure/bond/announcement/company/c/new/2025-04-29/241177_20250429_B55G.pdf#page=7"
+      ],
+      "note": "同版发布前上交所发行人募集说明书明确住所（注册地）为成都市金牛区蜀汉路158号；2024年评级同址，不混同地铁运营子公司或办公地址。",
       "method": "same-entity-registration-continuity"
     },
     {
@@ -2364,6 +2434,31 @@
       "method": "same-entity-registration-continuity"
     },
     {
+      "rank": 34,
+      "name": "信息产业电子第十一设计研究院科技工程股份有限公司",
+      "city": "成都",
+      "source": "https://static.cninfo.com.cn/finalpage/2025-01-14/1222321218.PDF#page=2",
+      "corroboration": [
+        "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=10424641&stockid=600667",
+        "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=10995808"
+      ],
+      "note": "2024中报和年度上市母公司披露本子公司本身的成都双林路251号法定住所，2025交易文件明确‘注册地址’和本体统一代码915101002019764990。",
+      "method": "same-entity-registration-continuity"
+    },
+    {
+      "rank": 38,
+      "name": "中铁二十三局集团有限公司",
+      "city": "成都",
+      "source": "https://pdf.dfcfw.com/pdf/H2_AN202412231641400688_1.pdf#page=2",
+      "corroboration": [
+        "https://pdsyx.zfcg.henan.gov.cn/cmsweb81e27e/pdsyx/cgxx/fzfcggg/webinfo/2025/11/1883789.htm",
+        "https://lei.bloomberg.com/leis/view/300300HKQOLMTR7PAM96",
+        "https://gcjs.ggzyjy.weihai.cn/wz/PortalQDManage/ShareResources/CorpInfo?corpGuid=1ca5405d-a5bc-4409-b184-c34055cd7379"
+      ],
+      "note": "2024-02建立的LEI及威海公共交易法人资料与蜀道装备2024-12公告为同一名称、代码91510100740338242L及成都高新区注册地址，另有2025采购同址。",
+      "method": "same-entity-registration-continuity"
+    },
+    {
       "rank": 39,
       "name": "德阳发展控股集团有限公司",
       "city": "德阳",
@@ -2414,6 +2509,17 @@
       "method": "same-edition-private-ranking-register",
       "source": "https://www.cnpp.cn/focus/3530324.html",
       "announcement": "https://www.acfic.org.cn/gdgslgz/sc/bjgslgz/202511/t20251107_322405.html"
+    },
+    {
+      "rank": 54,
+      "name": "成都红旗连锁股份有限公司",
+      "city": "成都",
+      "source": "https://static.cninfo.com.cn/finalpage/2025-04-19/1223142268.PDF#page=80",
+      "corroboration": [
+        "https://static.cninfo.com.cn/finalpage/2026-04-17/1225113028.PDF#page=3"
+      ],
+      "note": "公司FY2024年报直接列其注册地址高新西区迪康大道7号，后续正式交易公告同址。",
+      "method": "same-entity-registration-continuity"
     },
     {
       "rank": 58,
@@ -2517,6 +2623,17 @@
         "https://webadm.suse.edu.cn/_s80/2025/0521/c3533a195076/page.psp"
       ],
       "note": "深交所申报原件披露本法人统一代码91511521MABRXF1M9Q及宜宾登记地址；近榜期官方资料证明宜宾仍同。"
+    },
+    {
+      "rank": 74,
+      "name": "成都轨道交通集团有限公司",
+      "city": "成都",
+      "source": "https://static.sse.com.cn/disclosure/bond/announcement/company/c/new/2025-08-28/138542_20250828_KRTH.pdf#page=11",
+      "corroboration": [
+        "https://static.sse.com.cn/disclosure/bond/announcement/company/c/new/2025-04-29/241177_20250429_B55G.pdf#page=7"
+      ],
+      "note": "发行人审计标准财务报表明确成都金牛蜀汉路158号及2022本体营业执照信用代码；不套地铁运营子公司。",
+      "method": "same-entity-registration-continuity"
     },
     {
       "rank": 76,
