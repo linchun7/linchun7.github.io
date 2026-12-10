@@ -1,0 +1,21 @@
+.sichuan-all .filters{align-items:end}
+.sichuan-all .filter-field[hidden],.sichuan-all [hidden]{display:none!important}
+.sichuan-all .bank-table [data-col="city"]{text-align:left}
+.sichuan-all .bank-table [data-col="revenueWan"],.sichuan-all .bank-table [data-col="delta"]{white-space:nowrap}
+.sichuan-all .table-scroll{max-height:none}
+.sichuan-all .enterprise-details{border:1px solid #d6e1ec;border-radius:14px;max-width:min(680px,calc(100% - 28px));width:100%;padding:20px 22px 28px;max-height:85vh;color:#23354a}
+.sichuan-all .enterprise-details::backdrop{background:#13243a70}
+.sichuan-all .detail-heading{display:flex;align-items:start;justify-content:space-between;gap:12px;margin-bottom:10px}
+.sichuan-all .detail-heading h2{margin:0;font-size:1.18rem}
+.sichuan-all .detail-heading button{border:1px solid #c8d4e0;background:#f6f9fc;border-radius:7px;min-width:44px;min-height:44px;font-size:1.3rem;line-height:1;cursor:pointer;color:inherit}
+.sichuan-all .detail-table{width:100%;text-align:left;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.sichuan-all .detail-table th,.sichuan-all .detail-table td{border-bottom:1px solid #e5edf5;padding:8px 5px}
+.sichuan-all .detail-table td:last-child,.sichuan-all .detail-table th:last-child{text-align:right}
+.sichuan-all .workspace{position:relative}.sichuan-all .result-tools{display:flex;align-items:center;gap:6px;position:absolute;right:8px;top:0;z-index:3;color:#50657a;font-size:.85rem}.sichuan-all .result-tools:has(button:not([hidden])){background:#fff;border:1px solid #d6e1ec;border-radius:6px;padding:4px 8px}
+.sichuan-all .rank-mobile-mode{padding:0}
+.sichuan-all .result-tools [role="alert"]:empty{display:none}
+.sichuan-all .source-block li+li{margin-top:.25em}
+.sichuan-all :focus-visible{outline:2px solid #2365a3;outline-offset:2px}
+@media(max-width:600px){.sichuan-all .detail-table{font-size:.85rem}.sichuan-all .enterprise-details{padding-inline:12px}.sichuan-all .result-tools{padding-inline:10px}}
+
+@media(max-width:600px){.sichuan-all .rank-mobile-mode:not(:has(:checked)) + [data-rank-mobile] [data-col=delta]{display:none}}
