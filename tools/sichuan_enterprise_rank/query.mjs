@@ -141,11 +141,11 @@ function showCompany(row) {
   const wrap=make('div',undefined,{class:'enterprise-history-wrap'});wrap.append(table);
   body.replaceChildren(facts,wrap);
   if (joint) {
-    const source = loadedYear===2022 ? 'https://imgcdn.scol.com.cn/NEWS_E966FEF68322937EA3A6FB2087ED9B9C.JPG' : loadedYear===2023 ? 'https://imgcdn.scol.com.cn/NEWS_ABFB92379782FD242C20BE728F0064B3.JPG' : null;
+    const source = loadedYear===2022 ? 'https://imgcdn.scol.com.cn/NEWS_E966FEF68322937EA3A6FB2087ED9B9C.JPG' : loadedYear===2023 ? 'https://imgcdn.scol.com.cn/NEWS_ABFB92379782FD242C20BE728F0064B3.JPG' : loadedYear===2024 ? 'https://www.sctyzx.gov.cn/tzzx/202410/54310159.html' : null;
     const note=make('p',source
-      ? '成都蛟龙投资有限责任公司、成都蛟龙经济开发有限公司联合申报。城市来自同期四川民企榜，不代表两家各自的工商登记。'
+      ? loadedYear===2024 ? '此为榜单合报名。城市来自同期四川民企榜，不等同于单一法人的工商登记。' : '成都蛟龙投资有限责任公司、成都蛟龙经济开发有限公司联合申报。城市来自同期四川民企榜，不代表两家各自的工商登记。'
       : '此为榜单合报名，不等同于单一法人。未补录注册地，不比较跨年名次。',{class:'history-source-name'});
-    if (source) note.append(' ',make('a','民企榜原图',{href:source}));
+    if (source) note.append(' ',make('a',loadedYear===2024?'民企榜发布':'民企榜原图',{href:source}));
     body.append(note);
   }
   const evidence=names && historyEvidenceFor(id);
