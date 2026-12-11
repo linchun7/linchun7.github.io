@@ -321,8 +321,13 @@ try {
         await search.fill('');
         if (known) await city.selectOption('');
       }
+      // The joint detail tests above change filters and dialog focus; restart the baseline checks from the public URL.
+      await page.goto(sichuanComprehensiveURL);
+      await city.locator('option[value="宜宾"]').waitFor({state:'attached'});
       await city.selectOption('宜宾');
-      assert.equal(await rows.getByRole('button',{name:'中核建中核燃料元件有限公司',exact:true}).count(),1);
+      const yibinFuel = rows.getByRole('button',{name:'中核建中核燃料元件有限公司',exact:true});
+      await yibinFuel.waitFor({state:'attached'});
+      assert.equal(await yibinFuel.count(),1);
       await city.selectOption('成都');
       assert.equal(await rows.count(), 60);
       for (const name of ['中国石油天然气股份有限公司四川销售分公司', '四川省交通运输集团有限责任公司', '太平人寿保险有限公司四川分公司']) {
