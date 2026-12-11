@@ -110,6 +110,35 @@ try {
       assert.deepEqual(historyYears, priorYears);
       await privateCityPage.locator('#companyDetail form button').click();
     }
+    const aliasRow = async (year, term, name, rank) => {
+      await privateSearch.fill('');
+      await privateEdition.selectOption(year);
+      await privateSearch.fill(term);
+      assert.equal(await rows.locator('[data-col=name] button').count(), name ? 1 : 0, term);
+      if (!name) return;
+      const row = rows.filter({ has: privateCityPage.getByRole('button', { name, exact: true }) });
+      assert.equal(await row.count(), 1, term);
+      assert.equal((await row.locator('.rank-value').textContent()).trim(), rank, term);
+      return row;
+    };
+    const quxin = '四川渠心科技集团有限公司';
+    await aliasRow('2026', '广东心里程投资集团有限公司', quxin, '9');
+    await city.selectOption('成都市');
+    assert.equal(await rows.getByRole('button', { name: quxin, exact: true }).count(), 0);
+    await city.selectOption('达州市');
+    assert.equal(await rows.getByRole('button', { name: quxin, exact: true }).count(), 1);
+    await city.selectOption('');
+    await aliasRow('2022', '广东心里程投资集团有限公司', quxin, '9');
+    const shengxin = '盛新锂能集团股份有限公司';
+    await aliasRow('2023', '广东威华股份有限公司', shengxin, '30');
+    await aliasRow('2026', '深圳盛新锂能集团股份有限公司', shengxin, '79');
+    const dekang = '四川德康控股集团有限公司';
+    await aliasRow('2026', '四川德盛荣和实业有限公司', dekang, '8');
+    await aliasRow('2024', '四川德盛荣和实业集团有限公司', null);
+    await aliasRow('2024', '四川德康农牧食品集团股份有限公司', '四川德康农牧食品集团股份有限公司', '26');
+    await aliasRow('2026', '心里程控股集团有限公司', null);
+    await privateSearch.fill('');
+    assert.equal(await rows.count(), 100);
   } finally {
     await privateCityPage.close();
   }
