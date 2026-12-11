@@ -2,6 +2,18 @@
   "latest": 2025,
   "editions": [
     {
+      "edition": 2020,
+      "fiscalYear": 2019,
+      "count": 100,
+      "hasCity": false,
+      "sources": [
+        {
+          "label": "四川日报·四川在线刊载完整名单",
+          "url": "https://sichuan.scol.com.cn/ggxw/202101/58011923.html"
+        }
+      ]
+    },
+    {
       "edition": 2021,
       "fiscalYear": 2020,
       "count": 100,

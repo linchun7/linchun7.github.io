@@ -1,4 +1,4 @@
-import {cityAllLabel, cityLabel, compareEdition, formatRevenue, historyEvidenceFor, identityKey, mainSource, query, sortFields, unpackEditions} from './model.mjs?v=6';
+import {cityAllLabel, cityLabel, compareEdition, formatRevenue, historyEvidenceFor, identityKey, mainSource, query, sameHistoryScope, sortFields, unpackEditions} from './model.mjs?v=7';
 const $ = id => document.getElementById(id);
 const {manifest,documents} = JSON.parse($('rankManifest').textContent);
 const metaByYear = new Map(manifest.editions.map(meta => [meta.edition, meta]));
@@ -87,6 +87,8 @@ function changeYear(year, initial=false) {
   cityBox.value=state.city;
   $('cityColumn').hidden=!meta.hasCity;
   $('cityField').hidden=!meta.hasCity;
+  $('registrationNote').hidden=!meta.hasCity;
+  $('archiveNote').hidden=year!==2020;
   $('cityFilterLabel').textContent=cityLabel(meta);
   $('cityColumn').querySelector('[data-sort=city]').firstChild.nodeValue=cityLabel(meta)+' ';
   updateSources(meta);
@@ -107,7 +109,7 @@ function showCompany(row) {
   const id=identityKey(row.name,loadedYear);
   $('detailTitle').textContent=row.name;
   $('detailMessage').textContent=loadedYear+' 年版 · 第 '+row.rank+' 名';
-  const history=manifest.editions.slice().reverse().flatMap(meta=>{
+  const history=manifest.editions.filter(meta=>sameHistoryScope(loadedYear,meta.edition)).reverse().flatMap(meta=>{
     const r=editions.get(meta.edition).find(r=>identityKey(r.name,meta.edition)===id);
     return r ? [{meta,row:r}] : [];
   });

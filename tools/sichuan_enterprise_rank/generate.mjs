@@ -38,7 +38,7 @@ const page = `<!doctype html>
 <link rel="stylesheet" href="../annual_rankings/bank-ui-overrides.css?v=7">
 <link rel="stylesheet" href="../annual_rankings/mobile-table.css?v=1">
 <link rel="stylesheet" href="./query.css?v=2">
-<script type="module" src="./query.mjs?v=8"></script>
+<script type="module" src="./query.mjs?v=9"></script>
 <script src="../annual_rankings/mobile-table.js?v=1" defer></script>
 </head>
 <body class="enterprise-ranking sichuan sichuan-all" data-ranking-name="四川企业 100 强">
@@ -68,7 +68,8 @@ ${rowHtml}
 </tbody></table><p id="emptyResult" hidden>没有符合条件的企业。</p></div>
 <div class="workspace-footer">
 <p class="source-summary" id="datasetSource">来源：四川省企业联合会、四川省企业家协会 · <a href="${esc(source.url)}">${newest.edition} 年版榜单</a></p>
-<p>注册地据登记及公开披露资料补录；未确认的以「—」显示。</p>
+<p id="registrationNote">注册地据登记及公开披露资料补录；未确认的以「—」显示。</p>
+<p id="archiveNote" hidden>2020 年版按原榜收录，未与后续版次作比较。</p>
 <p>按对应统计年度的营业收入排名。“较上年”由本站计算，仅比较连续上榜的同一主体；已确认的更名可接续，合并形成的新主体不接续。</p>
 </div></section>
 </main>

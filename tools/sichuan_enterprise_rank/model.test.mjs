@@ -1,23 +1,27 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
-import {cityAllLabel, compareEdition, formatRevenue, identityKey, key, query, unpackEditions, validateEdition} from './model.mjs';
+import {cityAllLabel, compareEdition, formatRevenue, identityKey, key, query, sameHistoryScope, unpackEditions, validateEdition} from './model.mjs';
 const read = async n => JSON.parse(await readFile(new URL(n,import.meta.url),'utf8'));
 const meta = await read('./data/index.json');
 const datasets = new Map();
-const totals = [27923791800,31561432773,36391910400,33748855648,34347062920];
-const cutoffs = [53563400,54188369,56513700,75921700,82397631];
-test('five published editions have exact source totals, dates and stable ranks', async ()=>{
-  assert.deepEqual(meta.editions.map(m=>m.edition), [2021,2022,2023,2024,2025]);
+const totals = [23778601800,27923791800,31561432773,36391910400,33748855648,34347062920];
+const cutoffs = [39542000,53563400,54188369,56513700,75921700,82397631];
+test('six published editions have exact source totals, dates and stable ranks', async ()=>{
+  assert.deepEqual(meta.editions.map(m=>m.edition), [2020,2021,2022,2023,2024,2025]);
   assert.equal(meta.latest,2025);
   for(const [i,m] of meta.editions.entries()){
     const record = await read('./data/'+m.edition+'.json');
     assert.equal(record.edition,m.edition);
     assert.equal(m.fiscalYear,m.edition-1);
     assert.equal(m.count,100);
-    assert.equal(m.hasCity,true);
-    assert.equal(cityAllLabel(m),'全部注册地');
-    assert.equal(record.rows.filter(r=>r.city).length,m.cityCoverage);
+    assert.equal(m.hasCity,m.edition!==2020);
+    if (m.hasCity) {
+      assert.equal(cityAllLabel(m),'全部注册地');
+      assert.equal(record.rows.filter(r=>r.city).length,m.cityCoverage);
+    } else {
+      assert.ok(record.rows.every(r=>!Object.hasOwn(r,'city') && !Object.hasOwn(r,'sourceCity')));
+    }
     if(m.edition>=2024)assert.ok(record.rows.every(r=>typeof r.sourceCity==='string' && r.sourceCity));
     assert.ok(m.sources.length && m.sources.every(s=>s.url.startsWith('https://')));
     const rows=validateEdition(record.rows,m);
@@ -108,10 +112,23 @@ test('public entry omits registration verification progress in all editions', as
   assert.match(html, /未确认的以「—」显示/);
   assert.match(html, /“较上年”由本站计算/);
   const embedded = JSON.parse(html.match(/<script type="application\/json" id="rankManifest">([^<]+)<\/script>/)[1]);
-  assert.equal(embedded.manifest.editions.length, 5);
+  assert.equal(embedded.manifest.editions.length, 6);
   for (const edition of embedded.manifest.editions) {
     assert.equal(embedded.documents[edition.edition].length, 100);
     assert.equal(edition.fiscalYear, edition.edition - 1);
     assert.ok(!Object.hasOwn(edition, 'cityCoverage'));
   }
+});
+
+test('keeps 2020 in its own history scope and preserves 2021 and later rank changes', ()=>{
+  const archived=datasets.get(2020).map(r=>({...r,edition:2020}));
+  const next=datasets.get(2021).map(r=>({...r,edition:2021}));
+  const later=datasets.get(2022).map(r=>({...r,edition:2022}));
+  assert.deepEqual([archived[0].name,archived[0].revenueHundredYuan,archived.at(-1).name,archived.at(-1).revenueHundredYuan],
+    ['新希望集团有限公司',1618870600,'四川省高宇集团有限公司',39542000]);
+  assert.equal(compareEdition(next,archived).every(r=>r.delta===null),true);
+  assert.equal(compareEdition(archived,undefined).every(r=>r.delta===null),true);
+  assert.ok(compareEdition(later,next).some(r=>r.delta!==null));
+  assert.deepEqual(meta.editions.filter(m=>sameHistoryScope(2020,m.edition)).map(m=>m.edition),[2020]);
+  assert.deepEqual(meta.editions.filter(m=>sameHistoryScope(2021,m.edition)).map(m=>m.edition),[2021,2022,2023,2024,2025]);
 });
