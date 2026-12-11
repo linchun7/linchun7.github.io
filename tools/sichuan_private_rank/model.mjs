@@ -28,10 +28,25 @@ export function validateRows(doc,e) {
 const keys=new Set(["rank","name","city","sector","revenueWan"]);
 const collator=new Intl.Collator("zh-CN");
 const normalize=s=>s.normalize("NFKC").replace(/\s+/g,"").toLocaleLowerCase("zh-CN");
+// Search aliases do not change the original rows or the shared year-to-year comparison.
+const searchAliasPairs=[
+  ["益海(广汉)粮油饲料有限公司","益海嘉里(广汉)粮油食品工业有限公司"],
+  ["中建凯德电子工程设计有限公司","楷德电子工程设计有限公司"],
+  ["四川四环锌锗科技有限公司","四川盛屯锌锗科技有限公司"],
+  ["四川龙蟒矿冶有限责任公司","龙佰四川矿冶有限公司"],
+  ["成都极米科技股份有限公司","极米科技股份有限公司"],
+  ["帝欧家居集团股份有限公司","帝欧水华集团股份有限公司"],
+  ["四川领吉汽车制造有限公司","四川领克汽车制造有限公司"],
+  ["四川德胜集团钒钛有限公司","四川省方大钒钛集团有限责任公司"]
+];
+const searchAliases=new Map(searchAliasPairs.flatMap(pair=>{
+  const [a,b]=pair.map(normalize);
+  return [[a,b],[b,a]];
+}));
 export function queryRows(rows, search, sort, direction, columns) {
   const filter=normalize(search), fields=["name",...columns];
   const key=keys.has(sort)?sort:"rank";
-  return rows.filter(r=>fields.some(f=>r[f] && normalize(r[f]).includes(filter))).sort((a,b)=>{
+  return rows.filter(r=>fields.some(f=>r[f] && normalize(r[f]).includes(filter)) || searchAliases.get(normalize(r.name))?.includes(filter)).sort((a,b)=>{
     const x=a[key], y=b[key];
     if(x==null || y==null) return (x==null)-(y==null) || a.rank-b.rank;
     const c=typeof x==="number"?x-y:collator.compare(x,y);

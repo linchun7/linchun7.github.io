@@ -211,3 +211,34 @@ test("keeps the verified Yihai and Kaide histories scoped to the Sichuan private
   assert.match(html,/益海嘉里\(广汉\)粮油食品工业有限公司<\/td>[^\n]+>↓ 2<\/span>/);
   assert.match(html,/楷德电子工程设计有限公司<\/td>[^\n]+>↓ 23<\/span>/);
 });
+
+test("search aliases use the same legal entity without changing any original rows",()=>{
+  const pairs=[
+    ["益海(广汉)粮油饲料有限公司","益海嘉里(广汉)粮油食品工业有限公司",[0,56,53,70,81,83]],
+    ["中建凯德电子工程设计有限公司","楷德电子工程设计有限公司",[0,0,91,0,71,94]],
+    ["四川四环锌锗科技有限公司","四川盛屯锌锗科技有限公司",[43,53,56,62,47,46]],
+    ["四川龙蟒矿冶有限责任公司","龙佰四川矿冶有限公司",[79,80,70,67,73,92]],
+    ["成都极米科技股份有限公司","极米科技股份有限公司",[84,73,81,0,0,0]],
+    ["帝欧家居集团股份有限公司","帝欧水华集团股份有限公司",[0,48,83,100,0,0]],
+    ["四川领吉汽车制造有限公司","四川领克汽车制造有限公司",[0,0,47,34,41,18]],
+    ["四川德胜集团钒钛有限公司","四川省方大钒钛集团有限责任公司",[5,5,6,8,8,0]]
+  ];
+  const negatives=["方大钢铁","方大特钢","云南方大钒钛新材料有限公司","四川省方大钒钛集团攀枝花煤化工有限公司","致欧家居科技股份有限公司","四川帝欧水华企业管理有限公司","成都蛟龙港","成都蛟龙投资有限责任公司","龙佰四川钛业有限公司","吉利四川商用车有限公司"];
+  for(const e of editions){
+    const rows=validateRows(json(e.file),e);
+    const ask=q=>queryRows(rows,q,"rank","asc",e.columns);
+    assert.deepEqual(ask(""),rows);
+    for(const [oldName,newName,ranks] of pairs){
+      const rank=ranks[e.edition-2021];
+      for(const q of [oldName,newName]){
+        const hits=ask(q);
+        assert.equal(hits.length,rank?1:0,q);
+        if(rank)assert.strictEqual(hits[0],rows.find(r=>r.rank===rank));
+      }
+    }
+    for(const q of negatives){
+      const term=q.normalize("NFKC");
+      assert.deepEqual(ask(q),rows.filter(r=>["name",...e.columns].some(f=>r[f]?.normalize("NFKC").includes(term))));
+    }
+  }
+});
