@@ -1,4 +1,4 @@
-import {cityAllLabel, cityLabel, compareEdition, editionSummary, formatRevenue, historyEvidenceFor, identityKey, isArchiveEdition, mainSource, query, sameHistoryScope, sortFields, unpackEditions} from './model.mjs?v=9';
+import {cityAllLabel, cityLabel, compareEdition, displayCity, editionSummary, formatRevenue, historyEvidenceFor, identityKey, isArchiveEdition, isJointRankingEntry, mainSource, query, sameHistoryScope, sortFields, unpackEditions} from './model.mjs?v=10';
 const $ = id => document.getElementById(id);
 const {manifest,documents} = JSON.parse($('rankManifest').textContent);
 const metaByYear = new Map(manifest.editions.map(meta => [meta.edition, meta]));
@@ -53,7 +53,7 @@ function paint() {
     const b = companyButton(r);
     const delta = r.delta == null ? '—' : r.delta === 0 ? '持平' : (r.delta > 0 ? '↑ ' : '↓ ') + Math.abs(r.delta);
     tr.append(cell(make('span', String(r.rank), {class:'rank-value'}),'rank'), cell(b,'name'));
-    if (meta.hasCity) tr.append(cell(r.city||'—','city'));
+    if (meta.hasCity) tr.append(cell(displayCity(r),'city'));
     tr.append(cell(formatRevenue(r.revenueHundredYuan),'revenueWan'), cell(make('span',delta,{class:'change '+(r.delta > 0 ? 'up' : r.delta < 0 ? 'down' : 'same')}),'delta'));
     rows.append(tr);
   }
@@ -115,17 +115,18 @@ function showCompany(row) {
   const id=identityKey(row.name,loadedYear);
   $('detailTitle').textContent=row.name;
   $('detailMessage').textContent=loadedYear+' 年版 · 第 '+row.rank+' 名';
-  const history=manifest.editions.filter(meta=>sameHistoryScope(loadedYear,meta.edition)).reverse().flatMap(meta=>{
+  const joint=isJointRankingEntry(row);
+  const history=manifest.editions.filter(meta=>joint ? meta.edition===loadedYear : sameHistoryScope(loadedYear,meta.edition)).reverse().flatMap(meta=>{
     const r=editions.get(meta.edition).find(r=>identityKey(r.name,meta.edition)===id);
     return r ? [{meta,row:r}] : [];
   });
   const facts=make('dl',undefined,{class:'rank-detail-facts'});
   function fact(label,value){facts.append(make('dt',label),make('dd',value));}
-  if(row.city)fact(cityLabel(metaByYear.get(loadedYear)),row.city);
+  if(row.city)fact(joint?'民企榜载注册地':cityLabel(metaByYear.get(loadedYear)),row.city);
   fact('营业收入（万元）',formatRevenue(row.revenueHundredYuan));
   const body=$('detailBody');
   const table=make('table',undefined,{class:'history-table'});
-  table.createCaption().textContent='历年上榜记录';
+  table.createCaption().textContent=joint?'本年上榜记录':'历年上榜记录';
   const names=history.some(x=>x.row.name!==row.name);
   const withCity=history.some(x=>x.row.city);
   const headings=table.createTHead().insertRow();
@@ -135,10 +136,18 @@ function showCompany(row) {
   for(const rec of history){
     const tr=rows.insertRow();
     if(rec.meta.edition===loadedYear)tr.className='current-history-row';
-    for(const value of [rec.meta.edition+' 年版',String(rec.row.rank),...(names?[rec.row.name]:[]),...(withCity?[rec.row.city ? rec.row.city+(rec.meta.cityKind==='registeredSupplement'?'（注册地）':'（原榜）') : '—']:[]),formatRevenue(rec.row.revenueHundredYuan)])tr.insertCell().textContent=value;
+    for(const value of [rec.meta.edition+' 年版',String(rec.row.rank),...(names?[rec.row.name]:[]),...(withCity?[rec.row.city ? rec.row.city+(joint?'（民企榜载）':rec.meta.cityKind==='registeredSupplement'?'（注册地）':'（原榜）') : '—']:[]),formatRevenue(rec.row.revenueHundredYuan)])tr.insertCell().textContent=value;
   }
   const wrap=make('div',undefined,{class:'enterprise-history-wrap'});wrap.append(table);
   body.replaceChildren(facts,wrap);
+  if (joint) {
+    const source = loadedYear===2022 ? 'https://imgcdn.scol.com.cn/NEWS_E966FEF68322937EA3A6FB2087ED9B9C.JPG' : loadedYear===2023 ? 'https://imgcdn.scol.com.cn/NEWS_ABFB92379782FD242C20BE728F0064B3.JPG' : loadedYear===2024 ? 'https://www.sctyzx.gov.cn/tzzx/202410/54310159.html' : null;
+    const note=make('p',source
+      ? loadedYear===2024 ? '此为榜单合报名。城市来自同期四川民企榜，不等同于单一法人的工商登记。' : '成都蛟龙投资有限责任公司、成都蛟龙经济开发有限公司联合申报。城市来自同期四川民企榜，不代表两家各自的工商登记。'
+      : '此为榜单合报名，不等同于单一法人。未补录注册地，不比较跨年名次。',{class:'history-source-name'});
+    if (source) note.append(' ',make('a',loadedYear===2024?'民企榜发布':'民企榜原图',{href:source}));
+    body.append(note);
+  }
   const evidence=names && historyEvidenceFor(id);
   if(evidence){
     const [description,url]=evidence;

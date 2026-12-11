@@ -50,6 +50,7 @@ test('2022–2025 comparison remains same-identity and adjacent-edition only', (
     assert.equal(changes.length,100);
     assert.ok(changes.some(r => r.delta !== null));
     assert.deepEqual(changes.map(r => r.delta),rows.map(r => {
+      if (r.name === '成都蛟龙港') return null; // Joint entry, not one year-over-year entity.
       const before = expected.get(identityKey(r.name,year));
       return before == null ? null : before - r.rank;
     }));
