@@ -14,6 +14,11 @@ test('2019 restores 100 original ranks without declaring a verified fiscal year 
   assert.equal(manifest.latest, 2025);
   const meta = manifest.editions.find(m => m.edition === 2019);
   assert.equal(meta.releaseDate, '2019-12-17');
+  assert.equal(meta.estimatedFiscalYear, undefined);
+  assert.deepEqual(meta.sources.map(s => [s.label, new URL(s.url).hostname]), [
+    ['封面新闻刊载完整名单', 'finance.sina.cn'],
+    ['同期发布会名单（镜像，仅核企业及次序）', 'qccdata.qichacha.com'],
+  ]);
   assert.equal(meta.fiscalYear, undefined);
   assert.equal(meta.hasCity, false);
   assert.equal(editionSummary(meta, 100), '2019 年版 · 发布于 2019-12-17 · 100 / 100 家');
