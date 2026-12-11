@@ -1,5 +1,5 @@
 import {readFile, writeFile} from 'node:fs/promises';
-import {cityAllLabel, cityLabel, compareEdition, formatRevenue, mainSource, unpackEditions} from './model.mjs';
+import {cityAllLabel, cityLabel, compareEdition, editionSummary, formatRevenue, mainSource, unpackEditions} from './model.mjs';
 const read = async name => JSON.parse(await readFile(new URL(name, import.meta.url),'utf8'));
 const manifest = await read('./data/index.json');
 const publicManifest = {...manifest, editions: manifest.editions.map(({cityCoverage, ...edition})=>edition)};
@@ -16,7 +16,7 @@ const svgOpen='<svg data-sort-icon viewBox="0 0 24 24" fill="none" stroke="curre
 const arrows = active => svgOpen + (active ? '<path d="m5 12 7-7 7 7"/><path d="M12 19V5"/>' : '<path d="m21 16-4 4-4-4"/><path d="M17 20V4"/><path d="m3 8 4-4 4 4"/><path d="M7 4v16"/>')+'</svg>';
 const header = (field, name, attr='') => '<th scope="col" '+attr+'><button data-sort="'+field+'" type="button" disabled>'+name+' '+arrows(field==='rank')+'</button></th>';
 const defaultDesc='四川省企业联合会、四川省企业家协会发布的历年四川企业 100 强综合榜。查看营业收入、所在地区、名次变化及企业历年记录。';
-const summary = newest.edition+' 年版 · 统计 '+newest.fiscalYear+' 年 · '+newest.count+' / '+newest.count+' 家';
+const summary = editionSummary(newest, newest.count);
 const source = mainSource(newest);
 const cityOptions = '<option value="">'+cityAllLabel(newest)+'</option>'+[...new Set((editions.get(newest.edition)||[]).map(r=>r.city).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'zh-CN')).map(c=>'<option value="'+esc(c)+'">'+esc(c)+'</option>').join('');
 const rowHtml = rows.map(r => {
@@ -38,7 +38,7 @@ const page = `<!doctype html>
 <link rel="stylesheet" href="../annual_rankings/bank-ui-overrides.css?v=7">
 <link rel="stylesheet" href="../annual_rankings/mobile-table.css?v=1">
 <link rel="stylesheet" href="./query.css?v=2">
-<script type="module" src="./query.mjs?v=9"></script>
+<script type="module" src="./query.mjs?v=10"></script>
 <script src="../annual_rankings/mobile-table.js?v=1" defer></script>
 </head>
 <body class="enterprise-ranking sichuan sichuan-all" data-ranking-name="四川企业 100 强">

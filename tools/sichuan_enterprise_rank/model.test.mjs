@@ -5,17 +5,17 @@ import {cityAllLabel, compareEdition, formatRevenue, identityKey, key, query, sa
 const read = async n => JSON.parse(await readFile(new URL(n,import.meta.url),'utf8'));
 const meta = await read('./data/index.json');
 const datasets = new Map();
-const totals = [23778601800,27923791800,31561432773,36391910400,33748855648,34347062920];
-const cutoffs = [39542000,53563400,54188369,56513700,75921700,82397631];
-test('six published editions have exact source totals, dates and stable ranks', async ()=>{
-  assert.deepEqual(meta.editions.map(m=>m.edition), [2020,2021,2022,2023,2024,2025]);
+const totals = [24089614200,23778601800,27923791800,31561432773,36391910400,33748855648,34347062920];
+const cutoffs = [34620000,39542000,53563400,54188369,56513700,75921700,82397631];
+test('seven published editions have exact source totals, dates and stable ranks', async ()=>{
+  assert.deepEqual(meta.editions.map(m=>m.edition), [2019,2020,2021,2022,2023,2024,2025]);
   assert.equal(meta.latest,2025);
   for(const [i,m] of meta.editions.entries()){
     const record = await read('./data/'+m.edition+'.json');
     assert.equal(record.edition,m.edition);
-    assert.equal(m.fiscalYear,m.edition-1);
+    if(m.edition===2019)assert.equal(m.fiscalYear,undefined); else assert.equal(m.fiscalYear,m.edition-1);
     assert.equal(m.count,100);
-    assert.equal(m.hasCity,m.edition!==2020);
+    assert.equal(m.hasCity,m.edition>=2021);
     if (m.hasCity) {
       assert.equal(cityAllLabel(m),'全部注册地');
       assert.equal(record.rows.filter(r=>r.city).length,m.cityCoverage);
@@ -112,10 +112,10 @@ test('public entry omits registration verification progress in all editions', as
   assert.match(html, /未确认的以「—」显示/);
   assert.match(html, /“较上年”由本站计算/);
   const embedded = JSON.parse(html.match(/<script type="application\/json" id="rankManifest">([^<]+)<\/script>/)[1]);
-  assert.equal(embedded.manifest.editions.length, 6);
+  assert.equal(embedded.manifest.editions.length, 7);
   for (const edition of embedded.manifest.editions) {
     assert.equal(embedded.documents[edition.edition].length, 100);
-    assert.equal(edition.fiscalYear, edition.edition - 1);
+    if(edition.edition===2019)assert.equal(edition.fiscalYear,undefined); else assert.equal(edition.fiscalYear, edition.edition - 1);
     assert.ok(!Object.hasOwn(edition, 'cityCoverage'));
   }
 });

@@ -2,6 +2,18 @@
   "latest": 2025,
   "editions": [
     {
+      "edition": 2019,
+      "releaseDate": "2019-12-17",
+      "count": 100,
+      "hasCity": false,
+      "sources": [
+        {
+          "label": "封面新闻刊载完整名单",
+          "url": "https://finance.sina.cn/2019-12-17/detail-iihnzhfz6504060.d.html"
+        }
+      ]
+    },
+    {
       "edition": 2020,
       "fiscalYear": 2019,
       "count": 100,

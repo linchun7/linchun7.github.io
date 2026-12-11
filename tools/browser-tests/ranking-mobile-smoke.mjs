@@ -284,6 +284,19 @@ try {
       }
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), true);
 
+      await page.goto(sichuanComprehensiveURL + '?year=2019');
+      await page.waitForFunction(() => document.querySelector('#resultStatus').textContent.startsWith('2019 年版 · 发布于 2019-12-17'));
+      assert.equal(await rows.count(), 100);
+      assert.equal(await city.isVisible(), false);
+      assert.equal(await rows.first().locator('[data-col=revenueWan]').textContent(), '13,117,718.00');
+      assert.equal(await rows.last().locator('[data-col=revenueWan]').textContent(), '346,200.00');
+      assert.deepEqual(new Set(await rows.locator('[data-col=delta]').allTextContents()), new Set(['—']));
+      await page.reload();
+      await page.waitForFunction(() => document.querySelector('#resultStatus').textContent.startsWith('2019 年版'));
+      await search.fill('四川长虹电子控股集团');
+      await rows.getByRole('button',{name:'四川长虹电子控股集团有限公司',exact:true}).click();
+      assert.deepEqual(await page.locator('#detailHistory tr td:first-child').allTextContents(), ['2019 年版']);
+      await page.locator('#companyDetails').getByRole('button',{name:'关闭详情'}).click();
       await page.goto(sichuanComprehensiveURL + '?year=2020');
       await page.waitForFunction(() => document.querySelector('#resultStatus').textContent.startsWith('2020 年版 · 统计 2019 年'));
       assert.equal(await rows.count(), 100);
@@ -304,7 +317,7 @@ try {
       assert.deepEqual(new Set(await rows.locator('[data-col=delta]').allTextContents()),new Set(['—']));
       await search.fill('通威集团');
       await rows.getByRole('button',{name:'通威集团有限公司',exact:true}).click();
-      assert.ok(!(await page.locator('#detailHistory tr td:first-child').allTextContents()).includes('2020 年版'));
+      assert.ok(!(await page.locator('#detailHistory tr td:first-child').allTextContents()).some(y=>y==='2020 年版'||y==='2019 年版'));
       assert.deepEqual(rankDataRequests,[]);
     } finally {
       await page.close();
