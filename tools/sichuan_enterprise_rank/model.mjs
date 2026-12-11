@@ -23,10 +23,11 @@ const identityEvidence = new Map([
 ]);
 export const historyEvidenceFor = id => identityEvidence.get(id);
 export const identityKey = (name, edition) => aliases.get(edition+':'+key(name)) ?? key(name);
-export const isArchiveEdition = year => year === 2019 || year === 2020;
+export const isArchiveEdition = year => year === 2012 || year === 2019 || year === 2020;
 export function editionSummary(meta, count) {
   const period = meta.releaseDate ? '发布于 ' + meta.releaseDate : '统计 ' + meta.fiscalYear + ' 年';
-  return meta.edition + ' 年版 · ' + period + ' · ' + count + ' / ' + meta.count + ' 家';
+  const inferred = Number.isInteger(meta.estimatedFiscalYear) ? ' · 统计期据同期资料推定为 ' + meta.estimatedFiscalYear + ' 年' : '';
+  return meta.edition + ' 年版 · ' + period + inferred + ' · ' + count + ' / ' + meta.count + ' 家';
 }
 export function historicalNameMatches(name, search, edition) {
   const needle = key(search).toLowerCase(), id = identityKey(name, edition);

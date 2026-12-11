@@ -56,3 +56,20 @@ test('2022–2025 comparison remains same-identity and adjacent-edition only', (
   }
   assert.equal(editionSummary(manifest.editions.find(m => m.edition===2025),100),'2025 年版 · 统计 2024 年 · 100 / 100 家');
 });
+
+
+test('2012 is an isolated reproduction with explicit inferred period and stable exact source values', () => {
+  const meta = manifest.editions.find(m => m.edition === 2012);
+  assert.equal(meta.fiscalYear, undefined);
+  assert.equal(meta.estimatedFiscalYear, 2011);
+  assert.equal(meta.hasCity, false);
+  assert.equal(editionSummary(meta, 100), '2012 年版 · 发布于 2012-11-28 · 统计期据同期资料推定为 2011 年 · 100 / 100 家');
+  assert.deepEqual(meta.sources.slice(0, 2).map(s => s.label), ['完整名单（公开转载）', '同期发布报道']);
+  const rows = editions.get(2012);
+  assert.deepEqual([rows[0].revenueHundredYuan, rows[96].revenueHundredYuan, rows[99].revenueHundredYuan], [765536900, 13969500, 12440000]);
+  assert.equal(rows.reduce((sum, r) => sum + r.revenueHundredYuan, 0), 12469006400);
+  assert.ok(docs[2012].rows.every(r => !Object.hasOwn(r, 'city') && !Object.hasOwn(r, 'sourceCity')));
+  const adjacentDummy = rows.map(r => ({ ...r, edition: 2011 }));
+  assert.ok(compareEdition(rows, adjacentDummy).every(r => r.delta === null));
+  assert.deepEqual(manifest.editions.filter(m => sameHistoryScope(2012, m.edition)).map(m => m.edition), [2012]);
+});
