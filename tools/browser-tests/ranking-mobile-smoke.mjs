@@ -2308,7 +2308,7 @@ try {
   const archivedProfileCases = [
     ['2006', '国元证券有限责任公司', /2001 年成立/, /由北京化二吸收合并/],
     ['2005', '中国科技证券有限责任公司', /2002 年获准筹建/, /部分证券经纪业务由安信证券受让/],
-    ['2008', '上海远东证券有限公司', null, /新时代证券吸收合并完成工商变更/],
+    ['2008', '上海远东证券有限公司', null, /2008 年获准由新时代证券吸收合并；2009 年完成相关工商变更/],
   ];
   for (const [year, company, origin, event] of archivedProfileCases) {
     await selectBrokerYear(ownershipPage, year);
@@ -3892,7 +3892,7 @@ try {
     ["新疆证券有限责任公司","1998 年 12 月，证监会批准新疆证券公司增资改制，更名为新疆证券有限责任公司。",null],
     ["河北证券有限责任公司",null,["2006-01-13","风险处置：被纳入风险处置，由广发证券托管。"]],
     ["中富证券有限责任公司","2000 年 3 月，原中富证券经纪有限责任公司获准开业；2002 年 2 月登记更名为中富证券有限责任公司。",null],
-    ["北京证券有限责任公司",null,["2006-08-30","业务许可撤销：证监会撤销其证券经纪业务许可；2007 年 2 月，其他证券业务许可也被撤销。"]],
+    ["北京证券有限责任公司",null,["2006-08-30","业务许可撤销：向招商证券出售部分经纪业务资产后，证监会撤销其证券经纪业务许可；2007 年 2 月，其他证券业务许可也被撤销。"]],
     ["广发北方证券经纪有限责任公司","2001 年 10 月获准开业，为广发证券控股的独立证券法人。",null],
     ["天和证券经纪有限公司","2002 年 2 月获准筹建。",null],
   ];
@@ -3922,6 +3922,9 @@ try {
     };
     try {
       await loadCopyYear(2025);
+      await openCopy('财达证券股份有限公司');
+      assert.match(await dialog.locator('.detail-profile-origin').innerText(), /前身为 1995 年成立的河北财达证券公司，2002 年 4 月转制设立河北财达证券经纪有限责任公司/);
+      await closeCopy();
       for (const c of materialCopyCases) {
         await openCopy(c.name);
         if (c.origin) assert.equal(await dialog.locator('.detail-profile-origin').innerText(), c.origin);
@@ -3947,8 +3950,10 @@ try {
           assert.equal(await important.count(), 0);
         } else {
           assert.equal(await dialog.locator('.detail-company-history').count(), 0);
-          assert.equal(await important.locator('dd').count(), 1);
+          const oldHebei = name === '河北证券有限责任公司';
+          assert.equal(await important.locator('dd').count(), oldHebei ? 2 : 1);
           await eventAt(...event);
+          if (oldHebei) await eventAt('2007-03-07', '资产转让：与财达经纪签约出售证券类资产；双方为独立法人。');
         }
         if (name === '北京证券有限责任公司') assert.match(await dialog.locator('.detail-reference-notes').innerText(), /与现同名公司是不同法人/);
         await closeCopy();
