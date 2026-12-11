@@ -242,6 +242,9 @@ try {
     assert.ok(publicRankManifest.manifest.editions.every(edition => !Object.hasOwn(edition, 'cityCoverage')));
     assert.equal((await staticSichuan.locator('#resultRows td[data-col=city]').allTextContents()).filter(v=>v==='—').length, 5);
     assert.equal(await staticSichuan.locator('link[rel=canonical]').getAttribute('href'), 'https://www.linchun.com.cn/tools/sichuan_enterprise_rank/');
+    await staticSichuan.goto(base + '/posts/1a0b935c.html');
+    const dongfangElectric = staticSichuan.locator('tbody tr').filter({ has: staticSichuan.getByRole('cell', { name:'东方电气股份有限公司', exact:true }) });
+    assert.deepEqual(await dongfangElectric.locator('td').allTextContents(), ['19','东方电气股份有限公司','4782000','-','-','-','-']);
   } finally {
     await staticSichuan.close();
   }
