@@ -137,17 +137,48 @@ try {
     await aliasRow('2024', '四川德盛荣和实业集团有限公司', null);
     await aliasRow('2024', '四川德康农牧食品集团股份有限公司', '四川德康农牧食品集团股份有限公司', '26');
     await aliasRow('2026', '心里程控股集团有限公司', null);
-    assert.equal(await privateCityPage.locator('script[type=module][src="query.mjs?v=22"]').count(), 1);
+    assert.equal(await privateCityPage.locator('script[type=module][src="query.mjs?v=23"]').count(), 1);
     await aliasRow('2025', '四川豫恒实业有限公司', null);
     await aliasRow('2025', '广元中孚高精铝材有限公司', '广元中孚高精铝材有限公司', '92');
     await aliasRow('2024', '四川新希望农业股份有限公司', null);
     await aliasRow('2024', '新希望控股集团有限公司', '新希望控股集团有限公司', '1');
     await aliasRow('2026', '成都天齐实业（集团）有限公司', null);
     await aliasRow('2026', '张家港天齐锂业有限公司', null);
+    const libaoOld = '宜宾锂宝新材料有限公司';
+    const libaoNew = '宜宾锂宝新材料股份有限公司';
+    await aliasRow('2023', libaoNew, libaoOld, '66');
+    const libao = await aliasRow('2024', libaoNew, libaoOld, '76');
+    assert.equal((await libao.locator('.rank-delta').textContent()).trim(), '↓ 10');
+    await aliasRow('2025', libaoNew, null);
+    await aliasRow('2026', libaoOld, null);
+    await aliasRow('2024', '广州锂宝新材料有限公司', null);
+    await aliasRow('2024', '宜宾光原锂电材料有限公司', null);
+    await aliasRow('2025', '成都市新都化工股份有限公司', '成都云图控股股份有限公司', '19');
+    await aliasRow('2026', '成都云图生活电子商务有限公司', null);
+    await aliasRow('2022', '四川雅化实业集团有限公司', '四川雅化实业集团股份有限公司', '62');
+    await aliasRow('2026', '四川雅化实业集团运输有限公司', null);
+    const hongqiOld = '成都红旗连锁有限公司';
+    const hongqiNew = '成都红旗连锁股份有限公司';
+    const hongqi = await aliasRow('2024', hongqiOld, hongqiNew, '23');
+    assert.equal((await hongqi.locator('.rank-delta').textContent()).trim(), '↓ 4');
+    await aliasRow('2021', hongqiOld, hongqiNew, '15');
+    await aliasRow('2025', hongqiOld, null);
+    await aliasRow('2024', '成都红旗商厦有限责任公司', null);
+    await aliasRow('2024', '成都红旗资产管理（集团）有限公司', null);
+    const wineOld = '四川壹玖壹玖酒类供应链管理股份有限公司';
+    const wineNew = '壹玖壹玖酒类平台科技股份有限公司';
+    const wine = await aliasRow('2025', wineOld, wineNew, '93');
+    assert.equal((await wine.locator('.rank-delta').textContent()).trim(), '↓ 18');
+    await aliasRow('2021', wineOld, wineNew, '50');
+    await aliasRow('2026', wineOld, null);
+    await aliasRow('2025', '壹玖壹玖集团有限公司', null);
+    await aliasRow('2025', '成都壹玖壹玖酒类供应链管理有限公司', null);
     for (const [term, name, rank, delta, history] of [
       ['四川豫恒实业有限公司', '四川中孚科技发展有限公司', '44', '-', ['2025']],
       ['四川新希望农业股份有限公司', '新希望六和股份有限公司', '3', '持平', ['2025','2024']],
       ['四川天齐锂业股份有限公司', '天齐锂业股份有限公司', '38', '↓ 11', ['2025','2024','2023','2022','2021','2020']],
+      ['成都市新都化工股份有限公司', '成都云图控股股份有限公司', '16', '↑ 3', ['2025','2024','2023']],
+      ['四川雅化实业集团有限公司', '四川雅化实业集团股份有限公司', '45', '↑ 4', ['2025','2024','2023','2022','2021','2020']],
     ]) {
       const row = await aliasRow('2026', term, name, rank);
       assert.equal((await row.locator('.rank-delta').textContent()).trim(), delta, term);
