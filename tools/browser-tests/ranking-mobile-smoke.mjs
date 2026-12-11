@@ -137,6 +137,26 @@ try {
     await aliasRow('2024', '四川德盛荣和实业集团有限公司', null);
     await aliasRow('2024', '四川德康农牧食品集团股份有限公司', '四川德康农牧食品集团股份有限公司', '26');
     await aliasRow('2026', '心里程控股集团有限公司', null);
+    assert.equal(await privateCityPage.locator('script[type=module][src="query.mjs?v=22"]').count(), 1);
+    await aliasRow('2025', '四川豫恒实业有限公司', null);
+    await aliasRow('2025', '广元中孚高精铝材有限公司', '广元中孚高精铝材有限公司', '92');
+    await aliasRow('2024', '四川新希望农业股份有限公司', null);
+    await aliasRow('2024', '新希望控股集团有限公司', '新希望控股集团有限公司', '1');
+    await aliasRow('2026', '成都天齐实业（集团）有限公司', null);
+    await aliasRow('2026', '张家港天齐锂业有限公司', null);
+    for (const [term, name, rank, delta, history] of [
+      ['四川豫恒实业有限公司', '四川中孚科技发展有限公司', '44', '-', ['2025']],
+      ['四川新希望农业股份有限公司', '新希望六和股份有限公司', '3', '持平', ['2025','2024']],
+      ['四川天齐锂业股份有限公司', '天齐锂业股份有限公司', '38', '↓ 11', ['2025','2024','2023','2022','2021','2020']],
+    ]) {
+      const row = await aliasRow('2026', term, name, rank);
+      assert.equal((await row.locator('.rank-delta').textContent()).trim(), delta, term);
+      await row.getByRole('button', { name, exact: true }).click();
+      const dialog = privateCityPage.locator('#companyDetail');
+      assert.equal(await dialog.locator('#companyDetailTitle').textContent(), name, term);
+      assert.deepEqual(await dialog.locator('#companyDetailBody tr td:first-child').allTextContents(), history, term);
+      await dialog.locator('form button').click();
+    }
     await privateSearch.fill('');
     assert.equal(await rows.count(), 100);
   } finally {
