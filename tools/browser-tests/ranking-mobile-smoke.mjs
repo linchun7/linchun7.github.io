@@ -203,6 +203,11 @@ try {
     assert.equal((await jinluRow.locator('.rank-delta').textContent()).trim(), '↓ 6');
     await aliasRow('2023', jinluOld, null);
     await aliasRow('2022', '四川省金路树脂有限公司', null);
+    await aliasRow('2024', '成都玖壹叁零网络科技有限公司', '成都星邦互娱网络科技有限公司', '73');
+    await aliasRow('2025', '成都玖壹叁零网络科技有限公司', null);
+    await aliasRow('2026', '成都倍特制药有限公司', '成都倍特药业股份有限公司', '96');
+    await aliasRow('2026', '四川沱牌集团有限公司', '四川沱牌舍得集团有限公司', '89');
+    await aliasRow('2026', '舍得酒业股份有限公司', null);
     for (const [term, name, rank, delta, history] of [
       ['四川豫恒实业有限公司', '四川中孚科技发展有限公司', '44', '-', ['2025']],
       ['四川新希望农业股份有限公司', '新希望六和股份有限公司', '3', '持平', ['2025','2024']],
@@ -240,7 +245,7 @@ try {
     assert.match(await staticSichuan.locator('.workspace-footer').textContent(), /“较上年”由本站计算/);
     const publicRankManifest = JSON.parse(await staticSichuan.locator('#rankManifest').textContent());
     assert.ok(publicRankManifest.manifest.editions.every(edition => !Object.hasOwn(edition, 'cityCoverage')));
-    assert.equal((await staticSichuan.locator('#resultRows td[data-col=city]').allTextContents()).filter(v=>v==='—').length, 5);
+    assert.equal((await staticSichuan.locator('#resultRows td[data-col=city]').allTextContents()).filter(v=>v==='—').length, 4);
     assert.equal(await staticSichuan.locator('link[rel=canonical]').getAttribute('href'), 'https://www.linchun.com.cn/tools/sichuan_enterprise_rank/');
     await staticSichuan.goto(base + '/posts/1a0b935c.html');
     const dongfangElectric = staticSichuan.locator('tbody tr').filter({ has: staticSichuan.getByRole('cell', { name:'东方电气股份有限公司', exact:true }) });
@@ -262,8 +267,8 @@ try {
       await city.selectOption('宜宾');
       assert.equal(await rows.getByRole('button',{name:'中核建中核燃料元件有限公司',exact:true}).count(),1);
       await city.selectOption('成都');
-      assert.equal(await rows.count(), 59);
-      for (const name of ['中国石油天然气股份有限公司四川销售分公司', '四川省交通运输集团有限责任公司']) {
+      assert.equal(await rows.count(), 60);
+      for (const name of ['中国石油天然气股份有限公司四川销售分公司', '四川省交通运输集团有限责任公司', '太平人寿保险有限公司四川分公司']) {
         const registeredRow = rows.filter({has:page.getByRole('button',{name,exact:true})});
         assert.equal(await registeredRow.count(), 1);
         assert.equal(await registeredRow.locator('[data-col=city]').textContent(), '成都');
@@ -339,6 +344,8 @@ try {
       assert.ok(await rows.count()>0);
       assert.ok((await rows.locator('[data-col=city]').allTextContents()).every(x=>x==='遂宁'));
       await city.selectOption('成都');
+      const taipingIn2023 = rows.filter({has:page.getByRole('button',{name:'太平人寿保险有限公司四川分公司',exact:true})});
+      assert.equal(await taipingIn2023.locator('[data-col=city]').textContent(), '成都');
       const newChengduRow = rows.filter({has:page.getByRole('button',{name:'四川新派餐饮管理有限公司',exact:true})});
       assert.equal(await newChengduRow.count(), 1);
       assert.equal(await newChengduRow.locator('[data-col=city]').textContent(), '成都');
