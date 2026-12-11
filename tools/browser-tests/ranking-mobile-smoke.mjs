@@ -247,7 +247,18 @@ try {
     assert.ok(publicRankManifest.manifest.editions.every(edition => !Object.hasOwn(edition, 'cityCoverage')));
     assert.equal((await staticSichuan.locator('#resultRows td[data-col=city]').allTextContents()).filter(v=>v==='—').length, 4);
     assert.equal(await staticSichuan.locator('link[rel=canonical]').getAttribute('href'), 'https://www.linchun.com.cn/tools/sichuan_enterprise_rank/');
-    await staticSichuan.goto(base + '/posts/1a0b935c.html');
+    for (const [year, articlePath, headers] of [
+      [2021, '/posts/757e4b51.html', ['排名', '公司名称', '营业收入（万元）']],
+      [2022, '/posts/1a0b935c.html', ['2022 版排名', '企业名称', '2021 年度营收（万元）', '2021 版排名', '2020 年度营收（万元）', '排名变化', '变化幅度']],
+    ]) {
+      await staticSichuan.goto(base + articlePath);
+      const title = year + ' 年版四川企业 100 强';
+      assert.equal(await staticSichuan.locator('h1.posttitle').textContent(), title);
+      assert.equal(await staticSichuan.title(), title);
+      assert.equal(await staticSichuan.locator('meta[property="og:title"]').getAttribute('content'), title);
+      assert.equal(await staticSichuan.locator('link[rel=canonical]').getAttribute('href'), 'https://www.linchun.com.cn' + articlePath);
+      assert.deepEqual(await staticSichuan.locator('table thead th').allTextContents(), headers);
+    }
     const dongfangElectric = staticSichuan.locator('tbody tr').filter({ has: staticSichuan.getByRole('cell', { name:'东方电气股份有限公司', exact:true }) });
     assert.deepEqual(await dongfangElectric.locator('td').allTextContents(), ['19','东方电气股份有限公司','4782000','-','-','-','-']);
   } finally {
