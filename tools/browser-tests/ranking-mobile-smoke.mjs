@@ -261,6 +261,19 @@ try {
     }
     const dongfangElectric = staticSichuan.locator('tbody tr').filter({ has: staticSichuan.getByRole('cell', { name:'东方电气股份有限公司', exact:true }) });
     assert.deepEqual(await dongfangElectric.locator('td').allTextContents(), ['19','东方电气股份有限公司','4782000','-','-','-','-']);
+    await staticSichuan.goto(base + '/posts/73c5ae0.html');
+    for (const [bank, caption, href] of [
+      ['渤海银行', '分行简介', 'https://www.cbhb.com.cn/cbhbank/jrwm/cdfx/index.shtml'],
+      ['长城华西银行', '官方网点分布', 'https://www.gwbank.com.cn/main/gywm/wdfb/index.html'],
+      ['第一商业银行（台湾）', '成都分行与开户资料', 'https://www.firstbank.com.tw/sites/fcb/zh_TW/1565683451624'],
+    ]) {
+      const row = staticSichuan.getByRole('row').filter({
+        has: staticSichuan.getByRole('cell', {name:bank, exact:true}),
+      });
+      assert.equal(await row.getByRole('link', {name:caption, exact:true}).getAttribute('href'), href);
+    }
+    assert.deepEqual(await staticSichuan.locator('[id="成都市银行机构速览"] + table tbody td:nth-child(2)').allTextContents(),
+      ['18', '19', '7', '15', '3']);
   } finally {
     await staticSichuan.close();
   }
