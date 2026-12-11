@@ -16,3 +16,28 @@ jobs:
       - run: node --test tools/insurance_rank/model.test.mjs
       - run: node --check tools/insurance_rank/preview.mjs
       - run: grep -q 'noindex,nofollow' tools/insurance_rank/index.html
+  browser:
+    if: github.head_ref == 'research/insurance-preview-synthetic-2025' || github.ref_name == 'research/insurance-preview-synthetic-2025'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox, webkit]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - run: npm install --ignore-scripts --no-package-lock --prefix tools/browser-tests
+      - working-directory: tools/browser-tests
+        run: npx --no-install playwright install --with-deps ${{ matrix.browser }}
+      - name: Test the preview through its HTML entry point
+        env:
+          PLAYWRIGHT_BROWSER: ${{ matrix.browser }}
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/insurance-preview-http.log 2>&1 &
+          trap 'kill $! 2>/dev/null || true' EXIT
+          for i in {1..30}; do
+            if curl -fsS http://127.0.0.1:8765/tools/insurance_rank/ >/dev/null; then break; fi
+            sleep 1
+          done
+          node tools/insurance_rank/browser-smoke.mjs
