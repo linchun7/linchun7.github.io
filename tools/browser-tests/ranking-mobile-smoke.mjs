@@ -2098,7 +2098,12 @@ try {
     assert.ok(shownAmounts.every(x => x !== '—' && x.trim()));
     await detail.getByRole('button', { name: '关闭详情' }).click();
   }
+  await setBrokerView(2005, '中信证券股份有限公司', '深圳');
+  assert.equal(await rowNamed('中信证券股份有限公司').count(), 1);
   for (const [year, query, name, expect, exclude] of [
+    [2005, '中信证券股份有限公司', '中信证券股份有限公司', /2000 年获批将注册地由北京迁至深圳/, null],
+    [2024, '国盛证券有限责任公司', '国盛证券有限责任公司', /被国盛金控吸收合并后，完成注销登记/, /广东佛山迁至江西南昌/],
+    [2025, '广州证券', '中信证券华南股份有限公司', /中信证券完成对广州证券的股权交割，广州证券同日更名为中信证券华南/, null],
     [2005, '天元', '天元证券经纪有限责任公司', /证监会批准江海证券吸收合并天元证券经纪/, /更名为九州|更名为天源/],
     [2005, '天源', '三江源证券经纪有限公司', /更名为九州证券有限公司/, /批准吸收合并天元/],
     [2006, '江海证券', '江海证券经纪有限责任公司', /获证监会批准吸收合并天元证券经纪/, /曾用名：天元/],
@@ -2117,6 +2122,10 @@ try {
     const msg = await detail.innerText();
     assert.match(msg, expect);
     if (exclude) assert.doesNotMatch(msg, exclude);
+    if (name === '中信证券华南股份有限公司') {
+      const dates = await detail.locator('.detail-important-changes dt').allTextContents();
+      assert.equal(dates.filter(date => date === '2020-01-10').length, 1);
+    }
     await detail.getByRole('button', { name: '关闭详情' }).click();
   }
   await setBrokerView(2014, '齐鲁证券（上海）资产管理');
@@ -2132,6 +2141,7 @@ try {
   await setBrokerView(2025, '国盛证券股份有限公司');
   await rowNamed('国盛证券股份有限公司').getByRole('button').click();
   await rosterPage.locator('#issuerDetail[open]').waitFor();
+  assert.match(await detail.innerText(), /2023 年，原国盛金控注册地由广东佛山迁至江西南昌/);
   const guoshengController = detail.locator('.detail-important-changes');
   assert.equal(await guoshengController.getByText('2025-12-31', { exact: true }).count(), 1);
   assert.match(await guoshengController.innerText(), /实际控制人由江西省交通运输厅变更为江西省国资委/);
