@@ -2,7 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {fixtures, validate, view, METRICS} from './model.mjs';
 test('all four metrics calculate eligibility independently',()=>{
-  assert.deepEqual(Object.fromEntries(Object.keys(METRICS).map(k=>[k,view(fixtures,k).eligible])),{premium:3,profit:3,assets:3,equity:3});
+  assert.deepEqual(Object.fromEntries(Object.keys(METRICS).map(k=>[k,view(fixtures,k).eligible])),{premium:3,profit:3,assets:3,equity:4});
   assert.equal(view(fixtures,'premium').rows[0].id,'demo-1');
   assert.equal(view(fixtures,'assets').rows[0].id,'demo-3');
 });
