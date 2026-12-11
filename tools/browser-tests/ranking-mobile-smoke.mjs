@@ -137,7 +137,7 @@ try {
     await aliasRow('2024', '四川德盛荣和实业集团有限公司', null);
     await aliasRow('2024', '四川德康农牧食品集团股份有限公司', '四川德康农牧食品集团股份有限公司', '26');
     await aliasRow('2026', '心里程控股集团有限公司', null);
-    assert.equal(await privateCityPage.locator('script[type=module][src="query.mjs?v=23"]').count(), 1);
+    assert.equal(await privateCityPage.locator('script[type=module][src="query.mjs?v=24"]').count(), 1);
     await aliasRow('2025', '四川豫恒实业有限公司', null);
     await aliasRow('2025', '广元中孚高精铝材有限公司', '广元中孚高精铝材有限公司', '92');
     await aliasRow('2024', '四川新希望农业股份有限公司', null);
@@ -173,6 +173,36 @@ try {
     await aliasRow('2026', wineOld, null);
     await aliasRow('2025', '壹玖壹玖集团有限公司', null);
     await aliasRow('2025', '成都壹玖壹玖酒类供应链管理有限公司', null);
+    const jinxiangOld = '四川金象化工股份有限公司';
+    const jinxiang = '四川金象化工产业集团股份有限公司';
+    const sairuiOld = '四川金圣赛瑞化工有限责任公司';
+    const sairui = '四川金象赛瑞化工股份有限公司';
+    await aliasRow('2021', jinxiangOld, null);
+    await aliasRow('2021', sairuiOld, sairui, '33');
+    await aliasRow('2022', sairuiOld, null);
+    const jinxiangRow = await aliasRow('2022', jinxiangOld, jinxiang, '39');
+    assert.equal((await jinxiangRow.locator('.rank-delta').textContent()).trim(), '-');
+    await aliasRow('2026', jinxiangOld, jinxiang, '39');
+    await aliasRow('2026', sairuiOld, null);
+    await aliasRow('2021', '新疆金象赛瑞煤化工科技有限公司', null);
+    const teway = '四川天味食品集团股份有限公司';
+    await aliasRow('2021', '四川天味食品股份有限公司', teway, '91');
+    await aliasRow('2021', '四川天味实业有限公司', teway, '91');
+    await aliasRow('2022', '四川天味实业有限公司', null);
+    const kelunOld = '四川科伦大药厂有限责任公司';
+    const kelun = '四川科伦药业股份有限公司';
+    await aliasRow('2023', kelunOld, null);
+    await aliasRow('2023', '四川科伦实业集团有限公司', '四川科伦实业集团有限公司', '7');
+    const kelunRow = await aliasRow('2024', kelunOld, kelun, '17');
+    assert.equal((await kelunRow.locator('.rank-delta').textContent()).trim(), '-');
+    await aliasRow('2025', kelunOld, kelun, '16');
+    const jinluOld = '四川金路集团股份有限公司';
+    const jinlu = '四川新金路集团股份有限公司';
+    await aliasRow('2021', jinluOld, jinlu, '94');
+    const jinluRow = await aliasRow('2022', jinluOld, jinlu, '100');
+    assert.equal((await jinluRow.locator('.rank-delta').textContent()).trim(), '↓ 6');
+    await aliasRow('2023', jinluOld, null);
+    await aliasRow('2022', '四川省金路树脂有限公司', null);
     for (const [term, name, rank, delta, history] of [
       ['四川豫恒实业有限公司', '四川中孚科技发展有限公司', '44', '-', ['2025']],
       ['四川新希望农业股份有限公司', '新希望六和股份有限公司', '3', '持平', ['2025','2024']],
