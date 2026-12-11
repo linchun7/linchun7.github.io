@@ -137,7 +137,7 @@ try {
     await aliasRow('2024', '四川德盛荣和实业集团有限公司', null);
     await aliasRow('2024', '四川德康农牧食品集团股份有限公司', '四川德康农牧食品集团股份有限公司', '26');
     await aliasRow('2026', '心里程控股集团有限公司', null);
-    assert.equal(await privateCityPage.locator('script[type=module][src="query.mjs?v=25"]').count(), 1);
+    assert.equal(await privateCityPage.locator('script[type=module][src="query.mjs?v=26"]').count(), 1);
     await aliasRow('2025', '四川豫恒实业有限公司', null);
     await aliasRow('2025', '广元中孚高精铝材有限公司', '广元中孚高精铝材有限公司', '92');
     await aliasRow('2024', '四川新希望农业股份有限公司', null);
