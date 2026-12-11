@@ -254,6 +254,29 @@ try {
         await search.fill('');
       }
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), true);
+
+      await page.goto(sichuanComprehensiveURL + '?year=2020');
+      await page.waitForFunction(() => document.querySelector('#resultStatus').textContent.startsWith('2020 年版 · 统计 2019 年'));
+      assert.equal(await rows.count(), 100);
+      assert.equal(await city.isVisible(), false);
+      assert.equal(await rows.first().locator('[data-col=revenueWan]').textContent(), '16,188,706.00');
+      assert.equal(await rows.last().locator('[data-col=revenueWan]').textContent(), '395,420.00');
+      assert.equal(await page.locator('#archiveNote').isVisible(), true);
+      assert.equal(await page.locator('#datasetSource a').getAttribute('href'), 'https://sichuan.scol.com.cn/ggxw/202101/58011923.html');
+      await page.reload();
+      await page.waitForFunction(() => document.querySelector('#resultStatus').textContent.startsWith('2020 年版'));
+      await search.fill('通威集团');
+      await rows.getByRole('button',{name:'通威集团有限公司',exact:true}).click();
+      assert.deepEqual(await page.locator('#detailHistory tr td:first-child').allTextContents(), ['2020 年版']);
+      await page.locator('#companyDetails').getByRole('button',{name:'关闭详情'}).click();
+      await search.fill('');
+      await edition.selectOption('2021');
+      await page.waitForFunction(() => document.querySelector('#resultStatus').textContent.startsWith('2021 年版'));
+      assert.deepEqual(new Set(await rows.locator('[data-col=delta]').allTextContents()),new Set(['—']));
+      await search.fill('通威集团');
+      await rows.getByRole('button',{name:'通威集团有限公司',exact:true}).click();
+      assert.ok(!(await page.locator('#detailHistory tr td:first-child').allTextContents()).includes('2020 年版'));
+      assert.deepEqual(rankDataRequests,[]);
     } finally {
       await page.close();
     }
