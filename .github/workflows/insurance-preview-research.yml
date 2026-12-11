@@ -1,0 +1,15 @@
+name: Synthetic insurance preview validation
+on:
+  push:
+    branches: ['research/insurance-preview-synthetic-2025']
+    paths: ['tools/insurance_rank/**', '.github/workflows/insurance-preview-research.yml']
+permissions:
+  contents: read
+jobs:
+  synthetic:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - run: node --test tools/insurance_rank/model.test.mjs
+      - run: node --check tools/insurance_rank/preview.mjs
+      - run: grep -q 'noindex,nofollow' tools/insurance_rank/index.html
