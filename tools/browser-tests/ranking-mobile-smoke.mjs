@@ -3433,6 +3433,50 @@ try {
         await page.goto(base + '/tools/broker_rank/?year=2025' + query);
         await page.waitForFunction(() => !document.querySelector('#editions').disabled && document.querySelector('#editions').value === '2025');
       };
+      for (const [name, province, city, officeProvince, officeCity] of [
+        ['华源证券股份有限公司', '青海', '西宁', '湖北', '武汉'],
+        ['华林证券股份有限公司', '西藏', '拉萨', '广东', '深圳'],
+        ['华龙证券股份有限公司', '甘肃', '兰州', '', ''],
+        ['金元证券股份有限公司', '海南', '海口', '广东', '深圳'],
+        ['川财证券有限责任公司', '四川', '成都', '', ''],
+        ['万和证券股份有限公司', '海南', '海口', '广东', '深圳'],
+      ]) {
+        const companyRow = rows.filter({ has: page.locator('.bank-name').getByText(name, { exact: true }) });
+        await openArea(brokerAreaQuery(province));
+        assert.equal(await region.inputValue(), province);
+        assert.equal(await companyRow.count(), 1, name);
+        await cityFilter.selectOption(city);
+        assert.equal(await companyRow.count(), 1, name);
+        assert.equal(await companyRow.locator('button .row-region').innerText(), province + ' · ' + city, name);
+        assert.equal(areaParams().get('province'), province);
+        assert.equal(areaParams().get('city'), city);
+        if (officeProvince) {
+          await openArea('&' + new URLSearchParams({ province: officeProvince, city: officeCity }));
+          assert.equal(await region.inputValue(), officeProvince);
+          if (officeCity === '武汉') {
+            assert.equal(areaParams().has('city'), false, 'no registered Wuhan city in this edition');
+          } else {
+            assert.equal(await cityFilter.inputValue(), officeCity);
+          }
+          assert.equal(await companyRow.count(), 0, name + ' office/HQ is not the registered city');
+        }
+      }
+      const openBroker2024Area = async (province, city) => {
+        await page.goto(base + '/tools/broker_rank/?year=2024&' + new URLSearchParams({ province, ...(city ? {city} : {}) }));
+        await page.waitForFunction(() => !document.querySelector('#editions').disabled && document.querySelector('#editions').value === '2024');
+        assert.equal(await region.inputValue(), province);
+        assert.equal(await cityFilter.inputValue(), city);
+      };
+      await openBroker2024Area('海南', '');
+      assert.equal(await company('万和证券股份有限公司').count(), 1);
+      await cityFilter.selectOption('海口');
+      assert.equal(await company('万和证券股份有限公司').locator('button .row-region').innerText(), '海南 · 海口');
+      await openBroker2024Area('广东', '深圳');
+      assert.equal(await company('万和证券股份有限公司').count(), 0);
+      await openBroker2024Area('四川', '成都');
+      for (const name of ['宏信证券有限责任公司', '川财证券有限责任公司']) {
+        assert.equal(await company(name).locator('button .row-region').innerText(), '四川 · 成都', name);
+      }
       await openArea(brokerAreaQuery('福建'));
       assert.equal(await region.inputValue(), '福建');
       assert.equal(await cityFilter.isVisible(), true);
