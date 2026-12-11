@@ -264,6 +264,24 @@ try {
       const search = page.locator('#companySearch');
       const edition = page.locator('#editions');
       await city.locator('option[value="成都"]').waitFor({ state: 'attached' });
+      for (const [year, name, rank, amount] of [
+        ['2021', '四川邦泰投资有限责任公司', '60', '1,164,030.00'],
+        ['2024', '成都世纪贸易有限公司', '26', '3,759,780.54'],
+      ]) {
+        await edition.selectOption(year);
+        await page.waitForFunction(year => document.querySelector('#resultStatus').textContent.startsWith(year + ' 年版'), year);
+        await city.selectOption('成都');
+        await search.fill(name);
+        assert.equal(await rows.count(), 1);
+        assert.equal(await rows.first().locator('[data-col=rank]').textContent(), rank);
+        assert.equal(await rows.first().locator('[data-col=city]').textContent(), '成都');
+        assert.equal(await rows.first().locator('[data-col=revenueWan]').textContent(), amount);
+        assert.equal(await rows.first().getByRole('button',{name,exact:true}).count(), 1);
+        await search.fill('');
+        await city.selectOption('');
+      }
+      await edition.selectOption('2025');
+      await page.waitForFunction(() => document.querySelector('#resultStatus').textContent.startsWith('2025 年版'));
       await city.selectOption('宜宾');
       assert.equal(await rows.getByRole('button',{name:'中核建中核燃料元件有限公司',exact:true}).count(),1);
       await city.selectOption('成都');
