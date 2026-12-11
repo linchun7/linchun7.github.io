@@ -240,7 +240,7 @@ try {
     assert.match(await staticSichuan.locator('.workspace-footer').textContent(), /“较上年”由本站计算/);
     const publicRankManifest = JSON.parse(await staticSichuan.locator('#rankManifest').textContent());
     assert.ok(publicRankManifest.manifest.editions.every(edition => !Object.hasOwn(edition, 'cityCoverage')));
-    assert.equal((await staticSichuan.locator('#resultRows td[data-col=city]').allTextContents()).filter(v=>v==='—').length, 7);
+    assert.equal((await staticSichuan.locator('#resultRows td[data-col=city]').allTextContents()).filter(v=>v==='—').length, 5);
     assert.equal(await staticSichuan.locator('link[rel=canonical]').getAttribute('href'), 'https://www.linchun.com.cn/tools/sichuan_enterprise_rank/');
   } finally {
     await staticSichuan.close();
@@ -259,7 +259,12 @@ try {
       await city.selectOption('宜宾');
       assert.equal(await rows.getByRole('button',{name:'中核建中核燃料元件有限公司',exact:true}).count(),1);
       await city.selectOption('成都');
-      assert.equal(await rows.count(), 57);
+      assert.equal(await rows.count(), 59);
+      for (const name of ['中国石油天然气股份有限公司四川销售分公司', '四川省交通运输集团有限责任公司']) {
+        const registeredRow = rows.filter({has:page.getByRole('button',{name,exact:true})});
+        assert.equal(await registeredRow.count(), 1);
+        assert.equal(await registeredRow.locator('[data-col=city]').textContent(), '成都');
+      }
       assert.equal(await rows.getByRole('button',{name:'中邮人寿保险股份有限公司四川分公司',exact:true}).count(),1);
       assert.equal(await rows.getByRole('button',{name:'四川中烟工业有限责任公司',exact:true}).count(),1);
       assert.equal(await rows.getByRole('button',{name:'陕西延长石油集团四川销售有限公司',exact:true}).count(),1);
@@ -351,7 +356,7 @@ try {
         assert.doesNotMatch(await page.locator('.workspace-footer').textContent(), /注册地已核|核对补录/);
         if (year === '2022') {
           await city.selectOption('成都');
-          for (const name of ['中嘉汽车制造（成都）有限公司', '太平人寿保险有限公司四川分公司']) {
+          for (const name of ['中嘉汽车制造（成都）有限公司', '太平人寿保险有限公司四川分公司', '中国石油天然气股份有限公司四川销售分公司']) {
             const newChengduRow = rows.filter({has:page.getByRole('button',{name,exact:true})});
             assert.equal(await newChengduRow.count(), 1);
             assert.equal(await newChengduRow.locator('[data-col=city]').textContent(), '成都');
