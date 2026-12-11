@@ -1,5 +1,7 @@
 name: Synthetic insurance preview validation
 on:
+  pull_request:
+    paths: ['tools/insurance_rank/**', '.github/workflows/insurance-preview-research.yml']
   push:
     branches: ['research/insurance-preview-synthetic-2025']
     paths: ['tools/insurance_rank/**', '.github/workflows/insurance-preview-research.yml']
@@ -7,6 +9,7 @@ permissions:
   contents: read
 jobs:
   synthetic:
+    if: github.head_ref == 'research/insurance-preview-synthetic-2025' || github.ref_name == 'research/insurance-preview-synthetic-2025'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
