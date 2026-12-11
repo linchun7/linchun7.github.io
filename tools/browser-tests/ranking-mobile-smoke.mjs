@@ -295,7 +295,7 @@ try {
       await page.waitForFunction(() => document.querySelector('#resultStatus').textContent.startsWith('2025 年版'));
       for (const [year,rank,amount,known] of [
         ['2021','35','2,545,036.00',false], ['2022','30','2,697,738.00',true],
-        ['2023','31','3,059,768.00',true], ['2024','32','3,396,366.00',false], ['2025','28','3,673,188.00',false],
+        ['2023','31','3,059,768.00',true], ['2024','32','3,396,366.00',true], ['2025','28','3,673,188.00',false],
       ]) {
         await edition.selectOption(year);
         await page.waitForFunction(y => document.querySelector('#resultStatus').textContent.startsWith(y+' 年版'),year);
@@ -309,7 +309,10 @@ try {
         await rows.first().getByRole('button',{name:'成都蛟龙港',exact:true}).click();
         const jointDetail=page.locator('#companyDetails');
         assert.equal(await jointDetail.locator('#detailHistory tr').count(),1);
-        if (known) {
+        if (year==='2024') {
+          assert.match(await jointDetail.textContent(),/城市来自同期四川民企榜/);
+          assert.equal(await jointDetail.getByRole('link',{name:'民企榜发布'}).count(),1);
+        } else if (known) {
           assert.match(await jointDetail.textContent(),/成都蛟龙投资有限责任公司、成都蛟龙经济开发有限公司联合申报/);
           assert.equal(await jointDetail.getByRole('link',{name:'民企榜原图'}).count(),1);
         } else assert.equal(await jointDetail.getByRole('link',{name:'民企榜原图'}).count(),0);
