@@ -242,3 +242,60 @@ test("search aliases use the same legal entity without changing any original row
     }
   }
 });
+
+// Search aliases must resolve to the original rows, without changing ranking data.
+{
+const index=validateIndex(JSON.parse(readFileSync(new URL("./data/index.json",import.meta.url),"utf8")));
+const groups=[
+  ["益海(广汉)粮油饲料有限公司","益海嘉里(广汉)粮油食品工业有限公司",[0,56,53,70,81,83]],
+  ["中建凯德电子工程设计有限公司","楷德电子工程设计有限公司",[0,0,91,0,71,94]],
+  ["四川四环锌锗科技有限公司","四川盛屯锌锗科技有限公司",[43,53,56,62,47,46]],
+  ["四川龙蟒矿冶有限责任公司","龙佰四川矿冶有限公司",[79,80,70,67,73,92]],
+  ["成都极米科技股份有限公司","极米科技股份有限公司",[84,73,81,0,0,0]],
+  ["帝欧家居集团股份有限公司","帝欧水华集团股份有限公司",[0,48,83,100,0,0]],
+  ["四川领吉汽车制造有限公司","四川领克汽车制造有限公司",[0,0,47,34,41,18]],
+  ["四川德胜集团钒钛有限公司","四川省方大钒钛集团有限责任公司",[5,5,6,8,8,0]],
+  ["广东心里程投资集团有限公司","四川渠心科技集团有限公司",[0,9,11,10,11,9]],
+  ["四川德康控股集团有限公司","四川德盛荣和实业集团有限公司","四川德盛荣和实业有限公司",[0,0,0,0,9,8]],
+  ["盛新锂能集团股份有限公司","广东威华股份有限公司","深圳盛新锂能集团股份有限公司",[0,0,30,48,88,79]]
+];
+const controls=[
+  ["心里程控股集团有限公司",[]],
+  ["广东心里程产业投资集团有限公司",[]],
+  ["深圳心里程投资有限公司",[]],
+  ["成都德盛荣和企业管理咨询有限公司",[]],
+  ["四川德康农牧食品集团股份有限公司",[0,0,24,26,0,0]],
+  ["致远锂业",[0,0,32,0,0,0]],
+  ["云南方大钒钛新材料有限公司",[]],
+  ["四川省方大钒钛集团攀枝花煤化工有限公司",[]],
+  ["方大钢铁",[]],
+  ["致欧家居科技股份有限公司",[]],
+  ["四川帝欧水华企业管理有限公司",[]],
+  ["成都蛟龙经济开发有限公司",[0,0,12,0,12,10]],
+  ["成都蛟龙港",[0,10,12,12,12,10]],
+  ["龙佰四川钛业有限公司",[73,76,87,0,0,0]]
+];
+
+for(const e of index){
+  test(`四川民企搜索别名 / ${e.edition}`,()=>{
+    const rows=validateRows(JSON.parse(readFileSync(new URL(e.file,import.meta.url),"utf8")),e);
+    const search=q=>queryRows(rows,q,"rank","asc",["city",...e.columns.filter(c=>c!=="city")]);
+    const idx=e.edition-2021;
+    for(const group of groups){
+      const rank=group.at(-1)[idx];
+      for(const term of group.slice(0,-1)){
+        const hits=search(term);
+        assert.deepEqual(hits.map(row=>row.rank),rank?[rank]:[],term);
+        if(rank)assert.equal(hits[0],rows.find(row=>row.rank===rank),term);
+      }
+    }
+    for(const [term,ranks] of controls){
+      const rank=ranks[idx];
+      assert.deepEqual(search(term).map(row=>row.rank),rank?[rank]:[],term);
+    }
+    const all=search("");
+    assert.equal(all.length,100);
+    all.forEach((row,i)=>assert.equal(row,rows.find(original=>original.rank===i+1)));
+  });
+}
+}
