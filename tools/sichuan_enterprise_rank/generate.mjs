@@ -1,5 +1,5 @@
 import {readFile, writeFile} from 'node:fs/promises';
-import {cityAllLabel, cityLabel, compareEdition, editionSummary, formatRevenue, mainSource, unpackEditions} from './model.mjs';
+import {cityAllLabel, cityLabel, compareEdition, displayCity, editionSummary, formatRevenue, mainSource, unpackEditions} from './model.mjs';
 const read = async name => JSON.parse(await readFile(new URL(name, import.meta.url),'utf8'));
 const manifest = await read('./data/index.json');
 const publicManifest = {...manifest, editions: manifest.editions.map(({cityCoverage, ...edition})=>edition)};
@@ -22,7 +22,7 @@ const cityOptions = '<option value="">'+cityAllLabel(newest)+'</option>'+[...new
 const rowHtml = rows.map(r => {
   const delta = r.delta==null?'—':r.delta===0?'持平':(r.delta>0?'↑ ':'↓ ')+Math.abs(r.delta);
   return '<tr><td data-col="rank"><span class="rank-value">'+r.rank+'</span></td><td data-col="name">'+esc(r.name)+'</td>'
-  +(newest.hasCity?'<td data-col="city">'+esc(r.city||'—')+'</td>':'')+'<td data-col="revenueWan">'+formatRevenue(r.revenueHundredYuan)
+  +(newest.hasCity?'<td data-col="city">'+esc(displayCity(r))+'</td>':'')+'<td data-col="revenueWan">'+formatRevenue(r.revenueHundredYuan)
   +'</td><td data-col="delta" class="rank-delta"><span class="change '+(r.delta>0?'up':r.delta<0?'down':'same')+'">'+delta+'</span></td></tr>';
 }).join('\n');
 const options = manifest.editions.slice().reverse().map(m=>'<option'+(m.edition===manifest.latest?' selected':'')+' value="'+m.edition+'">'+m.edition+' 年版</option>').join('');
@@ -38,7 +38,7 @@ const page = `<!doctype html>
 <link rel="stylesheet" href="../annual_rankings/bank-ui-overrides.css?v=7">
 <link rel="stylesheet" href="../annual_rankings/mobile-table.css?v=1">
 <link rel="stylesheet" href="./query.css?v=2">
-<script type="module" src="./query.mjs?v=12"></script>
+<script type="module" src="./query.mjs?v=13"></script>
 <script src="../annual_rankings/mobile-table.js?v=1" defer></script>
 </head>
 <body class="enterprise-ranking sichuan sichuan-all" data-ranking-name="四川企业 100 强">
