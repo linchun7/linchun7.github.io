@@ -1,4 +1,4 @@
-import {cityAllLabel, cityLabel, compareEdition, editionSummary, formatRevenue, historyEvidenceFor, identityKey, isArchiveEdition, mainSource, query, sameHistoryScope, sortFields, unpackEditions} from './model.mjs?v=8';
+import {cityAllLabel, cityLabel, compareEdition, editionSummary, formatRevenue, historyEvidenceFor, identityKey, isArchiveEdition, mainSource, query, sameHistoryScope, sortFields, unpackEditions} from './model.mjs?v=9';
 const $ = id => document.getElementById(id);
 const {manifest,documents} = JSON.parse($('rankManifest').textContent);
 const metaByYear = new Map(manifest.editions.map(meta => [meta.edition, meta]));
@@ -72,6 +72,11 @@ function paint() {
 }
 function updateSources(meta) {
   const src=mainSource(meta);
+  if (meta.edition === 2012) {
+    const report = meta.sources[1];
+    $('datasetSource').replaceChildren('发布：四川省企业联合会、四川省企业家协会 · ',make('a',src.label,{href:src.url}),' · ',make('a',report.label,{href:report.url}));
+    return;
+  }
   $('datasetSource').replaceChildren('来源：四川省企业联合会、四川省企业家协会 · ',make('a',meta.edition+' 年版榜单',{href:src.url}));
 }
 function changeYear(year, initial=false) {
@@ -89,7 +94,7 @@ function changeYear(year, initial=false) {
   $('cityField').hidden=!meta.hasCity;
   $('registrationNote').hidden=!meta.hasCity;
   $('archiveNote').hidden=!isArchiveEdition(year);
-  $('archiveNote').textContent=year===2020?'2020 年版按原榜收录，未与后续版次作比较。':year+' 年版按原榜收录，不与其他版次比较。';
+  $('archiveNote').textContent=year===2012?'2012 年版据公开存档整理，不与其他版次比较。':year===2020?'2020 年版按原榜收录，未与后续版次作比较。':year+' 年版按原榜收录，不与其他版次比较。';
   $('cityFilterLabel').textContent=cityLabel(meta);
   $('cityColumn').querySelector('[data-sort=city]').firstChild.nodeValue=cityLabel(meta)+' ';
   updateSources(meta);

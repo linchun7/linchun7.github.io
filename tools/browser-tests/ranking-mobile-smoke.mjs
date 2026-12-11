@@ -335,6 +335,22 @@ try {
       }
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), true);
 
+      await page.goto(sichuanComprehensiveURL + '?year=2012');
+      await page.waitForFunction(() => document.querySelector('#resultStatus').textContent.includes('统计期据同期资料推定为 2011 年'));
+      assert.equal(await rows.count(), 100);
+      assert.equal(await city.isVisible(), false);
+      assert.equal(await rows.first().locator('[data-col=revenueWan]').textContent(), '7,655,369.00');
+      assert.equal(await rows.last().locator('[data-col=revenueWan]').textContent(), '124,400.00');
+      assert.deepEqual(new Set(await rows.locator('[data-col=delta]').allTextContents()), new Set(['—']));
+      assert.match(await page.locator('#archiveNote').textContent(), /据公开存档整理，不与其他版次比较/);
+      assert.deepEqual(await page.locator('#datasetSource a').allTextContents(), ['完整名单（公开转载）', '同期发布报道']);
+      await page.reload();
+      await page.waitForFunction(() => document.querySelector('#resultStatus').textContent.startsWith('2012 年版'));
+      await search.fill('新希望集团有限公司');
+      await rows.getByRole('button', { name:'新希望集团有限公司', exact:true }).click();
+      assert.deepEqual(await page.locator('#detailHistory tr td:first-child').allTextContents(), ['2012 年版']);
+      await page.locator('#companyDetails').getByRole('button', { name:'关闭详情' }).click();
+
       await page.goto(sichuanComprehensiveURL + '?year=2019');
       await page.waitForFunction(() => document.querySelector('#resultStatus').textContent.startsWith('2019 年版 · 发布于 2019-12-17'));
       assert.equal(await rows.count(), 100);
@@ -368,7 +384,7 @@ try {
       assert.deepEqual(new Set(await rows.locator('[data-col=delta]').allTextContents()),new Set(['—']));
       await search.fill('通威集团');
       await rows.getByRole('button',{name:'通威集团有限公司',exact:true}).click();
-      assert.ok(!(await page.locator('#detailHistory tr td:first-child').allTextContents()).some(y=>y==='2020 年版'||y==='2019 年版'));
+      assert.ok(!(await page.locator('#detailHistory tr td:first-child').allTextContents()).some(y=>y==='2020 年版'||y==='2019 年版'||y==='2012 年版'));
       assert.deepEqual(rankDataRequests,[]);
     } finally {
       await page.close();
