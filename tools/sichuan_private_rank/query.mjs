@@ -1,3 +1,3 @@
-import {validateIndex,validateRows,queryRows} from "./model.mjs?v=7";
+import {validateIndex,validateRows,queryRows} from "./model.mjs?v=8";
 import {mount} from "../annual_rankings/static-query.mjs?v=17";
 mount({validateIndex,validateRows,queryRows,kind:"sichuan"});
