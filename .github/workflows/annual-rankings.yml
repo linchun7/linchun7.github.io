@@ -6,6 +6,7 @@ on:
       - 'tools/chain_rank/**'
       - 'tools/supermarket_rank/**'
       - 'tools/sichuan_private_rank/**'
+      - 'tools/sichuan_enterprise_rank/**'
       - '.github/workflows/annual-rankings.yml'
 permissions:
   contents: read
@@ -15,3 +16,4 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
       - run: python3 tools/annual_rankings/verify.py
+      - run: node --test tools/sichuan_enterprise_rank/model.test.mjs tools/sichuan_enterprise_rank/archive-2019.test.mjs

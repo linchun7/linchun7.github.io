@@ -23,9 +23,14 @@ const identityEvidence = new Map([
 ]);
 export const historyEvidenceFor = id => identityEvidence.get(id);
 export const identityKey = (name, edition) => aliases.get(edition+':'+key(name)) ?? key(name);
+export const isArchiveEdition = year => year === 2019 || year === 2020;
+export function editionSummary(meta, count) {
+  const period = meta.releaseDate ? '发布于 ' + meta.releaseDate : '统计 ' + meta.fiscalYear + ' 年';
+  return meta.edition + ' 年版 · ' + period + ' · ' + count + ' / ' + meta.count + ' 家';
+}
 export function historicalNameMatches(name, search, edition) {
   const needle = key(search).toLowerCase(), id = identityKey(name, edition);
-  if (edition === 2020) return key(name).toLowerCase().includes(needle);
+  if (isArchiveEdition(edition)) return key(name).toLowerCase().includes(needle);
   return key(name).toLowerCase().includes(needle) || id.toLowerCase().includes(needle)
     || [...aliases].some(([old, current])=>current===id && old.slice(old.indexOf(':')+1).toLowerCase().includes(needle));
 }
@@ -48,8 +53,9 @@ export function validateEdition(rows, meta) {
   });
   return rows;
 }
-// The restored original 2020 list is a standalone edition until cross-edition identities are established.
-export const sameHistoryScope = (year, candidate) => (year === 2020) === (candidate === 2020);
+// Each restored archive edition is an independent scope, even next to another archive year.
+export const sameHistoryScope = (year, candidate) => year === candidate
+  || (!isArchiveEdition(year) && !isArchiveEdition(candidate));
 export function compareEdition(rows, previous) {
   const before = new Map((previous || []).filter(r => sameHistoryScope(rows[0]?.edition, r.edition)).map(r => [identityKey(r.name, r.edition), r.rank]));
   return rows.map(r => ({ ...r, delta: before.has(identityKey(r.name, r.edition)) ? before.get(identityKey(r.name, r.edition)) - r.rank : null }));

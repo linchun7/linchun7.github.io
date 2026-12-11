@@ -1,4 +1,4 @@
-import {cityAllLabel, cityLabel, compareEdition, formatRevenue, historyEvidenceFor, identityKey, mainSource, query, sameHistoryScope, sortFields, unpackEditions} from './model.mjs?v=7';
+import {cityAllLabel, cityLabel, compareEdition, editionSummary, formatRevenue, historyEvidenceFor, identityKey, isArchiveEdition, mainSource, query, sameHistoryScope, sortFields, unpackEditions} from './model.mjs?v=8';
 const $ = id => document.getElementById(id);
 const {manifest,documents} = JSON.parse($('rankManifest').textContent);
 const metaByYear = new Map(manifest.editions.map(meta => [meta.edition, meta]));
@@ -59,7 +59,7 @@ function paint() {
   }
   $('resultRows').replaceChildren(rows);
   $('emptyResult').hidden = items.length !== 0;
-  const summary = loadedYear + ' 年版 · 统计 ' + meta.fiscalYear + ' 年 · ' + items.length + ' / ' + meta.count + ' 家';
+  const summary = editionSummary(meta, items.length);
   $('resultStatus').textContent = summary;
   $('tableCaption').textContent = summary;
   $('workspaceTitle').textContent = loadedYear + ' 年版四川企业 100 强';
@@ -88,7 +88,8 @@ function changeYear(year, initial=false) {
   $('cityColumn').hidden=!meta.hasCity;
   $('cityField').hidden=!meta.hasCity;
   $('registrationNote').hidden=!meta.hasCity;
-  $('archiveNote').hidden=year!==2020;
+  $('archiveNote').hidden=!isArchiveEdition(year);
+  $('archiveNote').textContent=year===2020?'2020 年版按原榜收录，未与后续版次作比较。':year+' 年版按原榜收录，不与其他版次比较。';
   $('cityFilterLabel').textContent=cityLabel(meta);
   $('cityColumn').querySelector('[data-sort=city]').firstChild.nodeValue=cityLabel(meta)+' ';
   updateSources(meta);
