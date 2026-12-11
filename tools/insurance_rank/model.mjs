@@ -30,7 +30,7 @@ export function view(rows, metric, direction = 'desc', search = '') {
 }
 export const fixtures = validate([
   { id:'demo-1', year:2025, name:'虚构示例甲', metrics:{premium:201000000000,profit:9500000000,assets:542000000000,equity:45300000000} },
-  { id:'demo-2', year:2025, name:'虚构示例乙', metrics:{premium:201000000000,profit:-4200000000,assets:310000000000,equity:null} },
+  { id:'demo-2', year:2025, name:'虚构示例乙', metrics:{premium:201000000000,profit:-4200000000,assets:310000000000,equity:0} },
   { id:'demo-3', year:2025, name:'虚构示例丙', metrics:{premium:null,profit:0,assets:610000000000,equity:31000000000} },
   { id:'demo-4', year:2025, name:'虚构示例丁', metrics:{premium:125000000000,profit:null,assets:null,equity:15000000000} },
 ]);
