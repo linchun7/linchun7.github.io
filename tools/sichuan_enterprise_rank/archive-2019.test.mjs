@@ -65,7 +65,11 @@ test('2012 is an isolated reproduction with explicit inferred period and stable 
   assert.equal(meta.estimatedFiscalYear, 2011);
   assert.equal(meta.hasCity, false);
   assert.equal(editionSummary(meta, 100), '2012 年版 · 发布于 2012-11-28 · 统计期据同期资料推定为 2011 年 · 100 / 100 家');
-  assert.deepEqual(meta.sources.slice(0, 2).map(s => s.label), ['完整名单（公开转载）', '同期发布报道']);
+  assert.deepEqual(meta.sources, [
+    { label: '同期发布报道', url: 'https://news.sina.com.cn/o/2012-11-29/035925686368.shtml' },
+  ]);
+  const recent = manifest.editions.find(m => m.edition === 2024);
+  assert.deepEqual(recent.sources.map(s => s.url), ['https://sichuan.scol.com.cn/ggxw/202409/82616541.html']);
   const rows = editions.get(2012);
   assert.deepEqual([rows[0].revenueHundredYuan, rows[96].revenueHundredYuan, rows[99].revenueHundredYuan], [765536900, 13969500, 12440000]);
   assert.equal(rows.reduce((sum, r) => sum + r.revenueHundredYuan, 0), 12469006400);
