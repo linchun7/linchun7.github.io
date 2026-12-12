@@ -1,4 +1,4 @@
-import {cityAllLabel, cityLabel, compareEdition, compile2020Comparisons, compile2021Comparisons, displayCity, editionSummary, formatRevenue, historyEvidenceFor, identityKey, isArchiveEdition, isJointRankingEntry, mainSource, query, sameHistoryScope, sortFields, unpackEditions} from './model.mjs?v=13';
+import {cityAllLabel, cityLabel, compareEdition, compile2020Comparisons, compile2021Comparisons, displayCity, editionSummary, mobileEditionSummary, formatRevenue, historyEvidenceFor, identityKey, isArchiveEdition, isJointRankingEntry, mainSource, query, sameHistoryScope, sortFields, unpackEditions} from './model.mjs?v=14';
 const $ = id => document.getElementById(id);
 const {manifest,documents,approved2020,approved2021} = JSON.parse($('rankManifest').textContent);
 const metaByYear = new Map(manifest.editions.map(meta => [meta.edition, meta]));
@@ -64,7 +64,9 @@ function paint() {
   const summary = editionSummary(meta, items.length);
   $('resultStatus').textContent = summary;
   $('tableCaption').textContent = summary;
-  $('workspaceTitle').textContent = loadedYear + ' 年版四川企业 100 强';
+  $('titleEdition').textContent = loadedYear + ' 年版';
+  $('workspaceTitle').setAttribute('aria-label', loadedYear + ' 年版四川企业 100 强');
+  $('mobileResultStatus').textContent = mobileEditionSummary(meta, items.length, Boolean(state.city || state.search.trim()));
   for (const b of headings) {
     const active = b.dataset.sort === state.field;
     if (active) b.parentElement.setAttribute('aria-sort',state.direction === 'asc' ? 'ascending':'descending');

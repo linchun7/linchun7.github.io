@@ -10,13 +10,13 @@
 <link rel="stylesheet" href="../annual_rankings/bank-ui-overrides.css?v=7">
 <link rel="stylesheet" href="../annual_rankings/mobile-table.css?v=2">
 <link rel="stylesheet" href="../annual_rankings/sichuan-scroll.css?v=1">
-<link rel="stylesheet" href="./query.css?v=2">
+<link rel="stylesheet" href="./query.css?v=3">
 <style>
 #archiveBoot { display:none }
 html.archive-pending #archiveBoot, html.archive-failed #archiveBoot { display:block; position:absolute; inset:0; z-index:1 }
 html.archive-pending .workspace-heading, html.archive-failed .workspace-heading { position:relative }
-html.archive-pending :is(#workspaceTitle,#resultStatus,.filters,.rank-mobile-mode,#results,.workspace-footer),
-html.archive-failed :is(#workspaceTitle,#resultStatus,.filters,.rank-mobile-mode,#results,.workspace-footer) { visibility:hidden }
+html.archive-pending :is(#workspaceTitle,#resultStatus,#mobileResultStatus,.filters,.rank-mobile-mode,#results,.workspace-footer),
+html.archive-failed :is(#workspaceTitle,#resultStatus,#mobileResultStatus,.filters,.rank-mobile-mode,#results,.workspace-footer) { visibility:hidden }
 #archiveBootError, html.archive-failed #archiveBootLoading { display:none }
 html.archive-failed #archiveBootError { display:inline }
 </style>
@@ -36,7 +36,7 @@ html.archive-failed #archiveBootError { display:inline }
   setTimeout(fail, 8000);
 })();
 </script>
-<script type="module" id="enterpriseQuery" src="./query.mjs?v=30"></script>
+<script type="module" id="enterpriseQuery" src="./query.mjs?v=32"></script>
 <script src="../annual_rankings/mobile-table.js?v=2" defer></script>
 <script src="../annual_rankings/sichuan-scroll.js?v=1" defer></script>
 </head>
@@ -48,7 +48,7 @@ html.archive-failed #archiveBootError { display:inline }
 </div></header>
 <main class="page-main">
 <section class="workspace" id="workspace" aria-label="四川企业 100 强榜单">
-<div class="workspace-toolbar"><div class="workspace-heading"><p id="archiveBoot" role="status"><span id="archiveBootLoading">正在载入所选年版…</span><span id="archiveBootError">暂未载入所选年版。<a href="./">查看最新版</a></span></p><h1 tabindex="-1" id="workspaceTitle">2025 年版四川企业 100 强</h1><p id="resultStatus" role="status">2025 年版 · 统计 2024 年 · 100 / 100 家</p></div>
+<div class="workspace-toolbar"><div class="workspace-heading"><p id="archiveBoot" role="status"><span id="archiveBootLoading">正在载入所选年版…</span><span id="archiveBootError">暂未载入所选年版。<a href="./">查看最新版</a></span></p><h1 tabindex="-1" id="workspaceTitle" aria-label="2025 年版四川企业 100 强"><span id="titleEdition">2025 年版</span>四川企业 100 强</h1><p id="resultStatus" role="status">2025 年版 · 统计 2024 年 · 100 / 100 家</p><p id="mobileResultStatus" aria-hidden="true">统计 2024 年</p></div>
 <div class="filters" aria-label="榜单筛选">
 <label class="filter-field year-field" for="editions"><span class="filter-label">榜单版次</span><span class="field-control"><svg  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg><select id="editions" disabled><option selected value="2025">2025 年版</option><option value="2024">2024 年版</option><option value="2023">2023 年版</option><option value="2022">2022 年版</option><option value="2021">2021 年版</option><option value="2020">2020 年版</option><option value="2019">2019 年版</option></select></span></label>
 <label class="filter-field" id="cityField" for="cityFilter"><span id="cityFilterLabel" class="filter-label">注册地</span><span class="field-control"><svg  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 10-8 10S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2"/></svg><select id="cityFilter" disabled><option value="">全部注册地</option><option value="成都">成都</option><option value="达州">达州</option><option value="德阳">德阳</option><option value="乐山">乐山</option><option value="凉山">凉山</option><option value="泸州">泸州</option><option value="绵阳">绵阳</option><option value="内江">内江</option><option value="攀枝花">攀枝花</option><option value="雅安">雅安</option><option value="宜宾">宜宾</option><option value="资阳">资阳</option></select></span></label>
