@@ -1,5 +1,5 @@
 import {readFile, writeFile} from 'node:fs/promises';
-import {cityAllLabel, cityLabel, compareEdition, displayCity, editionSummary, formatRevenue, mainSource, unpackEditions} from './model.mjs';
+import {cityAllLabel, cityLabel, compareEdition, compile2021Comparisons, displayCity, editionSummary, formatRevenue, mainSource, unpackEditions} from './model.mjs';
 const read = async name => JSON.parse(await readFile(new URL(name, import.meta.url),'utf8'));
 const manifest = await read('./data/index.json');
 const publicManifest = {...manifest, editions: manifest.editions.map(({cityCoverage, ...edition})=>edition)};
@@ -10,6 +10,8 @@ const documents = Object.fromEntries(await Promise.all(manifest.editions.map(asy
   return [e.edition,doc.rows.map(r=>e.hasCity?[r.name,r.revenueHundredYuan,r.city]:[r.name,r.revenueHundredYuan])];
 })));
 const editions = unpackEditions(documents, manifest);
+const approved2021 = await read('./data/2021-comparisons.json');
+compile2021Comparisons(approved2021, editions.get(2020), editions.get(2021));
 const rows = compareEdition(editions.get(newest.edition), editions.get(newest.edition-1));
 const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const svgOpen='<svg data-sort-icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">';
@@ -64,7 +66,7 @@ html.archive-failed #archiveBootError { display:inline }
   setTimeout(fail, 8000);
 })();
 </script>
-<script type="module" id="enterpriseQuery" src="./query.mjs?v=28"></script>
+<script type="module" id="enterpriseQuery" src="./query.mjs?v=29"></script>
 <script src="../annual_rankings/mobile-table.js?v=2" defer></script>
 <script src="../annual_rankings/sichuan-scroll.js?v=1" defer></script>
 </head>
@@ -99,14 +101,14 @@ ${rowHtml}
 <div class="workspace-footer">
 <p class="source-summary" id="datasetSource">来源：四川省企业联合会、四川省企业家协会 · <a href="${esc(source.url)}">${newest.edition} 年版榜单</a></p>
 <p id="registrationNote">注册地据登记及公开披露资料补录；未确认的以「—」显示。</p>
-<p id="archiveNote" hidden>2020 年版按原榜收录，未与后续版次作比较。</p>
+<p id="archiveNote" hidden>本版按原榜收录，不显示名次变化。</p>
 <p id="comparisonNote">按对应统计年度的营业收入排名。“较上年”由本站计算，仅比较连续上榜的同一主体；已确认的更名可接续，合并形成的新主体不接续。</p>
 </div></section>
 </main>
 <button type="button" class="rank-top" id="rankTop" aria-label="返回顶部" title="返回顶部" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></button>
 <footer class="page-footer"><p><a href="/">林春写字的地方</a></p></footer>
 <dialog id="companyDetails" class="history-dialog" aria-labelledby="detailTitle"><div class="history-dialog-shell"><header class="history-dialog-header"><div class="history-dialog-title"><h2 id="detailTitle">企业详情</h2><p id="detailMessage"></p></div><form method="dialog"><button class="dialog-close" type="submit" autofocus aria-label="关闭详情" title="关闭">×</button></form></header><div id="detailBody" class="history-dialog-body"></div></div></dialog>
-<script type="application/json" id="rankManifest">${JSON.stringify({manifest:publicManifest,documents}).replace(/</g,'\\u003c')}</script>
+<script type="application/json" id="rankManifest">${JSON.stringify({manifest:publicManifest,documents,approved2021}).replace(/</g,'\\u003c')}</script>
 </body></html>
 `;
 const path=new URL('./index.html',import.meta.url);
