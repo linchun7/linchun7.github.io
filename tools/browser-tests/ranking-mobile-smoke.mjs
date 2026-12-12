@@ -3594,7 +3594,6 @@ try {
         const expectedRegion = city ? province + ' · ' + city : province;
         const citySelect = page.locator('#regionCityFilter');
         await firm.waitFor();
-        assert.equal(await firm.locator('.row-region').innerText(), expectedRegion);
         const originalRank = await firm.locator('.rank-value').innerText();
         const originalRevenue = await firm.locator('td[data-metric=revenue]').innerText();
         if (rank) assert.equal(originalRank, rank);
@@ -3602,6 +3601,7 @@ try {
         await selectBrokerArea(page, province);
         assert.equal(await region.inputValue(), province);
         assert.equal(new URL(page.url()).searchParams.get('province'), province);
+        assert.equal(await firm.locator('.row-region').innerText(), expectedRegion);
         if (city) {
           await citySelect.selectOption(city);
           assert.equal(await citySelect.inputValue(), city);
