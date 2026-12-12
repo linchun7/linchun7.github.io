@@ -3573,6 +3573,45 @@ try {
         assert.equal(await firm.count(), 1);
         assert.equal(await firm.locator('.rank-value').innerText(), rank);
       }
+      for (const [year, name, province, city, rank, revenue] of [
+        [2013, '浙商证券股份有限公司', '浙江', '', '', ''],
+        [2014, '浙商证券股份有限公司', '浙江', '杭州', '39', '18.67'],
+        [2015, '浙商证券股份有限公司', '浙江', '杭州', '34', '43.67'],
+        [2016, '浙商证券股份有限公司', '浙江', '杭州', '34', '26.92'],
+        [2017, '浙商证券股份有限公司', '浙江', '杭州', '33', '23.98'],
+        [2015, '华泰证券股份有限公司', '江苏', '南京', '8', '216.11'],
+        [2016, '华泰证券股份有限公司', '江苏', '南京', '9', '111.10'],
+        [2017, '华泰证券股份有限公司', '江苏', '南京', '3', '155.53'],
+        [2018, '华泰证券股份有限公司', '江苏', '南京', '5', '107.48'],
+        [2019, '华泰证券股份有限公司', '江苏', '南京', '', ''],
+      ]) {
+        await page.goto(base + '/tools/broker_rank/?year=' + year + '&metric=revenue&dir=desc');
+        await page.waitForFunction(y => {
+          const select = document.querySelector('#editions');
+          return select && !select.disabled && select.value === String(y);
+        }, year);
+        const firm = company(name);
+        const expectedRegion = city ? province + ' · ' + city : province;
+        const citySelect = page.locator('#regionCityFilter');
+        await firm.waitFor();
+        const originalRank = await firm.locator('.rank-value').innerText();
+        const originalRevenue = await firm.locator('td[data-metric=revenue]').innerText();
+        if (rank) assert.equal(originalRank, rank);
+        if (revenue) assert.equal(originalRevenue, revenue);
+        await selectBrokerArea(page, province);
+        assert.equal(await region.inputValue(), province);
+        assert.equal(new URL(page.url()).searchParams.get('province'), province);
+        assert.equal(await firm.locator('.row-region').innerText(), expectedRegion);
+        if (city) {
+          await citySelect.selectOption(city);
+          assert.equal(await citySelect.inputValue(), city);
+          assert.equal(new URL(page.url()).searchParams.get('city'), city);
+        }
+        assert.equal(await firm.count(), 1);
+        assert.equal(await firm.locator('.row-region').innerText(), expectedRegion);
+        assert.equal(await firm.locator('.rank-value').innerText(), originalRank);
+        assert.equal(await firm.locator('td[data-metric=revenue]').innerText(), originalRevenue);
+      }
       for (const [year, shenzhen, gfAssetRank] of [[2015, 19, '79'], [2016, 20, '43']]) {
         for (const [city, cityCount] of [['东莞', 1], ['深圳', shenzhen], ['广东', guangdongCounts[year][0]]]) {
           await page.goto(base + '/tools/broker_rank/?year=' + year + '&metric=revenue&dir=desc' + brokerAreaQuery(city));
