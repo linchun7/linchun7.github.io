@@ -1,5 +1,5 @@
 import {priorFor,changeFor,changeSort,historyFor,companyDisplayName,registrationView,registrationNote,sourceNote} from "./comparison.mjs?v=10";
-export function mount({validateIndex,validateRows,queryRows,kind}) {
+export function mount({validateIndex,validateRows,queryRows,kind,shareUrl=false}) {
   const el=id=>document.getElementById(id);
   const sel=el("editions"),search=el("companySearch"),table=el("resultTable"),body=el("resultRows"),status=el("resultStatus"),source=el("datasetSource"),dialog=el("companyDetail");
   const buttons=[...table.querySelectorAll("button[data-sort]")], sc=kind==="sichuan", market=kind==="supermarket", city=el("cityFilter");
@@ -60,6 +60,31 @@ export function mount({validateIndex,validateRows,queryRows,kind}) {
     }else rows=loaded.get(e.edition);
     prior=priorFor(e,editions,y=>loaded.get(y),kind);
   }
+  // The private ranking opts into the comprehensive ranking's public URL vocabulary.
+  const sharedFields=new Map([["rank","rank"],["name","name"],["city","city"],["revenue","revenueWan"],["delta","delta"]]);
+  function validSort(key){return key==="delta"||cols(active).includes(key);}
+  function readSharedSelection(){
+    const params=new URLSearchParams(location.search);
+    const year=params.get("year");
+    const chosen=/^\d{4}$/.test(year??"")?editions.find(e=>e.edition===Number(year)):null;
+    if(chosen&&chosen!==active)setEdition(chosen);
+    const requested=params.get("sort");
+    const key=sharedFields.get(requested??"rank");
+    if(key&&validSort(key)){
+      sort=key;
+      direction=params.get("dir")==="desc"?"desc":"asc";
+    }
+  }
+  function updateSharedUrl(){
+    if(!shareUrl)return;
+    const url=new URL(location.href);
+    const set=(key,value)=>value==null?url.searchParams.delete(key):url.searchParams.set(key,value);
+    const field=[...sharedFields].find(([,key])=>key===sort)?.[0];
+    set("year",active===editions[0]?null:active.edition);
+    set("sort",field==="rank"?null:field);
+    set("dir",direction==="desc"?"desc":null);
+    if(url.href!==location.href)history.replaceState(null,"",url);
+  }
   function populateFilters(){
     if(!sc)return;
     const enabled=displayColumns.includes("city");
@@ -113,23 +138,34 @@ export function mount({validateIndex,validateRows,queryRows,kind}) {
     loaded=new Map(editions.map(e=>[e.edition,validateRows(payload.documents[e.edition],e)]));
     setEdition(editions[0]);
     if(body.rows.length!==rows.length)throw new Error("static rows differ");
+    if(shareUrl)readSharedSelection();
     sel.value=String(active.edition);
-  } catch {status.textContent="查询暂不可用，下方仍显示最新完整榜单。";return;}
-  [...body.rows].forEach((tr,i)=>companyCell(tr.cells[1],rows[i]));
+  } catch {status.textContent="查询暂不可用，下方仍显示最新完整榜单。";return false;}
+  const needsDescribe=active!==editions[0];
+  const needsRender=needsDescribe||sort!=="rank"||direction!=="asc";
+  if(!needsRender)[...body.rows].forEach((tr,i)=>companyCell(tr.cells[1],rows[i]));
   sel.disabled=false;search.disabled=false;populateFilters();
   for(const b of buttons)b.disabled=false;
   sel.addEventListener("change",()=>{
     const next=editions.find(e=>String(e.edition)===sel.value);if(!next)return;
     setEdition(next);
-    if(sort!=="delta"&&!cols(next).includes(sort)){sort="rank";direction="asc";}
-    populateFilters();describe(next);render();
+    if(!validSort(sort)){sort="rank";direction="asc";}
+    populateFilters();describe(next);render();updateSharedUrl();
   });
   search.addEventListener("input",render);
   if(sc)city.addEventListener("change",render);
   for(const b of buttons)b.addEventListener("click",()=>{
     const k=b.dataset.sort;
     direction=sort===k?(direction==="asc"?"desc":"asc"):["sales","stores","revenueWan","delta"].includes(k)?"desc":"asc";
-    sort=k;render();
+    sort=k;render();updateSharedUrl();
   });
-  if(search.value)render();
+  if(needsDescribe)describe(active);
+  if(needsRender||search.value){
+    render();
+  }else if(shareUrl){
+    // An inline failure/pending shell may have written the already-reserved status.
+    status.textContent=`${active.publishedYear} 年版 · 统计 ${active.dataYear} 年 · ${rows.length} / ${rows.length} 家`;
+  }
+  updateSharedUrl();
+  return true;
 }

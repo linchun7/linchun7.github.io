@@ -20,7 +20,9 @@ on:
       - 'tools/hospital_rank/**'
       - 'tools/bank_rank/**'
       - 'tools/broker_rank/**'
-      - 'tools/annual_rankings/mobile-table.*'
+      - 'tools/sichuan_enterprise_rank/**'
+      - 'tools/sichuan_private_rank/**'
+      - 'tools/annual_rankings/**'
       - 'tools/vendor/**'
       - 'tools/browser-tests/**'
   push:
@@ -43,13 +45,20 @@ on:
       - 'tools/hospital_rank/**'
       - 'tools/bank_rank/**'
       - 'tools/broker_rank/**'
-      - 'tools/annual_rankings/mobile-table.*'
+      - 'tools/sichuan_enterprise_rank/**'
+      - 'tools/sichuan_private_rank/**'
+      - 'tools/annual_rankings/**'
       - 'tools/vendor/**'
       - 'tools/browser-tests/**'
   schedule:
     - cron: '23 4 * * *'
   workflow_dispatch:
     inputs:
+      run_sichuan_acceptance:
+        description: 额外验收四川榜单布局、键盘和启动边界并记录速度样本
+        required: false
+        default: false
+        type: boolean
       run_updates:
         description: 检查并发布 pinyin-pro / Nzh / Pangu.js 更新
         required: false
@@ -78,6 +87,8 @@ jobs:
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
+      - name: 检查四川榜单手动验收脚本语法
+        run: node --check tools/browser-tests/sichuan-ranking-acceptance.mjs
       - name: 验证有界 Unicode 搜索规范化
         run: node --test tools/browser-tests/search-unicode-regression.test.mjs
 
@@ -122,6 +133,7 @@ jobs:
       - name: 运行 ${{ matrix.browser }} 兼容性测试
         env:
           PLAYWRIGHT_BROWSER: ${{ matrix.browser }}
+          RUN_SICHUAN_ACCEPTANCE: ${{ github.event_name == 'workflow_dispatch' && inputs.run_sichuan_acceptance }}
           BASE_URL: http://127.0.0.1:4173
         run: |
           python3 -m http.server 4173 --bind 127.0.0.1 >/tmp/static-tools-http.log 2>&1 &
@@ -129,6 +141,9 @@ jobs:
           trap 'kill "$server_pid" 2>/dev/null || true' EXIT
           sleep 1
           node tools/browser-tests/ranking-mobile-smoke.mjs
+          if [[ "$RUN_SICHUAN_ACCEPTANCE" == true ]]; then
+            node tools/browser-tests/sichuan-ranking-acceptance.mjs
+          fi
           STATIC_VENDOR=pangu node tools/browser-tests/static-vendor-smoke.mjs
           node tools/browser-tests/static-tools-smoke.mjs
           node tools/browser-tests/navigation-smoke.mjs

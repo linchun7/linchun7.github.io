@@ -85,6 +85,58 @@ try {
     await privateRefreshPage.close();
   }
 
+  const privateLinkPage = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  try {
+    const route = '/tools/sichuan_private_rank/';
+    const testHash = '#results';
+    const edition = privateLinkPage.locator('#editions');
+    const status = privateLinkPage.locator('#resultStatus');
+    const rank = privateLinkPage.locator('th:has(button[data-sort="rank"])');
+    const revenue = privateLinkPage.locator('th:has(button[data-sort="revenueWan"])');
+    const controls = value => privateLinkPage.waitForFunction(year => {
+      const select = document.querySelector('#editions');
+      return select && !select.disabled && select.value === year &&
+        document.querySelector('#resultStatus').textContent.includes(year);
+    }, value);
+    const parsed = () => new URL(privateLinkPage.url());
+
+    await privateLinkPage.goto(base + route + '?year=2024&sort=revenue&dir=desc&utm_source=qa' + testHash);
+    await controls('2024');
+    assert.match(await status.textContent(), /2024/);
+    assert.equal(await revenue.getAttribute('aria-sort'), 'descending');
+    assert.equal(parsed().searchParams.get('year'), '2024');
+    assert.equal(parsed().searchParams.get('sort'), 'revenue');
+    assert.equal(parsed().searchParams.get('dir'), 'desc');
+    assert.equal(parsed().searchParams.get('utm_source'), 'qa');
+    assert.equal(parsed().hash, testHash);
+    const amounts = (await privateLinkPage.locator('#resultRows td[data-col=revenueWan]').allTextContents())
+      .map(value => Number(value.replaceAll(',', '').trim()));
+    assert.equal(amounts.length, 100);
+    assert.ok(amounts.every(Number.isFinite) && amounts.every((value, index) => index === 0 || amounts[index - 1] >= value));
+
+    const shareURL = privateLinkPage.url();
+    const city = privateLinkPage.locator('#cityFilter');
+    const nonemptyCity = await city.locator('option:not([value=""])').first().getAttribute('value');
+    await city.selectOption(nonemptyCity);
+    assert.equal(privateLinkPage.url(), shareURL);
+    await city.selectOption('');
+    await privateLinkPage.locator('#companySearch').fill('四川');
+    assert.equal(privateLinkPage.url(), shareURL);
+
+    const defaultYear = await edition.locator('option').evaluateAll(options => String(Math.max(...options.map(option => Number(option.value)))));
+    await privateLinkPage.goto(base + route + '?year=' + defaultYear + '&sort=rank&dir=asc&utm_source=qa' + testHash);
+    await controls(defaultYear);
+    await privateLinkPage.waitForFunction(() => {
+      const params = new URL(location.href).searchParams;
+      return !['year', 'sort', 'dir'].some(key => params.has(key));
+    });
+    assert.equal(await rank.getAttribute('aria-sort'), 'ascending');
+    assert.equal(parsed().search, '?utm_source=qa');
+    assert.equal(parsed().hash, testHash);
+  } finally {
+    await privateLinkPage.close();
+  }
+
   const privateCityPage = await browser.newPage({ viewport: { width: 1280, height: 844 } });
   try {
     await privateCityPage.goto(base + '/tools/sichuan_private_rank/');
@@ -100,10 +152,11 @@ try {
     const privateEdition = privateCityPage.locator('#editions');
     const privateSearch = privateCityPage.locator('#companySearch');
     const metal = '中国金属资源利用有限公司';
-    const privateRankingURL = privateCityPage.url();
     assert.equal(await city.locator('option[value="开曼群岛"]').count(), 0);
     for (const [year, rank, revenue] of [['2021', '14', '166.99'], ['2022', '27', '127.91']]) {
       await privateEdition.selectOption(year);
+      await privateCityPage.waitForFunction(value => new URL(location.href).searchParams.get('year') === value, year);
+      const historicalURL = privateCityPage.url();
       assert.equal(await rows.count(), 100);
       await city.selectOption('绵阳市');
       assert.equal(await rows.getByRole('button', {name:metal, exact:true}).count(), 0);
@@ -121,7 +174,7 @@ try {
       await privateSearch.fill('开曼群岛');
       assert.equal(await rows.getByRole('button', {name:metal, exact:true}).count(), 1);
       await privateSearch.fill('');
-      assert.equal(privateCityPage.url(), privateRankingURL);
+      assert.equal(privateCityPage.url(), historicalURL, 'search, region and detail must not alter the selected year URL');
     }
     await city.selectOption('开曼群岛');
     await privateEdition.selectOption('2026');
@@ -192,7 +245,9 @@ try {
     await aliasRow('2024', '四川德盛荣和实业集团有限公司', null);
     await aliasRow('2024', '四川德康农牧食品集团股份有限公司', '四川德康农牧食品集团股份有限公司', '26');
     await aliasRow('2026', '心里程控股集团有限公司', null);
-    assert.equal(await privateCityPage.locator('script[type=module][src="query.mjs?v=27"]').count(), 1);
+    const privateQueryModules = await privateCityPage.locator('script[type="module"][src]').evaluateAll(scripts =>
+      scripts.filter(script => new URL(script.src).pathname === '/tools/sichuan_private_rank/query.mjs').length);
+    assert.equal(privateQueryModules, 1);
     const yingfaOld = '安徽英发睿能科技股份有限公司';
     await aliasRow('2025', yingfaOld, null);
     await aliasRow('2025', '宜宾英发德耀科技有限公司', '宜宾英发德耀科技有限公司', '78');
