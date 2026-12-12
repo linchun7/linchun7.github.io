@@ -6,8 +6,8 @@ const read = async n => JSON.parse(await readFile(new URL(n,import.meta.url),'ut
 const meta = await read('./data/index.json');
 const datasets = new Map();
 const totals = [24089614200,23778601800,27923791800,31561432773,36391910400,33748855648,34347062920];
-const cutoffs = [12440000,34620000,39542000,53563400,54188369,56513700,75921700,82397631];
-test('eight published editions have exact source totals, dates and stable ranks', async ()=>{
+const cutoffs = [34620000,39542000,53563400,54188369,56513700,75921700,82397631];
+test('seven published editions have exact source totals, dates and stable ranks', async ()=>{
   assert.deepEqual(meta.editions.map(m=>m.edition), [2019,2020,2021,2022,2023,2024,2025]);
   assert.equal(meta.latest,2025);
   for(const [i,m] of meta.editions.entries()){
