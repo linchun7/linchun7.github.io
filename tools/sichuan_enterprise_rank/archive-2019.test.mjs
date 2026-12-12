@@ -70,12 +70,15 @@ test('2021 changes are limited to approved exact one-to-one pairs; archive scope
   const pairs = await read('2021-comparisons');
   const before = editions.get(2020), current = editions.get(2021);
   const compiled = compile2021Comparisons(pairs, before, current);
-  assert.equal(compiled.size, 66);
+  assert.equal(compiled.size, 69);
   const rows = compareEdition(current, before, compiled);
   assert.equal(rows.length, 100);
   for (const [a, , b] of pairs) assert.equal(rows[b-1].delta, a-b);
   assert.equal(rows[2].delta, -1, '四川长虹');
   assert.equal(rows[3].delta, 0, '五粮液保持名次');
+  assert.equal(rows[59].delta, 15, '四川邦泰既有同主体证据');
+  assert.equal(rows[82].delta, -2, '泸天化仅原榜括号不同');
+  assert.equal(rows[87].delta, -10, '中国通信服务四川主体');
   for (const name of ['新希望控股集团有限公司','蜀道投资集团有限责任公司','四川九洲投资控股集团有限公司','成都蛟龙港']) {
     assert.equal(rows.find(r => r.name === name).delta, null, name);
   }
