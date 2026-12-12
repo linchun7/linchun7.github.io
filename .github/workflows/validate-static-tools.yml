@@ -173,7 +173,7 @@ jobs:
 
       # Temporary private-ranking integration diagnostics only. Do not merge.
       - name: 临时民企专项验收（启动、故障、键盘与速度样本）
-        if: ${{ !cancelled() && github.event_name == 'pull_request' && github.head_ref == 'ci/sichuan-private-opt-in-validation' }}
+        if: ${{ !cancelled() && github.event_name == 'pull_request' && github.head_ref == 'ci/sichuan-private-materialized-integration' }}
         env:
           PLAYWRIGHT_BROWSER: ${{ matrix.browser }}
           SICHUAN_ACCEPTANCE_SCOPE: private

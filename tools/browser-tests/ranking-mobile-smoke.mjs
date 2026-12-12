@@ -133,6 +133,22 @@ try {
     assert.equal(await rank.getAttribute('aria-sort'), 'ascending');
     assert.equal(parsed().search, '?utm_source=qa');
     assert.equal(parsed().hash, testHash);
+    for (const [year, href] of [
+      ['2023', 'https://sichuan.scol.com.cn/ggxw/202311/82406431.html'],
+      [defaultYear, 'https://sichuan.scol.com.cn/ggxw/202610/83338600.html'],
+    ]) {
+      await edition.selectOption(year);
+      await controls(year);
+      assert.equal(await privateLinkPage.locator('#datasetSource a').getAttribute('href'), href);
+    }
+    await edition.selectOption('2022');
+    await controls('2022');
+    const jiaolong = privateLinkPage.locator('#resultRows tr').filter({
+      has: privateLinkPage.getByRole('button', { name: '成都蛟龙港', exact: true }),
+    });
+    assert.equal(await jiaolong.count(), 1);
+    assert.equal((await jiaolong.locator('.rank-value').textContent()).trim(), '10');
+    assert.match((await jiaolong.locator('.rank-delta').textContent()).trim(), /^↓\s*1$/);
   } finally {
     await privateLinkPage.close();
   }

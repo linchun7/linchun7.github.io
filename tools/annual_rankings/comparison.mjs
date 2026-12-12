@@ -18,7 +18,7 @@ const aliasGroups={
     ["四川四环锌锗科技有限公司","四川盛屯锌锗科技有限公司"], // https://dataclouds.cninfo.com.cn/shgonggao/2024/2024-08-13/77a158be58a611efa5bffa163e26e5de.pdf#page=4
     ["四川龙蟒矿冶有限责任公司","龙佰四川矿冶有限公司"], // https://static.cninfo.com.cn/finalpage/2023-04-28/1216658824.PDF#page=5
 
-    ["成都蛟龙港","成都蛟龙港(成都蛟龙投资有限责任公司，成都蛟龙经济开发有限公司)","成都蛟龙港(成都蛟龙投资有限责任公司、成都蛟龙经济开发有限公司)"], // https://cbgc.scol.com.cn/news/8051914
+    ["成都蛟龙港","成都蛟龙港(成都蛟龙投资有限责任公司，成都蛟龙经济开发有限公司)","成都蛟龙港(成都蛟龙投资有限责任公司、成都蛟龙经济开发有限公司)","成都蛟龙投资有限责任公司（成都蛟龙经济开发有限公司）"], // https://cbgc.scol.com.cn/news/8051914
     ["成都极米科技股份有限公司","极米科技股份有限公司"], // https://www.sse.com.cn/disclosure/listedinfo/announcement/c/new/2024-08-30/688696_20240830_022N.pdf
     ["成都冶金实验厂有限公司","成都治金实验厂有限公司"], // https://www.scrzhc.com/page91?article_id=13045&pagenum=all
   ],
