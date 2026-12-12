@@ -310,6 +310,21 @@ async function stickyNavigation(name, width) {
   });
 }
 
+async function publicSourcePolicy() {
+  await withPage(390, async page => {
+    await page.goto(url(target, 'sichuan_enterprise_rank', '2012'));
+    await readiness(page);
+    const source = page.locator('#datasetSource');
+    await page.waitForFunction(() => document.querySelector('#editions').value === '2012' && document.querySelector('#datasetSource').textContent.includes('同期发布报道'));
+    assert.deepEqual(await source.locator('a').allTextContents(), ['同期发布报道']);
+    assert.match(await source.locator('a').getAttribute('href'), /035925686368\.shtml$/);
+    assert.doesNotMatch(await page.locator('#rankManifest').textContent(), /resource\.emagecompany\.com\/sichuan\/2012sichuan100|upimg\.baike\.so\.com|cnpp\.cn/);
+    await page.locator('#editions').selectOption('2024');
+    await page.waitForFunction(() => document.querySelector('#datasetSource').textContent.includes('2024 年版榜单'));
+    assert.deepEqual(await source.locator('a').evaluateAll(links => links.map(link => link.href)), ['https://sichuan.scol.com.cn/ggxw/202409/82616541.html']);
+  });
+}
+
 async function timing(host, name, year, width) {
   return withPage(width, async page => {
     const begin = performance.now();
@@ -346,5 +361,6 @@ try {
       await stickyNavigation(name,width);
     }
     await startup(name, year);
+    if (name === 'sichuan_enterprise_rank') await publicSourcePolicy();
   }
 } finally { await browser.close(); }
