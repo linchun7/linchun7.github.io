@@ -14,7 +14,10 @@ function fixture(value) {
 }
 const target = fixture(process.env.BASE_URL || 'http://127.0.0.1:4173');
 const baseline = process.env.BASELINE_URL ? fixture(process.env.BASELINE_URL) : null;
-const variants = [['sichuan_enterprise_rank', '2019'], ['sichuan_private_rank', '2022']];
+const requestedScope = process.env.SICHUAN_ACCEPTANCE_SCOPE || 'all';
+assert.ok(['all', 'enterprise', 'private'].includes(requestedScope), 'invalid SICHUAN_ACCEPTANCE_SCOPE');
+const variants = [['sichuan_enterprise_rank', '2019', 'enterprise'], ['sichuan_private_rank', '2022', 'private']]
+  .filter(([, , scope]) => requestedScope === 'all' || requestedScope === scope);
 const widths = [320, 390, 1348];
 const browser = await engine.launch();
 const median = xs => [...xs].sort((a, b) => a - b)[Math.floor(xs.length / 2)];
@@ -64,7 +67,8 @@ async function snapshot(page) {
     status: document.querySelector('#resultStatus')?.textContent.trim(),
     source: document.querySelector('#datasetSource')?.textContent.trim(),
     href: document.querySelector('#datasetSource a')?.getAttribute('href'),
-    first: document.querySelector('#resultRows tr [data-col=name]')?.textContent.trim(),
+    first: (document.querySelector('#resultRows tr [data-col=name] .bank-name') ??
+      document.querySelector('#resultRows tr [data-col=name]'))?.textContent.trim(),
     rows: document.querySelector('#resultRows')?.rows.length,
   }));
 }
@@ -112,11 +116,17 @@ async function startup(name, historical) {
           assert.equal(pending.first, newest.first, 'visible fallback stays the latest actual rows');
           assert.equal(pending.href, newest.href);
           const state = [pending.title, pending.status, pending.source].join(' ');
-          assert.ok(state.includes(newestYear) && /正在加载|加载中|暂时|先显示|当前显示/.test(state),
+          assert.ok(state.includes(year) && state.includes(newestYear) && /正在加载|加载中|暂时|先显示|当前显示/.test(state),
             'pending deep link needs a visible message distinguishing the fallback from the requested year');
+        }
+        if (year && name === 'sichuan_enterprise_rank') {
+          assert.match(await page.locator('#archiveBoot').innerText(), /正在载入所选年版/);
+          assert.equal(await page.locator('#results').isVisible(), false);
+          assert.equal(await page.locator('#datasetSource').isVisible(), false);
         }
         release();
         await readiness(page);
+        if (year && name === 'sichuan_enterprise_rank') assert.equal(await page.locator('#archiveBoot').isVisible(), false);
         if (year) {
           await page.waitForFunction(y => document.querySelector('#editions').value === y && document.querySelector('#resultStatus').textContent.includes(y), year);
           assert.deepEqual(await snapshot(page), expectedHistorical, 'requested year heading, source, first row and count must match after the swap');
@@ -134,6 +144,16 @@ async function startup(name, historical) {
       await page.route(moduleRequest(name), async route => { hit = true; await route.abort(); });
       await page.goto(url(target, name, year), { waitUntil: 'domcontentloaded' });
       assert.ok(hit, 'failed-module fixture must intercept its target');
+      if (year && name === 'sichuan_enterprise_rank') {
+        const latestLink = page.getByRole('link', { name: '查看最新版' });
+        await latestLink.waitFor();
+        assert.match(await page.locator('#archiveBoot').innerText(), /暂未载入所选年版/);
+        assert.equal(await page.locator('#results').isVisible(), false);
+        assert.equal(await page.locator('#datasetSource').isVisible(), false);
+        assert.equal(new URL(await latestLink.getAttribute('href'), page.url()).href, url(target, name));
+        assert.ok(await noPageOverflow(page));
+        return;
+      }
       await firstPaint(page);
       assert.ok(await noPageOverflow(page));
       const fallback = await snapshot(page);
@@ -142,7 +162,7 @@ async function startup(name, historical) {
       assert.equal(fallback.href, newest.href);
       if (year) {
         const state = [fallback.title, fallback.status, fallback.source].join(' ');
-        assert.ok(state.includes(newestYear) && /无法|未能|失败|重试/.test(state),
+        assert.ok(state.includes(year) && state.includes(newestYear) && /无法|未能|失败|重试/.test(state),
           'failed deep link must identify actual latest year and explicitly disclose failure');
       }
     });

@@ -171,6 +171,20 @@ jobs:
           node tools/browser-tests/hospital-rank-smoke.mjs
           node tools/browser-tests/bank-rank-smoke.mjs
 
+      # Temporary private-ranking integration diagnostics only. Do not merge.
+      - name: 临时民企专项验收（启动、故障、键盘与速度样本）
+        if: ${{ !cancelled() && github.event_name == 'pull_request' && github.head_ref == 'ci/sichuan-private-opt-in-validation' }}
+        env:
+          PLAYWRIGHT_BROWSER: ${{ matrix.browser }}
+          SICHUAN_ACCEPTANCE_SCOPE: private
+          BASE_URL: http://127.0.0.1:4174
+        run: |
+          python3 -m http.server 4174 --bind 127.0.0.1 >/tmp/sichuan-private-integration-http.log 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          sleep 1
+          timeout 180s node tools/browser-tests/sichuan-ranking-acceptance.mjs
+
       - name: 检查差异格式
         if: github.event_name == 'pull_request'
         env:
