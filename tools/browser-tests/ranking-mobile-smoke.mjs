@@ -70,7 +70,8 @@ try {
     await privateRefreshPage.goto(base + '/tools/sichuan_private_rank/', { waitUntil: 'commit' });
     await privateRefreshPage.waitForFunction(() => {
       const filters = document.querySelector('.filters');
-      return filters && getComputedStyle(filters).display === 'grid' && document.querySelector('#resultRows')?.rows.length === 100;
+      return filters && [...document.querySelectorAll('link[rel=stylesheet]')].every(link => link.sheet)
+        && getComputedStyle(filters).display === 'grid' && document.querySelector('#resultRows')?.rows.length === 100;
     });
     assert.equal(await privateRefreshPage.locator('#cityFilter').isDisabled(), true);
     const beforeQuery = await measure();
