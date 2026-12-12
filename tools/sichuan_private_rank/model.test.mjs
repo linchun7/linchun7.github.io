@@ -78,7 +78,15 @@ test("continues verified names and joint entries, but does not connect distinct 
   assert.equal(changeFor(joint,priorFor(e26,editions,lookup,"sichuan")).delta,2);
 });
 
-test("leaves conflicting registration blank without dropping firms or searching evidence",()=>{
+test("all six editions with a registration column retain 100 identified registration places",()=>{
+  for(const e of editions){
+    if(!e.columns.includes("city"))continue;
+    const rows=validateRows(json(e.file),e);
+    assert.equal(rows.filter(row=>Boolean(row.city)).length,100,e.edition.toString());
+  }
+});
+
+test("stores the overseas registration without replacing the original rank or revenue",()=>{
   const affected=[{edition:2021,rank:14,revenueWan:1669852},{edition:2022,rank:27,revenueWan:1279111}];
   const name="中国金属资源利用有限公司";
   const html=readFileSync(new URL("index.html",import.meta.url),"utf8");
@@ -87,14 +95,14 @@ test("leaves conflicting registration blank without dropping firms or searching 
     const e=editions.find(x=>x.edition===edition), doc=json(e.file), rows=validateRows(doc,e);
     assert.deepEqual(snapshot.documents[edition],doc);
     const [row]=queryRows(rows,name,"rank","asc",e.columns);
-    assert.deepEqual([row.rank,row.name,row.revenueWan,row.city],[rank,name,revenueWan,undefined]);
+    assert.deepEqual([row.rank,row.name,row.revenueWan,row.city],[rank,name,revenueWan,"开曼群岛"]);
     assert.ok(!queryRows(rows,"绵阳市","rank","asc",e.columns).includes(row));
-    for(const direction of ["asc","desc"])assert.equal(queryRows(rows,"","city",direction,e.columns).at(-1),row);
+    assert.deepEqual(queryRows(rows,"开曼群岛","rank","asc",e.columns),[row]);
     for(const city of ["",null,1])assert.throws(()=>validateRows({...doc,rows:rows.map(r=>r===row?{...r,city}:r)},e));
   }
 });
 
-test("mounts the real query and keeps unknown addresses out of the filter and detail",()=>{
+test("mounts the real query with an overseas registration separate from Sichuan cities",()=>{
   function node() {
     const events={};
     return {
@@ -136,15 +144,19 @@ test("mounts the real query and keeps unknown addresses out of the filter and de
       filter.value="绵阳市";filter.fire("change");
       assert.ok(results.rows.length>1);
       assert.ok(results.rows.every(r=>r.cells[1].children[0].children[0].textContent!=="中国金属资源利用有限公司"));
+      assert.ok(filter.options.some(option=>option.value==="开曼群岛"));
+      filter.value="开曼群岛";filter.fire("change");
+      assert.equal(results.rows.length,1);
+      assert.equal(results.rows[0].cells[1].children[0].children[0].textContent,"中国金属资源利用有限公司");
       filter.value="";filter.fire("change");
       search.value="中国金属资源利用有限公司";search.fire("input");
       assert.equal(results.rows.length,1);
       const cells=results.rows[0].cells;
-      assert.equal(cells.find(x=>x.dataset.col==="city").textContent,"—");
+      assert.equal(cells.find(x=>x.dataset.col==="city").textContent,"开曼群岛");
       cells[1].children[0].fire("click");
       assert.equal(get("companyDetail").open,true);
       const facts=get("companyDetailBody").children[0].children;
-      assert.equal(facts[facts.findIndex(x=>x.textContent==="注册地")+1].textContent,"—");
+      assert.equal(facts[facts.findIndex(x=>x.textContent==="注册地")+1].textContent,"开曼群岛");
       search.value="";search.fire("input");
     }
   } finally {
