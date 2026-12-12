@@ -286,9 +286,9 @@ try {
       2022:[[50,'四川众心乐旅游资源开发有限公司']],
       2023:[],
       2024:[],
-      2025:[[28,'成都蛟龙港'],[52,'中建三局集团有限公司西南分公司']],
+      2025:[[28,'成都蛟龙港']],
     });
-    assert.deepEqual(await staticSichuan.locator('#resultRows tr').filter({has:staticSichuan.locator('td[data-col=city]').getByText('—',{exact:true})}).locator('td[data-col=name]').allTextContents(), ["成都蛟龙港","中建三局集团有限公司西南分公司"]);
+    assert.deepEqual(await staticSichuan.locator('#resultRows tr').filter({has:staticSichuan.locator('td[data-col=city]').getByText('—',{exact:true})}).locator('td[data-col=name]').allTextContents(), ["成都蛟龙港"]);
     assert.equal(await staticSichuan.locator('link[rel=canonical]').getAttribute('href'), 'https://www.linchun.com.cn/tools/sichuan_enterprise_rank/');
     for (const [year, articlePath, headers] of [
       [2021, '/posts/757e4b51.html', ['排名', '公司名称', '营业收入（万元）']],
@@ -340,6 +340,7 @@ try {
         ['2024', '四川越盛能源集团有限公司', '98', '761,623.05'],
         ['2023', '陕西延长石油集团四川销售有限公司', '49', '1,509,935.00'],
         ['2024', '中建三局集团西南有限公司', '56', '1,638,695.65'],
+        ['2025', '中建三局集团有限公司西南分公司', '52', '1,839,932.40'],
         ['2021', '中国石油天然气股份有限公司西南化工销售分公司', '37', '2,323,977.00'],
         ['2023', '中国华电集团有限公司四川分公司', '47', '1,550,620.00'],
         ['2025', '中国华电集团有限公司四川分公司', '61', '1,442,292.00'],
@@ -387,6 +388,13 @@ try {
         await search.fill('');
         if (known) await city.selectOption('');
       }
+      for (const [year, notPresent] of [['2024', '中建三局集团有限公司西南分公司'], ['2025', '中建三局集团西南有限公司']]) {
+        await edition.selectOption(year);
+        await page.waitForFunction(year => document.querySelector('#resultStatus').textContent.startsWith(year + ' 年版'), year);
+        await search.fill(notPresent);
+        assert.equal(await rows.getByRole('button', {name:notPresent, exact:true}).count(), 0);
+        await search.fill('');
+      }
       // The joint detail tests above change filters and dialog focus; restart the baseline checks from the public URL.
       await page.goto(sichuanComprehensiveURL);
       await city.locator('option[value="宜宾"]').waitFor({state:'attached'});
@@ -395,7 +403,7 @@ try {
       await yibinFuel.waitFor({state:'attached'});
       assert.equal(await yibinFuel.count(),1);
       await city.selectOption('成都');
-      assert.equal(await rows.count(), 62);
+      assert.equal(await rows.count(), 63);
       for (const name of ['中国石油天然气股份有限公司四川销售分公司', '四川省交通运输集团有限责任公司', '太平人寿保险有限公司四川分公司', '中国石油天然气股份有限公司西南化工销售分公司', '中国华电集团有限公司四川分公司']) {
         const registeredRow = rows.filter({has:page.getByRole('button',{name,exact:true})});
         assert.equal(await registeredRow.count(), 1);
