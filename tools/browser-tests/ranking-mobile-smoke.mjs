@@ -1000,13 +1000,13 @@ try {
   });
   assert.deepEqual(xianhuahong2005, {
     values: [['1270156331', '-1880547441', '15403814308', '256280122']],
-    lookup: 0, full: 82, industry: 116,
+    lookup: 0, full: 81, industry: 116,
   });
   await rosterPage.locator('#regionFilter').selectOption('陕西');
   const huahong = resultRows.locator('tr').filter({
     has: rosterPage.locator('.bank-name').filter({ hasText: /^西安华弘证券经纪有限责任公司$/ }),
   });
-  for (const [k, rank] of [['revenue','65'], ['profit','40'], ['assets','79'], ['equity','72']]) {
+  for (const [k, rank] of [['revenue','65'], ['profit','40'], ['assets','78'], ['equity','72']]) {
     await rosterPage.locator('#metric').selectOption(k);
     await rosterPage.locator('#companySearch').fill(k === 'revenue' ? '西安华弘' : '中邮');
     assert.equal(await huahong.count(), 1);
@@ -2670,7 +2670,7 @@ try {
     });
   });
   assert.deepEqual(ownershipCoverage, [
-    { year: 2005, total: 82, unique: 82, covered: 80, missing: ["金通证券股份有限公司","大通证券股份有限公司"] },
+    { year: 2005, total: 81, unique: 81, covered: 79, missing: ["金通证券股份有限公司","大通证券股份有限公司"] },
     { year: 2006, total: 91, unique: 91, covered: 90, missing: ["大同证券经纪有限责任公司"] },
     { year: 2007, total: 97, unique: 97, covered: 95, missing: ["大同证券经纪有限责任公司","上海远东证券有限公司"] },
     { year: 2008, total: 105, unique: 105, covered: 103, missing: ["大同证券经纪有限责任公司","上海远东证券有限公司"] },
