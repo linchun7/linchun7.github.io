@@ -3530,13 +3530,17 @@ try {
         }
       }
       for (const year of [2012, 2013, 2014, 2015, 2016, 2017]) {
-        await page.goto(base + '/tools/broker_rank/?year=' + year + '&province=' + encodeURIComponent('江苏'));
-        await selectBrokerYear(page, year);
+        await page.goto(base + '/tools/broker_rank/?year=' + year);
+        await page.waitForFunction(y => !document.querySelector('#editions').disabled && document.querySelector('#editions').value === String(y), year);
+        await selectBrokerArea(page, '江苏');
         assert.equal(await region.inputValue(), '江苏');
+        assert.equal(new URL(page.url()).searchParams.get('province'), '江苏');
         const firm = company('东吴证券股份有限公司');
         assert.equal(await firm.locator('button .row-region').innerText(), '江苏 · 苏州');
         const rank = await firm.locator('.rank-value').innerText();
         await page.locator('#regionCityFilter').selectOption('苏州');
+        assert.equal(await page.locator('#regionCityFilter').inputValue(), '苏州');
+        assert.equal(new URL(page.url()).searchParams.get('city'), '苏州');
         assert.equal(await firm.count(), 1);
         assert.equal(await firm.locator('.rank-value').innerText(), rank);
       }
