@@ -1,0 +1,34 @@
+{
+  "scope": "仅四川民企榜；不修改综合榜各版比较，不混接单独法人和联合主体。",
+  "evidence": [
+    {
+      "edition": 2021,
+      "rank": 9,
+      "source": "https://m.thepaper.cn/newsDetail_forward_14868702",
+      "decision": "同期省榜完整转录显示括注第二法人；四川原图未目验。两年原排名和营收保留。"
+    },
+    {
+      "edition": 2022,
+      "rank": 10,
+      "source": "https://static.cdsb.com/micropub/Articles/202211/e9704c57446b55716521c7c7d6702d23.html",
+      "corroboration": "https://www.acfic.org.cn/ztzlhz/2022my5bq/2022my5bq_4/202208/W020221008343019801385.pdf#page=144",
+      "decision": "显示为同两家公司联合上榜，9到10下降1；不以简称或营收相同独立证明。"
+    },
+    {
+      "edition": 2024,
+      "ranks": [
+        5,
+        8,
+        94
+      ],
+      "source": "https://www.stats.gov.cn/sj/tjbz/gjtjbz/202302/t20230213_1902749.html",
+      "decision": "治炼规范为冶炼；不改变行业分类。"
+    },
+    {
+      "edition": 2026,
+      "source": "https://sichuan.scol.com.cn/ggxw/202610/83338600.html",
+      "officialAnnouncement": "https://www.sctyzx.gov.cn/tzzx/202610/54322770.html",
+      "decision": "公开报道附省工商联原榜图片，换网页数据来源入口，保留发布公告供后台交叉。"
+    }
+  ]
+}

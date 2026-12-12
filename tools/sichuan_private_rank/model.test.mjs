@@ -306,7 +306,7 @@ const controls=[
   ["方大钢铁",[]],
   ["致欧家居科技股份有限公司",[]],
   ["四川帝欧水华企业管理有限公司",[]],
-  ["成都蛟龙经济开发有限公司",[0,0,12,0,12,10]],
+  ["成都蛟龙经济开发有限公司",[9,0,12,0,12,10]],
   ["成都蛟龙港",[0,10,12,12,12,10]],
   ["龙佰四川钛业有限公司",[73,76,87,0,0,0]],
   ["广元中孚高精铝材有限公司",[0,0,0,94,92,0]],
@@ -374,3 +374,15 @@ for(const e of index){
   });
 }
 }
+
+test("uses the 2021 joint applicant, not the stand-alone shareholder, as the 2022 comparison",()=>{
+  const get=y=>editions.find(e=>e.edition===y);
+  const lookup=y=>json(get(y).file).rows;
+  const row21=lookup(2021).find(r=>r.rank===9), row22=lookup(2022).find(r=>r.rank===10);
+  assert.equal(row21.name,"成都蛟龙投资有限责任公司（成都蛟龙经济开发有限公司）");
+  assert.equal(row21.revenueWan,2545036);
+  assert.equal(row22.revenueWan,2697738);
+  assert.equal(changeFor(row22,priorFor(get(2022),editions,lookup,"sichuan")).delta,-1);
+  assert.notEqual(entityKey("成都蛟龙投资有限责任公司","sichuan"),entityKey(row21.name,"sichuan"));
+  assert.notEqual(entityKey("成都蛟龙经济开发有限公司","sichuan"),entityKey(row21.name,"sichuan"));
+});
