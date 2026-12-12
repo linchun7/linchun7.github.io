@@ -11,7 +11,37 @@
 
 <link rel="stylesheet" href="../bank_rank/style.css?v=6b5edb3e">
 <link rel="stylesheet" href="../annual_rankings/bank-ui-overrides.css?v=8">
-<script type="module" src="query.mjs?v=27"></script>
+<script>
+(() => {
+  const year = new URLSearchParams(location.search).get("year");
+  let state = "pending";
+  function announce() {
+    if (state === "ready") return;
+    const editions = document.getElementById("editions");
+    const status = document.getElementById("resultStatus");
+    const latest = editions?.options[0]?.value;
+    if (!status || !latest) return;
+    const historical = year !== latest && [...editions.options].some(option => option.value === year);
+    if (state === "failed") {
+      status.textContent = historical ? `未能加载 ${year} 年版 · 当前显示 ${latest} 年版` : `查询暂不可用 · 当前显示 ${latest} 年版`;
+    } else if (historical) {
+      status.textContent = `加载 ${year} 年版 · 当前显示 ${latest} 年版`;
+    }
+  }
+  document.addEventListener("readystatechange", announce);
+  document.addEventListener("sichuan-private-ranking-ready", () => { state = "ready"; }, { once: true });
+  function fallback() {
+    if (state === "ready") return;
+    state = "failed";
+    announce();
+  }
+  window.addEventListener("error", event => {
+    if (event.target?.id === "privateRankingQuery") fallback();
+  }, true);
+  window.addEventListener("load", fallback, { once: true });
+})();
+</script>
+<script id="privateRankingQuery" type="module" src="query.mjs?v=28"></script>
 <link rel="stylesheet" href="../annual_rankings/mobile-table.css?v=1">
 <script src="../annual_rankings/mobile-table.js?v=1" defer></script>
 </head>
