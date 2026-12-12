@@ -254,6 +254,62 @@ async function startup(name, historical) {
   }
 }
 
+async function stickyNavigation(name, width) {
+  await withPage(width, async page => {
+    const view = url(target, name) + '?sort=revenue&dir=desc';
+    await page.goto(view);
+    await readiness(page);
+    const initial = page.url();
+    const top = page.getByRole('button', { name: '返回顶部' });
+    const compact = width <= 680;
+    const check = page.locator('#rank-full-table');
+    const bar = compact ? '.app-header' : '.workspace-toolbar';
+    const column = '.enterprise-table thead th:first-child';
+    const assertScroll = async (columns) => {
+      await page.evaluate(() => window.scrollTo(0, innerHeight + 200));
+      await top.waitFor({ state: 'visible' });
+      const [titleY, barEnd, colY] = await page.evaluate(([bar, column]) => {
+        const title = document.querySelector(bar).getBoundingClientRect();
+        return [title.top, title.bottom, document.querySelector(column).getBoundingClientRect().top];
+      }, [bar, column]);
+      assert.ok(Math.abs(titleY) <= 1, 'title reaches viewport top');
+      assert.ok(columns ? Math.abs(colY - barEnd) <= 1 : colY < 0, 'only non-horizontal tables keep their column headings visible');
+      assert.ok(await noPageOverflow(page), 'sticky navigation must not introduce viewport overflow');
+      const rect = await top.boundingBox();
+      assert.ok(rect.width >= 44 && rect.height >= 44 && rect.x > width / 2 && rect.y > 700);
+    };
+    assert.equal(await top.isVisible(), false);
+    await assertScroll(true);
+    const detailTrigger = page.locator('#resultRows .bank-history-button').nth(31);
+    await detailTrigger.click();
+    await page.getByRole('dialog').waitFor({ state: 'visible' });
+    await top.waitFor({ state: 'hidden' });
+    await page.keyboard.press('Escape');
+    await page.getByRole('dialog').waitFor({ state: 'hidden' });
+    await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+    await top.waitFor({ state: 'visible' });
+    const [buttonBottom, footerTop] = await page.evaluate(() => [
+      document.querySelector('#rankTop').getBoundingClientRect().bottom,
+      document.querySelector('.workspace-footer').getBoundingClientRect().top,
+    ]);
+    assert.ok(buttonBottom + 7 <= footerTop, 'return button clears the source footer');
+    await top.focus();
+    await page.keyboard.press('Enter');
+    await page.waitForFunction(() => window.scrollY < 2 && document.activeElement.id === 'workspaceTitle');
+    await top.waitFor({ state: 'hidden' });
+    assert.equal(page.url(), initial, 'scrolling and keyboard return preserve URL');
+    if (compact) {
+      await check.check();
+      const widths = await page.locator('.table-scroll').evaluate(el => [el.clientWidth, el.scrollWidth]);
+      assert.ok(widths[1] > widths[0], 'full table preserves native horizontal scrolling');
+      await assertScroll(false);
+      await top.click();
+      await page.waitForFunction(() => window.scrollY < 2);
+      assert.ok(await check.isChecked(), 'return preserves full mode');
+    }
+  });
+}
+
 async function timing(host, name, year, width) {
   return withPage(width, async page => {
     const begin = performance.now();
@@ -287,6 +343,7 @@ try {
     for (const width of widths) {
       await normal(name, year, width);
       await compactSortHints(name,width);
+      await stickyNavigation(name,width);
     }
     await startup(name, year);
   }
