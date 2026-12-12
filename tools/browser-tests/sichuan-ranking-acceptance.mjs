@@ -62,7 +62,7 @@ async function normal(name, historical, width) {
           assert.equal(await history.locator('caption').innerText(),'本版上榜记录');
           assert.equal(await history.locator('tbody tr').count(),1);
           assert.equal(await page.locator('#comparisonNote').isVisible(),false);
-          assert.match(await page.locator('#archiveNote').innerText(),/不与其他版次比较/);
+          assert.match(await page.locator('#archiveNote').innerText(),/不显示名次变化/);
           assert.match(await page.locator('#resultStatus').innerText(),year === '2019' ? /发布于 2019-12-17/ : /2020 年版 · 统计 2019 年/);
         } else {
           assert.equal(await history.getByRole('columnheader',{name:'注册地',exact:true}).count(),1);
@@ -254,6 +254,94 @@ async function startup(name, historical) {
   }
 }
 
+async function stickyNavigation(name, width) {
+  await withPage(width, async page => {
+    const view = url(target, name) + '?sort=revenue&dir=desc';
+    await page.goto(view);
+    await readiness(page);
+    const initial = page.url();
+    const top = page.getByRole('button', { name: '返回顶部' });
+    const compact = width <= 680;
+    const check = page.locator('#rank-full-table');
+    const bar = compact ? '.app-header' : '.workspace-toolbar';
+    const column = '.enterprise-table thead th:first-child';
+    const assertScroll = async (columns) => {
+      await page.evaluate(() => window.scrollTo(0, innerHeight + 200));
+      await top.waitFor({ state: 'visible' });
+      const [titleY, barEnd, colY] = await page.evaluate(([bar, column]) => {
+        const title = document.querySelector(bar).getBoundingClientRect();
+        return [title.top, title.bottom, document.querySelector(column).getBoundingClientRect().top];
+      }, [bar, column]);
+      assert.ok(Math.abs(titleY) <= 1, 'title reaches viewport top');
+      assert.ok(columns ? Math.abs(colY - barEnd) <= 1 : colY < 0, 'only non-horizontal tables keep their column headings visible');
+      assert.ok(await noPageOverflow(page), 'sticky navigation must not introduce viewport overflow');
+      const rect = await top.boundingBox();
+      assert.ok(rect.width >= 44 && rect.height >= 44 && rect.x > width / 2 && rect.y > 700);
+    };
+    assert.equal(await top.isVisible(), false);
+    await assertScroll(true);
+    const detailTrigger = page.locator('#resultRows .bank-history-button').nth(31);
+    await detailTrigger.click();
+    await page.getByRole('dialog').waitFor({ state: 'visible' });
+    await top.waitFor({ state: 'hidden' });
+    await page.keyboard.press('Escape');
+    await page.getByRole('dialog').waitFor({ state: 'hidden' });
+    await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+    await top.waitFor({ state: 'visible' });
+    await page.waitForFunction(() =>
+      document.querySelector('#rankTop').getBoundingClientRect().bottom + 7 <=
+      document.querySelector('.workspace-footer').getBoundingClientRect().top);
+    assert.ok(await top.isVisible(), 'return button clears the source footer');
+    await top.focus();
+    await page.keyboard.press('Enter');
+    await page.waitForFunction(() => window.scrollY < 2 && document.activeElement.id === 'workspaceTitle');
+    await top.waitFor({ state: 'hidden' });
+    assert.equal(page.url(), initial, 'scrolling and keyboard return preserve URL');
+    if (compact) {
+      await check.check();
+      const widths = await page.locator('.table-scroll').evaluate(el => [el.clientWidth, el.scrollWidth]);
+      assert.ok(widths[1] > widths[0], 'full table preserves native horizontal scrolling');
+      await assertScroll(false);
+      await top.click();
+      await page.waitForFunction(() => window.scrollY < 2);
+      assert.ok(await check.isChecked(), 'return preserves full mode');
+    }
+  });
+}
+
+async function publicArchiveAndRankChanges(width) {
+  await withPage(width, async page => {
+    await page.goto(url(target, 'sichuan_enterprise_rank', '2012'));
+    await readiness(page);
+    await page.waitForFunction(() => !new URL(location.href).searchParams.has('year'));
+    assert.equal(await page.locator('#editions').inputValue(), '2025');
+    assert.equal(await page.locator('#editions option[value="2012"]').count(), 0);
+    const embedded = JSON.parse(await page.locator('#rankManifest').textContent());
+    assert.ok(!embedded.documents[2012]);
+    const source = page.locator('#datasetSource');
+    assert.doesNotMatch(await page.locator('#rankManifest').textContent(), /resource\.emagecompany\.com\/sichuan\/2012sichuan100|upimg\.baike\.so\.com|cnpp\.cn/);
+    await page.locator('#editions').selectOption('2024');
+    await page.waitForFunction(() => document.querySelector('#datasetSource').textContent.includes('2024 年版榜单'));
+    assert.deepEqual(await source.locator('a').evaluateAll(links => links.map(link => link.href)), ['https://sichuan.scol.com.cn/ggxw/202409/82616541.html']);
+
+    await page.locator('#editions').selectOption('2021');
+    const rows = page.locator('#resultRows tr');
+    const values = await rows.locator('[data-col=delta]').allTextContents();
+    assert.equal(values.length, 100);
+    assert.equal(values.filter(value => value !== '—').length, embedded.approved2021.length);
+    assert.deepEqual(values.slice(0,4), ['—','—','↓ 1','持平']);
+    assert.match(await page.locator('#archiveNote').textContent(), /与 2020 年版核实为同一申报主体/);
+    if (width <= 680) {
+      assert.equal(await rows.nth(2).locator('.mobile-rank-delta').textContent(), '↓ 1');
+      assert.equal(await rows.nth(3).locator('.mobile-rank-delta').count(), 0);
+      await page.getByRole('checkbox', { name: '完整表格' }).check();
+      assert.equal(await rows.nth(3).locator('[data-col=delta]').isVisible(), true);
+    }
+    await page.locator('#editions').selectOption('2020');
+    assert.deepEqual(new Set(await rows.locator('[data-col=delta]').allTextContents()), new Set(['—']));
+  });
+}
+
 async function timing(host, name, year, width) {
   return withPage(width, async page => {
     const begin = performance.now();
@@ -287,6 +375,8 @@ try {
     for (const width of widths) {
       await normal(name, year, width);
       await compactSortHints(name,width);
+      await stickyNavigation(name,width);
+      if (name === 'sichuan_enterprise_rank') await publicArchiveAndRankChanges(width);
     }
     await startup(name, year);
   }

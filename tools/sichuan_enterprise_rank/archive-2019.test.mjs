@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import test from 'node:test';
-import {compareEdition, editionSummary, historicalNameMatches, identityKey, sameHistoryScope, unpackEditions} from './model.mjs';
+import {compareEdition, compile2021Comparisons, editionSummary, historicalNameMatches, identityKey, sameHistoryScope, unpackEditions} from './model.mjs';
 
 const read = async name => JSON.parse(await readFile(new URL('./data/'+name+'.json', import.meta.url),'utf8'));
 const manifest = await read('index');
@@ -26,7 +26,7 @@ test('2019 restores 100 original ranks without declaring a verified fiscal year 
   assert.ok(docs[2019].rows.every(r => !Object.hasOwn(r, 'city') && !Object.hasOwn(r, 'sourceCity')));
 });
 
-test('2019 and 2020 archives compare to neither a neighboring archive nor the live series', () => {
+test('2019 and 2020 archives stay independent without an explicit display-only exception', () => {
   assert.ok(editions.get(2019).some(r => r.name === '四川长虹电子控股集团有限公司'));
   assert.ok(editions.get(2020).some(r => r.name === '四川长虹电子控股集团有限公司'));
   assert.ok(editions.get(2021).some(r => r.name === '四川长虹电子控股集团有限公司'));
@@ -59,18 +59,36 @@ test('2022–2025 comparison remains same-identity and adjacent-edition only', (
 });
 
 
-test('2012 is an isolated reproduction with explicit inferred period and stable exact source values', () => {
-  const meta = manifest.editions.find(m => m.edition === 2012);
-  assert.equal(meta.fiscalYear, undefined);
-  assert.equal(meta.estimatedFiscalYear, 2011);
-  assert.equal(meta.hasCity, false);
-  assert.equal(editionSummary(meta, 100), '2012 年版 · 发布于 2012-11-28 · 统计期据同期资料推定为 2011 年 · 100 / 100 家');
-  assert.deepEqual(meta.sources.slice(0, 2).map(s => s.label), ['完整名单（公开转载）', '同期发布报道']);
-  const rows = editions.get(2012);
-  assert.deepEqual([rows[0].revenueHundredYuan, rows[96].revenueHundredYuan, rows[99].revenueHundredYuan], [765536900, 13969500, 12440000]);
-  assert.equal(rows.reduce((sum, r) => sum + r.revenueHundredYuan, 0), 12469006400);
-  assert.ok(docs[2012].rows.every(r => !Object.hasOwn(r, 'city') && !Object.hasOwn(r, 'sourceCity')));
-  const adjacentDummy = rows.map(r => ({ ...r, edition: 2011 }));
-  assert.ok(compareEdition(rows, adjacentDummy).every(r => r.delta === null));
-  assert.deepEqual(manifest.editions.filter(m => sameHistoryScope(2012, m.edition)).map(m => m.edition), [2012]);
+test('2012 stays out of the public editions and 2024 keeps its publisher news source', () => {
+  assert.equal(editions.has(2012), false);
+  assert.ok(!manifest.editions.some(m => m.edition === 2012));
+  const recent = manifest.editions.find(m => m.edition === 2024);
+  assert.deepEqual(recent.sources.map(s => s.url), ['https://sichuan.scol.com.cn/ggxw/202409/82616541.html']);
+});
+
+test('2021 changes are limited to approved exact one-to-one pairs; archive scope stays independent', async () => {
+  const pairs = await read('2021-comparisons');
+  const before = editions.get(2020), current = editions.get(2021);
+  const compiled = compile2021Comparisons(pairs, before, current);
+  assert.equal(compiled.size, 69);
+  const rows = compareEdition(current, before, compiled);
+  assert.equal(rows.length, 100);
+  for (const [a, , b] of pairs) assert.equal(rows[b-1].delta, a-b);
+  assert.equal(rows[2].delta, -1, '四川长虹');
+  assert.equal(rows[3].delta, 0, '五粮液保持名次');
+  assert.equal(rows[59].delta, 15, '四川邦泰既有同主体证据');
+  assert.equal(rows[82].delta, -2, '泸天化仅原榜括号不同');
+  assert.equal(rows[87].delta, -10, '中国通信服务四川主体');
+  for (const name of ['新希望控股集团有限公司','蜀道投资集团有限责任公司','四川九洲投资控股集团有限公司','成都蛟龙港']) {
+    assert.equal(rows.find(r => r.name === name).delta, null, name);
+  }
+  assert.ok(compareEdition(before, editions.get(2019), compiled).every(r => r.delta === null));
+  assert.deepEqual(compareEdition(editions.get(2022),current,compiled), compareEdition(editions.get(2022),current));
+  assert.throws(() => compile2021Comparisons([...pairs,pairs[0]],before,current), /duplicate/);
+  const [[a,name,b,target], next] = pairs;
+  assert.throws(() => compile2021Comparisons([[a,name,b,target],[a,name,next[2],next[3]]],before,current), /duplicate/);
+  assert.throws(() => compile2021Comparisons([[a,name,b,target],[next[0],next[1],b,target]],before,current), /duplicate/);
+  assert.throws(() => compile2021Comparisons([[a,name+' ',b,target]],before,current), /Invalid/);
+  assert.throws(() => compile2021Comparisons([[String(a),name,b,target]],before,current), /Invalid/);
+  assert.throws(() => compile2021Comparisons(pairs,editions.get(2019),current), /inputs/);
 });

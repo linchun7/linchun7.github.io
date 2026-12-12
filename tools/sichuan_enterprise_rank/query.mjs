@@ -1,8 +1,9 @@
-import {cityAllLabel, cityLabel, compareEdition, displayCity, editionSummary, formatRevenue, historyEvidenceFor, identityKey, isArchiveEdition, isJointRankingEntry, mainSource, query, sameHistoryScope, sortFields, unpackEditions} from './model.mjs?v=11';
+import {cityAllLabel, cityLabel, compareEdition, compile2021Comparisons, displayCity, editionSummary, formatRevenue, historyEvidenceFor, identityKey, isArchiveEdition, isJointRankingEntry, mainSource, query, sameHistoryScope, sortFields, unpackEditions} from './model.mjs?v=12';
 const $ = id => document.getElementById(id);
-const {manifest,documents} = JSON.parse($('rankManifest').textContent);
+const {manifest,documents,approved2021} = JSON.parse($('rankManifest').textContent);
 const metaByYear = new Map(manifest.editions.map(meta => [meta.edition, meta]));
 const editions = unpackEditions(documents,manifest);
+const rankChanges2021 = compile2021Comparisons(approved2021, editions.get(2020), editions.get(2021));
 const headings = [...document.querySelectorAll('[data-sort]')];
 const searchBox = $('companySearch'), editionBox = $('editions'), cityBox = $('cityFilter');
 const detail = $('companyDetails');
@@ -72,18 +73,13 @@ function paint() {
 }
 function updateSources(meta) {
   const src=mainSource(meta);
-  if (meta.edition === 2012) {
-    const report = meta.sources[1];
-    $('datasetSource').replaceChildren('发布：四川省企业联合会、四川省企业家协会 · ',make('a',src.label,{href:src.url}),' · ',make('a',report.label,{href:report.url}));
-    return;
-  }
   $('datasetSource').replaceChildren('来源：四川省企业联合会、四川省企业家协会 · ',make('a',meta.edition+' 年版榜单',{href:src.url}));
 }
 function changeYear(year, initial=false) {
   const rows=editions.get(year), meta=metaByYear.get(year);
   loadedYear=year;
   state.year=year;
-  data=compareEdition(rows,editions.get(year - 1));
+  data=compareEdition(rows,editions.get(year - 1),rankChanges2021);
   const cities=[...new Set(rows.map(r=>r.city).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'zh-CN'));
   if (!cities.includes(state.city)) state.city='';
   if (!meta.hasCity && state.field==='city') {state.field='rank';state.direction='asc';}
@@ -94,7 +90,7 @@ function changeYear(year, initial=false) {
   $('cityField').hidden=!meta.hasCity;
   $('registrationNote').hidden=!meta.hasCity;
   $('archiveNote').hidden=!(isArchiveEdition(year) || year===2021);
-  $('archiveNote').textContent=year===2021?'2020 年版作为独立存档，不与本版比较。':year===2012?'本版据公开存档整理，不与其他版次比较。':'本版按原榜收录，不与其他版次比较。';
+  $('archiveNote').textContent=year===2021?'名次变化仅比较与 2020 年版核实为同一申报主体的企业。':'本版按原榜收录，不显示名次变化。';
   $('comparisonNote').hidden=isArchiveEdition(year) || year===2021;
   $('cityFilterLabel').textContent=cityLabel(meta);
   $('cityColumn').querySelector('[data-sort=city]').firstChild.nodeValue=cityLabel(meta)+' ';

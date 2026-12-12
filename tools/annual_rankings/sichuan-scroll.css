@@ -1,0 +1,48 @@
+.enterprise-ranking[data-sichuan-scroll] .workspace { overflow: visible; }
+.enterprise-ranking[data-sichuan-scroll] .workspace-footer { border-radius: 0 0 7px 7px; }
+.enterprise-ranking[data-sichuan-scroll] .enterprise-table th { position: static; }
+@media (min-width: 920px) {
+  .enterprise-ranking[data-sichuan-scroll] .table-scroll { overflow: visible; }
+  .enterprise-ranking[data-sichuan-scroll] .workspace-toolbar {
+    position: sticky; top: 0; z-index: 4; border-radius: 7px 7px 0 0;
+  }
+  .enterprise-ranking[data-sichuan-scroll] .enterprise-table th {
+    position: sticky; top: var(--sichuan-sticky-height, 78px);
+  }
+}
+@media (max-width: 919px) {
+  .enterprise-ranking[data-sichuan-scroll] .app-header {
+    position: sticky; top: 0; z-index: 4;
+  }
+  .enterprise-ranking[data-sichuan-scroll] .app-header-inner { min-height: 52px; }
+}
+@supports selector(label:has(:checked)) {
+  @media (max-width: 680px) {
+    .enterprise-ranking[data-sichuan-scroll] .rank-mobile-mode:not(:has(:checked)) + .table-scroll {
+      overflow: visible;
+    }
+    .enterprise-ranking.sichuan[data-sichuan-scroll] .rank-mobile-mode:not(:has(:checked)) + .table-scroll .enterprise-table {
+      min-width: 0;
+    }
+    .enterprise-ranking[data-sichuan-scroll] .rank-mobile-mode:not(:has(:checked)) + .table-scroll .enterprise-table th {
+      position: sticky; top: var(--sichuan-sticky-height, 53px);
+    }
+  }
+}
+.enterprise-ranking[data-sichuan-scroll] .rank-top {
+  position: fixed; z-index: 5;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(16px, env(safe-area-inset-bottom), var(--rank-top-footer-clearance, 0px));
+  width: 44px; height: 44px; display: grid; place-items: center; padding: 0;
+  color: var(--ink-soft); background: var(--surface); border: 1px solid var(--line-strong);
+  border-radius: 50%; box-shadow: 0 2px 8px #182b3d1a; cursor: pointer;
+}
+@media (min-width: 1392px) {
+  .enterprise-ranking[data-sichuan-scroll] .rank-top {
+    right: max(12px, calc((100% - 1280px) / 2 - 56px), env(safe-area-inset-right));
+  }
+}
+.enterprise-ranking[data-sichuan-scroll] .rank-top svg { width: 20px; height: 20px; }
+.enterprise-ranking[data-sichuan-scroll] .rank-top:hover { color: var(--accent-dark); border-color: var(--accent); }
+.enterprise-ranking[data-sichuan-scroll] .rank-top[aria-hidden="true"],
+.enterprise-ranking[data-sichuan-scroll]:has(dialog[open]) .rank-top { visibility: hidden; }
