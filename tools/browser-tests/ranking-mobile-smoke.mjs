@@ -659,7 +659,7 @@ try {
       assert.equal(await rows.last().locator('[data-col=revenueWan]').textContent(), '124,400.00');
       assert.deepEqual(new Set(await rows.locator('[data-col=delta]').allTextContents()), new Set(['—']));
       assert.match(await page.locator('#archiveNote').textContent(), /据公开存档整理，不与其他版次比较/);
-      assert.deepEqual(await page.locator('#datasetSource a').allTextContents(), ['完整名单（公开转载）', '同期发布报道']);
+      assert.deepEqual(await page.locator('#datasetSource a').allTextContents(), ['同期发布报道']);
       await page.reload();
       await page.waitForFunction(() => document.querySelector('#resultStatus').textContent.startsWith('2012 年版'));
       await search.fill('新希望集团有限公司');
