@@ -268,14 +268,19 @@ async function stickyNavigation(name, width) {
     if (slim) {
       assert.equal(await page.locator(bar).isVisible(), false);
       assert.match(await page.locator('#mobileResultStatus').innerText(), /^统计 2024 年$/);
-      const [year, city, search, mode, table] = await Promise.all(['#editions','#cityFilter','#companySearch','.rank-mobile-mode','#results']
+      const [year, city, search, mode, table, meta] = await Promise.all(['#editions','#cityFilter','#companySearch','.rank-mobile-mode','#results','#mobileResultStatus']
         .map(selector => page.locator(selector).boundingBox()));
-      assert.ok(Math.abs(year.y - city.y) <= 1 && Math.abs(search.y - mode.y) <= 1);
+      assert.equal(await page.locator('#workspaceTitle').evaluate(el => getComputedStyle(el).fontSize), '24px');
+      assert.ok(Math.abs(year.y - city.y) <= 1 && Math.abs(year.width - city.width) <= 1);
       assert.ok([city, search, mode].every(box => Math.abs(box.height - year.height) <= 1));
-      assert.ok(Math.abs(year.x - search.x) <= 1 && Math.abs(city.x - mode.x) <= 1, 'both rows use the same column alignment');
-      assert.ok([city, search, mode].every(box => Math.abs(box.width - year.width) <= 1), 'both rows have equal-width controls');
+      assert.ok(Math.abs(year.x - search.x) <= 1 && Math.abs(city.x + city.width - search.x - search.width) <= 1, 'search spans both filter columns');
+      assert.ok(Math.abs(meta.y + meta.height/2 - mode.y - mode.height/2) <= 1, 'scope line and text mode share the same row');
       assert.ok(city.x - (year.x + year.width) >= 7, 'columns maintain a visible gap');
-      assert.ok(year.height >= 43.9 && search.height >= 43.9 && table.y < 195);
+      assert.ok(year.height >= 43.9 && search.height >= 43.9 && table.y < 211);
+      assert.equal(await page.locator('.rank-mobile-mode').evaluate(el => getComputedStyle(el).borderTopWidth), '0px');
+      assert.equal(await page.locator('.mobile-mode-expanded').isVisible(), true);
+      assert.equal(await page.locator('.revenue-heading-unit').innerText(), '万元');
+      assert.equal(await page.locator('.revenue-unit-bracket').first().isVisible(), false);
       const geometry = await page.locator('#resultRows').evaluate(tbody => {
         const rows = [...tbody.rows].filter(row => row.querySelector('.bank-history-button'));
         const heights = rows.map(row => row.getBoundingClientRect().height);
@@ -334,6 +339,7 @@ async function stickyNavigation(name, width) {
       await top.click();
       await page.waitForFunction(() => window.scrollY < 2);
       assert.ok(await check.isChecked(), 'return preserves full mode');
+      if (slim) assert.equal(await page.locator('.mobile-mode-collapsed').isVisible(), true);
     }
   });
 }

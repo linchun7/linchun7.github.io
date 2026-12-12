@@ -42,7 +42,7 @@ const page = `<!doctype html>
 <link rel="stylesheet" href="../annual_rankings/bank-ui-overrides.css?v=7">
 <link rel="stylesheet" href="../annual_rankings/mobile-table.css?v=2">
 <link rel="stylesheet" href="../annual_rankings/sichuan-scroll.css?v=1">
-<link rel="stylesheet" href="./query.css?v=4">
+<link rel="stylesheet" href="./query.css?v=5">
 <style>
 #archiveBoot { display:none }
 html.archive-pending #archiveBoot, html.archive-failed #archiveBoot { display:block; position:absolute; inset:0; z-index:1 }
@@ -80,7 +80,7 @@ html.archive-failed #archiveBootError { display:inline }
 </div></header>
 <main class="page-main">
 <section class="workspace" id="workspace" aria-label="四川企业 100 强榜单">
-<div class="workspace-toolbar"><div class="workspace-heading"><p id="archiveBoot" role="status"><span id="archiveBootLoading">正在载入所选年版…</span><span id="archiveBootError">暂未载入所选年版。<a href="./">查看最新版</a></span></p><h1 tabindex="-1" id="workspaceTitle" aria-label="${manifest.latest} 年版四川企业 100 强"><span id="titleEdition">${manifest.latest} 年版</span>四川企业 100 强</h1><p id="resultStatus" role="status">${summary}</p><p id="mobileResultStatus" aria-hidden="true">${esc(mobileEditionSummary(newest,newest.count))}</p></div>
+<div class="workspace-toolbar"><div class="workspace-heading"><p id="archiveBoot" role="status"><span id="archiveBootLoading">正在载入所选年版…</span><span id="archiveBootError">暂未载入所选年版。<a href="./">查看最新版</a></span></p><h1 tabindex="-1" id="workspaceTitle" aria-label="${manifest.latest} 年版四川企业 100 强"><span id="titleEdition">${manifest.latest} 年版</span>四川企业 100 强</h1><p id="resultStatus" role="status">${summary}</p></div>
 <div class="filters" aria-label="榜单筛选">
 <label class="filter-field year-field" for="editions"><span class="filter-label">榜单版次</span><span class="field-control"><svg  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg><select id="editions" disabled>${options}</select></span></label>
 <label class="filter-field" id="cityField"${newest.hasCity?'':' hidden'} for="cityFilter"><span id="cityFilterLabel" class="filter-label">${cityLabel(newest)}</span><span class="field-control"><svg  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 10-8 10S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2"/></svg><select id="cityFilter" disabled>${cityOptions}</select></span></label>
@@ -89,13 +89,14 @@ html.archive-failed #archiveBootError { display:inline }
 if (document.documentElement.classList.contains('archive-no-city')) document.getElementById('cityField').hidden = true;
 </script>
 <noscript><p class="noscript-notice">当前静态页面仅显示最新 ${manifest.latest} 年版。启用 JavaScript 可查看历史榜单、搜索及排序。</p></noscript>
-<label class="rank-mobile-mode"><input type="checkbox" id="rank-full-table">完整表格</label>
+<p id="mobileResultStatus" aria-hidden="true">${esc(mobileEditionSummary(newest,newest.count))}</p>
+<label class="rank-mobile-mode"><input type="checkbox" id="rank-full-table" aria-label="完整表格"><span class="mobile-mode-expanded" aria-hidden="true">查看完整表格 <span class="mobile-mode-arrow">›</span></span><span class="mobile-mode-collapsed" aria-hidden="true">返回简版 <span class="mobile-mode-arrow">›</span></span></label>
 <div id="results" class="table-scroll" data-rank-mobile="sichuan" role="region" tabindex="0" aria-label="四川企业百强榜，可左右滚动">
 <table class="bank-table enterprise-table"><caption class="visually-hidden" id="tableCaption">${summary}</caption><thead><tr>
 ${header('rank','排名','data-col="rank" aria-sort="ascending"')}
 ${header('name','企业名称','data-col="name"')}
 ${header('city',cityLabel(newest),'data-col="city" id="cityColumn"'+(newest.hasCity?'':' hidden'))}
-${header('revenue','<span class="revenue-heading-label">营业收入<span class="revenue-heading-unit">（万元）</span></span>','data-col="revenueWan"')}
+${header('revenue','<span class="revenue-heading-label">营业收入<span class="revenue-heading-unit"><span class="revenue-unit-bracket">（</span>万元<span class="revenue-unit-bracket">）</span></span></span>','data-col="revenueWan"')}
 ${header('delta','较上年','data-col="delta"')}
 </tr></thead><tbody id="resultRows">
 ${rowHtml}
