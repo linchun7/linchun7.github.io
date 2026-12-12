@@ -44,9 +44,7 @@ async function normal(name, historical, width) {
       await readiness(page);
       const first = page.locator('#resultRows tr').first();
       assert.equal(await page.locator('#resultRows tr').count(), 100);
-      if (year) {
-        await page.waitForFunction(y => document.querySelector('#editions').value === y && document.querySelector('#resultStatus').textContent.includes(y), year);
-      }
+      if (year) await page.waitForFunction(y => document.querySelector('#editions').value === y && document.querySelector('#resultStatus').textContent.includes(y), year);
       assert.ok(await noPageOverflow(page), name + ' viewport overflow at ' + width);
       const detailTrigger = first.locator('[data-col=name] button').first();
       await detailTrigger.focus();
@@ -55,47 +53,97 @@ async function normal(name, historical, width) {
       await dialog.waitFor({ state: 'visible' });
       await page.keyboard.press('Escape');
       await dialog.waitFor({ state: 'hidden' });
+      await page.waitForFunction(() => document.activeElement?.closest('#resultRows tr') === document.querySelector('#resultRows tr'));
     });
   }
 }
 
+async function snapshot(page) {
+  return page.evaluate(() => ({
+    title: document.querySelector('#workspaceTitle')?.textContent.trim(),
+    status: document.querySelector('#resultStatus')?.textContent.trim(),
+    source: document.querySelector('#datasetSource')?.textContent.trim(),
+    href: document.querySelector('#datasetSource a')?.getAttribute('href'),
+    first: document.querySelector('#resultRows tr [data-col=name]')?.textContent.trim(),
+    rows: document.querySelector('#resultRows')?.rows.length,
+  }));
+}
+
 async function startup(name, historical) {
-  await withPage(390, async page => {
-    let release;
-    const gate = new Promise(resolve => { release = resolve; });
-    let hit = false;
-    await page.route(moduleRequest(name), async route => {
-      hit = true;
-      await gate;
-      await route.continue();
-    });
-    try {
-      await page.goto(url(target, name), { waitUntil: 'commit' });
-      await firstPaint(page);
-      assert.equal(await page.locator('#resultRows tr').count(), 100, 'default must render before delayed query module');
-      const top = () => page.locator('#resultTable').evaluate(table => table.getBoundingClientRect().top);
-      const before = await top();
-      release();
-      await readiness(page);
-      assert.ok(hit, 'slow-module route must run');
-      assert.ok(Math.abs((await top()) - before) <= 1, 'query readiness must not shift the table');
-    } finally { release(); }
+  const stable = async year => withPage(390, async page => {
+    await page.goto(url(target, name, year), { waitUntil: 'domcontentloaded' });
+    await readiness(page);
+    if (year) await page.waitForFunction(y => document.querySelector('#editions').value === y && document.querySelector('#resultStatus').textContent.includes(y), year);
+    return snapshot(page);
   });
+  const newest = await stable(null);
+  const expectedHistorical = await stable(historical);
+  const newestYear = newest.status.match(/\b\d{4}(?=\s*年版)/)?.[0];
+  assert.ok(newestYear && newestYear !== historical);
+  assert.notDeepEqual([expectedHistorical.source, expectedHistorical.href], [newest.source, newest.href]);
+
+  const gateHoldMs = 350;
+  console.log(JSON.stringify({ engine: engineName, name, faultFixture: 'query.mjs', minimumGateHoldMs: gateHoldMs }));
+  for (const year of [null, historical]) {
+    await withPage(390, async page => {
+      let release;
+      const gate = new Promise(resolve => { release = resolve; });
+      let hit = false;
+      await page.route(moduleRequest(name), async route => {
+        hit = true;
+        await gate;
+        await route.continue();
+      });
+      try {
+        await page.goto(url(target, name, year), { waitUntil: 'commit' });
+        await page.waitForFunction(() => {
+          const head = document.querySelector('#resultRows')?.closest('table')?.tHead;
+          return head && [...document.querySelectorAll('link[rel=stylesheet]')].every(link => link.sheet);
+        });
+        if (!year) {
+          await firstPaint(page);
+          assert.equal(await page.locator('#resultRows tr').count(), 100, 'default pre-query HTML must show 100 rows');
+        }
+        const top = () => page.locator('#resultRows').evaluate(rows => rows.closest('table').tHead.getBoundingClientRect().top);
+        const before = await top();
+        await new Promise(resolve => setTimeout(resolve, gateHoldMs)); // intentional delay, not a readiness wait
+        if (year && await page.locator('#resultRows tr').first().isVisible()) {
+          const pending = await snapshot(page);
+          assert.equal(pending.first, newest.first, 'visible fallback stays the latest actual rows');
+          assert.equal(pending.href, newest.href);
+          const state = [pending.title, pending.status, pending.source].join(' ');
+          assert.ok(state.includes(newestYear) && /正在加载|加载中|暂时|先显示|当前显示/.test(state),
+            'pending deep link needs a visible message distinguishing the fallback from the requested year');
+        }
+        release();
+        await readiness(page);
+        if (year) {
+          await page.waitForFunction(y => document.querySelector('#editions').value === y && document.querySelector('#resultStatus').textContent.includes(y), year);
+          assert.deepEqual(await snapshot(page), expectedHistorical, 'requested year heading, source, first row and count must match after the swap');
+        } else {
+          assert.ok(Math.abs((await top()) - before) <= 1, 'query readiness must not shift the table header');
+        }
+        assert.ok(hit, 'slow-module fixture must intercept its target');
+      } finally { release(); }
+    });
+  }
 
   for (const year of [null, historical]) {
     await withPage(390, async page => {
       let hit = false;
       await page.route(moduleRequest(name), async route => { hit = true; await route.abort(); });
       await page.goto(url(target, name, year), { waitUntil: 'domcontentloaded' });
-      assert.ok(hit, 'failed-module route must run');
+      assert.ok(hit, 'failed-module fixture must intercept its target');
       await firstPaint(page);
       assert.ok(await noPageOverflow(page));
+      const fallback = await snapshot(page);
+      assert.equal(fallback.rows, 100);
+      assert.equal(fallback.first, newest.first);
+      assert.equal(fallback.href, newest.href);
       if (year) {
-        const status = await page.locator('#resultStatus').textContent();
-        assert.ok(status.includes(year) || /无法|未能|失败|重试/.test(status),
-          'unavailable historical link must not silently present the default as the requested year');
-      } else {
-        assert.equal(await page.locator('#resultRows tr').count(), 100);
+        const state = [fallback.title, fallback.status, fallback.source].join(' ');
+        assert.ok(state.includes(newestYear) && /无法|未能|失败|重试/.test(state),
+          'failed deep link must identify actual latest year and explicitly disclose failure');
       }
     });
   }
@@ -115,8 +163,6 @@ async function timing(host, name, year, width) {
 try {
   // Same browser runner, fresh context per cold sample; alternates the order when a baseline server is supplied.
   for (const [name, year] of variants) {
-    for (const width of widths) await normal(name, year, width);
-    await startup(name, year);
     for (const edition of [null, year]) {
       const samples = { target: [], ...(baseline ? { baseline: [] } : {}) };
       for (let i = 0; i < 5; i++) {
@@ -133,5 +179,7 @@ try {
         }));
       }
     }
+    for (const width of widths) await normal(name, year, width);
+    await startup(name, year);
   }
 } finally { await browser.close(); }
