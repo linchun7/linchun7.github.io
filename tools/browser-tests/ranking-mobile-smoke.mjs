@@ -281,7 +281,7 @@ try {
     assert.match(await staticSichuan.locator('.workspace-footer').textContent(), /“较上年”由本站计算/);
     const publicRankManifest = JSON.parse(await staticSichuan.locator('#rankManifest').textContent());
     assert.ok(publicRankManifest.manifest.editions.every(edition => !Object.hasOwn(edition, 'cityCoverage')));
-    assert.equal((await staticSichuan.locator('#resultRows td[data-col=city]').allTextContents()).filter(v=>v==='—').length, 4);
+    assert.deepEqual(await staticSichuan.locator('#resultRows tr').filter({has:staticSichuan.locator('td[data-col=city]').getByText('—',{exact:true})}).locator('td[data-col=name]').allTextContents(), ["成都蛟龙港","中建三局集团有限公司西南分公司"]);
     assert.equal(await staticSichuan.locator('link[rel=canonical]').getAttribute('href'), 'https://www.linchun.com.cn/tools/sichuan_enterprise_rank/');
     for (const [year, articlePath, headers] of [
       [2021, '/posts/757e4b51.html', ['排名', '公司名称', '营业收入（万元）']],
@@ -327,6 +327,7 @@ try {
       for (const [year, name, rank, amount] of [
         ['2021', '四川邦泰投资有限责任公司', '60', '1,164,030.00'],
         ['2021', '四川新派餐饮管理有限公司', '32', '2,642,192.00'],
+        ['2021', '中国石油天然气股份有限公司西南油气田分公司', '16', '5,335,878.00'],
         ['2024', '成都世纪贸易有限公司', '26', '3,759,780.54'],
         ['2023', '四川越盛能源集团有限公司', '86', '719,178.00'],
         ['2024', '四川越盛能源集团有限公司', '98', '761,623.05'],
