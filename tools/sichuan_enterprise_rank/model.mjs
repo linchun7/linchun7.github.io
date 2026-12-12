@@ -59,29 +59,40 @@ export const sameHistoryScope = (year, candidate) => year === candidate
   || (!isArchiveEdition(year) && !isArchiveEdition(candidate));
 export const isJointRankingEntry = row => row.name === '成都蛟龙港' && row.edition >= 2021 && row.edition <= 2025;
 export const displayCity = row => row.city || '—';
-// This exception is for the displayed 2021 rank change only. It must not join
-// archived details or infer a match from a similar name or a later alias.
-export function compile2021Comparisons(pairs, previous, current) {
-  if (!Array.isArray(pairs) || previous?.[0]?.edition !== 2020 || current?.[0]?.edition !== 2021)
-    throw new Error('Invalid 2021 comparison inputs');
+// Explicit comparisons only drive displayed deltas, never history or aliases.
+function compileExplicitComparisons(pairs, previous, current, targetEdition) {
+  if (!Array.isArray(pairs) || !previous?.length || !current?.length
+      || previous.some(r => r.edition !== targetEdition - 1)
+      || current.some(r => r.edition !== targetEdition))
+    throw new Error('Invalid ' + targetEdition + ' comparison inputs');
   const before = new Map(previous.map(row => [row.rank,row]));
   const after = new Map(current.map(row => [row.rank,row]));
   const usedBefore = new Set(), changes = new Map();
   for (const tuple of pairs) {
-    if (!Array.isArray(tuple) || tuple.length !== 4) throw new Error('Invalid 2021 comparison tuple');
+    if (!Array.isArray(tuple) || tuple.length !== 4) throw new Error('Invalid ' + targetEdition + ' comparison tuple');
     const [fromRank, fromName, toRank, toName] = tuple;
     const a = before.get(fromRank), b = after.get(toRank);
-    if (!a || !b || a.name !== fromName || b.name !== toName || isJointRankingEntry(a) || isJointRankingEntry(b)
+    const isJiaolong = fromName === '成都蛟龙港' || toName === '成都蛟龙港';
+    const approvedJoint = targetEdition === 2020 && fromRank === 36 && toRank === 34
+      && fromName === '成都蛟龙港' && toName === '成都蛟龙港';
+    if (!a || !b || a.name !== fromName || b.name !== toName
+        || ((isJiaolong || isJointRankingEntry(a) || isJointRankingEntry(b)) && !approvedJoint)
         || usedBefore.has(fromRank) || changes.has(toRank))
-      throw new Error('Invalid or duplicate 2021 comparison: ' + fromRank + ' → ' + toRank);
+      throw new Error('Invalid or duplicate ' + targetEdition + ' comparison: ' + fromRank + ' → ' + toRank);
     usedBefore.add(fromRank);
     changes.set(toRank,fromRank - toRank);
   }
   return changes;
 }
-export function compareEdition(rows, previous, approved2021) {
-  if (rows[0]?.edition === 2021 && previous?.[0]?.edition === 2020 && approved2021)
-    return rows.map(r => ({ ...r, delta: approved2021.get(r.rank) ?? null }));
+export const compile2020Comparisons = (pairs, previous, current) =>
+  compileExplicitComparisons(pairs, previous, current, 2020);
+export const compile2021Comparisons = (pairs, previous, current) =>
+  compileExplicitComparisons(pairs, previous, current, 2021);
+export function compareEdition(rows, previous, approved2021, approved2020) {
+  const target = rows[0]?.edition, prior = previous?.[0]?.edition;
+  const explicit = target === 2020 && prior === 2019 ? approved2020
+    : target === 2021 && prior === 2020 ? approved2021 : undefined;
+  if (explicit) return rows.map(r => ({ ...r, delta: explicit.get(r.rank) ?? null }));
   const before = new Map((previous || []).filter(r => !isJointRankingEntry(r) && sameHistoryScope(rows[0]?.edition, r.edition)).map(r => [identityKey(r.name, r.edition), r.rank]));
   return rows.map(r => ({ ...r, delta: !isJointRankingEntry(r) && before.has(identityKey(r.name, r.edition)) ? before.get(identityKey(r.name, r.edition)) - r.rank : null }));
 }

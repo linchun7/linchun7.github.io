@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import test from 'node:test';
-import {compareEdition, compile2021Comparisons, editionSummary, historicalNameMatches, identityKey, sameHistoryScope, unpackEditions} from './model.mjs';
+import {compareEdition, compile2020Comparisons, compile2021Comparisons, editionSummary, historicalNameMatches, identityKey, sameHistoryScope, unpackEditions} from './model.mjs';
 
 const read = async name => JSON.parse(await readFile(new URL('./data/'+name+'.json', import.meta.url),'utf8'));
 const manifest = await read('index');
@@ -91,4 +91,28 @@ test('2021 changes are limited to approved exact one-to-one pairs; archive scope
   assert.throws(() => compile2021Comparisons([[a,name+' ',b,target]],before,current), /Invalid/);
   assert.throws(() => compile2021Comparisons([[String(a),name,b,target]],before,current), /Invalid/);
   assert.throws(() => compile2021Comparisons(pairs,editions.get(2019),current), /inputs/);
+});
+
+test('2020 uses only the 74 approved exact pairs and one verified joint applicant bridge', async () => {
+  const pairs = await read('2020-comparisons');
+  const prior = editions.get(2019), current = editions.get(2020), next = editions.get(2021);
+  const changes = compile2020Comparisons(pairs, prior, current);
+  const historical = compareEdition(current, prior, undefined, changes);
+  assert.deepEqual([historical.filter(r => r.delta > 0).length, historical.filter(r => r.delta < 0).length,
+    historical.filter(r => r.delta === 0).length, historical.filter(r => r.delta === null).length], [58,11,5,26]);
+  assert.equal(historical.find(r => r.name === '成都蛟龙港').delta, 2);
+  assert.equal(historical.find(r => r.rank === 75).delta, 22);
+  assert.equal(changes.has(19),false);
+  assert.equal(sameHistoryScope(2020,2019),false);
+  assert.equal(sameHistoryScope(2020,2021),false);
+  assert.ok(compareEdition(prior, undefined, undefined, changes).every(r => r.delta === null));
+  assert.throws(() => compile2020Comparisons([...pairs,pairs[0]],prior,current), /duplicate/);
+  assert.throws(() => compile2020Comparisons([[36,'成都蛟龙港',33,current[32].name]],prior,current), /Invalid/);
+  assert.throws(() => compile2020Comparisons([[35,prior[34].name,34,'成都蛟龙港']],prior,current), /Invalid/);
+  assert.throws(() => compile2020Comparisons(pairs,current,next), /inputs/);
+  const existing = compile2021Comparisons(await read('2021-comparisons'),current,next);
+  assert.equal(existing.size,69);
+  const nextRows = compareEdition(next,current,existing,changes);
+  assert.equal(nextRows.filter(r => r.delta === null).length,31);
+  assert.equal(nextRows.find(r => r.name === '成都蛟龙港').delta,null);
 });
