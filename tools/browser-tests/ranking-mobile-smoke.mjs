@@ -64,17 +64,36 @@ try {
     const privateEdition = privateCityPage.locator('#editions');
     const privateSearch = privateCityPage.locator('#companySearch');
     const metal = '中国金属资源利用有限公司';
-    for (const year of ['2021', '2022']) {
+    const privateRankingURL = privateCityPage.url();
+    assert.equal(await city.locator('option[value="开曼群岛"]').count(), 0);
+    for (const [year, rank, revenue] of [['2021', '14', '166.99'], ['2022', '27', '127.91']]) {
       await privateEdition.selectOption(year);
       assert.equal(await rows.count(), 100);
       await city.selectOption('绵阳市');
       assert.equal(await rows.getByRole('button', {name:metal, exact:true}).count(), 0);
-      await city.selectOption('');
-      await privateSearch.fill(metal);
+      await city.selectOption('开曼群岛');
       assert.equal(await rows.count(), 1);
-      assert.equal(await rows.first().locator('[data-col=city]').textContent(), '—');
+      assert.equal(await rows.first().locator('[data-col=rank]').textContent(), rank);
+      assert.equal(await rows.first().locator('[data-col=city]').textContent(), '开曼群岛');
+      assert.equal(await rows.first().locator('[data-col=revenueWan]').textContent(), revenue);
+      assert.equal((await rows.first().locator('.rank-delta').textContent()).trim(), year === '2021' ? '-' : '↓ 13');
+      await rows.getByRole('button', {name:metal, exact:true}).click();
+      const facts = privateCityPage.locator('#companyDetailBody dl');
+      assert.equal(await facts.getByText('开曼群岛', {exact:true}).count(), 1);
+      await privateCityPage.locator('#companyDetail form button').click();
+      await city.selectOption('');
+      await privateSearch.fill('开曼群岛');
+      assert.equal(await rows.getByRole('button', {name:metal, exact:true}).count(), 1);
       await privateSearch.fill('');
+      assert.equal(privateCityPage.url(), privateRankingURL);
     }
+    await city.selectOption('开曼群岛');
+    await privateEdition.selectOption('2026');
+    assert.equal(await city.locator('option[value="开曼群岛"]').count(), 0);
+    assert.equal(await rows.count(), 100);
+    await privateEdition.selectOption('2022');
+    assert.equal(await city.locator('option[value="开曼群岛"]').count(), 1);
+    assert.equal(await rows.count(), 100);
     await privateSearch.fill('龙佰四川矿冶有限公司');
     const mining = rows.filter({hasText:'龙佰四川矿冶有限公司'});
     await mining.getByRole('button', {name:'龙佰四川矿冶有限公司', exact:true}).click();
