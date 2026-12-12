@@ -25,7 +25,8 @@ try {
     assert.equal(await page.locator('#resultRows tr').count(), 100);
     assert.match(await page.locator('#datasetSource a').getAttribute('href'), /58011923/);
     assert.equal(await page.locator('#archiveBoot').isVisible(), false);
-    assert.ok(Math.abs(top - await page.locator('thead').evaluate(el => el.getBoundingClientRect().top)) <= 2);
+    const finalTop = await page.locator('thead').evaluate(el => el.getBoundingClientRect().top);
+    assert.ok(Math.abs(top - finalTop) <= 2, 'Viewport '+width+'px: expected stable thead; before='+top+', after='+finalTop);
     await page.unroute(moduleUrl, held);
     await page.route(moduleUrl, route => route.abort());
     await page.goto(url + '?year=2019');

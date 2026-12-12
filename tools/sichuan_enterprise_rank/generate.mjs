@@ -53,6 +53,7 @@ html.archive-failed #archiveBootError { display:inline }
   if (year === ${manifest.latest} || !${JSON.stringify(manifest.editions.map(meta=>meta.edition))}.includes(year)) return;
   const root = document.documentElement;
   root.classList.add('archive-pending');
+  if (${JSON.stringify(manifest.editions.filter(meta=>!meta.hasCity).map(meta=>meta.edition))}.includes(year)) root.classList.add('archive-no-city');
   const fail = () => {
     if (root.classList.contains('archive-pending')) root.classList.replace('archive-pending','archive-failed');
   };
@@ -62,7 +63,7 @@ html.archive-failed #archiveBootError { display:inline }
   setTimeout(fail, 8000);
 })();
 </script>
-<script type="module" id="enterpriseQuery" src="./query.mjs?v=24"></script>
+<script type="module" id="enterpriseQuery" src="./query.mjs?v=25"></script>
 <script src="../annual_rankings/mobile-table.js?v=1" defer></script>
 </head>
 <body class="enterprise-ranking sichuan sichuan-all" data-ranking-name="四川企业 100 强">
@@ -78,6 +79,9 @@ html.archive-failed #archiveBootError { display:inline }
 <label class="filter-field year-field" for="editions"><span class="filter-label">榜单版次</span><span class="field-control"><svg  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg><select id="editions" disabled>${options}</select></span></label>
 <label class="filter-field" id="cityField"${newest.hasCity?'':' hidden'} for="cityFilter"><span id="cityFilterLabel" class="filter-label">${cityLabel(newest)}</span><span class="field-control"><svg  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 10-8 10S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2"/></svg><select id="cityFilter" disabled>${cityOptions}</select></span></label>
 <label class="filter-field search-field" for="companySearch"><span class="filter-label">搜索企业</span><span class="field-control"><svg  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input id="companySearch" type="search" autocomplete="off" placeholder="搜索企业名称" disabled></span></label></div></div>
+<script>
+if (document.documentElement.classList.contains('archive-no-city')) document.getElementById('cityField').hidden = true;
+</script>
 <noscript><p class="noscript-notice">当前静态页面仅显示最新 ${manifest.latest} 年版。启用 JavaScript 可查看历史榜单、搜索及排序。</p></noscript>
 <label class="rank-mobile-mode"><input type="checkbox" id="rank-full-table">完整表格</label>
 <div id="results" class="table-scroll" data-rank-mobile="sichuan" role="region" tabindex="0" aria-label="四川企业百强榜，可左右滚动">
