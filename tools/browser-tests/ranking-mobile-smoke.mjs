@@ -378,8 +378,8 @@ try {
       await yibinFuel.waitFor({state:'attached'});
       assert.equal(await yibinFuel.count(),1);
       await city.selectOption('成都');
-      assert.equal(await rows.count(), 61);
-      for (const name of ['中国石油天然气股份有限公司四川销售分公司', '四川省交通运输集团有限责任公司', '太平人寿保险有限公司四川分公司', '中国石油天然气股份有限公司西南化工销售分公司']) {
+      assert.equal(await rows.count(), 62);
+      for (const name of ['中国石油天然气股份有限公司四川销售分公司', '四川省交通运输集团有限责任公司', '太平人寿保险有限公司四川分公司', '中国石油天然气股份有限公司西南化工销售分公司', '中国华电集团有限公司四川分公司']) {
         const registeredRow = rows.filter({has:page.getByRole('button',{name,exact:true})});
         assert.equal(await registeredRow.count(), 1);
         assert.equal(await registeredRow.locator('[data-col=city]').textContent(), '成都');
@@ -455,6 +455,11 @@ try {
       assert.ok(await rows.count()>0);
       assert.ok((await rows.locator('[data-col=city]').allTextContents()).every(x=>x==='遂宁'));
       await city.selectOption('成都');
+      const huadianIn2023 = rows.filter({has:page.getByRole('button',{name:'中国华电集团有限公司四川分公司',exact:true})});
+      assert.equal(await huadianIn2023.count(), 1);
+      assert.equal(await huadianIn2023.locator('[data-col=rank]').textContent(), '47');
+      assert.equal(await huadianIn2023.locator('[data-col=city]').textContent(), '成都');
+      assert.equal(await huadianIn2023.locator('[data-col=revenueWan]').textContent(), '1,550,620.00');
       const taipingIn2023 = rows.filter({has:page.getByRole('button',{name:'太平人寿保险有限公司四川分公司',exact:true})});
       assert.equal(await taipingIn2023.locator('[data-col=city]').textContent(), '成都');
       const newChengduRow = rows.filter({has:page.getByRole('button',{name:'四川新派餐饮管理有限公司',exact:true})});
