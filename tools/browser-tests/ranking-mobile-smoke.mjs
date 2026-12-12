@@ -282,13 +282,13 @@ try {
     const publicRankManifest = JSON.parse(await staticSichuan.locator('#rankManifest').textContent());
     assert.ok(publicRankManifest.manifest.editions.every(edition => !Object.hasOwn(edition, 'cityCoverage')));
     assert.deepEqual(Object.fromEntries([2021,2022,2023,2024,2025].map(year=>[year,publicRankManifest.documents[year].flatMap(([name,,city], i)=>city?[]:[[i+1,name]])])), {
-      2021:[[35,'成都蛟龙港']],
+      2021:[],
       2022:[[50,'四川众心乐旅游资源开发有限公司']],
       2023:[],
       2024:[],
-      2025:[[28,'成都蛟龙港']],
+      2025:[],
     });
-    assert.deepEqual(await staticSichuan.locator('#resultRows tr').filter({has:staticSichuan.locator('td[data-col=city]').getByText('—',{exact:true})}).locator('td[data-col=name]').allTextContents(), ["成都蛟龙港"]);
+    assert.deepEqual(await staticSichuan.locator('#resultRows tr').filter({has:staticSichuan.locator('td[data-col=city]').getByText('—',{exact:true})}).locator('td[data-col=name]').allTextContents(), []);
     assert.equal(await staticSichuan.locator('link[rel=canonical]').getAttribute('href'), 'https://www.linchun.com.cn/tools/sichuan_enterprise_rank/');
     for (const [year, articlePath, headers] of [
       [2021, '/posts/757e4b51.html', ['排名', '公司名称', '营业收入（万元）']],
@@ -361,8 +361,8 @@ try {
       await edition.selectOption('2025');
       await page.waitForFunction(() => document.querySelector('#resultStatus').textContent.startsWith('2025 年版'));
       for (const [year,rank,amount,known] of [
-        ['2021','35','2,545,036.00',false], ['2022','30','2,697,738.00',true],
-        ['2023','31','3,059,768.00',true], ['2024','32','3,396,366.00',true], ['2025','28','3,673,188.00',false],
+        ['2021','35','2,545,036.00',true], ['2022','30','2,697,738.00',true],
+        ['2023','31','3,059,768.00',true], ['2024','32','3,396,366.00',true], ['2025','28','3,673,188.00',true],
       ]) {
         await edition.selectOption(year);
         await page.waitForFunction(y => document.querySelector('#resultStatus').textContent.startsWith(y+' 年版'),year);
@@ -376,7 +376,11 @@ try {
         await rows.first().getByRole('button',{name:'成都蛟龙港',exact:true}).click();
         const jointDetail=page.locator('#companyDetails');
         assert.equal(await jointDetail.locator('#detailHistory tr').count(),1);
-        if (year==='2024') {
+        if (year==='2021' || year==='2025') {
+          assert.match(await jointDetail.textContent(),/两家共同注册城市/);
+          assert.equal(await jointDetail.getByRole('link',{name:'合报主体依据'}).count(),1);
+          assert.equal(await jointDetail.getByRole('link',{name:'民企榜原图'}).count(),0);
+        } else if (year==='2024') {
           assert.match(await jointDetail.textContent(),/城市来自同期四川民企榜/);
           assert.equal(await jointDetail.getByRole('link',{name:'民企榜发布'}).count(),1);
         } else if (known) {
@@ -403,7 +407,7 @@ try {
       await yibinFuel.waitFor({state:'attached'});
       assert.equal(await yibinFuel.count(),1);
       await city.selectOption('成都');
-      assert.equal(await rows.count(), 63);
+      assert.equal(await rows.count(), 64);
       for (const name of ['中国石油天然气股份有限公司四川销售分公司', '四川省交通运输集团有限责任公司', '太平人寿保险有限公司四川分公司', '中国石油天然气股份有限公司西南化工销售分公司', '中国华电集团有限公司四川分公司']) {
         const registeredRow = rows.filter({has:page.getByRole('button',{name,exact:true})});
         assert.equal(await registeredRow.count(), 1);

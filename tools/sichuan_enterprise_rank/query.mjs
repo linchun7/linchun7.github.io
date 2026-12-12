@@ -116,13 +116,14 @@ function showCompany(row) {
   $('detailTitle').textContent=row.name;
   $('detailMessage').textContent=loadedYear+' 年版 · 第 '+row.rank+' 名';
   const joint=isJointRankingEntry(row);
+  const jointRegistered=joint && (loadedYear===2021 || loadedYear===2025);
   const history=manifest.editions.filter(meta=>joint ? meta.edition===loadedYear : sameHistoryScope(loadedYear,meta.edition)).reverse().flatMap(meta=>{
     const r=editions.get(meta.edition).find(r=>identityKey(r.name,meta.edition)===id);
     return r ? [{meta,row:r}] : [];
   });
   const facts=make('dl',undefined,{class:'rank-detail-facts'});
   function fact(label,value){facts.append(make('dt',label),make('dd',value));}
-  if(row.city)fact(joint?'民企榜载注册地':cityLabel(metaByYear.get(loadedYear)),row.city);
+  if(row.city)fact(joint?(jointRegistered?'共同注册地':'民企榜载注册地'):cityLabel(metaByYear.get(loadedYear)),row.city);
   fact('营业收入（万元）',formatRevenue(row.revenueHundredYuan));
   const body=$('detailBody');
   const table=make('table',undefined,{class:'history-table'});
@@ -136,15 +137,19 @@ function showCompany(row) {
   for(const rec of history){
     const tr=rows.insertRow();
     if(rec.meta.edition===loadedYear)tr.className='current-history-row';
-    for(const value of [rec.meta.edition+' 年版',String(rec.row.rank),...(names?[rec.row.name]:[]),...(withCity?[rec.row.city ? rec.row.city+(joint?'（民企榜载）':rec.meta.cityKind==='registeredSupplement'?'（注册地）':'（原榜）') : '—']:[]),formatRevenue(rec.row.revenueHundredYuan)])tr.insertCell().textContent=value;
+    for(const value of [rec.meta.edition+' 年版',String(rec.row.rank),...(names?[rec.row.name]:[]),...(withCity?[rec.row.city ? rec.row.city+(joint?(jointRegistered?'（联合申报）':'（民企榜载）'):rec.meta.cityKind==='registeredSupplement'?'（注册地）':'（原榜）') : '—']:[]),formatRevenue(rec.row.revenueHundredYuan)])tr.insertCell().textContent=value;
   }
   const wrap=make('div',undefined,{class:'enterprise-history-wrap'});wrap.append(table);
   body.replaceChildren(facts,wrap);
   if (joint) {
     const source = loadedYear===2022 ? 'https://imgcdn.scol.com.cn/NEWS_E966FEF68322937EA3A6FB2087ED9B9C.JPG' : loadedYear===2023 ? 'https://imgcdn.scol.com.cn/NEWS_ABFB92379782FD242C20BE728F0064B3.JPG' : loadedYear===2024 ? 'https://www.sctyzx.gov.cn/tzzx/202410/54310159.html' : null;
-    const note=make('p',source
+    const jointSource = jointRegistered ? (loadedYear===2021 ? 'https://m.thepaper.cn/newsDetail_forward_14739672' : 'https://www.sczgb.org.cn/nd.jsp?id=3702') : null;
+    const note=make('p',jointRegistered
+      ? '成都蛟龙投资有限责任公司、成都蛟龙经济开发有限公司联合申报。成都为两家共同注册城市，不等同于单一法人的工商登记；不比较跨年名次。'
+      : source
       ? loadedYear===2024 ? '此为榜单合报名。城市来自同期四川民企榜，不等同于单一法人的工商登记。' : '成都蛟龙投资有限责任公司、成都蛟龙经济开发有限公司联合申报。城市来自同期四川民企榜，不代表两家各自的工商登记。'
       : '此为榜单合报名，不等同于单一法人。未补录注册地，不比较跨年名次。',{class:'history-source-name'});
+    if (jointSource) note.append(' ',make('a','合报主体依据',{href:jointSource}));
     if (source) note.append(' ',make('a',loadedYear===2024?'民企榜发布':'民企榜原图',{href:source}));
     body.append(note);
   }
