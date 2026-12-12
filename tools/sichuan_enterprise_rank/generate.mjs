@@ -64,7 +64,7 @@ html.archive-failed #archiveBootError { display:inline }
   setTimeout(fail, 8000);
 })();
 </script>
-<script type="module" id="enterpriseQuery" src="./query.mjs?v=27"></script>
+<script type="module" id="enterpriseQuery" src="./query.mjs?v=28"></script>
 <script src="../annual_rankings/mobile-table.js?v=2" defer></script>
 <script src="../annual_rankings/sichuan-scroll.js?v=1" defer></script>
 </head>
