@@ -67,10 +67,14 @@ const searchAliases=new Map(searchAliasGroups.flatMap(group=>{
   const names=group.map(normalize);
   return names.map(name=>[name,names.filter(alias=>alias!==name)]);
 }));
+// This historical entry is the joint submission, not either legal entity alone.
+// Preserve the full name as published; only add the short brand as a search term.
+// https://m.thepaper.cn/newsDetail_forward_14868702
+const jointSearchAliases=new Map([[normalize("成都蛟龙投资有限责任公司（成都蛟龙经济开发有限公司）"),normalize("成都蛟龙港")]]);
 export function queryRows(rows, search, sort, direction, columns) {
   const filter=normalize(search), fields=["name",...columns];
   const key=keys.has(sort)?sort:"rank";
-  return rows.filter(r=>fields.some(f=>r[f] && normalize(r[f]).includes(filter)) || searchAliases.get(normalize(r.name))?.some(alias=>alias.includes(filter))).sort((a,b)=>{
+  return rows.filter(r=>fields.some(f=>r[f] && normalize(r[f]).includes(filter)) || searchAliases.get(normalize(r.name))?.some(alias=>alias.includes(filter)) || jointSearchAliases.get(normalize(r.name))?.includes(filter)).sort((a,b)=>{
     const x=a[key], y=b[key];
     if(x==null || y==null) return (x==null)-(y==null) || a.rank-b.rank;
     const c=typeof x==="number"?x-y:collator.compare(x,y);
