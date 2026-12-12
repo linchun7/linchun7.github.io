@@ -12,20 +12,21 @@
 
 /* The mobile tool controls occupy two rows. Keep the mode label adjacent to
    the table: the shared compact/full-table styles depend on that relationship. */
-.sichuan-all #mobileResultStatus { display: none; }
+.sichuan-all :is(#mobileResultStatus, #mobileTitlePeriod, .revenue-heading-short) { display: none; }
 @media (max-width: 680px) {
   .sichuan-all[data-sichuan-scroll] .app-header { display: none; }
   .sichuan-all .workspace { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 8px; }
   .sichuan-all .workspace-toolbar, .sichuan-all .filters { display: contents; }
   .sichuan-all .workspace > :is(.table-scroll, .workspace-footer, .noscript-notice),
   .sichuan-all .workspace-heading { grid-column: 1 / -1; }
-  .sichuan-all .workspace-heading { margin: 0 10px; padding: 10px 0 7px; min-height: 46px; }
-  .sichuan-all .workspace-heading h1 { font-size: 24px; font-weight: 760; }
+  .sichuan-all .workspace-heading { margin: 0 10px; padding: 12px 0 10px; min-height: 70px; }
+  .sichuan-all .workspace-heading h1 { font-size: 24px; font-weight: 700; }
   .sichuan-all #titleEdition, .sichuan-all #resultStatus {
     position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
     overflow: hidden; clip-path: inset(50%); white-space: nowrap;
   }
-  .sichuan-all #mobileResultStatus { display: block; grid-row: 4; grid-column: 1 / -1; align-self: center; margin: 0 10px; color: var(--muted); font-size: 12px; line-height: 1.3; }
+  .sichuan-all #mobileTitlePeriod { display: block; margin: 4px 0 0; color: var(--muted); font-size: 12px; line-height: 1.3; }
+  .sichuan-all #mobileResultStatus:not(:empty) { display: block; grid-row: 4; grid-column: 1 / -1; align-self: center; margin: 0 10px; color: var(--muted); font-size: 12px; line-height: 1.3; }
   .sichuan-all .filters > .filter-field { grid-row: 2; margin-bottom: 6px; }
   .sichuan-all .filters > .year-field { grid-column: 1; width: auto; margin-left: 10px; }
   .sichuan-all #cityField { grid-column: 2; margin-right: 10px; }
@@ -37,12 +38,12 @@
   .sichuan-all .search-field .field-control svg { top: 14px; left: 10px; }
   .sichuan-all .search-field input { padding-left: 32px; padding-right: 5px; }
   .sichuan-all .table-scroll { border-top: 1px solid var(--line); }
-  html:is(.archive-pending, .archive-failed) .sichuan-all .workspace-heading { min-height: 46px; }
+  html:is(.archive-pending, .archive-failed) .sichuan-all .workspace-heading { min-height: 70px; }
   html:is(.archive-pending, .archive-failed) .sichuan-all #archiveBoot { inset: 5px 0 auto; }
 }
 @supports selector(label:has(:checked)) {
   @media (max-width: 680px) {
-    .sichuan-all #mobileResultStatus { grid-column: 1; margin-inline-end: 0; }
+    .sichuan-all #mobileResultStatus:not(:empty) { grid-column: 1; margin-inline-end: 0; }
     .sichuan-all .rank-mobile-mode {
       position: relative; grid-row: 4; grid-column: 2; align-self: start;
       flex-direction: column; justify-content: center; align-items: flex-end;
@@ -67,10 +68,11 @@
 @supports selector(label:has(:checked)) {
   @media (max-width: 680px) {
     .sichuan-all .rank-mobile-mode:not(:has(:checked)) + #results .revenue-heading-label { white-space: nowrap; }
+    .sichuan-all .rank-mobile-mode:not(:has(:checked)) + #results .revenue-heading-long { display: none; }
+    .sichuan-all .rank-mobile-mode:not(:has(:checked)) + #results .revenue-heading-short { display: inline; }
     .sichuan-all .rank-mobile-mode:not(:has(:checked)) + #results .revenue-heading-unit {
-      display: block; margin-top: 2px; color: var(--muted); font-size: 10px; font-weight: 500;
+      color: var(--muted); font-size: 11px; font-weight: 550;
     }
-    .sichuan-all .rank-mobile-mode:not(:has(:checked)) + #results .revenue-unit-bracket { display: none; }
     .sichuan-all .rank-mobile-mode:not(:has(:checked)) + #results .enterprise-table td { vertical-align: middle; }
     .sichuan-all .rank-mobile-mode:not(:has(:checked)) + #results .bank-history-button {
       display: flex; align-items: center; height: 44px;

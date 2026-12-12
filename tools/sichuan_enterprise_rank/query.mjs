@@ -66,7 +66,8 @@ function paint() {
   $('tableCaption').textContent = summary;
   $('titleEdition').textContent = loadedYear + ' 年版';
   $('workspaceTitle').setAttribute('aria-label', loadedYear + ' 年版四川企业 100 强');
-  $('mobileResultStatus').textContent = mobileEditionSummary(meta, items.length, Boolean(state.city || state.search.trim()));
+  $('mobileTitlePeriod').textContent = mobileEditionSummary(meta);
+  $('mobileResultStatus').textContent = state.city || state.search.trim() ? '找到 ' + items.length + ' 家' : '';
   for (const b of headings) {
     const active = b.dataset.sort === state.field;
     if (active) b.parentElement.setAttribute('aria-sort',state.direction === 'asc' ? 'ascending':'descending');

@@ -267,20 +267,31 @@ async function stickyNavigation(name, width) {
     const bar = compact ? '.app-header' : '.workspace-toolbar';
     if (slim) {
       assert.equal(await page.locator(bar).isVisible(), false);
-      assert.match(await page.locator('#mobileResultStatus').innerText(), /^统计 2024 年$/);
-      const [year, city, search, mode, table, meta] = await Promise.all(['#editions','#cityFilter','#companySearch','.rank-mobile-mode','#results','#mobileResultStatus']
+      assert.match(await page.locator('#mobileTitlePeriod').innerText(), /^统计 2024 年$/);
+      assert.equal(await page.locator('#mobileResultStatus').isVisible(), false);
+      const [year, city, search, mode, table, meta] = await Promise.all(['#editions','#cityFilter','#companySearch','.rank-mobile-mode','#results','#mobileTitlePeriod']
         .map(selector => page.locator(selector).boundingBox()));
       assert.equal(await page.locator('#workspaceTitle').evaluate(el => getComputedStyle(el).fontSize), '24px');
       assert.ok(Math.abs(year.y - city.y) <= 1 && Math.abs(year.width - city.width) <= 1);
       assert.ok([city, search, mode].every(box => Math.abs(box.height - year.height) <= 1));
       assert.ok(Math.abs(year.x - search.x) <= 1 && Math.abs(city.x + city.width - search.x - search.width) <= 1, 'search spans both filter columns');
-      assert.ok(Math.abs(meta.y + meta.height/2 - mode.y - mode.height/2) <= 1, 'scope line and text mode share the same row');
+      assert.ok(meta.y + meta.height <= year.y && mode.y >= search.y + search.height - 1, 'statistics belongs to the title, not the table mode');
       assert.ok(city.x - (year.x + year.width) >= 7, 'columns maintain a visible gap');
-      assert.ok(year.height >= 43.9 && search.height >= 43.9 && table.y < 211);
+      assert.ok(year.height >= 43.9 && search.height >= 43.9 && table.y < 235);
       assert.equal(await page.locator('.rank-mobile-mode').evaluate(el => getComputedStyle(el).borderTopWidth), '0px');
       assert.equal(await page.locator('.mobile-mode-expanded').isVisible(), true);
-      assert.equal(await page.locator('.revenue-heading-unit').innerText(), '万元');
-      assert.equal(await page.locator('.revenue-unit-bracket').first().isVisible(), false);
+      assert.equal(await page.locator('.revenue-heading-label').innerText(), '营收（万元）');
+      assert.equal(await page.locator('.revenue-heading-long').isVisible(), false);
+      const sameLine = await page.locator('.revenue-heading-label').evaluate(el => {
+        const a = el.querySelector('.revenue-heading-short').getBoundingClientRect();
+        const b = el.querySelector('.revenue-heading-unit').getBoundingClientRect();
+        return a.right <= b.left + 1 && Math.abs((a.top + a.bottom)/2 - (b.top + b.bottom)/2) <= 3;
+      });
+      assert.equal(sameLine, true, 'revenue and units share a single baseline');
+      await page.locator('#companySearch').fill('没有这个机构zzzz');
+      assert.match(await page.locator('#mobileResultStatus').innerText(), /^找到 0 家$/);
+      assert.match(await page.locator('#mobileTitlePeriod').innerText(), /^统计 2024 年$/);
+      await page.locator('#companySearch').fill('');
       const geometry = await page.locator('#resultRows').evaluate(tbody => {
         const rows = [...tbody.rows].filter(row => row.querySelector('.bank-history-button'));
         const heights = rows.map(row => row.getBoundingClientRect().height);
