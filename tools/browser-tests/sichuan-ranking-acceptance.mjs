@@ -41,7 +41,8 @@ async function withPage(width, fn) {
 }
 
 async function normal(name, historical, width) {
-  for (const year of [null, historical]) {
+  const years = name === 'sichuan_private_rank' ? [null, historical, '2021'] : [null, historical];
+  for (const year of years) {
     await withPage(width, async page => {
       const response = await page.goto(url(target, name, year), { waitUntil: 'domcontentloaded' });
       assert.ok(response?.ok(), 'direct link did not load: ' + name + ' ' + (year || 'default'));
@@ -55,6 +56,10 @@ async function normal(name, historical, width) {
       await page.keyboard.press('Enter');
       const dialog = page.getByRole('dialog');
       await dialog.waitFor({ state: 'visible' });
+      if (name === 'sichuan_private_rank' && year === '2021') {
+        assert.match(await dialog.locator('#companyDetailMeta').innerText(), / · 本站未收录上一版$/);
+        assert.equal(await dialog.locator('dt').filter({ hasText: '原榜名次' }).count(), 0);
+      }
       await page.keyboard.press('Escape');
       await dialog.waitFor({ state: 'hidden' });
       await page.waitForFunction(() => document.activeElement?.closest('#resultRows tr') === document.querySelector('#resultRows tr'));
