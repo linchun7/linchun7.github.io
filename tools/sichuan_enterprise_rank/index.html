@@ -8,7 +8,7 @@
 <link rel="icon" href="/images/favicon.ico">
 <link rel="stylesheet" href="../bank_rank/style.css?v=6b5edb3e">
 <link rel="stylesheet" href="../annual_rankings/bank-ui-overrides.css?v=7">
-<link rel="stylesheet" href="../annual_rankings/mobile-table.css?v=1">
+<link rel="stylesheet" href="../annual_rankings/mobile-table.css?v=2">
 <link rel="stylesheet" href="./query.css?v=2">
 <style>
 #archiveBoot { display:none }
@@ -35,8 +35,8 @@ html.archive-failed #archiveBootError { display:inline }
   setTimeout(fail, 8000);
 })();
 </script>
-<script type="module" id="enterpriseQuery" src="./query.mjs?v=25"></script>
-<script src="../annual_rankings/mobile-table.js?v=1" defer></script>
+<script type="module" id="enterpriseQuery" src="./query.mjs?v=27"></script>
+<script src="../annual_rankings/mobile-table.js?v=2" defer></script>
 </head>
 <body class="enterprise-ranking sichuan sichuan-all" data-ranking-name="四川企业 100 强">
 <a class="skip-link" href="#results">跳到企业榜单</a>
@@ -91,7 +91,7 @@ if (document.documentElement.classList.contains('archive-no-city')) document.get
 <tr><td data-col="rank"><span class="rank-value">25</span></td><td data-col="name">中国石油集团川庆钻探工程有限公司</td><td data-col="city">成都</td><td data-col="revenueWan">4,118,830.46</td><td data-col="delta" class="rank-delta"><span class="change down">↓ 1</span></td></tr>
 <tr><td data-col="rank"><span class="rank-value">26</span></td><td data-col="name">成都京东世纪贸易有限公司</td><td data-col="city">成都</td><td data-col="revenueWan">4,054,708.98</td><td data-col="delta" class="rank-delta"><span class="change same">持平</span></td></tr>
 <tr><td data-col="rank"><span class="rank-value">27</span></td><td data-col="name">四川省酒业集团有限责任公司</td><td data-col="city">泸州</td><td data-col="revenueWan">3,801,102.00</td><td data-col="delta" class="rank-delta"><span class="change up">↑ 2</span></td></tr>
-<tr><td data-col="rank"><span class="rank-value">28</span></td><td data-col="name">成都蛟龙港</td><td data-col="city">成都（联合申报）</td><td data-col="revenueWan">3,673,188.00</td><td data-col="delta" class="rank-delta"><span class="change same">—</span></td></tr>
+<tr><td data-col="rank"><span class="rank-value">28</span></td><td data-col="name">成都蛟龙港</td><td data-col="city">成都</td><td data-col="revenueWan">3,673,188.00</td><td data-col="delta" class="rank-delta"><span class="change same">—</span></td></tr>
 <tr><td data-col="rank"><span class="rank-value">29</span></td><td data-col="name">中国石油天然气股份有限公司西南化工销售分公司</td><td data-col="city">成都</td><td data-col="revenueWan">3,670,688.09</td><td data-col="delta" class="rank-delta"><span class="change same">—</span></td></tr>
 <tr><td data-col="rank"><span class="rank-value">30</span></td><td data-col="name">中铁八局集团有限公司</td><td data-col="city">成都</td><td data-col="revenueWan">3,541,823.93</td><td data-col="delta" class="rank-delta"><span class="change down">↓ 10</span></td></tr>
 <tr><td data-col="rank"><span class="rank-value">31</span></td><td data-col="name">四川航空股份有限公司</td><td data-col="city">成都</td><td data-col="revenueWan">3,317,456.21</td><td data-col="delta" class="rank-delta"><span class="change same">—</span></td></tr>
@@ -169,7 +169,7 @@ if (document.documentElement.classList.contains('archive-no-city')) document.get
 <p class="source-summary" id="datasetSource">来源：四川省企业联合会、四川省企业家协会 · <a href="https://sichuan.scol.com.cn/m/ggxw/202510/83142039.html">2025 年版榜单</a></p>
 <p id="registrationNote">注册地据登记及公开披露资料补录；未确认的以「—」显示。</p>
 <p id="archiveNote" hidden>2020 年版按原榜收录，未与后续版次作比较。</p>
-<p>按对应统计年度的营业收入排名。“较上年”由本站计算，仅比较连续上榜的同一主体；已确认的更名可接续，合并形成的新主体不接续。</p>
+<p id="comparisonNote">按对应统计年度的营业收入排名。“较上年”由本站计算，仅比较连续上榜的同一主体；已确认的更名可接续，合并形成的新主体不接续。</p>
 </div></section>
 </main>
 <footer class="page-footer"><p><a href="/">林春写字的地方</a></p></footer>

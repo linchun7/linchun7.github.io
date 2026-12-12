@@ -41,7 +41,8 @@ async function withPage(width, fn) {
 }
 
 async function normal(name, historical, width) {
-  for (const year of [null, historical]) {
+  const years = name === 'sichuan_private_rank' ? [null, historical, '2021'] : [null, historical, '2020'];
+  for (const year of years) {
     await withPage(width, async page => {
       const response = await page.goto(url(target, name, year), { waitUntil: 'domcontentloaded' });
       assert.ok(response?.ok(), 'direct link did not load: ' + name + ' ' + (year || 'default'));
@@ -55,9 +56,92 @@ async function normal(name, historical, width) {
       await page.keyboard.press('Enter');
       const dialog = page.getByRole('dialog');
       await dialog.waitFor({ state: 'visible' });
+      if (name === 'sichuan_enterprise_rank') {
+        const history = dialog.locator('.history-table');
+        if (year) {
+          assert.equal(await history.locator('caption').innerText(),'本版上榜记录');
+          assert.equal(await history.locator('tbody tr').count(),1);
+          assert.equal(await page.locator('#comparisonNote').isVisible(),false);
+          assert.match(await page.locator('#archiveNote').innerText(),/不与其他版次比较/);
+          assert.match(await page.locator('#resultStatus').innerText(),year === '2019' ? /发布于 2019-12-17/ : /2020 年版 · 统计 2019 年/);
+        } else {
+          assert.equal(await history.getByRole('columnheader',{name:'注册地',exact:true}).count(),1);
+          assert.equal(await history.locator('tbody tr').first().locator('td').nth(2).innerText(),'成都');
+          assert.equal(await page.locator('#comparisonNote').isVisible(),true);
+          assert.match(await page.locator('#resultStatus').innerText(),/2025 年版 · 统计 2024 年/);
+        }
+      }
+      if (name === 'sichuan_private_rank' && year === '2021') {
+        assert.match(await dialog.locator('#companyDetailMeta').innerText(), / · 本站未收录上一版$/);
+        assert.equal(await dialog.locator('dt').filter({ hasText: '原榜名次' }).count(), 0);
+      }
       await page.keyboard.press('Escape');
       await dialog.waitFor({ state: 'hidden' });
       await page.waitForFunction(() => document.activeElement?.closest('#resultRows tr') === document.querySelector('#resultRows tr'));
+      if (name === 'sichuan_private_rank' && year === '2022') {
+        const openCompany = async company => {
+          await page.locator('#resultRows .bank-history-button').filter({ hasText: company }).click();
+          await dialog.waitFor({ state: 'visible' });
+        };
+        await openCompany('成都蛟龙港');
+        assert.match(await dialog.locator('#companyDetailMeta').innerText(), /第 10 名 · 下降 1 位/);
+        const priorRank = dialog.getByText('2021 年版原榜名次', { exact: true });
+        assert.equal(await priorRank.count(), 1);
+        assert.equal(await priorRank.locator('xpath=following-sibling::dd[1]').innerText(), '第 9 名');
+        assert.equal(await dialog.getByText('2020 年原榜名次', { exact: true }).count(), 0);
+        assert.equal(await dialog.getByRole('columnheader', { name: '数据年份' }).count(), 1);
+        await page.keyboard.press('Escape');
+        await dialog.waitFor({ state: 'hidden' });
+        await openCompany('四川渠心科技集团有限公司');
+        assert.match(await dialog.locator('#companyDetailMeta').innerText(), /上期未匹配同一主体/);
+        assert.equal(await dialog.locator('dt').filter({ hasText: '原榜名次' }).count(), 0);
+      }
+    });
+  }
+}
+
+async function compactSortHints(name, width) {
+  for (const [field, label] of [
+    ['city', '注册地'],
+    ...(name === 'sichuan_private_rank' ? [['delta', '较上年']] : []),
+  ]) {
+    await withPage(width, async page => {
+      const address = url(target, name) + '?sort=' + field + '&dir=desc';
+      await page.goto(address, { waitUntil: 'domcontentloaded' });
+      await readiness(page);
+      const hint = page.locator('.rank-mobile-sort-hint');
+      const heading = page.locator('th').filter({has:page.locator('button[data-sort="' + field + '"]')});
+      const mode = page.locator('.rank-mobile-mode');
+      const control = page.getByRole('checkbox',{name:'完整表格'});
+      const order = () => page.locator('#resultRows [data-col=rank]').allTextContents();
+      const startOrder = await order();
+      assert.equal(startOrder.length,100);
+      assert.equal(await heading.getAttribute('aria-sort'),'descending');
+      assert.equal(page.url(),address);
+      if (width > 680) {
+        assert.equal(await hint.isVisible(),false);
+        assert.equal(await heading.isVisible(),true);
+        return;
+      }
+      const before = (await mode.boundingBox()).height;
+      const message = '按'+label+'倒序';
+      assert.equal(before,44);
+      assert.equal(await hint.innerText(),message);
+      assert.equal(await heading.isVisible(),false);
+      await control.check();
+      assert.equal(await hint.isVisible(),false);
+      assert.equal(await heading.isVisible(),true);
+      assert.equal((await mode.boundingBox()).height,before);
+      assert.deepEqual(await order(),startOrder);
+      assert.equal(await heading.getAttribute('aria-sort'),'descending');
+      assert.equal(page.url(),address);
+      await control.uncheck();
+      assert.equal(await hint.innerText(),message);
+      assert.equal(await heading.isVisible(),false);
+      assert.equal((await mode.boundingBox()).height,before);
+      assert.deepEqual(await order(),startOrder);
+      assert.equal(await heading.getAttribute('aria-sort'),'descending');
+      assert.equal(page.url(),address);
     });
   }
 }
@@ -200,7 +284,10 @@ try {
         }));
       }
     }
-    for (const width of widths) await normal(name, year, width);
+    for (const width of widths) {
+      await normal(name, year, width);
+      await compactSortHints(name,width);
+    }
     await startup(name, year);
   }
 } finally { await browser.close(); }

@@ -15,6 +15,17 @@
     font-size: 13px;
     cursor: pointer;
   }
+  .rank-mobile-sort-hint {
+    flex: 1 1 auto;
+    min-inline-size: 0;
+    margin-inline-end: auto;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    pointer-events: none;
+  }
+  .rank-mobile-sort-hint:empty { display: none; }
+  .rank-mobile-mode:has(.rank-mobile-sort-hint) input { flex: 0 0 16px; }
   .rank-mobile-mode input { width: 16px; height: 16px; margin: 0; accent-color: var(--accent); }
   .rank-mobile-mode:focus-within { outline: 2px solid var(--accent); outline-offset: -2px; }
 

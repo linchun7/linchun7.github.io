@@ -58,7 +58,7 @@ export function validateEdition(rows, meta) {
 export const sameHistoryScope = (year, candidate) => year === candidate
   || (!isArchiveEdition(year) && !isArchiveEdition(candidate));
 export const isJointRankingEntry = row => row.name === '成都蛟龙港' && row.edition >= 2021 && row.edition <= 2025;
-export const displayCity = row => !row.city ? '—' : isJointRankingEntry(row) ? row.city+'（联合申报）' : row.city;
+export const displayCity = row => row.city || '—';
 export function compareEdition(rows, previous) {
   const before = new Map((previous || []).filter(r => !isJointRankingEntry(r) && sameHistoryScope(rows[0]?.edition, r.edition)).map(r => [identityKey(r.name, r.edition), r.rank]));
   return rows.map(r => ({ ...r, delta: !isJointRankingEntry(r) && before.has(identityKey(r.name, r.edition)) ? before.get(identityKey(r.name, r.edition)) - r.rank : null }));
