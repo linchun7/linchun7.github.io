@@ -1,9 +1,11 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
 import { chromium, firefox, webkit } from 'playwright';
 
 const base = (process.env.BASE_URL || 'http://127.0.0.1:4173').replace(/\/$/, '');
 const engine = { chromium, firefox, webkit }[process.env.PLAYWRIGHT_BROWSER || 'chromium'];
+execFileSync(process.execPath, ['tools/broker_rank/generate-static.mjs', '--check'], { stdio: 'inherit' });
 const browser = await engine.launch();
 const brokerData = JSON.parse(readFileSync(new URL('../broker_rank/_source/rank-data.json', import.meta.url), 'utf8'));
 const inspectBrokerData = read => read(brokerData);
@@ -1431,6 +1433,8 @@ try {
   );
   expectedHistoryReferences.push(["issuer-40251a99cd179d0fa367ccd6",2005,{"revenue":"5733958582","profit":"-10438810333","assets":"50287377536","equity":"-46387665524"},"2006 年更名为英大证券。2005 年数据取自次年年报的单体比较栏，仅供查阅，不参与排名。"]);
   const supplementalReferences = [
+    ["issuer-b3cb4dd1a3e74eaa33cd1eff",2005,"江南证券有限责任公司",{"revenue":"8772855015","profit":"-8115723908","assets":"166391581288","equity":"16904611496"},["0.88","−0.81","16.64","1.69"],"据次年审计报告比较数列示。审计保留事项涉及历史经营损益，仅供查阅。"],
+    ["issuer-historical-xintai-securities",2006,"信泰证券有限责任公司",{"revenue":"25077500909","profit":"8545028524","assets":"373990290612","equity":"78956713615"},["2.51","0.85","37.40","7.90"],"据江苏舜天公告披露。未注明单体或合并口径，仅供查阅。"],
     ["issuer-historical-taiyang-securities",2007,"泰阳证券有限责任公司",{"revenue":"234596690000","assets":"979243230000"},["23.46","—","97.92","—"],"营业收入和总资产据方正证券招股说明书列示；净利润和净资产暂缺，不参与排名。"],
     ["issuer-b8c788c18381491e48bad14e",2015,"申万宏源西部证券有限公司",{"revenue":"332826939107","profit":"178127707954","assets":"2323820259048","equity":"298127707954"},["33.28","17.81","232.38","29.81"],"首期财务期间为 2015 年 1 月 20 日（营业执照签发日）至 12 月 31 日，不参与排名。"],
     ["issuer-b59df51f163c2f0899a7093b",2020,"网信证券有限责任公司",{"revenue":"5169167420","profit":"-6117924378","assets":"70507386760","equity":"-362667203270"},["0.52","−0.61","7.05","−36.27"],"财务数据采用后续审计披露的更正数；审计报告为保留意见，仅供查阅。"],
