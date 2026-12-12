@@ -318,6 +318,17 @@
       "note": "2021上交所华康招股书披露该本体住所宜宾市南岸经济技术开发区航天路，2023母公司债券披露同名同址、同体代码9151150020885104X8。"
     },
     {
+      "rank": 32,
+      "name": "四川新派餐饮管理有限公司",
+      "city": "成都",
+      "method": "same-entity-registration-continuity",
+      "source": "https://sichuan.scol.com.cn/dwgk/202007/57862930.html",
+      "corroboration": [
+        "https://superapp-public.kiwa-tech.com/app-h5-web/privacy-policy.html"
+      ],
+      "note": "2020年省级公开资料按成都市列出原名，现名运营主体正式披露注册地为成都简阳。交叉核对信用代码91510100MA61XTL01A及2025-08-04同日更名、成都简阳内住所变更记录，仅认定2020年末市级注册地，不反推精确街号。"
+    },
+    {
       "rank": 33,
       "name": "四川省烟草公司成都市公司",
       "city": "成都",
