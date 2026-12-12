@@ -73,8 +73,7 @@ function paint() {
 function updateSources(meta) {
   const src=mainSource(meta);
   if (meta.edition === 2012) {
-    const report = meta.sources[1];
-    $('datasetSource').replaceChildren('发布：四川省企业联合会、四川省企业家协会 · ',make('a',src.label,{href:src.url}),' · ',make('a',report.label,{href:report.url}));
+    $('datasetSource').replaceChildren('发布：四川省企业联合会、四川省企业家协会 · ',make('a',src.label,{href:src.url}));
     return;
   }
   $('datasetSource').replaceChildren('来源：四川省企业联合会、四川省企业家协会 · ',make('a',meta.edition+' 年版榜单',{href:src.url}));
