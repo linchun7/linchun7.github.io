@@ -271,7 +271,26 @@ async function stickyNavigation(name, width) {
       const [year, city, search, mode, table] = await Promise.all(['#editions','#cityFilter','#companySearch','.rank-mobile-mode','#results']
         .map(selector => page.locator(selector).boundingBox()));
       assert.ok(Math.abs(year.y - city.y) <= 1 && Math.abs(search.y - mode.y) <= 1);
+      assert.ok([city, search, mode].every(box => Math.abs(box.height - year.height) <= 1));
+      assert.ok(Math.abs(year.x - search.x) <= 1 && Math.abs(city.x - mode.x) <= 1, 'both rows use the same column alignment');
+      assert.ok([city, search, mode].every(box => Math.abs(box.width - year.width) <= 1), 'both rows have equal-width controls');
+      assert.ok(city.x - (year.x + year.width) >= 7, 'columns maintain a visible gap');
       assert.ok(year.height >= 43.9 && search.height >= 43.9 && table.y < 195);
+      const geometry = await page.locator('#resultRows').evaluate(tbody => {
+        const rows = [...tbody.rows].filter(row => row.querySelector('.bank-history-button'));
+        const heights = rows.map(row => row.getBoundingClientRect().height);
+        const offsets = rows.map(row => {
+          const cell = row.querySelector('[data-col=name]');
+          const box = cell.getBoundingClientRect();
+          const button = cell.querySelector('.bank-history-button').getBoundingClientRect();
+          const label = cell.querySelector('.bank-name').getBoundingClientRect();
+          return [box.y + box.height/2 - button.y - button.height/2, box.y + box.height/2 - label.y - label.height/2];
+        });
+        return { variation: Math.max(...heights) - Math.min(...heights), offsets };
+      });
+      assert.equal(geometry.offsets.length, 100);
+      assert.ok(geometry.variation <= 1, 'long names must not inflate individual rows');
+      assert.ok(geometry.offsets.every(pair => pair.every(offset => Math.abs(offset) <= 1)), 'company names stay vertically centered');
       assert.ok(await noPageOverflow(page));
     }
     const column = '.enterprise-table thead th:first-child';
