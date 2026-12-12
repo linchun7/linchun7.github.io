@@ -486,13 +486,13 @@ try {
         assert.equal(await rows.count(),1);
         assert.equal(await rows.first().locator('[data-col=rank]').textContent(),rank);
         assert.equal(await rows.first().locator('[data-col=revenueWan]').textContent(),amount);
-        assert.equal(await rows.first().locator('[data-col=city]').textContent(),known?'成都（联合申报）':'—');
+        assert.equal(await rows.first().locator('[data-col=city]').textContent(),known?'成都':'—');
         assert.equal(await rows.first().locator('[data-col=delta]').textContent(),'—');
         await rows.first().getByRole('button',{name:'成都蛟龙港',exact:true}).click();
         const jointDetail=page.locator('#companyDetails');
         assert.equal(await jointDetail.locator('#detailHistory tr').count(),1);
         if (year==='2021' || year==='2025') {
-          assert.match(await jointDetail.textContent(),/两家共同注册城市/);
+          assert.match(await jointDetail.textContent(),/联合申报。成都为两家共同注册城市/);
           assert.equal(await jointDetail.getByRole('link',{name:'合报主体依据'}).count(),1);
           assert.equal(await jointDetail.getByRole('link',{name:'民企榜原图'}).count(),0);
         } else if (year==='2024') {

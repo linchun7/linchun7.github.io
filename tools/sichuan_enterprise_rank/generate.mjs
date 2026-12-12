@@ -63,7 +63,7 @@ html.archive-failed #archiveBootError { display:inline }
   setTimeout(fail, 8000);
 })();
 </script>
-<script type="module" id="enterpriseQuery" src="./query.mjs?v=25"></script>
+<script type="module" id="enterpriseQuery" src="./query.mjs?v=26"></script>
 <script src="../annual_rankings/mobile-table.js?v=1" defer></script>
 </head>
 <body class="enterprise-ranking sichuan sichuan-all" data-ranking-name="四川企业 100 强">
