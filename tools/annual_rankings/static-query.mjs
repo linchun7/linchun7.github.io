@@ -16,7 +16,8 @@ export function mount({validateIndex,validateRows,queryRows,kind,shareUrl=false}
 
   const makeLink=(url,title)=>{const a=document.createElement("a");a.href=url;a.textContent=title;return a;};
   const summary=e=>`${e.publishedYear} 年版`;
-  const priorMsg=change=>!prior.edition?"上年未收录":!change.before?"上期未匹配同名企业":change.delta>0?`上升 ${change.delta} 位`:change.delta<0?`下降 ${-change.delta} 位`:"持平";
+  const privateEditionLabels=sc&&shareUrl;
+  const priorMsg=change=>!prior.edition?(privateEditionLabels?"本站未收录上一版":"上年未收录"):!change.before?(privateEditionLabels?"上期未匹配同一主体":"上期未匹配同名企业"):change.delta>0?`上升 ${change.delta} 位`:change.delta<0?`下降 ${-change.delta} 位`:"持平";
   function showDetail(row,trigger){
     const change=changeFor(row,prior);
     el("companyDetailTitle").textContent=row.name;
@@ -25,7 +26,7 @@ export function mount({validateIndex,validateRows,queryRows,kind,shareUrl=false}
     const dl=document.createElement("dl");dl.className="rank-detail-facts";
     function fact(label,value){const dt=document.createElement("dt"),dd=document.createElement("dd");dt.textContent=label;dd.textContent=value;dl.append(dt,dd);}
     for(const c of cols(active)){if(!["name","rank"].includes(c))fact(c==="city"&&historicalYear&&row.city?`注册地（${historicalYear} 年版）`:fullLabel(c),fullAmt(row[fields[c]??c],c));}
-    if(change.before)fact(`${prior.edition.dataYear} 年原榜名次`,`第 ${change.before.rank} 名`);
+    if(change.before)fact(privateEditionLabels?`${prior.edition.edition} 年版原榜名次`:`${prior.edition.dataYear} 年原榜名次`,`第 ${change.before.rank} 名`);
     const history=document.createElement("table");history.className="history-table";
     const caption=history.createCaption();caption.textContent="历年上榜记录";
     const header=history.createTHead().insertRow();

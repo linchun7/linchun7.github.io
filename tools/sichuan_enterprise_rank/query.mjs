@@ -1,4 +1,4 @@
-import {cityAllLabel, cityLabel, compareEdition, displayCity, editionSummary, formatRevenue, historyEvidenceFor, identityKey, isArchiveEdition, isJointRankingEntry, mainSource, query, sameHistoryScope, sortFields, unpackEditions} from './model.mjs?v=10';
+import {cityAllLabel, cityLabel, compareEdition, displayCity, editionSummary, formatRevenue, historyEvidenceFor, identityKey, isArchiveEdition, isJointRankingEntry, mainSource, query, sameHistoryScope, sortFields, unpackEditions} from './model.mjs?v=11';
 const $ = id => document.getElementById(id);
 const {manifest,documents} = JSON.parse($('rankManifest').textContent);
 const metaByYear = new Map(manifest.editions.map(meta => [meta.edition, meta]));
@@ -93,8 +93,9 @@ function changeYear(year, initial=false) {
   $('cityColumn').hidden=!meta.hasCity;
   $('cityField').hidden=!meta.hasCity;
   $('registrationNote').hidden=!meta.hasCity;
-  $('archiveNote').hidden=!isArchiveEdition(year);
-  $('archiveNote').textContent=year===2012?'2012 年版据公开存档整理，不与其他版次比较。':year===2020?'2020 年版按原榜收录，未与后续版次作比较。':year+' 年版按原榜收录，不与其他版次比较。';
+  $('archiveNote').hidden=!(isArchiveEdition(year) || year===2021);
+  $('archiveNote').textContent=year===2021?'2020 年版作为独立存档，不与本版比较。':year===2012?'本版据公开存档整理，不与其他版次比较。':'本版按原榜收录，不与其他版次比较。';
+  $('comparisonNote').hidden=isArchiveEdition(year) || year===2021;
   $('cityFilterLabel').textContent=cityLabel(meta);
   $('cityColumn').querySelector('[data-sort=city]').firstChild.nodeValue=cityLabel(meta)+' ';
   updateSources(meta);
@@ -127,17 +128,18 @@ function showCompany(row) {
   fact('营业收入（万元）',formatRevenue(row.revenueHundredYuan));
   const body=$('detailBody');
   const table=make('table',undefined,{class:'history-table'});
-  table.createCaption().textContent=joint?'本年上榜记录':'历年上榜记录';
+  table.createCaption().textContent=joint?'本年上榜记录':isArchiveEdition(loadedYear)?'本版上榜记录':'历年上榜记录';
   const names=history.some(x=>x.row.name!==row.name);
   const withCity=history.some(x=>x.row.city);
+  const registeredCities=withCity && !joint && history.every(x=>x.meta.cityKind==='registeredSupplement');
   const headings=table.createTHead().insertRow();
-  for(const label of ['榜单版次','排名',...(names?['原榜名称']:[]),...(withCity?['地区']:[]),'营业收入（万元）'])
+  for(const label of ['榜单版次','排名',...(names?['原榜名称']:[]),...(withCity?[registeredCities?'注册地':'地区']:[]),'营业收入（万元）'])
     headings.append(make('th',label,{scope:'col'}));
   const rows=table.createTBody(); rows.id='detailHistory';
   for(const rec of history){
     const tr=rows.insertRow();
     if(rec.meta.edition===loadedYear)tr.className='current-history-row';
-    for(const value of [rec.meta.edition+' 年版',String(rec.row.rank),...(names?[rec.row.name]:[]),...(withCity?[rec.row.city ? rec.row.city+(joint?(jointRegistered?'（联合申报）':'（民企榜载）'):rec.meta.cityKind==='registeredSupplement'?'（注册地）':'（原榜）') : '—']:[]),formatRevenue(rec.row.revenueHundredYuan)])tr.insertCell().textContent=value;
+    for(const value of [rec.meta.edition+' 年版',String(rec.row.rank),...(names?[rec.row.name]:[]),...(withCity?[rec.row.city ? rec.row.city+(joint?(jointRegistered?'（联合申报）':'（民企榜载）'):registeredCities?'':rec.meta.cityKind==='registeredSupplement'?'（注册地）':'（原榜）') : '—']:[]),formatRevenue(rec.row.revenueHundredYuan)])tr.insertCell().textContent=value;
   }
   const wrap=make('div',undefined,{class:'enterprise-history-wrap'});wrap.append(table);
   body.replaceChildren(facts,wrap);

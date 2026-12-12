@@ -237,7 +237,7 @@ test("search aliases use the same legal entity without changing any original row
     ["四川领吉汽车制造有限公司","四川领克汽车制造有限公司",[0,0,47,34,41,18]],
     ["四川德胜集团钒钛有限公司","四川省方大钒钛集团有限责任公司",[5,5,6,8,8,0]]
   ];
-  const negatives=["方大钢铁","方大特钢","云南方大钒钛新材料有限公司","四川省方大钒钛集团攀枝花煤化工有限公司","致欧家居科技股份有限公司","四川帝欧水华企业管理有限公司","成都蛟龙港","成都蛟龙投资有限责任公司","龙佰四川钛业有限公司","吉利四川商用车有限公司"];
+  const negatives=["方大钢铁","方大特钢","云南方大钒钛新材料有限公司","四川省方大钒钛集团攀枝花煤化工有限公司","致欧家居科技股份有限公司","四川帝欧水华企业管理有限公司","成都蛟龙投资有限责任公司","龙佰四川钛业有限公司","吉利四川商用车有限公司"];
   for(const e of editions){
     const rows=validateRows(json(e.file),e);
     const ask=q=>queryRows(rows,q,"rank","asc",e.columns);
@@ -307,7 +307,7 @@ const controls=[
   ["致欧家居科技股份有限公司",[]],
   ["四川帝欧水华企业管理有限公司",[]],
   ["成都蛟龙经济开发有限公司",[9,0,12,0,12,10]],
-  ["成都蛟龙港",[0,10,12,12,12,10]],
+  ["成都蛟龙港",[9,10,12,12,12,10]],
   ["龙佰四川钛业有限公司",[73,76,87,0,0,0]],
   ["广元中孚高精铝材有限公司",[0,0,0,94,92,0]],
   ["广元中孚科技有限公司",[]],
@@ -381,6 +381,9 @@ test("uses the 2021 joint applicant, not the stand-alone shareholder, as the 202
   const row21=lookup(2021).find(r=>r.rank===9), row22=lookup(2022).find(r=>r.rank===10);
   assert.equal(row21.name,"成都蛟龙投资有限责任公司（成都蛟龙经济开发有限公司）");
   assert.equal(row21.revenueWan,2545036);
+  const independent=[{...row21,name:"成都蛟龙投资有限责任公司",rank:98},{...row21,name:"成都蛟龙经济开发有限公司",rank:99}];
+  assert.deepEqual(queryRows([row21,...independent],"成都蛟龙港","rank","asc",get(2021).columns),[row21]);
+  assert.deepEqual(queryRows(independent,"成都蛟龙港","rank","asc",get(2021).columns),[]);
   assert.equal(row22.revenueWan,2697738);
   assert.equal(changeFor(row22,priorFor(get(2022),editions,lookup,"sichuan")).delta,-1);
   assert.notEqual(entityKey("成都蛟龙投资有限责任公司","sichuan"),entityKey(row21.name,"sichuan"));

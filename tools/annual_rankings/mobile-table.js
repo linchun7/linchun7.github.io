@@ -18,6 +18,36 @@
       row.cells[0].append(badge);
     }
   }
+  // The two Sichuan tools restore sorting from shared links. Keep the same
+  // order in either view, but name the active sort when its header is hidden.
+  const showHiddenSort = region.dataset.rankMobile === 'sichuan' &&
+    ['四川企业 100 强', '四川民营企业 100 强'].includes(document.body.dataset.rankingName);
+  let sortHint;
+  if (showHiddenSort) {
+    sortHint = document.createElement('span');
+    sortHint.className = 'rank-mobile-sort-hint';
+    sortHint.setAttribute('aria-live', 'polite');
+    sortHint.setAttribute('aria-atomic', 'true');
+    control.setAttribute('aria-label', '完整表格');
+    control.closest('label').prepend(sortHint);
+    const head = region.querySelector('thead');
+    if (head) new MutationObserver(syncHiddenSort).observe(head, {
+      attributes: true, attributeFilter: ['aria-sort'], subtree: true,
+    });
+  }
+  function syncHiddenSort() {
+    if (!sortHint) return;
+    let hint = '';
+    if (compact.matches && !control.checked) {
+      const head = region.querySelector('th[aria-sort="ascending"], th[aria-sort="descending"]');
+      const column = head?.querySelector('button[data-sort]');
+      if (column && getComputedStyle(head).display === 'none') {
+        const label = column.textContent.trim();
+        if (label) hint = `按${label}${head.getAttribute('aria-sort') === 'descending' ? '倒序' : '正序'}`;
+      }
+    }
+    if (sortHint.textContent !== hint) sortHint.textContent = hint;
+  }
   function syncMode() {
     const isCompact = compact.matches && !control.checked;
     if (fullLabel) region.setAttribute('aria-label', isCompact ? fullLabel.replace(/，可左右滚动$/, '') : fullLabel);
@@ -32,6 +62,7 @@
     }
     if (isCompact) region.scrollLeft = 0;
     addMovement();
+    syncHiddenSort();
   }
   // All current renderers replace complete rows; do not observe appended badges.
   if (body && region.dataset.rankMobile !== 'hospital') new MutationObserver(addMovement).observe(body, { childList: true });
