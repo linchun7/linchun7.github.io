@@ -369,6 +369,7 @@ try {
       await dialog.locator('form button').click();
     }
     await privateSearch.fill('');
+    await privateCityPage.waitForFunction(() => document.querySelector('#resultRows').rows.length === 100);
     assert.equal(await rows.count(), 100);
   } finally {
     await privateCityPage.close();
