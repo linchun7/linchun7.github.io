@@ -42,7 +42,7 @@ const page = `<!doctype html>
 <link rel="stylesheet" href="../annual_rankings/bank-ui-overrides.css?v=7">
 <link rel="stylesheet" href="../annual_rankings/mobile-table.css?v=2">
 <link rel="stylesheet" href="../annual_rankings/sichuan-scroll.css?v=1">
-<link rel="stylesheet" href="./query.css?v=3">
+<link rel="stylesheet" href="./query.css?v=4">
 <style>
 #archiveBoot { display:none }
 html.archive-pending #archiveBoot, html.archive-failed #archiveBoot { display:block; position:absolute; inset:0; z-index:1 }
@@ -95,7 +95,7 @@ if (document.documentElement.classList.contains('archive-no-city')) document.get
 ${header('rank','排名','data-col="rank" aria-sort="ascending"')}
 ${header('name','企业名称','data-col="name"')}
 ${header('city',cityLabel(newest),'data-col="city" id="cityColumn"'+(newest.hasCity?'':' hidden'))}
-${header('revenue','营业收入（万元）','data-col="revenueWan"')}
+${header('revenue','<span class="revenue-heading-label">营业收入<span class="revenue-heading-unit">（万元）</span></span>','data-col="revenueWan"')}
 ${header('delta','较上年','data-col="delta"')}
 </tr></thead><tbody id="resultRows">
 ${rowHtml}

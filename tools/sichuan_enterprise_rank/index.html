@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="../annual_rankings/bank-ui-overrides.css?v=7">
 <link rel="stylesheet" href="../annual_rankings/mobile-table.css?v=2">
 <link rel="stylesheet" href="../annual_rankings/sichuan-scroll.css?v=1">
-<link rel="stylesheet" href="./query.css?v=3">
+<link rel="stylesheet" href="./query.css?v=4">
 <style>
 #archiveBoot { display:none }
 html.archive-pending #archiveBoot, html.archive-failed #archiveBoot { display:block; position:absolute; inset:0; z-index:1 }
@@ -63,7 +63,7 @@ if (document.documentElement.classList.contains('archive-no-city')) document.get
 <th scope="col" data-col="rank" aria-sort="ascending"><button data-sort="rank" type="button" disabled>排名 <svg data-sort-icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg></button></th>
 <th scope="col" data-col="name"><button data-sort="name" type="button" disabled>企业名称 <svg data-sort-icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 16-4 4-4-4"/><path d="M17 20V4"/><path d="m3 8 4-4 4 4"/><path d="M7 4v16"/></svg></button></th>
 <th scope="col" data-col="city" id="cityColumn"><button data-sort="city" type="button" disabled>注册地 <svg data-sort-icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 16-4 4-4-4"/><path d="M17 20V4"/><path d="m3 8 4-4 4 4"/><path d="M7 4v16"/></svg></button></th>
-<th scope="col" data-col="revenueWan"><button data-sort="revenue" type="button" disabled>营业收入（万元） <svg data-sort-icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 16-4 4-4-4"/><path d="M17 20V4"/><path d="m3 8 4-4 4 4"/><path d="M7 4v16"/></svg></button></th>
+<th scope="col" data-col="revenueWan"><button data-sort="revenue" type="button" disabled><span class="revenue-heading-label">营业收入<span class="revenue-heading-unit">（万元）</span></span> <svg data-sort-icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 16-4 4-4-4"/><path d="M17 20V4"/><path d="m3 8 4-4 4 4"/><path d="M7 4v16"/></svg></button></th>
 <th scope="col" data-col="delta"><button data-sort="delta" type="button" disabled>较上年 <svg data-sort-icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 16-4 4-4-4"/><path d="M17 20V4"/><path d="m3 8 4-4 4 4"/><path d="M7 4v16"/></svg></button></th>
 </tr></thead><tbody id="resultRows">
 <tr><td data-col="rank"><span class="rank-value">1</span></td><td data-col="name">通威集团有限公司</td><td data-col="city">成都</td><td data-col="revenueWan">24,137,998.00</td><td data-col="delta" class="rank-delta"><span class="change up">↑ 1</span></td></tr>
