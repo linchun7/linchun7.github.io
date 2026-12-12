@@ -181,4 +181,6 @@ $('resultRows').addEventListener('click',event=>{
   if(row){opener=btn;showCompany(row);}
 });
 detail.addEventListener('close',()=>{if(opener?.isConnected)opener.focus();opener=null;});
+// The historical URL shield remains in place until title, source, rows and URL agree.
 changeYear(state.year,true);
+document.documentElement.classList.remove('archive-pending','archive-failed','archive-no-city');
