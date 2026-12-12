@@ -288,11 +288,10 @@ async function stickyNavigation(name, width) {
     await page.getByRole('dialog').waitFor({ state: 'hidden' });
     await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
     await top.waitFor({ state: 'visible' });
-    const [buttonBottom, footerTop] = await page.evaluate(() => [
-      document.querySelector('#rankTop').getBoundingClientRect().bottom,
-      document.querySelector('.workspace-footer').getBoundingClientRect().top,
-    ]);
-    assert.ok(buttonBottom + 7 <= footerTop, 'return button clears the source footer');
+    await page.waitForFunction(() =>
+      document.querySelector('#rankTop').getBoundingClientRect().bottom + 7 <=
+      document.querySelector('.workspace-footer').getBoundingClientRect().top);
+    assert.ok(await top.isVisible(), 'return button clears the source footer');
     await top.focus();
     await page.keyboard.press('Enter');
     await page.waitForFunction(() => window.scrollY < 2 && document.activeElement.id === 'workspaceTitle');
