@@ -356,6 +356,17 @@
       "note": "不同登记街道均在宜宾，不套成都子公司。"
     },
     {
+      "rank": 37,
+      "name": "中国石油天然气股份有限公司西南化工销售分公司",
+      "city": "成都",
+      "method": "same-entity-registration-continuity",
+      "source": "https://shuidi.cn/company-dbb1f32f234358b56bd58281290585c1.html",
+      "corroboration": [
+        "https://scrzhc.com/page91?article_id=15101"
+      ],
+      "note": "现登记公开转录与2024年度成都商务事项公示为同一信用代码91510000742278749A的旁证；人工交叉核对工商住所变更记载，2020-01-21变更前后均在成都，按同一主体同城补录，不代表逐年取得营业执照。"
+    },
+    {
       "rank": 38,
       "name": "四川省乐山市福华农科投资集团有限责任公司",
       "city": "乐山",
@@ -4504,6 +4515,17 @@
       ],
       "note": "2023 同名控股投资企业发行人募集说明书与2026同一企业审计附注明确注册地泸州龙马潭，同街址。",
       "method": "same-entity-registration-continuity"
+    },
+    {
+      "rank": 29,
+      "name": "中国石油天然气股份有限公司西南化工销售分公司",
+      "city": "成都",
+      "method": "same-entity-registration-continuity",
+      "source": "https://shuidi.cn/company-dbb1f32f234358b56bd58281290585c1.html",
+      "corroboration": [
+        "https://scrzhc.com/page91?article_id=15101"
+      ],
+      "note": "现登记公开转录与2024年度成都商务事项公示为同一信用代码91510000742278749A的旁证；人工交叉核对工商住所变更记载，2020-01-21变更前后均在成都，按同一主体同城补录，不代表逐年取得营业执照。"
     },
     {
       "rank": 30,

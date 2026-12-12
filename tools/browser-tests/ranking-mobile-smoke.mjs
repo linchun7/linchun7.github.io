@@ -378,8 +378,8 @@ try {
       await yibinFuel.waitFor({state:'attached'});
       assert.equal(await yibinFuel.count(),1);
       await city.selectOption('成都');
-      assert.equal(await rows.count(), 60);
-      for (const name of ['中国石油天然气股份有限公司四川销售分公司', '四川省交通运输集团有限责任公司', '太平人寿保险有限公司四川分公司']) {
+      assert.equal(await rows.count(), 61);
+      for (const name of ['中国石油天然气股份有限公司四川销售分公司', '四川省交通运输集团有限责任公司', '太平人寿保险有限公司四川分公司', '中国石油天然气股份有限公司西南化工销售分公司']) {
         const registeredRow = rows.filter({has:page.getByRole('button',{name,exact:true})});
         assert.equal(await registeredRow.count(), 1);
         assert.equal(await registeredRow.locator('[data-col=city]').textContent(), '成都');
@@ -482,6 +482,15 @@ try {
             assert.equal(await newChengduRow.count(), 1);
             assert.equal(await newChengduRow.locator('[data-col=city]').textContent(), '成都');
           }
+          await city.selectOption('');
+        }
+        if (year === '2021') {
+          await city.selectOption('成都');
+          const chemicalSales = rows.filter({has:page.getByRole('button',{name:'中国石油天然气股份有限公司西南化工销售分公司',exact:true})});
+          assert.equal(await chemicalSales.count(), 1);
+          assert.equal(await chemicalSales.locator('[data-col=rank]').textContent(), '37');
+          assert.equal(await chemicalSales.locator('[data-col=city]').textContent(), '成都');
+          assert.equal(await chemicalSales.locator('[data-col=revenueWan]').textContent(), '2,323,977.00');
           await city.selectOption('');
         }
         await search.fill('凉山矿业股份有限公司');
