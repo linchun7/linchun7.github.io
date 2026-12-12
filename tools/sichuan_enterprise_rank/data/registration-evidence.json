@@ -2689,6 +2689,17 @@
       "announcement": "https://www.acfic.org.cn/gdgslgz/sc/bjgslgz/202311/t20231109_296181.html"
     },
     {
+      "rank": 49,
+      "name": "陕西延长石油集团四川销售有限公司",
+      "city": "成都",
+      "method": "same-entity-registration-continuity",
+      "source": "https://static.sse.com.cn/bond/bridge2/disclosure/announcement/c/202512/a94a07_20251225_HZI7.pdf#page=53",
+      "corroboration": [
+        "https://static.sse.com.cn/disclosure/bond/announcement/company/c/new/2026-04-30/241867_20260430_FYKH.pdf#page=54"
+      ],
+      "note": "同一信用代码91510112693685873K；复核2018-10-08住所变更记录，前后均在成都。发行人后续披露作同城旁证；仅补城市，不以油库项目地点或现址倒推历史街道。"
+    },
+    {
       "rank": 50,
       "name": "四川铁骑力士实业有限公司",
       "city": "绵阳",
@@ -3820,6 +3831,17 @@
         "https://epaper.cs.com.cn/zgzqb/html/2021-10/22/nw.D110000zgzqb_20211022_4-B019.htm"
       ],
       "note": "天合发行文件登记住所为成都金堂金乐路东段888号，2025年报明确注册地仍是成都；不是通威太阳能（金堂）。"
+    },
+    {
+      "rank": 56,
+      "name": "中建三局集团西南有限公司",
+      "city": "成都",
+      "method": "same-entity-registration-continuity",
+      "source": "https://static.cninfo.com.cn/finalpage/2019-03-26/1205935595.PDF#page=2",
+      "corroboration": [
+        "https://static.sse.com.cn/disclosure/bond/announcement/company/c/new/2023-12-14/240425_20231214_LY9T.pdf#page=10"
+      ],
+      "note": "同一信用代码91510100MA61WJDLXC；2019发行人披露旧名中建三局西部投资有限公司的成都注册地，上交所披露确认更名。与2023登记及2026住所变更交叉核对，仅补城市，不套用中建三局集团有限公司西南分公司。"
     },
     {
       "rank": 57,
