@@ -38,7 +38,32 @@ const page = `<!doctype html>
 <link rel="stylesheet" href="../annual_rankings/bank-ui-overrides.css?v=7">
 <link rel="stylesheet" href="../annual_rankings/mobile-table.css?v=1">
 <link rel="stylesheet" href="./query.css?v=2">
-<script type="module" src="./query.mjs?v=23"></script>
+<style>
+#archiveBoot { display:none }
+html.archive-pending #archiveBoot, html.archive-failed #archiveBoot { display:block; position:absolute; inset:0; z-index:1 }
+html.archive-pending .workspace-heading, html.archive-failed .workspace-heading { position:relative }
+html.archive-pending :is(#workspaceTitle,#resultStatus,.filters,.rank-mobile-mode,#results,.workspace-footer),
+html.archive-failed :is(#workspaceTitle,#resultStatus,.filters,.rank-mobile-mode,#results,.workspace-footer) { visibility:hidden }
+#archiveBootError, html.archive-failed #archiveBootLoading { display:none }
+html.archive-failed #archiveBootError { display:inline }
+</style>
+<script>
+(() => {
+  const year = Number(new URLSearchParams(location.search).get('year'));
+  if (year === ${manifest.latest} || !${JSON.stringify(manifest.editions.map(meta=>meta.edition))}.includes(year)) return;
+  const root = document.documentElement;
+  root.classList.add('archive-pending');
+  if (${JSON.stringify(manifest.editions.filter(meta=>!meta.hasCity).map(meta=>meta.edition))}.includes(year)) root.classList.add('archive-no-city');
+  const fail = () => {
+    if (root.classList.contains('archive-pending')) root.classList.replace('archive-pending','archive-failed');
+  };
+  document.addEventListener('error', event => {
+    if (event.target.id === 'enterpriseQuery') fail();
+  }, true);
+  setTimeout(fail, 8000);
+})();
+</script>
+<script type="module" id="enterpriseQuery" src="./query.mjs?v=25"></script>
 <script src="../annual_rankings/mobile-table.js?v=1" defer></script>
 </head>
 <body class="enterprise-ranking sichuan sichuan-all" data-ranking-name="四川企业 100 强">
@@ -48,13 +73,16 @@ const page = `<!doctype html>
 <div class="data-status">最新榜单 ${manifest.latest} 年版</div>
 </div></header>
 <main class="page-main">
-<section class="workspace" id="workspace" aria-labelledby="workspaceTitle">
-<div class="workspace-toolbar"><div class="workspace-heading"><h1 id="workspaceTitle">${manifest.latest} 年版四川企业 100 强</h1><p id="resultStatus" role="status">${summary}</p></div>
+<section class="workspace" id="workspace" aria-label="四川企业 100 强榜单">
+<div class="workspace-toolbar"><div class="workspace-heading"><p id="archiveBoot" role="status"><span id="archiveBootLoading">正在载入所选年版…</span><span id="archiveBootError">暂未载入所选年版。<a href="./">查看最新版</a></span></p><h1 id="workspaceTitle">${manifest.latest} 年版四川企业 100 强</h1><p id="resultStatus" role="status">${summary}</p></div>
 <div class="filters" aria-label="榜单筛选">
 <label class="filter-field year-field" for="editions"><span class="filter-label">榜单版次</span><span class="field-control"><svg  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg><select id="editions" disabled>${options}</select></span></label>
 <label class="filter-field" id="cityField"${newest.hasCity?'':' hidden'} for="cityFilter"><span id="cityFilterLabel" class="filter-label">${cityLabel(newest)}</span><span class="field-control"><svg  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 10-8 10S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2"/></svg><select id="cityFilter" disabled>${cityOptions}</select></span></label>
 <label class="filter-field search-field" for="companySearch"><span class="filter-label">搜索企业</span><span class="field-control"><svg  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input id="companySearch" type="search" autocomplete="off" placeholder="搜索企业名称" disabled></span></label></div></div>
-<noscript><p class="noscript-notice">下方为最新榜单。启用 JavaScript 后可切换版次、搜索及排序。</p></noscript>
+<script>
+if (document.documentElement.classList.contains('archive-no-city')) document.getElementById('cityField').hidden = true;
+</script>
+<noscript><p class="noscript-notice">当前静态页面仅显示最新 ${manifest.latest} 年版。启用 JavaScript 可查看历史榜单、搜索及排序。</p></noscript>
 <label class="rank-mobile-mode"><input type="checkbox" id="rank-full-table">完整表格</label>
 <div id="results" class="table-scroll" data-rank-mobile="sichuan" role="region" tabindex="0" aria-label="四川企业百强榜，可左右滚动">
 <table class="bank-table enterprise-table"><caption class="visually-hidden" id="tableCaption">${summary}</caption><thead><tr>

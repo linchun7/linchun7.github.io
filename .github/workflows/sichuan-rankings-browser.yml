@@ -1,0 +1,75 @@
+name: Validate Sichuan ranking browser behavior
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/sichuan-rankings-browser.yml'
+      - 'tools/sichuan_enterprise_rank/**'
+      - 'tools/sichuan_private_rank/**'
+      - 'tools/annual_rankings/**'
+      - 'tools/bank_rank/style.css'
+      - 'tools/browser-tests/sichuan-ranking-acceptance.mjs'
+      - 'tools/browser-tests/package.json'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/sichuan-rankings-browser.yml'
+      - 'tools/sichuan_enterprise_rank/**'
+      - 'tools/sichuan_private_rank/**'
+      - 'tools/annual_rankings/**'
+      - 'tools/bank_rank/style.css'
+      - 'tools/browser-tests/sichuan-ranking-acceptance.mjs'
+      - 'tools/browser-tests/package.json'
+  workflow_dispatch:
+    inputs:
+      measure_timing:
+        description: Collect five cold loopback timing samples (no pass/fail threshold)
+        required: false
+        default: false
+        type: boolean
+permissions:
+  contents: read
+concurrency:
+  group: sichuan-rankings-browser-${{ github.ref }}-${{ github.event_name }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+jobs:
+  acceptance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox, webkit]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 22
+      - run: npm install --ignore-scripts --no-audit --no-fund
+        working-directory: tools/browser-tests
+      - run: npx playwright install --with-deps ${{ matrix.browser }}
+        working-directory: tools/browser-tests
+      - name: Verify Sichuan entry points, accessibility and startup fallbacks
+        env:
+          PLAYWRIGHT_BROWSER: ${{ matrix.browser }}
+          BASE_URL: http://127.0.0.1:4174
+          SICHUAN_ACCEPTANCE_TIMING: ${{ github.event_name == 'workflow_dispatch' && inputs.measure_timing }}
+        run: |
+          python3 -m http.server 4174 --bind 127.0.0.1 >/tmp/sichuan-rankings-http.log 2>&1 &
+          pid=$!
+          probe=tools/browser-tests/.sichuan-enterprise-archive-fixture.mjs
+          trap 'rm -f "$probe"; kill "$pid" 2>/dev/null || true' EXIT
+          for attempt in {1..20}; do
+            if curl --fail --silent http://127.0.0.1:4174/tools/sichuan_enterprise_rank/ -o /dev/null; then
+              break
+            fi
+            sleep .2
+          done
+          curl --fail --silent --show-error http://127.0.0.1:4174/tools/sichuan_enterprise_rank/ -o /dev/null
+          # Resolve the archive fixture's Playwright import from the shared test package.
+          cp tools/sichuan_enterprise_rank/test-archive-deep-link.mjs "$probe"
+          result=0
+          timeout 90s node "$probe" || result=1
+          timeout 180s node tools/browser-tests/sichuan-ranking-acceptance.mjs || result=1
+          exit "$result"
