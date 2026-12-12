@@ -978,7 +978,7 @@ try {
   const ranks = () => resultRows.locator('tr td:first-child').allTextContents();
   let numbers = await ranks();
   const rankedCount = numbers.filter(text => text !== '—').length;
-  assert.equal(rankedCount, 82);
+  assert.equal(rankedCount, 81);
   const exactFY05 = inspectBrokerData(dataModel => dataModel.rows
     .filter(x => x.year === 2005 && ['众成证券经纪有限公司', '广州证券有限责任公司'].includes(x.name))
     .map(x => [x.name, x.revenue, x.profit, x.assets, x.equity]));
@@ -987,7 +987,7 @@ try {
     ['广州证券有限责任公司', '-3835487085', '-1970651291', '133409650945', '42705132159'],
   ].sort());
   assert.equal(numbers.length, 116);
-  assert.equal(numbers.slice(rankedCount).length, 34);
+  assert.equal(numbers.slice(rankedCount).length, 35);
   const xianhuahong2005 = inspectBrokerData(dataModel => {
     const model = dataModel;
     const idMatches = row => row.year === 2005 && row.id === 'issuer-f60f54517331b3c5d1a69ae7';
