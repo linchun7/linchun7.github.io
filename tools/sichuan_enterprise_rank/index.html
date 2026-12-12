@@ -10,7 +10,31 @@
 <link rel="stylesheet" href="../annual_rankings/bank-ui-overrides.css?v=7">
 <link rel="stylesheet" href="../annual_rankings/mobile-table.css?v=1">
 <link rel="stylesheet" href="./query.css?v=2">
-<script type="module" src="./query.mjs?v=23"></script>
+<style>
+#archiveBoot { display:none }
+html.archive-pending #archiveBoot, html.archive-failed #archiveBoot { display:block; position:absolute; inset:0; z-index:1 }
+html.archive-pending .workspace-heading, html.archive-failed .workspace-heading { position:relative }
+html.archive-pending :is(#workspaceTitle,#resultStatus,.filters,.rank-mobile-mode,#results,.workspace-footer),
+html.archive-failed :is(#workspaceTitle,#resultStatus,.filters,.rank-mobile-mode,#results,.workspace-footer) { visibility:hidden }
+#archiveBootError, html.archive-failed #archiveBootLoading { display:none }
+html.archive-failed #archiveBootError { display:inline }
+</style>
+<script>
+(() => {
+  const year = Number(new URLSearchParams(location.search).get('year'));
+  if (year === 2025 || ![2012,2019,2020,2021,2022,2023,2024,2025].includes(year)) return;
+  const root = document.documentElement;
+  root.classList.add('archive-pending');
+  const fail = () => {
+    if (root.classList.contains('archive-pending')) root.classList.replace('archive-pending','archive-failed');
+  };
+  document.addEventListener('error', event => {
+    if (event.target.id === 'enterpriseQuery') fail();
+  }, true);
+  setTimeout(fail, 8000);
+})();
+</script>
+<script type="module" id="enterpriseQuery" src="./query.mjs?v=24"></script>
 <script src="../annual_rankings/mobile-table.js?v=1" defer></script>
 </head>
 <body class="enterprise-ranking sichuan sichuan-all" data-ranking-name="四川企业 100 强">
@@ -20,13 +44,13 @@
 <div class="data-status">最新榜单 2025 年版</div>
 </div></header>
 <main class="page-main">
-<section class="workspace" id="workspace" aria-labelledby="workspaceTitle">
-<div class="workspace-toolbar"><div class="workspace-heading"><h1 id="workspaceTitle">2025 年版四川企业 100 强</h1><p id="resultStatus" role="status">2025 年版 · 统计 2024 年 · 100 / 100 家</p></div>
+<section class="workspace" id="workspace" aria-label="四川企业 100 强榜单">
+<div class="workspace-toolbar"><div class="workspace-heading"><p id="archiveBoot" role="status"><span id="archiveBootLoading">正在载入所选年版…</span><span id="archiveBootError">暂未载入所选年版。<a href="./">查看最新版</a></span></p><h1 id="workspaceTitle">2025 年版四川企业 100 强</h1><p id="resultStatus" role="status">2025 年版 · 统计 2024 年 · 100 / 100 家</p></div>
 <div class="filters" aria-label="榜单筛选">
 <label class="filter-field year-field" for="editions"><span class="filter-label">榜单版次</span><span class="field-control"><svg  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg><select id="editions" disabled><option selected value="2025">2025 年版</option><option value="2024">2024 年版</option><option value="2023">2023 年版</option><option value="2022">2022 年版</option><option value="2021">2021 年版</option><option value="2020">2020 年版</option><option value="2019">2019 年版</option><option value="2012">2012 年版</option></select></span></label>
 <label class="filter-field" id="cityField" for="cityFilter"><span id="cityFilterLabel" class="filter-label">注册地</span><span class="field-control"><svg  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 10-8 10S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2"/></svg><select id="cityFilter" disabled><option value="">全部注册地</option><option value="成都">成都</option><option value="达州">达州</option><option value="德阳">德阳</option><option value="乐山">乐山</option><option value="凉山">凉山</option><option value="泸州">泸州</option><option value="绵阳">绵阳</option><option value="内江">内江</option><option value="攀枝花">攀枝花</option><option value="雅安">雅安</option><option value="宜宾">宜宾</option><option value="资阳">资阳</option></select></span></label>
 <label class="filter-field search-field" for="companySearch"><span class="filter-label">搜索企业</span><span class="field-control"><svg  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input id="companySearch" type="search" autocomplete="off" placeholder="搜索企业名称" disabled></span></label></div></div>
-<noscript><p class="noscript-notice">下方为最新榜单。启用 JavaScript 后可切换版次、搜索及排序。</p></noscript>
+<noscript><p class="noscript-notice">当前静态页面仅显示最新 2025 年版。启用 JavaScript 可查看历史榜单、搜索及排序。</p></noscript>
 <label class="rank-mobile-mode"><input type="checkbox" id="rank-full-table">完整表格</label>
 <div id="results" class="table-scroll" data-rank-mobile="sichuan" role="region" tabindex="0" aria-label="四川企业百强榜，可左右滚动">
 <table class="bank-table enterprise-table"><caption class="visually-hidden" id="tableCaption">2025 年版 · 统计 2024 年 · 100 / 100 家</caption><thead><tr>

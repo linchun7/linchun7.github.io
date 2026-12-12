@@ -171,6 +171,25 @@ jobs:
           node tools/browser-tests/hospital-rank-smoke.mjs
           node tools/browser-tests/bank-rank-smoke.mjs
 
+      # Temporary integration diagnostics only. Do not merge this branch.
+      - name: 临时集成验收（四川两榜启动、故障、键盘与速度样本）
+        if: ${{ !cancelled() && github.event_name == 'pull_request' && github.head_ref == 'ci/sichuan-private-gates-integration' }}
+        env:
+          PLAYWRIGHT_BROWSER: ${{ matrix.browser }}
+          BASE_URL: http://127.0.0.1:4174
+        run: |
+          python3 -m http.server 4174 --bind 127.0.0.1 >/tmp/sichuan-integration-http.log 2>&1 &
+          server_pid=$!
+          probe=tools/browser-tests/.sichuan-enterprise-archive-fixture.mjs
+          trap 'rm -f "$probe"; kill "$server_pid" 2>/dev/null || true' EXIT
+          sleep 1
+          # Import playwright from its already-installed browser-tests package.
+          cp tools/sichuan_enterprise_rank/test-archive-deep-link.mjs "$probe"
+          status=0
+          timeout 90s node "$probe" || status=1
+          timeout 180s node tools/browser-tests/sichuan-ranking-acceptance.mjs || status=1
+          exit "$status"
+
       - name: 检查差异格式
         if: github.event_name == 'pull_request'
         env:
