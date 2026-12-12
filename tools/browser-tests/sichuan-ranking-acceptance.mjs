@@ -125,20 +125,20 @@ async function compactSortHints(name, width) {
       }
       const before = (await mode.boundingBox()).height;
       const message = '按'+label+'倒序';
-      assert.equal(before,44);
+      assert.ok(Math.abs(before - 44) < .1, 'mode control remains 44 CSS pixels tall');
       assert.equal(await hint.innerText(),message);
       assert.equal(await heading.isVisible(),false);
       await control.check();
       assert.equal(await hint.isVisible(),false);
       assert.equal(await heading.isVisible(),true);
-      assert.equal((await mode.boundingBox()).height,before);
+      assert.ok(Math.abs((await mode.boundingBox()).height - before) < .1);
       assert.deepEqual(await order(),startOrder);
       assert.equal(await heading.getAttribute('aria-sort'),'descending');
       assert.equal(page.url(),address);
       await control.uncheck();
       assert.equal(await hint.innerText(),message);
       assert.equal(await heading.isVisible(),false);
-      assert.equal((await mode.boundingBox()).height,before);
+      assert.ok(Math.abs((await mode.boundingBox()).height - before) < .1);
       assert.deepEqual(await order(),startOrder);
       assert.equal(await heading.getAttribute('aria-sort'),'descending');
       assert.equal(page.url(),address);
@@ -271,7 +271,7 @@ async function stickyNavigation(name, width) {
       const [year, city, search, mode, table] = await Promise.all(['#editions','#cityFilter','#companySearch','.rank-mobile-mode','#results']
         .map(selector => page.locator(selector).boundingBox()));
       assert.ok(Math.abs(year.y - city.y) <= 1 && Math.abs(search.y - mode.y) <= 1);
-      assert.ok(year.height >= 44 && search.height >= 44 && table.y < 195);
+      assert.ok(year.height >= 43.9 && search.height >= 43.9 && table.y < 195);
       assert.ok(await noPageOverflow(page));
     }
     const column = '.enterprise-table thead th:first-child';

@@ -65,6 +65,7 @@ function paint() {
   $('resultStatus').textContent = summary;
   $('tableCaption').textContent = summary;
   $('titleEdition').textContent = loadedYear + ' 年版';
+  $('workspaceTitle').setAttribute('aria-label', loadedYear + ' 年版四川企业 100 强');
   $('mobileResultStatus').textContent = mobileEditionSummary(meta, items.length, Boolean(state.city || state.search.trim()));
   for (const b of headings) {
     const active = b.dataset.sort === state.field;
