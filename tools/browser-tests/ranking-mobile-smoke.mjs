@@ -49,6 +49,42 @@ const specs = [
   ['sichuan_private_rank', 'editions', 'companySearch', 'revenueWan', 3],
 ];
 try {
+  const privateRefreshPage = await browser.newPage({ viewport: { width: 1348, height: 844 } });
+  let resumePrivateQuery;
+  const privateQueryGate = new Promise(resolve => { resumePrivateQuery = resolve; });
+  try {
+    // Start with a fresh page so Firefox cannot reuse the already-evaluated query module.
+    await privateRefreshPage.route(/\/tools\/sichuan_private_rank\/query\.mjs(?:\?|$)/, async route => {
+      await privateQueryGate;
+      await route.continue();
+    });
+    const measure = () => privateRefreshPage.evaluate(() => {
+      const filters = document.querySelector('.filters');
+      const thead = document.querySelector('#resultTable thead');
+      return {
+        columns: getComputedStyle(filters).gridTemplateColumns.trim().split(/\s+/).length,
+        filterHeight: filters.getBoundingClientRect().height,
+        tableHeaderY: thead.getBoundingClientRect().top,
+      };
+    });
+    await privateRefreshPage.goto(base + '/tools/sichuan_private_rank/', { waitUntil: 'commit' });
+    await privateRefreshPage.waitForFunction(() => {
+      const filters = document.querySelector('.filters');
+      return filters && [...document.querySelectorAll('link[rel=stylesheet]')].every(link => link.sheet)
+        && getComputedStyle(filters).display === 'grid' && document.querySelector('#resultRows')?.rows.length === 100;
+    });
+    assert.equal(await privateRefreshPage.locator('#cityFilter').isDisabled(), true);
+    const beforeQuery = await measure();
+    resumePrivateQuery();
+    await privateRefreshPage.waitForFunction(() => !document.querySelector('#cityFilter').disabled);
+    const afterQuery = await measure();
+    assert.equal(beforeQuery.columns, 3);
+    assert.deepEqual(afterQuery, beforeQuery, 'enabling the desktop filters after refresh must not move the table header');
+  } finally {
+    resumePrivateQuery();
+    await privateRefreshPage.close();
+  }
+
   const privateCityPage = await browser.newPage({ viewport: { width: 1280, height: 844 } });
   try {
     await privateCityPage.goto(base + '/tools/sichuan_private_rank/');
