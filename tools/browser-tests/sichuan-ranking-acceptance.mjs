@@ -58,6 +58,24 @@ async function normal(name, historical, width) {
       await page.keyboard.press('Escape');
       await dialog.waitFor({ state: 'hidden' });
       await page.waitForFunction(() => document.activeElement?.closest('#resultRows tr') === document.querySelector('#resultRows tr'));
+      if (name === 'sichuan_private_rank' && year === '2022') {
+        const openCompany = async company => {
+          await page.locator('#resultRows .bank-history-button').filter({ hasText: company }).click();
+          await dialog.waitFor({ state: 'visible' });
+        };
+        await openCompany('成都蛟龙港');
+        assert.match(await dialog.locator('#companyDetailMeta').innerText(), /第 10 名 · 下降 1 位/);
+        const priorRank = dialog.getByText('2021 年版原榜名次', { exact: true });
+        assert.equal(await priorRank.count(), 1);
+        assert.equal(await priorRank.locator('xpath=following-sibling::dd[1]').innerText(), '第 9 名');
+        assert.equal(await dialog.getByText('2020 年原榜名次', { exact: true }).count(), 0);
+        assert.equal(await dialog.getByRole('columnheader', { name: '数据年份' }).count(), 1);
+        await page.keyboard.press('Escape');
+        await dialog.waitFor({ state: 'hidden' });
+        await openCompany('四川渠心科技集团有限公司');
+        assert.match(await dialog.locator('#companyDetailMeta').innerText(), /上期未匹配同一主体/);
+        assert.equal(await dialog.locator('dt').filter({ hasText: '原榜名次' }).count(), 0);
+      }
     });
   }
 }
