@@ -59,7 +59,29 @@ export const sameHistoryScope = (year, candidate) => year === candidate
   || (!isArchiveEdition(year) && !isArchiveEdition(candidate));
 export const isJointRankingEntry = row => row.name === '成都蛟龙港' && row.edition >= 2021 && row.edition <= 2025;
 export const displayCity = row => row.city || '—';
-export function compareEdition(rows, previous) {
+// This exception is for the displayed 2021 rank change only. It must not join
+// archived details or infer a match from a similar name or a later alias.
+export function compile2021Comparisons(pairs, previous, current) {
+  if (!Array.isArray(pairs) || previous?.[0]?.edition !== 2020 || current?.[0]?.edition !== 2021)
+    throw new Error('Invalid 2021 comparison inputs');
+  const before = new Map(previous.map(row => [row.rank,row]));
+  const after = new Map(current.map(row => [row.rank,row]));
+  const usedBefore = new Set(), changes = new Map();
+  for (const tuple of pairs) {
+    if (!Array.isArray(tuple) || tuple.length !== 4) throw new Error('Invalid 2021 comparison tuple');
+    const [fromRank, fromName, toRank, toName] = tuple;
+    const a = before.get(fromRank), b = after.get(toRank);
+    if (!a || !b || a.name !== fromName || b.name !== toName || isJointRankingEntry(a) || isJointRankingEntry(b)
+        || usedBefore.has(fromRank) || changes.has(toRank))
+      throw new Error('Invalid or duplicate 2021 comparison: ' + fromRank + ' → ' + toRank);
+    usedBefore.add(fromRank);
+    changes.set(toRank,fromRank - toRank);
+  }
+  return changes;
+}
+export function compareEdition(rows, previous, approved2021) {
+  if (rows[0]?.edition === 2021 && previous?.[0]?.edition === 2020 && approved2021)
+    return rows.map(r => ({ ...r, delta: approved2021.get(r.rank) ?? null }));
   const before = new Map((previous || []).filter(r => !isJointRankingEntry(r) && sameHistoryScope(rows[0]?.edition, r.edition)).map(r => [identityKey(r.name, r.edition), r.rank]));
   return rows.map(r => ({ ...r, delta: !isJointRankingEntry(r) && before.has(identityKey(r.name, r.edition)) ? before.get(identityKey(r.name, r.edition)) - r.rank : null }));
 }
