@@ -62,7 +62,7 @@ async function normal(name, historical, width) {
           assert.equal(await history.locator('caption').innerText(),'本版上榜记录');
           assert.equal(await history.locator('tbody tr').count(),1);
           assert.equal(await page.locator('#comparisonNote').isVisible(),false);
-          assert.match(await page.locator('#archiveNote').innerText(),/不显示名次变化/);
+          assert.match(await page.locator('#archiveNote').innerText(), year === '2019' ? /不显示名次变化/ : /与 2019 年版核实为同一申报主体/);
           assert.match(await page.locator('#resultStatus').innerText(),year === '2019' ? /发布于 2019-12-17/ : /2020 年版 · 统计 2019 年/);
         } else {
           assert.equal(await history.getByRole('columnheader',{name:'注册地',exact:true}).count(),1);
@@ -337,7 +337,27 @@ async function publicArchiveAndRankChanges(width) {
       await page.getByRole('checkbox', { name: '完整表格' }).check();
       assert.equal(await rows.nth(3).locator('[data-col=delta]').isVisible(), true);
     }
-    await page.locator('#editions').selectOption('2020');
+    assert.equal(embedded.approved2021.length, 69);
+    const delta = name => rows.filter({ hasText: name }).locator('[data-col=delta]').textContent();
+    assert.equal(await delta('成都蛟龙港'), '—');
+    const check2020 = async () => {
+      const values2020 = await rows.locator('[data-col=delta]').allTextContents();
+      assert.equal(values2020.length, 100);
+      assert.equal(values2020.filter(value => value === '—').length, 26);
+      assert.equal(await delta('成都蛟龙港'), '↑ 2');
+      assert.equal(await delta('四川邦泰投资有限责任公司'), '↑ 22');
+      assert.equal(await delta('四川九洲投资控股集团有限公司'), '—');
+      assert.equal(await delta('四川郎酒股份有限公司'), '—');
+    };
+    await page.goto(url(target, 'sichuan_enterprise_rank', '2020'));
+    await readiness(page);
+    await check2020();
+    await page.reload();
+    await readiness(page);
+    await check2020();
+    await page.locator('#editions').selectOption('2021');
+    assert.equal(await delta('成都蛟龙港'), '—');
+    await page.locator('#editions').selectOption('2019');
     assert.deepEqual(new Set(await rows.locator('[data-col=delta]').allTextContents()), new Set(['—']));
   });
 }

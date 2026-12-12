@@ -1,8 +1,9 @@
-import {cityAllLabel, cityLabel, compareEdition, compile2021Comparisons, displayCity, editionSummary, formatRevenue, historyEvidenceFor, identityKey, isArchiveEdition, isJointRankingEntry, mainSource, query, sameHistoryScope, sortFields, unpackEditions} from './model.mjs?v=12';
+import {cityAllLabel, cityLabel, compareEdition, compile2020Comparisons, compile2021Comparisons, displayCity, editionSummary, formatRevenue, historyEvidenceFor, identityKey, isArchiveEdition, isJointRankingEntry, mainSource, query, sameHistoryScope, sortFields, unpackEditions} from './model.mjs?v=13';
 const $ = id => document.getElementById(id);
-const {manifest,documents,approved2021} = JSON.parse($('rankManifest').textContent);
+const {manifest,documents,approved2020,approved2021} = JSON.parse($('rankManifest').textContent);
 const metaByYear = new Map(manifest.editions.map(meta => [meta.edition, meta]));
 const editions = unpackEditions(documents,manifest);
+const rankChanges2020 = compile2020Comparisons(approved2020, editions.get(2019), editions.get(2020));
 const rankChanges2021 = compile2021Comparisons(approved2021, editions.get(2020), editions.get(2021));
 const headings = [...document.querySelectorAll('[data-sort]')];
 const searchBox = $('companySearch'), editionBox = $('editions'), cityBox = $('cityFilter');
@@ -79,7 +80,7 @@ function changeYear(year, initial=false) {
   const rows=editions.get(year), meta=metaByYear.get(year);
   loadedYear=year;
   state.year=year;
-  data=compareEdition(rows,editions.get(year - 1),rankChanges2021);
+  data=compareEdition(rows,editions.get(year - 1),rankChanges2021,rankChanges2020);
   const cities=[...new Set(rows.map(r=>r.city).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'zh-CN'));
   if (!cities.includes(state.city)) state.city='';
   if (!meta.hasCity && state.field==='city') {state.field='rank';state.direction='asc';}
@@ -90,7 +91,9 @@ function changeYear(year, initial=false) {
   $('cityField').hidden=!meta.hasCity;
   $('registrationNote').hidden=!meta.hasCity;
   $('archiveNote').hidden=!(isArchiveEdition(year) || year===2021);
-  $('archiveNote').textContent=year===2021?'名次变化仅比较与 2020 年版核实为同一申报主体的企业。':'本版按原榜收录，不显示名次变化。';
+  $('archiveNote').textContent=year===2020 || year===2021
+    ? '名次变化仅比较与 '+(year-1)+' 年版核实为同一申报主体的企业。'
+    : '本版按原榜收录，不显示名次变化。';
   $('comparisonNote').hidden=isArchiveEdition(year) || year===2021;
   $('cityFilterLabel').textContent=cityLabel(meta);
   $('cityColumn').querySelector('[data-sort=city]').firstChild.nodeValue=cityLabel(meta)+' ';
