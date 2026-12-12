@@ -978,7 +978,7 @@ try {
   const ranks = () => resultRows.locator('tr td:first-child').allTextContents();
   let numbers = await ranks();
   const rankedCount = numbers.filter(text => text !== '—').length;
-  assert.equal(rankedCount, 82);
+  assert.equal(rankedCount, 81);
   const exactFY05 = inspectBrokerData(dataModel => dataModel.rows
     .filter(x => x.year === 2005 && ['众成证券经纪有限公司', '广州证券有限责任公司'].includes(x.name))
     .map(x => [x.name, x.revenue, x.profit, x.assets, x.equity]));
@@ -987,7 +987,7 @@ try {
     ['广州证券有限责任公司', '-3835487085', '-1970651291', '133409650945', '42705132159'],
   ].sort());
   assert.equal(numbers.length, 116);
-  assert.equal(numbers.slice(rankedCount).length, 34);
+  assert.equal(numbers.slice(rankedCount).length, 35);
   const xianhuahong2005 = inspectBrokerData(dataModel => {
     const model = dataModel;
     const idMatches = row => row.year === 2005 && row.id === 'issuer-f60f54517331b3c5d1a69ae7';
@@ -1000,13 +1000,13 @@ try {
   });
   assert.deepEqual(xianhuahong2005, {
     values: [['1270156331', '-1880547441', '15403814308', '256280122']],
-    lookup: 0, full: 82, industry: 116,
+    lookup: 0, full: 81, industry: 116,
   });
   await rosterPage.locator('#regionFilter').selectOption('陕西');
   const huahong = resultRows.locator('tr').filter({
     has: rosterPage.locator('.bank-name').filter({ hasText: /^西安华弘证券经纪有限责任公司$/ }),
   });
-  for (const [k, rank] of [['revenue','65'], ['profit','40'], ['assets','79'], ['equity','72']]) {
+  for (const [k, rank] of [['revenue','65'], ['profit','40'], ['assets','78'], ['equity','72']]) {
     await rosterPage.locator('#metric').selectOption(k);
     await rosterPage.locator('#companySearch').fill(k === 'revenue' ? '西安华弘' : '中邮');
     assert.equal(await huahong.count(), 1);
@@ -2670,7 +2670,7 @@ try {
     });
   });
   assert.deepEqual(ownershipCoverage, [
-    { year: 2005, total: 82, unique: 82, covered: 80, missing: ["金通证券股份有限公司","大通证券股份有限公司"] },
+    { year: 2005, total: 81, unique: 81, covered: 79, missing: ["金通证券股份有限公司","大通证券股份有限公司"] },
     { year: 2006, total: 91, unique: 91, covered: 90, missing: ["大同证券经纪有限责任公司"] },
     { year: 2007, total: 97, unique: 97, covered: 95, missing: ["大同证券经纪有限责任公司","上海远东证券有限公司"] },
     { year: 2008, total: 105, unique: 105, covered: 103, missing: ["大同证券经纪有限责任公司","上海远东证券有限公司"] },
@@ -3878,13 +3878,23 @@ try {
       await page.goto(base + '/tools/broker_rank/?year=2005&metric=revenue&dir=desc');
       await page.waitForFunction(() => !document.querySelector('#editions').disabled && document.querySelector('#editions').value === '2005');
       const fy05Notes = await page.locator('#datasetNotes').innerText();
-      assert.match(fy05Notes, /对照 2005 年末年鉴名册收录 116 家，82 家参排，34 家仅供查阅/);
+      assert.match(fy05Notes, /对照 2005 年末年鉴名册收录 116 家，81 家参排，35 家仅供查阅/);
       assert.match(fy05Notes, /不同于中证协当年 99 家参评榜单/);
       const fy05Roster = page.locator('#historicalRosterSource');
       assert.equal(await fy05Roster.innerText(), '2005 年末名册（年鉴表 8-15）');
       assert.equal(await fy05Roster.getAttribute('href'), 'https://www.econ.sdu.edu.cn/jrtzx/info/1432/24860.htm');
       assert.equal(await rows.count(), 116);
-      assert.equal(await rows.locator('.rank-value').filter({ hasText: /^—$/ }).count(), 34);
+      assert.equal(await rows.locator('.rank-value').filter({ hasText: /^—$/ }).count(), 35);
+      const fy05Xinan = company('西南证券有限责任公司');
+      assert.equal(await fy05Xinan.locator('.rank-value').innerText(), '—');
+      assert.deepEqual(await fy05Xinan.locator('td[data-metric]').allTextContents(), ['—', '—', '—', '—']);
+      await fy05Xinan.getByRole('button').click();
+      const xinanDrawer = page.locator('#issuerDetail[open]');
+      await xinanDrawer.getByRole('heading', { name: '西南证券有限责任公司', exact: true }).waitFor({ state: 'visible' });
+      await xinanDrawer.locator('.detail-reference-notes li').getByText('2005 年：已披露财务数据为合并口径，不参与当年排名。', { exact: true }).waitFor({ state: 'visible' });
+      assert.deepEqual(await xinanDrawer.locator('.detail-active-year td[data-detail-metric]').allTextContents(), ['—', '—', '—', '—']);
+      await xinanDrawer.getByRole('button', { name: '关闭详情' }).click();
+      await xinanDrawer.waitFor({ state: 'hidden' });
       for (const [name, heading, note] of [
         ['中关村证券股份有限公司', '中关村证券股份有限公司', '尚未取得可比全年单体数据。'],
         ['航空证券有限责任公司', '国开证券股份有限公司', '按当年原报告列示；国债诉讼相关预计负债存在审计保留，仅供查阅。'],
