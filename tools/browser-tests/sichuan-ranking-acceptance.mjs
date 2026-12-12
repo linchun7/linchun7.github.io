@@ -62,7 +62,7 @@ async function normal(name, historical, width) {
           assert.equal(await history.locator('caption').innerText(),'本版上榜记录');
           assert.equal(await history.locator('tbody tr').count(),1);
           assert.equal(await page.locator('#comparisonNote').isVisible(),false);
-          assert.match(await page.locator('#archiveNote').innerText(),/不与其他版次比较/);
+          assert.match(await page.locator('#archiveNote').innerText(),/不显示名次变化/);
           assert.match(await page.locator('#resultStatus').innerText(),year === '2019' ? /发布于 2019-12-17/ : /2020 年版 · 统计 2019 年/);
         } else {
           assert.equal(await history.getByRole('columnheader',{name:'注册地',exact:true}).count(),1);
@@ -309,18 +309,36 @@ async function stickyNavigation(name, width) {
   });
 }
 
-async function publicSourcePolicy() {
-  await withPage(390, async page => {
+async function publicArchiveAndRankChanges(width) {
+  await withPage(width, async page => {
     await page.goto(url(target, 'sichuan_enterprise_rank', '2012'));
     await readiness(page);
+    await page.waitForFunction(() => !new URL(location.href).searchParams.has('year'));
+    assert.equal(await page.locator('#editions').inputValue(), '2025');
+    assert.equal(await page.locator('#editions option[value="2012"]').count(), 0);
+    const embedded = JSON.parse(await page.locator('#rankManifest').textContent());
+    assert.ok(!embedded.documents[2012]);
     const source = page.locator('#datasetSource');
-    await page.waitForFunction(() => document.querySelector('#editions').value === '2012' && document.querySelector('#datasetSource').textContent.includes('同期发布报道'));
-    assert.deepEqual(await source.locator('a').allTextContents(), ['同期发布报道']);
-    assert.match(await source.locator('a').getAttribute('href'), /035925686368\.shtml$/);
     assert.doesNotMatch(await page.locator('#rankManifest').textContent(), /resource\.emagecompany\.com\/sichuan\/2012sichuan100|upimg\.baike\.so\.com|cnpp\.cn/);
     await page.locator('#editions').selectOption('2024');
     await page.waitForFunction(() => document.querySelector('#datasetSource').textContent.includes('2024 年版榜单'));
     assert.deepEqual(await source.locator('a').evaluateAll(links => links.map(link => link.href)), ['https://sichuan.scol.com.cn/ggxw/202409/82616541.html']);
+
+    await page.locator('#editions').selectOption('2021');
+    const rows = page.locator('#resultRows tr');
+    const values = await rows.locator('[data-col=delta]').allTextContents();
+    assert.equal(values.length, 100);
+    assert.equal(values.filter(value => value !== '—').length, embedded.approved2021.length);
+    assert.deepEqual(values.slice(0,4), ['—','—','↓ 1','持平']);
+    assert.match(await page.locator('#archiveNote').textContent(), /与 2020 年版核实为同一申报主体/);
+    if (width <= 680) {
+      assert.equal(await rows.nth(2).locator('.mobile-rank-delta').textContent(), '↓ 1');
+      assert.equal(await rows.nth(3).locator('.mobile-rank-delta').count(), 0);
+      await page.getByRole('checkbox', { name: '完整表格' }).check();
+      assert.equal(await rows.nth(3).locator('[data-col=delta]').isVisible(), true);
+    }
+    await page.locator('#editions').selectOption('2020');
+    assert.deepEqual(new Set(await rows.locator('[data-col=delta]').allTextContents()), new Set(['—']));
   });
 }
 
@@ -358,8 +376,8 @@ try {
       await normal(name, year, width);
       await compactSortHints(name,width);
       await stickyNavigation(name,width);
+      if (name === 'sichuan_enterprise_rank') await publicArchiveAndRankChanges(width);
     }
     await startup(name, year);
-    if (name === 'sichuan_enterprise_rank') await publicSourcePolicy();
   }
 } finally { await browser.close(); }
