@@ -327,6 +327,8 @@ try {
       for (const [year, name, rank, amount] of [
         ['2021', '四川邦泰投资有限责任公司', '60', '1,164,030.00'],
         ['2024', '成都世纪贸易有限公司', '26', '3,759,780.54'],
+        ['2023', '四川越盛能源集团有限公司', '86', '719,178.00'],
+        ['2024', '四川越盛能源集团有限公司', '98', '761,623.05'],
       ]) {
         await edition.selectOption(year);
         await page.waitForFunction(year => document.querySelector('#resultStatus').textContent.startsWith(year + ' 年版'), year);
