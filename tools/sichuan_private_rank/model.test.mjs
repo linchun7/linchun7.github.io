@@ -79,8 +79,10 @@ test("continues verified names and joint entries, but does not connect distinct 
 });
 
 test("all six editions with a registration column retain 100 identified registration places",()=>{
-  for(const e of editions){
-    if(!e.columns.includes("city"))continue;
+  const covered=editions.filter(e=>e.edition>=2021&&e.edition<=2026);
+  assert.deepEqual(covered.map(e=>e.edition),[2026,2025,2024,2023,2022,2021]);
+  for(const e of covered){
+    assert.ok(e.columns.includes("city"),e.edition.toString());
     const rows=validateRows(json(e.file),e);
     assert.equal(rows.filter(row=>Boolean(row.city)).length,100,e.edition.toString());
   }
