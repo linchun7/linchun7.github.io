@@ -37,6 +37,7 @@ const page = `<!doctype html>
 <link rel="stylesheet" href="../bank_rank/style.css?v=6b5edb3e">
 <link rel="stylesheet" href="../annual_rankings/bank-ui-overrides.css?v=7">
 <link rel="stylesheet" href="../annual_rankings/mobile-table.css?v=2">
+<link rel="stylesheet" href="../annual_rankings/sichuan-scroll.css?v=1">
 <link rel="stylesheet" href="./query.css?v=2">
 <style>
 #archiveBoot { display:none }
@@ -65,8 +66,9 @@ html.archive-failed #archiveBootError { display:inline }
 </script>
 <script type="module" id="enterpriseQuery" src="./query.mjs?v=27"></script>
 <script src="../annual_rankings/mobile-table.js?v=2" defer></script>
+<script src="../annual_rankings/sichuan-scroll.js?v=1" defer></script>
 </head>
-<body class="enterprise-ranking sichuan sichuan-all" data-ranking-name="四川企业 100 强">
+<body class="enterprise-ranking sichuan sichuan-all" data-sichuan-scroll data-ranking-name="四川企业 100 强">
 <a class="skip-link" href="#results">跳到企业榜单</a>
 <header class="app-header"><div class="app-header-inner">
 <a class="app-brand" href="./" aria-label="四川企业 100 强首页"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 21h18M5 21V8l7-4 7 4v13M9 11h.01M15 11h.01M9 15h.01M15 15h.01"/></svg></span><span class="brand-copy"><strong>四川企业 100 强</strong></span></a>
@@ -74,7 +76,7 @@ html.archive-failed #archiveBootError { display:inline }
 </div></header>
 <main class="page-main">
 <section class="workspace" id="workspace" aria-label="四川企业 100 强榜单">
-<div class="workspace-toolbar"><div class="workspace-heading"><p id="archiveBoot" role="status"><span id="archiveBootLoading">正在载入所选年版…</span><span id="archiveBootError">暂未载入所选年版。<a href="./">查看最新版</a></span></p><h1 id="workspaceTitle">${manifest.latest} 年版四川企业 100 强</h1><p id="resultStatus" role="status">${summary}</p></div>
+<div class="workspace-toolbar"><div class="workspace-heading"><p id="archiveBoot" role="status"><span id="archiveBootLoading">正在载入所选年版…</span><span id="archiveBootError">暂未载入所选年版。<a href="./">查看最新版</a></span></p><h1 tabindex="-1" id="workspaceTitle">${manifest.latest} 年版四川企业 100 强</h1><p id="resultStatus" role="status">${summary}</p></div>
 <div class="filters" aria-label="榜单筛选">
 <label class="filter-field year-field" for="editions"><span class="filter-label">榜单版次</span><span class="field-control"><svg  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg><select id="editions" disabled>${options}</select></span></label>
 <label class="filter-field" id="cityField"${newest.hasCity?'':' hidden'} for="cityFilter"><span id="cityFilterLabel" class="filter-label">${cityLabel(newest)}</span><span class="field-control"><svg  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 10-8 10S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2"/></svg><select id="cityFilter" disabled>${cityOptions}</select></span></label>
@@ -101,6 +103,7 @@ ${rowHtml}
 <p id="comparisonNote">按对应统计年度的营业收入排名。“较上年”由本站计算，仅比较连续上榜的同一主体；已确认的更名可接续，合并形成的新主体不接续。</p>
 </div></section>
 </main>
+<button type="button" class="rank-top" id="rankTop" aria-label="返回顶部" title="返回顶部" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></button>
 <footer class="page-footer"><p><a href="/">林春写字的地方</a></p></footer>
 <dialog id="companyDetails" class="history-dialog" aria-labelledby="detailTitle"><div class="history-dialog-shell"><header class="history-dialog-header"><div class="history-dialog-title"><h2 id="detailTitle">企业详情</h2><p id="detailMessage"></p></div><form method="dialog"><button class="dialog-close" type="submit" autofocus aria-label="关闭详情" title="关闭">×</button></form></header><div id="detailBody" class="history-dialog-body"></div></div></dialog>
 <script type="application/json" id="rankManifest">${JSON.stringify({manifest:publicManifest,documents}).replace(/</g,'\\u003c')}</script>
