@@ -263,7 +263,17 @@ async function stickyNavigation(name, width) {
     const top = page.getByRole('button', { name: '返回顶部' });
     const compact = width <= 680;
     const check = page.locator('#rank-full-table');
+    const slim = compact && name === 'sichuan_enterprise_rank';
     const bar = compact ? '.app-header' : '.workspace-toolbar';
+    if (slim) {
+      assert.equal(await page.locator(bar).isVisible(), false);
+      assert.match(await page.locator('#mobileResultStatus').innerText(), /^统计 2024 年$/);
+      const [year, city, search, mode, table] = await Promise.all(['#editions','#cityFilter','#companySearch','.rank-mobile-mode','#results']
+        .map(selector => page.locator(selector).boundingBox()));
+      assert.ok(Math.abs(year.y - city.y) <= 1 && Math.abs(search.y - mode.y) <= 1);
+      assert.ok(year.height >= 44 && search.height >= 44 && table.y < 195);
+      assert.ok(await noPageOverflow(page));
+    }
     const column = '.enterprise-table thead th:first-child';
     const assertScroll = async (columns) => {
       await page.evaluate(() => window.scrollTo(0, innerHeight + 200));
@@ -272,7 +282,7 @@ async function stickyNavigation(name, width) {
         const title = document.querySelector(bar).getBoundingClientRect();
         return [title.top, title.bottom, document.querySelector(column).getBoundingClientRect().top];
       }, [bar, column]);
-      assert.ok(Math.abs(titleY) <= 1, 'title reaches viewport top');
+      if (!slim) assert.ok(Math.abs(titleY) <= 1, 'title reaches viewport top');
       assert.ok(columns ? Math.abs(colY - barEnd) <= 1 : colY < 0, 'only non-horizontal tables keep their column headings visible');
       assert.ok(await noPageOverflow(page), 'sticky navigation must not introduce viewport overflow');
       const rect = await top.boundingBox();

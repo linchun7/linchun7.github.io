@@ -29,6 +29,11 @@ export function editionSummary(meta, count) {
   const inferred = Number.isInteger(meta.estimatedFiscalYear) ? ' · 统计期据同期资料推定为 ' + meta.estimatedFiscalYear + ' 年' : '';
   return meta.edition + ' 年版 · ' + period + inferred + ' · ' + count + ' / ' + meta.count + ' 家';
 }
+export function mobileEditionSummary(meta, count, filtered = false) {
+  const period = meta.releaseDate ? '发布于 ' + meta.releaseDate : '统计 ' + meta.fiscalYear + ' 年';
+  const inferred = Number.isInteger(meta.estimatedFiscalYear) ? ' · 推定统计 ' + meta.estimatedFiscalYear + ' 年' : '';
+  return period + inferred + (filtered ? ' · 找到 ' + count + ' 家' : '');
+}
 export function historicalNameMatches(name, search, edition) {
   const needle = key(search).toLowerCase(), id = identityKey(name, edition);
   if (isArchiveEdition(edition)) return key(name).toLowerCase().includes(needle);

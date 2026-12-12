@@ -9,3 +9,45 @@
 .sichuan-all .history-table td{overflow-wrap:anywhere}
 .sichuan-all .enterprise-history-wrap{margin-bottom:12px}
 .sichuan-all .history-source-name{overflow-wrap:anywhere}
+
+/* The mobile tool controls occupy two rows. Keep the mode label adjacent to
+   the table: the shared compact/full-table styles depend on that relationship. */
+.sichuan-all #mobileResultStatus { display: none; }
+@media (max-width: 680px) {
+  .sichuan-all[data-sichuan-scroll] .app-header { display: none; }
+  .sichuan-all .workspace { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 8px; }
+  .sichuan-all .workspace-toolbar, .sichuan-all .filters { display: contents; }
+  .sichuan-all .workspace > :is(.table-scroll, .workspace-footer, .noscript-notice),
+  .sichuan-all .workspace-heading { grid-column: 1 / -1; }
+  .sichuan-all .workspace-heading { margin: 0 10px; padding: 11px 0 7px; }
+  .sichuan-all .workspace-heading h1 { font-size: 18px; }
+  .sichuan-all #titleEdition, .sichuan-all #resultStatus {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+  }
+  .sichuan-all #mobileResultStatus { display: block; margin-top: 4px; font-size: 12px; }
+  .sichuan-all .filters > .filter-field { grid-row: 2; margin-bottom: 6px; }
+  .sichuan-all .filters > .year-field { grid-column: 1; margin-left: 10px; }
+  .sichuan-all #cityField { grid-column: 2; margin-right: 10px; }
+  .sichuan-all .workspace:not(:has(#cityField:not([hidden]))) .year-field { grid-column: 1 / -1; margin-right: 10px; }
+  .sichuan-all .filters > .search-field { grid-row: 3; grid-column: 1 / -1; margin: 0 10px 8px; }
+  .sichuan-all .field-control :is(input, select) { height: 44px; font-size: 16px; }
+  .sichuan-all .field-control select { padding-left: 10px; }
+  .sichuan-all .filter-field:not(.search-field) svg { display: none; }
+  .sichuan-all .search-field .field-control svg { top: 14px; left: 10px; }
+  .sichuan-all .search-field input { padding-left: 32px; padding-right: 5px; }
+  .sichuan-all .table-scroll { border-top: 1px solid var(--line); }
+  html:is(.archive-pending, .archive-failed) .sichuan-all .workspace-heading { min-height: 57px; }
+  html:is(.archive-pending, .archive-failed) .sichuan-all #archiveBoot { inset: 5px 0 auto; }
+}
+@supports selector(label:has(:checked)) {
+  @media (max-width: 680px) {
+    .sichuan-all .filters > .search-field { grid-column: 1; margin-right: 0; }
+    .sichuan-all .rank-mobile-mode {
+      grid-row: 3; grid-column: 2; align-self: start; justify-content: flex-end;
+      flex-wrap: wrap; align-content: center; gap: 2px 6px;
+      padding: 0 10px 0 0; border: 0; white-space: nowrap;
+    }
+    .sichuan-all .rank-mobile-sort-hint:not(:empty) { flex-basis: 100%; text-align: right; font-size: 11px; line-height: 1.15; }
+  }
+}

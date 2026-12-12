@@ -1,5 +1,5 @@
 import {readFile, writeFile} from 'node:fs/promises';
-import {cityAllLabel, cityLabel, compareEdition, compile2020Comparisons, compile2021Comparisons, displayCity, editionSummary, formatRevenue, mainSource, unpackEditions} from './model.mjs';
+import {cityAllLabel, cityLabel, compareEdition, compile2020Comparisons, compile2021Comparisons, displayCity, editionSummary, mobileEditionSummary, formatRevenue, mainSource, unpackEditions} from './model.mjs';
 const read = async name => JSON.parse(await readFile(new URL(name, import.meta.url),'utf8'));
 const manifest = await read('./data/index.json');
 const publicManifest = {...manifest, editions: manifest.editions.map(({cityCoverage, ...edition})=>edition)};
@@ -42,13 +42,13 @@ const page = `<!doctype html>
 <link rel="stylesheet" href="../annual_rankings/bank-ui-overrides.css?v=7">
 <link rel="stylesheet" href="../annual_rankings/mobile-table.css?v=2">
 <link rel="stylesheet" href="../annual_rankings/sichuan-scroll.css?v=1">
-<link rel="stylesheet" href="./query.css?v=2">
+<link rel="stylesheet" href="./query.css?v=3">
 <style>
 #archiveBoot { display:none }
 html.archive-pending #archiveBoot, html.archive-failed #archiveBoot { display:block; position:absolute; inset:0; z-index:1 }
 html.archive-pending .workspace-heading, html.archive-failed .workspace-heading { position:relative }
-html.archive-pending :is(#workspaceTitle,#resultStatus,.filters,.rank-mobile-mode,#results,.workspace-footer),
-html.archive-failed :is(#workspaceTitle,#resultStatus,.filters,.rank-mobile-mode,#results,.workspace-footer) { visibility:hidden }
+html.archive-pending :is(#workspaceTitle,#resultStatus,#mobileResultStatus,.filters,.rank-mobile-mode,#results,.workspace-footer),
+html.archive-failed :is(#workspaceTitle,#resultStatus,#mobileResultStatus,.filters,.rank-mobile-mode,#results,.workspace-footer) { visibility:hidden }
 #archiveBootError, html.archive-failed #archiveBootLoading { display:none }
 html.archive-failed #archiveBootError { display:inline }
 </style>
@@ -68,7 +68,7 @@ html.archive-failed #archiveBootError { display:inline }
   setTimeout(fail, 8000);
 })();
 </script>
-<script type="module" id="enterpriseQuery" src="./query.mjs?v=30"></script>
+<script type="module" id="enterpriseQuery" src="./query.mjs?v=31"></script>
 <script src="../annual_rankings/mobile-table.js?v=2" defer></script>
 <script src="../annual_rankings/sichuan-scroll.js?v=1" defer></script>
 </head>
@@ -80,7 +80,7 @@ html.archive-failed #archiveBootError { display:inline }
 </div></header>
 <main class="page-main">
 <section class="workspace" id="workspace" aria-label="四川企业 100 强榜单">
-<div class="workspace-toolbar"><div class="workspace-heading"><p id="archiveBoot" role="status"><span id="archiveBootLoading">正在载入所选年版…</span><span id="archiveBootError">暂未载入所选年版。<a href="./">查看最新版</a></span></p><h1 tabindex="-1" id="workspaceTitle">${manifest.latest} 年版四川企业 100 强</h1><p id="resultStatus" role="status">${summary}</p></div>
+<div class="workspace-toolbar"><div class="workspace-heading"><p id="archiveBoot" role="status"><span id="archiveBootLoading">正在载入所选年版…</span><span id="archiveBootError">暂未载入所选年版。<a href="./">查看最新版</a></span></p><h1 tabindex="-1" id="workspaceTitle"><span id="titleEdition">${manifest.latest} 年版</span>四川企业 100 强</h1><p id="resultStatus" role="status">${summary}</p><p id="mobileResultStatus" aria-hidden="true">${esc(mobileEditionSummary(newest,newest.count))}</p></div>
 <div class="filters" aria-label="榜单筛选">
 <label class="filter-field year-field" for="editions"><span class="filter-label">榜单版次</span><span class="field-control"><svg  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg><select id="editions" disabled>${options}</select></span></label>
 <label class="filter-field" id="cityField"${newest.hasCity?'':' hidden'} for="cityFilter"><span id="cityFilterLabel" class="filter-label">${cityLabel(newest)}</span><span class="field-control"><svg  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 10-8 10S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2"/></svg><select id="cityFilter" disabled>${cityOptions}</select></span></label>
