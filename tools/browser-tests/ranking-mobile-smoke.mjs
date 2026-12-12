@@ -53,8 +53,7 @@ try {
   let resumePrivateQuery;
   const privateQueryGate = new Promise(resolve => { resumePrivateQuery = resolve; });
   try {
-    await privateRefreshPage.goto(base + '/tools/sichuan_private_rank/');
-    await privateRefreshPage.waitForFunction(() => !document.querySelector('#cityFilter').disabled);
+    // Start with a fresh page so Firefox cannot reuse the already-evaluated query module.
     await privateRefreshPage.route(/\/tools\/sichuan_private_rank\/query\.mjs(?:\?|$)/, async route => {
       await privateQueryGate;
       await route.continue();
@@ -68,7 +67,7 @@ try {
         tableHeaderY: thead.getBoundingClientRect().top,
       };
     });
-    await privateRefreshPage.reload({ waitUntil: 'commit' });
+    await privateRefreshPage.goto(base + '/tools/sichuan_private_rank/', { waitUntil: 'commit' });
     await privateRefreshPage.waitForFunction(() => {
       const filters = document.querySelector('.filters');
       return filters && getComputedStyle(filters).display === 'grid' && document.querySelector('#resultRows')?.rows.length === 100;
