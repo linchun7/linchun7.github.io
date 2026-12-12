@@ -1,0 +1,205 @@
+// Runs on a local static fixture (GitHub Actions); never faults production URLs.
+// Set BASELINE_URL to a second local checkout server for same-runner comparisons.
+import assert from 'node:assert/strict';
+import { performance } from 'node:perf_hooks';
+import { chromium, firefox, webkit } from 'playwright';
+
+const engineName = process.env.PLAYWRIGHT_BROWSER || 'chromium';
+const engine = { chromium, firefox, webkit }[engineName];
+assert.ok(engine, 'unsupported PLAYWRIGHT_BROWSER');
+function fixture(value) {
+  const u = new URL(value);
+  assert.ok(['127.0.0.1', 'localhost', '[::1]'].includes(u.hostname), 'acceptance must target a local static server');
+  return u.href.replace(/\/$/, '');
+}
+const target = fixture(process.env.BASE_URL || 'http://127.0.0.1:4173');
+const baseline = process.env.BASELINE_URL ? fixture(process.env.BASELINE_URL) : null;
+const requestedScope = process.env.SICHUAN_ACCEPTANCE_SCOPE || 'all';
+assert.ok(['all', 'enterprise', 'private'].includes(requestedScope), 'invalid SICHUAN_ACCEPTANCE_SCOPE');
+const variants = [['sichuan_enterprise_rank', '2019', 'enterprise'], ['sichuan_private_rank', '2022', 'private']]
+  .filter(([, , scope]) => requestedScope === 'all' || requestedScope === scope);
+const widths = [320, 390, 1348];
+const browser = await engine.launch();
+const median = xs => [...xs].sort((a, b) => a - b)[Math.floor(xs.length / 2)];
+const readiness = page => page.waitForFunction(() => {
+  const edition = document.querySelector('#editions');
+  return edition && !edition.disabled && !!document.querySelector('#resultRows tr');
+});
+const firstPaint = page => page.locator('#resultRows tr').first().waitFor({ state: 'visible' });
+const noPageOverflow = page => page.evaluate(() =>
+  document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1);
+const moduleRequest = name => new RegExp('/tools/' + name + '/query\\.mjs(?:\\?|$)');
+const url = (host, name, year) => host + '/tools/' + name + '/' + (year ? '?year=' + year : '');
+
+async function withPage(width, fn) {
+  const page = await browser.newPage({ viewport: { width, height: 844 } });
+  page.setDefaultTimeout(8000);
+  page.setDefaultNavigationTimeout(10000);
+  try { return await fn(page); }
+  finally { await page.close(); }
+}
+
+async function normal(name, historical, width) {
+  for (const year of [null, historical]) {
+    await withPage(width, async page => {
+      const response = await page.goto(url(target, name, year), { waitUntil: 'domcontentloaded' });
+      assert.ok(response?.ok(), 'direct link did not load: ' + name + ' ' + (year || 'default'));
+      await readiness(page);
+      const first = page.locator('#resultRows tr').first();
+      assert.equal(await page.locator('#resultRows tr').count(), 100);
+      if (year) await page.waitForFunction(y => document.querySelector('#editions').value === y && document.querySelector('#resultStatus').textContent.includes(y), year);
+      assert.ok(await noPageOverflow(page), name + ' viewport overflow at ' + width);
+      const detailTrigger = first.locator('[data-col=name] button').first();
+      await detailTrigger.focus();
+      await page.keyboard.press('Enter');
+      const dialog = page.getByRole('dialog');
+      await dialog.waitFor({ state: 'visible' });
+      await page.keyboard.press('Escape');
+      await dialog.waitFor({ state: 'hidden' });
+      await page.waitForFunction(() => document.activeElement?.closest('#resultRows tr') === document.querySelector('#resultRows tr'));
+    });
+  }
+}
+
+async function snapshot(page) {
+  return page.evaluate(() => ({
+    title: document.querySelector('#workspaceTitle')?.textContent.trim(),
+    status: document.querySelector('#resultStatus')?.textContent.trim(),
+    source: document.querySelector('#datasetSource')?.textContent.trim(),
+    href: document.querySelector('#datasetSource a')?.getAttribute('href'),
+    first: (document.querySelector('#resultRows tr [data-col=name] .bank-name') ??
+      document.querySelector('#resultRows tr [data-col=name]'))?.textContent.trim(),
+    rows: document.querySelector('#resultRows')?.rows.length,
+  }));
+}
+
+async function startup(name, historical) {
+  const stable = async year => withPage(390, async page => {
+    await page.goto(url(target, name, year), { waitUntil: 'domcontentloaded' });
+    await readiness(page);
+    if (year) await page.waitForFunction(y => document.querySelector('#editions').value === y && document.querySelector('#resultStatus').textContent.includes(y), year);
+    return snapshot(page);
+  });
+  const newest = await stable(null);
+  const expectedHistorical = await stable(historical);
+  const newestYear = newest.status.match(/\b\d{4}(?=\s*年版)/)?.[0];
+  assert.ok(newestYear && newestYear !== historical);
+  assert.notDeepEqual([expectedHistorical.source, expectedHistorical.href], [newest.source, newest.href]);
+
+  const gateHoldMs = 350;
+  console.log(JSON.stringify({ engine: engineName, name, faultFixture: 'query.mjs', minimumGateHoldMs: gateHoldMs }));
+  for (const year of [null, historical]) {
+    await withPage(390, async page => {
+      let release;
+      const gate = new Promise(resolve => { release = resolve; });
+      let hit = false;
+      await page.route(moduleRequest(name), async route => {
+        hit = true;
+        await gate;
+        await route.continue();
+      });
+      try {
+        await page.goto(url(target, name, year), { waitUntil: 'commit' });
+        await page.waitForFunction(() => {
+          const head = document.querySelector('#resultRows')?.closest('table')?.tHead;
+          return head && [...document.querySelectorAll('link[rel=stylesheet]')].every(link => link.sheet);
+        });
+        if (!year) {
+          await firstPaint(page);
+          assert.equal(await page.locator('#resultRows tr').count(), 100, 'default pre-query HTML must show 100 rows');
+        }
+        const top = () => page.locator('#resultRows').evaluate(rows => rows.closest('table').tHead.getBoundingClientRect().top);
+        const before = await top();
+        await new Promise(resolve => setTimeout(resolve, gateHoldMs)); // intentional delay, not a readiness wait
+        if (year && await page.locator('#resultRows tr').first().isVisible()) {
+          const pending = await snapshot(page);
+          assert.equal(pending.first, newest.first, 'visible fallback stays the latest actual rows');
+          assert.equal(pending.href, newest.href);
+          const state = [pending.title, pending.status, pending.source].join(' ');
+          assert.ok(state.includes(year) && state.includes(newestYear) && /正在加载|加载中|暂时|先显示|当前显示/.test(state),
+            'pending deep link needs a visible message distinguishing the fallback from the requested year');
+        }
+        if (year && name === 'sichuan_enterprise_rank') {
+          assert.match(await page.locator('#archiveBoot').innerText(), /正在载入所选年版/);
+          assert.equal(await page.locator('#results').isVisible(), false);
+          assert.equal(await page.locator('#datasetSource').isVisible(), false);
+        }
+        release();
+        await readiness(page);
+        if (year && name === 'sichuan_enterprise_rank') assert.equal(await page.locator('#archiveBoot').isVisible(), false);
+        if (year) {
+          await page.waitForFunction(y => document.querySelector('#editions').value === y && document.querySelector('#resultStatus').textContent.includes(y), year);
+          assert.deepEqual(await snapshot(page), expectedHistorical, 'requested year heading, source, first row and count must match after the swap');
+        } else {
+          assert.ok(Math.abs((await top()) - before) <= 1, 'query readiness must not shift the table header');
+        }
+        assert.ok(hit, 'slow-module fixture must intercept its target');
+      } finally { release(); }
+    });
+  }
+
+  for (const year of [null, historical]) {
+    await withPage(390, async page => {
+      let hit = false;
+      await page.route(moduleRequest(name), async route => { hit = true; await route.abort(); });
+      await page.goto(url(target, name, year), { waitUntil: 'domcontentloaded' });
+      assert.ok(hit, 'failed-module fixture must intercept its target');
+      if (year && name === 'sichuan_enterprise_rank') {
+        const latestLink = page.getByRole('link', { name: '查看最新版' });
+        await latestLink.waitFor();
+        assert.match(await page.locator('#archiveBoot').innerText(), /暂未载入所选年版/);
+        assert.equal(await page.locator('#results').isVisible(), false);
+        assert.equal(await page.locator('#datasetSource').isVisible(), false);
+        assert.equal(new URL(await latestLink.getAttribute('href'), page.url()).href, url(target, name));
+        assert.ok(await noPageOverflow(page));
+        return;
+      }
+      await firstPaint(page);
+      assert.ok(await noPageOverflow(page));
+      const fallback = await snapshot(page);
+      assert.equal(fallback.rows, 100);
+      assert.equal(fallback.first, newest.first);
+      assert.equal(fallback.href, newest.href);
+      if (year) {
+        const state = [fallback.title, fallback.status, fallback.source].join(' ');
+        assert.ok(state.includes(year) && state.includes(newestYear) && /无法|未能|失败|重试/.test(state),
+          'failed deep link must identify actual latest year and explicitly disclose failure');
+      }
+    });
+  }
+}
+
+async function timing(host, name, year, width) {
+  return withPage(width, async page => {
+    const begin = performance.now();
+    await page.goto(url(host, name, year), { waitUntil: 'commit' });
+    await firstPaint(page);
+    const firstRowsMs = performance.now() - begin;
+    await readiness(page);
+    return { firstRowsMs, queryReadyMs: performance.now() - begin };
+  });
+}
+
+try {
+  // Same browser runner, fresh context per cold sample; alternates the order when a baseline server is supplied.
+  for (const [name, year] of variants) {
+    for (const edition of [null, year]) {
+      const samples = { target: [], ...(baseline ? { baseline: [] } : {}) };
+      for (let i = 0; i < 5; i++) {
+        const names = Object.keys(samples);
+        for (const key of (i % 2 ? names.reverse() : names)) {
+          samples[key].push(await timing(key === 'baseline' ? baseline : target, name, edition, 390));
+        }
+      }
+      for (const [variant, values] of Object.entries(samples)) {
+        console.log(JSON.stringify({
+          engine: engineName, name, edition: edition || 'default', variant, width: 390,
+          samples: values, medianFirstRowsMs: median(values.map(x => x.firstRowsMs)),
+          medianQueryReadyMs: median(values.map(x => x.queryReadyMs)),
+        }));
+      }
+    }
+    for (const width of widths) await normal(name, year, width);
+    await startup(name, year);
+  }
+} finally { await browser.close(); }

@@ -1,0 +1,43 @@
+name: Temporary Sichuan enterprise acceptance
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/sichuan-enterprise-opt-in-temporary.yml'
+permissions:
+  contents: read
+jobs:
+  diagnostic:
+    if: github.head_ref == 'ci/sichuan-enterprise-opt-in-validation'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox, webkit]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 22
+      - run: npm install --ignore-scripts --no-audit --no-fund
+        working-directory: tools/browser-tests
+      - run: npx playwright install --with-deps ${{ matrix.browser }}
+        working-directory: tools/browser-tests
+      - name: Comprehensive archive and focused acceptance
+        env:
+          PLAYWRIGHT_BROWSER: ${{ matrix.browser }}
+          SICHUAN_ACCEPTANCE_SCOPE: enterprise
+          BASE_URL: http://127.0.0.1:4174
+        run: |
+          python3 -m http.server 4174 --bind 127.0.0.1 >/tmp/sichuan-enterprise-http.log 2>&1 &
+          pid=$!
+          probe=tools/browser-tests/.sichuan-enterprise-archive-fixture.mjs
+          trap 'rm -f "$probe"; kill "$pid" 2>/dev/null || true' EXIT
+          sleep 1
+          cp tools/sichuan_enterprise_rank/test-archive-deep-link.mjs "$probe"
+          ret=0
+          timeout 90s node "$probe" || ret=1
+          timeout 180s node tools/browser-tests/sichuan-ranking-acceptance.mjs || ret=1
+          exit "$ret"
