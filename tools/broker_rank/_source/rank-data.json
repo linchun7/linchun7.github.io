@@ -2455,7 +2455,6 @@
     {"id":"issuer-619c4f6f4c33ab0e64d4fb84","name":"国信证券有限责任公司","year":2005,"revenue":"23746181665","profit":"5015969739","assets":"558345773370","equity":"209388853155","sourceNote":"采用次年审计报告中追溯调整后的本公司比较数据。"},
     {"id":"issuer-ce9ef7057831704c7e5744c2","name":"万联证券有限责任公司","year":2005,"revenue":"8004635093","profit":"-4438301059","assets":"106503484762","equity":"30772876852"},
     {"id":"issuer-d328db675bd94bd9217c133f","name":"中山证券有限责任公司","year":2005,"revenue":"4418037864","profit":"-4067311989","assets":"76950764976","equity":"39118087448"},
-    {"id":"issuer-historical-xinan-limited","name":"西南证券有限责任公司","year":2005,"revenue":"-2609557018","profit":"-48550284022","assets":"359309437968","equity":"-5107361142"},
     {"id":"issuer-50686dbad40088069e8f4765","name":"红塔证券股份有限公司","year":2005,"revenue":"22039246888","profit":"8112878556","assets":"217125399798","equity":"148417701952"},
     {"id":"issuer-fa37318f9f8f015510a2c49d","name":"华西证券有限责任公司","year":2005,"revenue":"27337924154","profit":"1159485072","assets":"218938728992","equity":"55810476392"},
     {"id":"issuer-f0e0ac8c7a519edad5fbfc93","name":"国盛证券有限责任公司","year":2005,"revenue":"-125255937","profit":"-14642760975","assets":"98554621837","equity":"12507417454"},
@@ -2510,6 +2509,7 @@
     {"id":"issuer-historical-shanghai-far-east-securities","name":"上海远东证券有限公司","year":2008,"revenue":"-35508010000","profit":"-41534690000","assets":"273038920000","equity":"95928600000","sourceNote":"取自新时代证券 2008 年审计报告附注中的远东证券单列数据，经立信审计。原披露精确至 100 元。"}
   ],
   "references": [
+    {"id":"issuer-historical-xinan-limited","year":2005,"name":"西南证券有限责任公司","kind":"auditExcluded","reason":"已披露财务数据为合并口径，不参与当年排名。"},
     {"id":"issuer-f221ea038fca68909b290ecd","year":2025,"name":"中天国富证券有限公司","kind":"basis","revenue":"23490207138","profit":"-6102649817","assets":"354701693868","equity":"329360425622","sourceNote":"2025 年列示经审计的公司单体全年数据；公开文件未附编制基础说明，暂不参与排名。"},
     {"id":"issuer-081c5c6afb8e54aed9e72099","year":2021,"name":"星展证券（中国）有限公司","kind":"partial","period":"2021-01-14 至 2021-12-31","revenue":"4885412862","profit":"-12971762512","assets":"174244868874","equity":"137028237488","rosterListed":true},
     {"id":"issuer-27550c40f0468d45fabd1357","year":2023,"name":"渣打证券（中国）有限公司","kind":"partial","period":"2023-05-05 至 2023-12-31","revenue":"1208207405","profit":"-16363018397","assets":"99900740183","equity":"88636981603","rosterListed":true},
@@ -2626,9 +2626,9 @@
   ],
   "years": {
     "2005": {
-      "full": 82,
+      "full": 81,
       "short": 0,
-      "noncomparable": 3,
+      "noncomparable": 4,
       "industry": 116,
       "disclosures": 32,
       "mappedFinancial": 4
