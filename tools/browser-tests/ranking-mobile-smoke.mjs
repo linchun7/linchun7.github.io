@@ -737,10 +737,18 @@ try {
       await search.fill('通威集团');
       await rows.getByRole('button',{name:'通威集团有限公司',exact:true}).click();
       assert.deepEqual(await page.locator('#detailHistory tr td:first-child').allTextContents(), ['2020 年版']);
-      await page.locator('#companyDetails').getByRole('button',{name:'关闭详情'}).click();
+      const companyDialog = page.locator('#companyDetails');
+      await companyDialog.getByRole('button',{name:'关闭详情'}).click();
+      await companyDialog.waitFor({ state: 'hidden' });
+      // Native dialog close restores focus asynchronously. Wait for the opening row
+      // before clearing the search so the clear event is not lost on focus restoration.
+      await page.waitForFunction(() => document.activeElement?.closest('#resultRows'));
       await search.fill('');
+      await page.waitForFunction(() => document.querySelector('#companySearch')?.value === '' &&
+        document.querySelector('#resultRows')?.rows.length === 100);
       await edition.selectOption('2021');
       await page.waitForFunction(() => document.querySelector('#resultStatus').textContent.startsWith('2021 年版'));
+      assert.equal(await rows.count(), 100);
       assert.deepEqual((await rows.locator('[data-col=delta]').allTextContents()).slice(0,4), ['—','—','↓ 1','持平']);
       await search.fill('通威集团');
       await rows.getByRole('button',{name:'通威集团有限公司',exact:true}).click();
