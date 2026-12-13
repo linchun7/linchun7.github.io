@@ -11,6 +11,10 @@
     color: var(--ink); font-size: 24px; letter-spacing: -.02em; line-height: 1.18;
     white-space: normal; overflow: visible;
   }
+  /* The broker title itself pins; it must stay on one line on the smallest phones. */
+  [data-rank-header="broker"] .rank-title .brand-copy strong {
+    font-size: clamp(20px, 6.6vw, 24px); white-space: nowrap;
+  }
   [data-rank-header] .app-header-inner { box-sizing: border-box; padding-inline: 12px; }
   [data-rank-header="hospital"] .app-header-inner { padding-block: 8px; flex-wrap: wrap; gap: 2px; }
   [data-rank-header="hospital"] .app-header .app-brand { flex: 0 0 100%; }
