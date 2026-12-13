@@ -51,6 +51,59 @@ const specs = [
   ['sichuan_private_rank', 'editions', 'companySearch', 'revenueWan', 3],
 ];
 try {
+  // Shared ranking header rollout: test every entry point, with and without full-table mode.
+  for (const [slug, yearId] of [...specs, ['broker_rank', 'editions']]) {
+    for (const width of [320, 390]) {
+      const page = await browser.newPage({ viewport: { width, height: 760 } });
+      try {
+        await page.goto(`${base}/tools/${slug}/`);
+        await page.waitForFunction(id => !document.getElementById(id)?.disabled, yearId);
+        const stats = await page.evaluate(() => {
+          const title = document.querySelector('.app-header .brand-copy strong, .rank-title .brand-copy strong');
+          const mark = document.querySelector('.app-header .brand-mark, .rank-title .brand-mark');
+          return {
+            titleSize: getComputedStyle(title).fontSize,
+            markWidth: mark.getBoundingClientRect().width,
+            overflow: document.documentElement.scrollWidth > innerWidth + 1,
+            filterHeights: [...document.querySelectorAll('.filters select, .filters input[type=search]')]
+              .map(field => field.getBoundingClientRect().height).filter(Boolean),
+          };
+        });
+        assert.equal(stats.titleSize, '24px', slug + ' main title scale');
+        assert.ok(Math.abs(stats.markWidth - 34) <= 1, slug + ' brand mark size');
+        assert.equal(stats.overflow, false, slug + ' no page overflow');
+        assert.ok(stats.filterHeights.length >= 2 && stats.filterHeights.every(h => h >= 43.9), slug + ' filter touch targets');
+
+        const toggle = page.getByRole('checkbox', { name: '完整表格', exact: true });
+        const openLabel = page.locator('.rank-mode-expand');
+        const closeLabel = page.locator('.rank-mode-collapse');
+        assert.equal(await openLabel.isVisible(), true, slug);
+        assert.equal(await openLabel.innerText(), '查看完整表格');
+        assert.equal(await closeLabel.isVisible(), false);
+        await toggle.check();
+        assert.equal(await openLabel.isVisible(), false);
+        assert.equal(await closeLabel.isVisible(), true);
+        assert.equal(await closeLabel.innerText(), '收起完整表格');
+        assert.equal(await page.evaluate(() => {
+          const table = document.querySelector('.table-scroll');
+          return table.scrollWidth > table.clientWidth;
+        }), true, slug + ' full view scrolls horizontally');
+        await toggle.uncheck();
+        await page.evaluate(() => window.scrollTo(0, innerHeight + 180));
+        const returnButton = page.getByRole('button', { name: '返回顶部', exact: true });
+        await returnButton.waitFor({ state: 'visible' });
+        const positions = await page.evaluate(() => {
+          const bar = document.querySelector('.app-header, .rank-title').getBoundingClientRect();
+          const column = document.querySelector('.table-scroll thead th:not([hidden])');
+          const headings = [...column.parentElement.cells].filter(cell => cell.getClientRects().length);
+          return [bar.top, bar.bottom, headings[0].getBoundingClientRect().top];
+        });
+        assert.ok(Math.abs(positions[0]) <= 1 && Math.abs(positions[1] - positions[2]) <= 1, slug + ' compact header stays below title');
+        await returnButton.click();
+        await page.waitForFunction(() => scrollY < 2);
+      } finally { await page.close(); }
+    }
+  }
   const privateRefreshPage = await browser.newPage({ viewport: { width: 1348, height: 844 } });
   let resumePrivateQuery;
   const privateQueryGate = new Promise(resolve => { resumePrivateQuery = resolve; });

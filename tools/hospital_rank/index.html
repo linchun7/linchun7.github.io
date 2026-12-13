@@ -14,8 +14,11 @@
     <link rel="stylesheet" href="style.css?v=9a315a2f-53e3cc51">
 <link rel="stylesheet" href="../annual_rankings/mobile-table.css?v=1">
 <script src="../annual_rankings/mobile-table.js?v=1" defer></script>
+<link rel="stylesheet" href="../annual_rankings/sichuan-scroll.css?v=2">
+<link rel="stylesheet" href="../annual_rankings/mobile-ranking-header.css?v=1">
+<script src="../annual_rankings/sichuan-scroll.js?v=3" defer></script>
 </head>
-<body>
+<body data-rank-header="hospital" data-sichuan-scroll>
     <a class="skip-link" href="#hospitalTable">跳到医院榜单</a>
 
     <header class="app-header">
@@ -97,7 +100,7 @@
 
             <noscript><p class="noscript-notice">当前已展示最新年度静态榜单；启用 JavaScript 后可切换年份、筛选、排序和查看医院历年榜单。</p></noscript>
 
-            <label class="rank-mobile-mode"><input type="checkbox" id="rank-full-table">完整表格</label>
+            <label class="rank-mobile-mode"><input type="checkbox" id="rank-full-table" aria-label="完整表格"><span class="rank-mode-expand" aria-hidden="true">查看完整表格</span><span class="rank-mode-collapse" aria-hidden="true">收起完整表格</span></label>
             <div class="table-scroll" data-rank-mobile="hospital">
                 <table id="hospitalTable" class="hospital-table single-year grade-mode">
                     <thead>
@@ -1363,5 +1366,6 @@
       gtag('js', new Date());
       gtag('config', 'G-K2S9L4CHNP');
     </script>
+<button type="button" class="rank-top" id="rankTop" aria-label="返回顶部" title="返回顶部" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></button>
 </body>
 </html>

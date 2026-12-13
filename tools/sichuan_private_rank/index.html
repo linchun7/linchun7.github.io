@@ -46,8 +46,9 @@
 <link rel="stylesheet" href="../annual_rankings/sichuan-scroll.css?v=1">
 <script src="../annual_rankings/mobile-table.js?v=2" defer></script>
 <script src="../annual_rankings/sichuan-scroll.js?v=1" defer></script>
+<link rel="stylesheet" href="../annual_rankings/mobile-ranking-header.css?v=1">
 </head>
-<body class="enterprise-ranking sichuan" data-sichuan-scroll data-ranking-name="四川民营企业 100 强">
+<body class="enterprise-ranking sichuan" data-rank-header="annual" data-sichuan-scroll data-ranking-name="四川民营企业 100 强">
 <a class="skip-link" href="#results">跳到企业榜单</a>
 <header class="app-header"><div class="app-header-inner"><a class="app-brand" href="./" aria-label="四川民营企业 100 强首页"><span class="brand-mark" aria-hidden="true"><svg  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V8l7-4 7 4v13M9 11h.01M15 11h.01M9 15h.01M15 15h.01"/></svg></span><span class="brand-copy"><strong>四川民营企业 100 强</strong></span></a><div class="data-status">最新榜单 2026 年版</div></div></header>
 <main class="page-main"><section class="workspace" id="results" aria-labelledby="workspaceTitle"><div class="workspace-toolbar"><div class="workspace-heading"><h1 id="workspaceTitle">2026 年版四川民营企业 100 强</h1><p id="resultStatus" role="status">2026 年版 · 统计 2025 年 · 100 / 100 家</p></div><div class="filters" aria-label="榜单筛选">
@@ -55,7 +56,7 @@
 <label class="filter-field stable-registered-city" for="cityFilter"><span class="filter-label">注册地</span><span class="field-control"><svg  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 10-8 10S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2"/></svg><select id="cityFilter" disabled><option value="">全部注册地</option></select></span></label>
 <label class="filter-field search-field" for="companySearch"><span class="filter-label">搜索企业</span><span class="field-control"><svg  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input id="companySearch" type="search" autocomplete="off" placeholder="搜索企业名称" disabled></span></label></div></div>
 <noscript><p class="noscript-notice">下方可直接阅读最新榜单。启用 JavaScript 后可搜索、切换年份和排序。</p></noscript>
-<label class="rank-mobile-mode"><input type="checkbox" id="rank-full-table">完整表格</label>
+<label class="rank-mobile-mode"><input type="checkbox" id="rank-full-table" aria-label="完整表格"><span class="rank-mode-expand" aria-hidden="true">查看完整表格</span><span class="rank-mode-collapse" aria-hidden="true">收起完整表格</span></label>
 <div id="resultTable" class="table-scroll" data-rank-mobile="sichuan" role="region" tabindex="0" aria-label="四川民营企业百强榜，可左右滚动">
 <table class="bank-table enterprise-table"><caption class="visually-hidden" id="tableCaption">2026 版 · 2025 年统计</caption><thead><tr>
 <th scope="col" aria-sort="ascending" data-col="rank"><button type="button" disabled data-sort="rank">排名 <svg data-sort-icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg></button></th>
