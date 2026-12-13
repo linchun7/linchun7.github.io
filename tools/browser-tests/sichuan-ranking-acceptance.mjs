@@ -317,7 +317,11 @@ async function stickyNavigation(name, width) {
         const title = document.querySelector(bar).getBoundingClientRect();
         return [title.top, title.bottom, document.querySelector(column).getBoundingClientRect().top];
       }, [bar, column]);
-      if (!slim) assert.ok(Math.abs(titleY) <= 1, 'title reaches viewport top');
+      assert.ok(Math.abs(titleY) <= 1 && barEnd > 0, 'title reaches viewport top');
+      if (slim) {
+        assert.equal(await page.locator(bar).isVisible(), true, 'compact title appears only when reading the table');
+        assert.ok((await page.locator('#companySearch').boundingBox()).y < 0, 'the filters do not pin');
+      }
       assert.ok(columns ? Math.abs(colY - barEnd) <= 1 : colY < 0, 'only non-horizontal tables keep their column headings visible');
       assert.ok(await noPageOverflow(page), 'sticky navigation must not introduce viewport overflow');
       const rect = await top.boundingBox();
@@ -342,6 +346,10 @@ async function stickyNavigation(name, width) {
     await page.waitForFunction(() => window.scrollY < 2 && document.activeElement.id === 'workspaceTitle');
     await top.waitFor({ state: 'hidden' });
     assert.equal(page.url(), initial, 'scrolling and keyboard return preserve URL');
+    if (slim) {
+      await page.locator(bar).waitFor({ state: 'hidden' });
+      assert.equal(await page.locator('#workspaceTitle').evaluate(el => getComputedStyle(el).fontSize), '24px');
+    }
     if (compact) {
       await check.check();
       const widths = await page.locator('.table-scroll').evaluate(el => [el.clientWidth, el.scrollWidth]);
