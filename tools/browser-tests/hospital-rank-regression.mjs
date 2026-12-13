@@ -85,7 +85,7 @@ try {
         const dialog = page.locator('#historyDialog');
         await dialog.waitFor({ state: 'visible' });
         const yearItem = year => dialog.locator('.dialog-history-item').filter({
-            has: page.locator('.dialog-history-year').getByText(`${year} 年`, { exact: true })
+            has: page.getByText(`${year} 年`, { exact: true })
         });
         const rankHistoryText = async year => yearItem(year).innerText();
         assert.match(await rankHistoryText(2017), /第90名[\s\S]*原榜机构：沈阳军区总医院/);
