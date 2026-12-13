@@ -272,6 +272,15 @@ async function stickyNavigation(name, width) {
       const [year, city, search, mode, table, meta] = await Promise.all(['#editions','#cityFilter','#companySearch','.rank-mobile-mode','#results','#mobileTitlePeriod']
         .map(selector => page.locator(selector).boundingBox()));
       assert.equal(await page.locator('#workspaceTitle').evaluate(el => getComputedStyle(el).fontSize), '24px');
+      const card = page.locator('.workspace-heading');
+      const cardBox = await card.boundingBox();
+      const cardStyle = await card.evaluate(el => {
+        const css = getComputedStyle(el);
+        return [css.borderRadius, css.boxShadow, css.backgroundColor !== 'rgba(0, 0, 0, 0)'];
+      });
+      assert.deepEqual(cardStyle, ['10px', 'none', true], 'first-screen title has a light card');
+      assert.ok(cardBox.height <= 72 && cardBox.y + cardBox.height <= year.y + 1, 'filters are outside the compact title card');
+      assert.ok(Math.abs(cardBox.x - year.x) <= 1 && Math.abs(cardBox.x + cardBox.width - city.x - city.width) <= 1, 'title card follows the filter grid');
       assert.ok(Math.abs(year.y - city.y) <= 1 && Math.abs(year.width - city.width) <= 1);
       assert.ok([city, search, mode].every(box => Math.abs(box.height - year.height) <= 1));
       assert.ok(Math.abs(year.x - search.x) <= 1 && Math.abs(city.x + city.width - search.x - search.width) <= 1, 'search spans both filter columns');

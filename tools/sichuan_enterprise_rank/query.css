@@ -14,7 +14,7 @@
    the table: the shared compact/full-table styles depend on that relationship. */
 .sichuan-all :is(#mobileResultStatus, #mobileTitlePeriod, .revenue-heading-short) { display: none; }
 @media (max-width: 680px) {
-  /* Keep the existing first screen; reuse the compact site header only while reading the table. */
+  /* The compact site header appears only while reading the table. */
   .sichuan-all[data-sichuan-scroll] .app-header {
     display: block; position: fixed; inset: 0 0 auto; visibility: hidden;
   }
@@ -23,7 +23,12 @@
   .sichuan-all .workspace-toolbar, .sichuan-all .filters { display: contents; }
   .sichuan-all .workspace > :is(.table-scroll, .workspace-footer, .noscript-notice),
   .sichuan-all .workspace-heading { grid-column: 1 / -1; }
-  .sichuan-all .workspace-heading { margin: 0 10px; padding: 12px 0 10px; min-height: 70px; }
+  .sichuan-all .workspace-heading {
+    box-sizing: border-box; margin: 0 10px 5px; padding: 7px 12px 6px; min-height: 65px;
+    background: var(--surface-alt, #f6faff);
+    background: color-mix(in srgb, var(--accent) 5%, var(--surface));
+    border: 1px solid var(--line); border-radius: 10px;
+  }
   .sichuan-all .workspace-heading h1 { font-size: 24px; font-weight: 700; }
   .sichuan-all #titleEdition, .sichuan-all #resultStatus {
     position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
@@ -42,8 +47,8 @@
   .sichuan-all .search-field .field-control svg { top: 14px; left: 10px; }
   .sichuan-all .search-field input { padding-left: 32px; padding-right: 5px; }
   .sichuan-all .table-scroll { border-top: 1px solid var(--line); }
-  html:is(.archive-pending, .archive-failed) .sichuan-all .workspace-heading { min-height: 70px; }
-  html:is(.archive-pending, .archive-failed) .sichuan-all #archiveBoot { inset: 5px 0 auto; }
+  html:is(.archive-pending, .archive-failed) .sichuan-all .workspace-heading { min-height: 65px; }
+  html:is(.archive-pending, .archive-failed) .sichuan-all #archiveBoot { inset: 5px 12px auto; }
 }
 @supports selector(label:has(:checked)) {
   @media (max-width: 680px) {
