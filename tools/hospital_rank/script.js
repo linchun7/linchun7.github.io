@@ -10,6 +10,27 @@ const SORT_ICON_PATHS = Object.freeze({
     'arrow-up': ['m5 12 7-7 7 7', 'M12 19V5'],
     'arrow-up-down': ['m21 16-4 4-4-4', 'M17 20V4', 'm3 8 4-4 4 4', 'M7 4v16']
 });
+// Publisher spellings found on the institute's original annual lists (not changes to sourceName).
+const ORIGINAL_RANK_SEARCH_NAMES = Object.freeze({
+    h_03efed2d13: '青岛大学医学院附属医院', // https://www.fdygs.com/news2014-2.aspx
+    h_5324359dc1: '海军军医大学长海医院',
+    h_a8c9643720: '陆军军医大学西南医院',
+    h_92d059fa6a: '海军军医大学长征医院',
+    h_3368537b49: '陆军军医大学新桥医院',
+    h_9f65d8be8d: '空军军医大学口腔医院',
+    h_340c14831e: '中国医学科学院北京协和医学院血液病医院（血液学研究所）'
+}); // https://www.fdygs.com/news2017-2.aspx
+
+// The former hospital is a predecessor, not a spelling variant of the merged institution.
+// https://jdjyw.jlu.edu.cn/portal/company/details?id=b4f9e5d3a7be44a29193374cdd4c0cbe
+const HOSPITAL_HISTORY_TRANSITIONS = Object.freeze({
+    h_39ffe58b62: Object.freeze({ year: 2018, predecessor: '沈阳军区总医院' })
+});
+
+function normalizeHospitalSearch(value) {
+    return String(value).normalize('NFKC').toLowerCase();
+}
+
 const RANKINGS_VERSION = document.documentElement.dataset.rankingsVersion || '';
 
 let rankingDataset = null;
@@ -170,8 +191,10 @@ function buildIndexes() {
         const values = new Set([
             hospital?.name,
             ...(hospital?.aliases || []),
+            ORIGINAL_RANK_SEARCH_NAMES[hospitalId],
+            HOSPITAL_HISTORY_TRANSITIONS[hospitalId]?.predecessor,
             ...history.map(record => record.sourceName)
-        ].filter(Boolean).map(value => String(value).toLowerCase()));
+        ].filter(Boolean).map(normalizeHospitalSearch));
         hospitalSearchMap.set(hospitalId, [...values]);
     });
 }
@@ -320,7 +343,7 @@ function getFilteredData() {
     const year = document.getElementById('yearSelect').value;
     const province = document.getElementById('provinceSelect').value;
     const city = document.getElementById('citySelect').value;
-    const searchKeyword = document.getElementById('hospitalSearch').value.trim().toLowerCase();
+    const searchKeyword = normalizeHospitalSearch(document.getElementById('hospitalSearch').value).trim();
     let records = [...hospitalRecords];
 
     if (searchKeyword) {
@@ -383,6 +406,10 @@ function createHospitalCell(record) {
 
 function getRankChange(current, previous) {
     if (!previous) return { text: '本库首次记录', className: 'is-neutral' };
+    const transition = HOSPITAL_HISTORY_TRANSITIONS[current.hospitalId];
+    if (transition && previous.year < transition.year && current.year >= transition.year) {
+        return { text: '合并组建，不直接比较', className: 'is-system' };
+    }
     const change = compareRankChange(current, previous);
     if (current.year - previous.year > 1) change.text += `（较 ${previous.year} 年，非同比）`;
     return change;
@@ -455,10 +482,14 @@ function openHistoryDialog(hospitalId, trigger) {
 
         item.append(year, rank, changeText);
 
-        if (record.sourceName && record.sourceName !== hospital.name) {
+        const transition = HOSPITAL_HISTORY_TRANSITIONS[hospitalId];
+        const predecessor = transition && record.year < transition.year ? transition.predecessor : null;
+        if (predecessor || (record.sourceName && record.sourceName !== hospital.name)) {
             const sourceName = document.createElement('span');
             sourceName.className = 'dialog-history-source';
-            sourceName.textContent = `当年来源页面名称：${record.sourceName}`;
+            sourceName.textContent = predecessor
+                ? `原榜机构：${predecessor}`
+                : `当年来源页面名称：${record.sourceName}`;
             item.appendChild(sourceName);
         }
 
