@@ -93,6 +93,16 @@ try {
         assert.doesNotMatch(await rankHistoryText(2018), /上升/);
         assert.match(await rankHistoryText(2019), /第86名[\s\S]*下降 6 位/);
         assert.doesNotMatch(await dialog.locator('.history-aliases').innerText(), /沈阳军区总医院/);
+        await page.keyboard.press('Escape');
+        await dialog.waitFor({ state: 'hidden' });
+        await page.locator('#yearSelect').selectOption('2018');
+        await page.locator('#hospitalSearch').fill('南京军区南京总医院');
+        const east = page.locator('#hospitalList tr.data-row');
+        assert.equal(await east.count(), 1);
+        assert.equal(await east.getAttribute('data-hospital-id'), 'h_3d6078f899');
+        await east.locator('.hospital-history-button').click();
+        assert.match(await rankHistoryText(2018), /第39名[\s\S]*合并组建，不直接比较/);
+        assert.doesNotMatch(await rankHistoryText(2018), /下降/);
     } finally { await originalNamesContext.close(); }
 
     for (let attempt = 1; attempt <= 5; attempt += 1) {
