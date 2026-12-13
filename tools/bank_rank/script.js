@@ -101,7 +101,7 @@ function validateLoadedDataset(data) {
   const seenRelations = new Set();
   data.relations.forEach(relation => {
     requireData(isObject(relation) && banks.has(relation.bankId), '沿革实体未登记');
-    requireData(['renamed', 'formed_from'].includes(relation.type) && isIsoDate(relation.date), '沿革类型或日期');
+    requireData(['renamed', 'formed_from', 'absorbed'].includes(relation.type) && isIsoDate(relation.date), '沿革类型或日期');
     requireData(isHttpsSource(relation.sourceUrl), '沿革来源链接');
     requireData(isText(relation.fromName) && names.get(relation.toName) === relation.bankId
       && relation.fromName !== relation.toName, '沿革名称');
@@ -190,6 +190,11 @@ function rankChange(record) {
     const hasEarlierRecord = history.some(item => Number(item.rankingYear) < Number(record.rankingYear));
     return { text: hasEarlierRecord ? '上年未上榜' : '首次记录', className: 'new' };
   }
+  const scopeChanged = dataset.relations.some(relation =>
+    relation.type === 'absorbed' && relation.bankId === record.bankId
+    && Number(relation.date.slice(0, 4)) === record.dataYear
+  );
+  if (scopeChanged) return { text: '合并口径变化', className: 'same' };
   const delta = Number(previous.rank) - Number(record.rank);
   if (delta > 0) return { text: `↑ ${delta} 位`, className: 'up' };
   if (delta < 0) return { text: `↓ ${Math.abs(delta)} 位`, className: 'down' };
@@ -395,6 +400,7 @@ function initControls() {
 function relationText(relation) {
   if (relation.type === 'renamed') return `${relation.date}：${relation.fromName}更名为${relation.toName}。${relation.note || ''}`;
   if (relation.type === 'formed_from') return `${relation.date}：${relation.toName}由${relation.fromName}以新设合并方式组建。${relation.note || ''}`;
+  if (relation.type === 'absorbed') return `${relation.date}：${relation.toName}吸收合并${relation.fromName}。${relation.note || ''}`;
   return relation.note || '';
 }
 

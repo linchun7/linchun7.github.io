@@ -6,6 +6,7 @@ const tianhongNames=["天虹商场股份有限公司","天虹数科商业股份�
 const aliasGroups={
   chain: [
     tianhongNames,
+    ["武汉武商集团股份有限公司","武商集团股份有限公司"], // https://disc.static.szse.cn/download/disc/disk03/finalpage/2023-03-30/fb0ca823-0c1d-4f73-88cc-32ac7db0a075.PDF#page=6
     ["深圳百果园实业发展有限公司","深圳百果园实业(集团)股份有限公司"], // https://www1.hkexnews.hk/listedco/listconews/sehk/2023/0113/2023011300044_c.pdf#page=4
     ["福建万辰生物科技集团股份有限公司","福建万辰食品集团股份有限公司"], // https://disc.static.szse.cn/disc/disk03/finalpage/2026-01-15/fc8b9e96-3c96-4b16-8564-e1e4921f42c5.PDF
     ["重庆百货大楼股份有限公司","重庆重百科技集团股份有限公司"], // https://static.cninfo.com.cn/finalpage/2026-05-07/1225279549.PDF
@@ -37,6 +38,12 @@ export function matchesVerifiedAlias(name,needle,kind){
   const key=map?.get(identity(name));
   if(!key||!needle)return false;
   return [...map].some(([alias,canonical])=>canonical===key&&alias.includes(needle));
+}
+export function companyDetailNote(row,edition,kind){
+  // CCFA lists both formats; Alibaba's annual report counts the supermarket format separately.
+  // https://www.sec.gov/Archives/edgar/data/1577552/000119312526274928/d133513dex991.pdf#page=18
+  return (kind==="chain"||kind==="supermarket")&&edition.edition===2026&&identity(row.name)===identity("盒马(中国)有限公司")
+    ? "970 家含盒马鲜生和超盒算 NB；盒马鲜生超过 490 家。" : null;
 }
 export function sourceNote(e,kind){
   return (kind==="sichuan"?"":"本站按发布年选版；协会 2026 年前的原榜标题按统计年命名。")+(e.notes||"数据按原榜口径展示。");
