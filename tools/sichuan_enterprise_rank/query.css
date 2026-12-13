@@ -14,7 +14,11 @@
    the table: the shared compact/full-table styles depend on that relationship. */
 .sichuan-all :is(#mobileResultStatus, #mobileTitlePeriod, .revenue-heading-short) { display: none; }
 @media (max-width: 680px) {
-  .sichuan-all[data-sichuan-scroll] .app-header { display: none; }
+  /* Keep the existing first screen; reuse the compact site header only while reading the table. */
+  .sichuan-all[data-sichuan-scroll] .app-header {
+    display: block; position: fixed; inset: 0 0 auto; visibility: hidden;
+  }
+  .sichuan-all[data-sichuan-scroll][data-mobile-sticky-title] .app-header { visibility: visible; }
   .sichuan-all .workspace { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 8px; }
   .sichuan-all .workspace-toolbar, .sichuan-all .filters { display: contents; }
   .sichuan-all .workspace > :is(.table-scroll, .workspace-footer, .noscript-notice),
