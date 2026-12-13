@@ -1,3 +1,4 @@
+import {matchesVerifiedAlias} from "../annual_rankings/comparison.mjs?v=12";
 export function validateIndex(index) {
   if (!index || index.version !== 1 || !Array.isArray(index.editions) || !index.editions.length) throw new Error("missing index");
   const seen = new Set();
@@ -37,7 +38,7 @@ export function queryRows(rows, search, sort, direction) {
   const terms=search.split(/[\s、，,]+/).filter(Boolean).map(normalize);
   return rows.filter(r=>{
     const name=normalize(r.name),brand=normalize(r.brand);
-    if(name.includes(needle)||brand.includes(needle))return true;
+    if(name.includes(needle)||brand.includes(needle)||matchesVerifiedAlias(r.name,needle,"supermarket"))return true;
     const verifiedSynonyms=/hotmaxx|好特卖/.test(brand)?["hotmaxx","好特卖"]:[];
     return terms.every(term=>name.includes(term)||brand.includes(term)||verifiedSynonyms.includes(term));
   }).sort((a,b)=>{

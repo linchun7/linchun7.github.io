@@ -1,3 +1,4 @@
+import {priorFor,changeFor,historyFor} from "../annual_rankings/comparison.mjs";
 import {readFileSync} from "node:fs";
 import assert from "node:assert/strict";
 import {test} from "node:test";
@@ -38,4 +39,24 @@ test("2018 ranks and corrected official totals",()=>{
   assert.equal(rows[23].salesWan,2592670);
   assert.equal(rows[58].stores,3880);
   assert.deepEqual(rows.reduce((a,r)=>[a[0]+r.salesWan,a[1]+r.stores],[0,0]),[239282709,138325]);
+});
+
+test("verified legal renames preserve 2019–2020 ranks, search and history",()=>{
+  const read=file=>JSON.parse(readFileSync(new URL(file,import.meta.url),"utf8"));
+  const editions=read("data/index.json").editions;
+  const lookup=id=>read(`data/${id}.json`).rows;
+  const current=editions.find(e=>e.edition===2020);
+  const prior=priorFor(current,editions,lookup,"chain");
+  for(const [oldName,newName,oldRank,newRank] of [["天虹商场股份有限公司","天虹数科商业股份有限公司",24,18],["深圳百果园实业发展有限公司","深圳百果园实业(集团)股份有限公司",50,44]]){
+    const oldRows=lookup(2019),currentRows=lookup(2020);
+    assert.deepEqual(queryRows(oldRows,newName,"rank","asc").map(r=>[r.name,r.rank]),[[oldName,oldRank]]);
+    assert.deepEqual(queryRows(currentRows,oldName,"rank","asc").map(r=>[r.name,r.rank]),[[newName,newRank]]);
+    const row=currentRows.find(r=>r.name===newName);
+    const change=changeFor(row,prior);
+    assert.equal(change.delta,oldRank-newRank);
+    assert.equal(change.before.name,oldName);
+    assert.ok(historyFor(row,current,editions,lookup,"chain").some(h=>h.edition.edition===2019&&h.row.name===oldName));
+  }
+  assert.deepEqual(queryRows(lookup(2020),"康成投资(中国)有限公司","rank","asc"),[]);
+  assert.equal(changeFor(lookup(2020).find(r=>r.name==="高鑫零售有限公司"),prior).before?.name,"高鑫零售有限公司");
 });

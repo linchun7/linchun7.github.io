@@ -2,8 +2,11 @@ export function identity(s) {
   return s.normalize("NFKC").replace(/\s+/g,"").toLocaleLowerCase("zh-CN");
 }
 // Only corroborated, ranking-specific identities; never match by a shared brand or group alone.
+const tianhongNames=["天虹商场股份有限公司","天虹数科商业股份有限公司"]; // https://static.cninfo.com.cn/finalpage/2020-08-07/1208134718.PDF#page=69
 const aliasGroups={
   chain: [
+    tianhongNames,
+    ["深圳百果园实业发展有限公司","深圳百果园实业(集团)股份有限公司"], // https://www1.hkexnews.hk/listedco/listconews/sehk/2023/0113/2023011300044_c.pdf#page=4
     ["福建万辰生物科技集团股份有限公司","福建万辰食品集团股份有限公司"], // https://disc.static.szse.cn/disc/disk03/finalpage/2026-01-15/fc8b9e96-3c96-4b16-8564-e1e4921f42c5.PDF
     ["重庆百货大楼股份有限公司","重庆重百科技集团股份有限公司"], // https://static.cninfo.com.cn/finalpage/2026-05-07/1225279549.PDF
     ["四川省老邻居商贸连锁有限责任公司","四川省老邻居连锁股份有限公司"], // https://www.scllj.com/portal/article/index/id/425.html
@@ -23,11 +26,18 @@ const aliasGroups={
     ["成都冶金实验厂有限公司","成都治金实验厂有限公司"], // https://www.scrzhc.com/page91?article_id=13045&pagenum=all
   ],
   supermarket: [
+    tianhongNames,
     ["上海芯果科技有限公司","上海芯果科技有限公司(Hotmaxx)","上海芯果科技有限公司(好特卖)"], // https://www.hotmaxx.cn/joins.html
   ],
 };
 const aliasMaps=Object.fromEntries(Object.entries(aliasGroups).map(([k,groups])=>[k,new Map(groups.flatMap(group=>group.map(name=>[identity(name),identity(group[0])])))]));
 export function entityKey(name,kind){const key=identity(name);return aliasMaps[kind]?.get(key)??key;}
+export function matchesVerifiedAlias(name,needle,kind){
+  const map=aliasMaps[kind];
+  const key=map?.get(identity(name));
+  if(!key||!needle)return false;
+  return [...map].some(([alias,canonical])=>canonical===key&&alias.includes(needle));
+}
 export function sourceNote(e,kind){
   return (kind==="sichuan"?"":"本站按发布年选版；协会 2026 年前的原榜标题按统计年命名。")+(e.notes||"数据按原榜口径展示。");
 }

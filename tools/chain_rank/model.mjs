@@ -1,3 +1,4 @@
+import {matchesVerifiedAlias} from "../annual_rankings/comparison.mjs?v=12";
 export function validateIndex(index) {
   if (!index || index.version !== 1 || !Array.isArray(index.editions) || !index.editions.length) throw new Error("missing index");
   const seen = new Set();
@@ -30,7 +31,7 @@ const normalize = s => s.normalize("NFKC").replace(/\s+/g,"").toLocaleLowerCase(
 export function queryRows(rows, search, sort, direction) {
   const k = {rank:"rank",name:"name",sales:"salesWan",stores:"stores"}[sort];
   const needle = normalize(search);
-  return rows.filter(r=>normalize(r.name).includes(needle)).sort((a,b)=>{
+  return rows.filter(r=>normalize(r.name).includes(needle)||matchesVerifiedAlias(r.name,needle,"chain")).sort((a,b)=>{
     if (!k) return a.rank-b.rank;
     if (a[k] === null || b[k] === null) return (a[k] === null)-(b[k] === null) || a.rank-b.rank;
     const n = k === "name" ? collator.compare(a[k],b[k]) : a[k]-b[k];
