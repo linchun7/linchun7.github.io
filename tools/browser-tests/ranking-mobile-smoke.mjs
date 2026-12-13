@@ -738,11 +738,15 @@ try {
       await rows.getByRole('button',{name:'通威集团有限公司',exact:true}).click();
       assert.deepEqual(await page.locator('#detailHistory tr td:first-child').allTextContents(), ['2020 年版']);
       const companyDialog = page.locator('#companyDetails');
+      // Native dialog close restores focus asynchronously. Register the close listener
+      // before clicking, then wait for the opening row before clearing the search.
+      await companyDialog.evaluate(dialog => {
+        dialog.dataset.smokeCloseObserved = 'false';
+        dialog.addEventListener('close', () => { dialog.dataset.smokeCloseObserved = 'true'; }, { once: true });
+      });
       await companyDialog.getByRole('button',{name:'关闭详情'}).click();
-      await companyDialog.waitFor({ state: 'hidden' });
-      // Native dialog close restores focus asynchronously. Wait for the opening row
-      // before clearing the search so the clear event is not lost on focus restoration.
-      await page.waitForFunction(() => document.activeElement?.closest('#resultRows'));
+      await page.waitForFunction(() => document.querySelector('#companyDetails').dataset.smokeCloseObserved === 'true' &&
+        document.activeElement?.closest('#resultRows'));
       await search.fill('');
       await page.waitForFunction(() => document.querySelector('#companySearch')?.value === '' &&
         document.querySelector('#resultRows')?.rows.length === 100);
