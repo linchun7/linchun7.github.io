@@ -774,11 +774,13 @@ function primeStaticChrome() {
 function showInitError(error) {
     setInteractiveEnabled(false);
     console.error('初始化失败:', error);
+    const dataStatus = document.getElementById('dataStatus');
+    dataStatus.setAttribute('data-load-error', '');
     const hospitalList = document.getElementById('hospitalList');
     const staticRows = hospitalList.querySelectorAll('tr[data-static-prerendered="true"]');
 
     if (staticRows.length) {
-        document.getElementById('dataStatus').textContent = '交互加载失败 · 已显示静态最新榜单';
+        dataStatus.textContent = '交互加载失败 · 已显示静态最新榜单';
         const title = document.getElementById('workspaceTitle');
         if (title && !title.textContent.includes('静态模式')) title.textContent += ' · 静态模式';
 
@@ -797,7 +799,7 @@ function showInitError(error) {
     row.appendChild(cell);
     hospitalList.appendChild(row);
     document.getElementById('workspaceTitle').textContent = '榜单数据加载失败';
-    document.getElementById('dataStatus').textContent = '数据加载失败';
+    dataStatus.textContent = '数据加载失败';
 }
 
 async function init() {

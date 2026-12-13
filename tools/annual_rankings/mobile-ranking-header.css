@@ -18,6 +18,8 @@
   [data-rank-header] .app-header-inner { box-sizing: border-box; padding-inline: 12px; }
   [data-rank-header="hospital"] .app-header-inner { padding-block: 8px; flex-wrap: wrap; gap: 2px; }
   [data-rank-header="hospital"] .app-header .app-brand { flex: 0 0 100%; }
+  /* The selected edition and count already sit directly below the title. Keep load errors visible. */
+  [data-rank-header="hospital"] .app-header #dataStatus:not([data-load-error]) { display: none; }
   [data-rank-header="hospital"] .app-header #dataStatus {
     margin-inline-start: 44px; max-width: none; white-space: normal; color: var(--muted); font-size: 12px;
   }

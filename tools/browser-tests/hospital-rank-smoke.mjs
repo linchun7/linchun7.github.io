@@ -98,7 +98,23 @@ try {
     await hydrationContext.close();
 }
 
-const failureContext = await browser.newContext({ viewport: { width: 1365, height: 900 } });
+const mobileContext = await browser.newContext({ viewport: { width: 390, height: 844 } });
+try {
+    const mobile = await mobileContext.newPage();
+    await mobile.route('**/googletagmanager.com/**', route => route.abort());
+    await mobile.goto(`${baseUrl}/tools/hospital_rank/`, { waitUntil: 'domcontentloaded' });
+    await mobile.waitForSelector('#hospitalList .hospital-history-button');
+    assert.equal(await mobile.locator('#dataStatus').isVisible(), false, 'normal mobile header should not repeat the latest year');
+    assert.match(await mobile.locator('#workspaceTitle').innerText(), new RegExp(String(latestYear)));
+    const olderYear = latestYear - 1;
+    await mobile.locator('#yearSelect').selectOption(String(olderYear));
+    await mobile.waitForFunction(year => document.getElementById('workspaceTitle').textContent.startsWith(String(year)), olderYear);
+    assert.equal(await mobile.locator('#dataStatus').isVisible(), false, 'viewing an older edition should not reintroduce the latest-year badge');
+} finally {
+    await mobileContext.close();
+}
+
+const failureContext = await browser.newContext({ viewport: { width: 390, height: 844 } });
 try {
     const failurePage = await failureContext.newPage();
     await failurePage.route('**/googletagmanager.com/**', route => route.abort());
@@ -108,6 +124,7 @@ try {
     const fallbackRows = failurePage.locator('#hospitalList tr.data-row[data-static-prerendered="true"]');
     assert.equal(await fallbackRows.count(), latestYearBlock.records.length, 'failed interactive data load should preserve the static latest-year ranking');
     assert.match(await failurePage.locator('#dataStatus').innerText(), /已显示静态最新榜单/);
+    assert.equal(await failurePage.locator('#dataStatus').isVisible(), true, 'mobile must retain the fallback warning');
     assert.equal(await failurePage.locator('#yearSelect').isDisabled(), true, 'failed interactive data load should disable inactive filters');
     assert.equal(await fallbackRows.locator('.hospital-history-button').count(), 0, 'static fallback should not expose a dead history action');
 } finally {
