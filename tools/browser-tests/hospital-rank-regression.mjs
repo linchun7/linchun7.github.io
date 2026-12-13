@@ -57,6 +57,44 @@ try {
         assert.equal(await page.locator('#yearSelect').inputValue(), String(latest.year));
     } finally { await staticContext.close(); }
 
+    const originalNamesContext = await context({ viewport: { width: 390, height: 844 } });
+    try {
+        const page = await originalNamesContext.newPage();
+        await page.goto(url);
+        await page.waitForSelector('.hospital-history-button');
+        const examples = [
+            ['2014', '青岛大学医学院附属医院', 'h_03efed2d13'],
+            ['2017', '海军军医大学长海医院', 'h_5324359dc1'],
+            ['2017', '陆军军医大学西南医院', 'h_a8c9643720'],
+            ['2017', '海军军医大学长征医院', 'h_92d059fa6a'],
+            ['2017', '陆军军医大学新桥医院', 'h_3368537b49'],
+            ['2017', '空军军医大学口腔医院', 'h_9f65d8be8d'],
+            ['2017', '中国医学科学院北京协和医学院血液病医院（血液学研究所）', 'h_340c14831e'],
+            ['2022', '空军军医大学第二附属医院（唐都医院）', 'h_79997b8bd1'],
+            ['2017', '沈阳军区总医院', 'h_39ffe58b62']
+        ];
+        for (const [year, query, hospitalId] of examples) {
+            await page.locator('#yearSelect').selectOption(year);
+            await page.locator('#hospitalSearch').fill(query);
+            await page.waitForFunction(([y, id]) => {
+                const rows = document.querySelectorAll('#hospitalList tr.data-row');
+                return rows.length === 1 && rows[0].dataset.hospitalId === id && rows[0].dataset.year === y;
+            }, [year, hospitalId]);
+        }
+        await page.locator('.hospital-history-button').click();
+        const dialog = page.locator('#historyDialog');
+        await dialog.waitFor({ state: 'visible' });
+        const yearItem = year => dialog.locator('.dialog-history-item').filter({
+            has: page.locator('.dialog-history-year').getByText(`${year} 年`, { exact: true })
+        });
+        const rankHistoryText = async year => yearItem(year).innerText();
+        assert.match(await rankHistoryText(2017), /第90名[\s\S]*原榜机构：沈阳军区总医院/);
+        assert.match(await rankHistoryText(2018), /第80名[\s\S]*合并组建，不直接比较/);
+        assert.doesNotMatch(await rankHistoryText(2018), /上升/);
+        assert.match(await rankHistoryText(2019), /第86名[\s\S]*下降 6 位/);
+        assert.doesNotMatch(await dialog.locator('.history-aliases').innerText(), /沈阳军区总医院/);
+    } finally { await originalNamesContext.close(); }
+
     for (let attempt = 1; attempt <= 5; attempt += 1) {
     const ctx = await context({ viewport: { width: 390, height: 844 } });
     try {
