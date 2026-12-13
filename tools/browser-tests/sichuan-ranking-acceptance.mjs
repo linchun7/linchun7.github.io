@@ -330,6 +330,13 @@ async function stickyNavigation(name, width) {
       assert.ok(Math.abs(titleY) <= 1 && barEnd > 0, 'title reaches viewport top');
       if (slim) {
         assert.equal(await page.locator(bar).isVisible(), true, 'compact title appears only when reading the table');
+        const stickyTitle = page.locator(bar + ' .brand-copy strong');
+        const [stickySize, titleFits] = await stickyTitle.evaluate(el => [
+          getComputedStyle(el).fontSize, el.scrollWidth <= el.clientWidth + 1,
+        ]);
+        const firstPaintSize = await page.locator('#workspaceTitle').evaluate(el => getComputedStyle(el).fontSize);
+        assert.equal(stickySize, firstPaintSize, 'the mobile title keeps its initial font size when pinned');
+        assert.ok(titleFits, 'the pinned title remains fully visible on narrow phones');
         assert.ok((await page.locator('#companySearch').boundingBox()).y < 0, 'the filters do not pin');
       }
       assert.ok(columns ? Math.abs(colY - barEnd) <= 1 : colY < 0, 'only non-horizontal tables keep their column headings visible');
