@@ -245,6 +245,9 @@ try {
       yearTop: yearBox.top,
       typeTop: typeBox.top,
       searchTop: searchBox.top,
+      yearLeft: yearBox.left, yearRight: yearBox.right, yearBottom: yearBox.bottom,
+      typeLeft: typeBox.left, typeRight: typeBox.right, typeBottom: typeBox.bottom,
+      searchLeft: searchBox.left, searchRight: searchBox.right,
       tableClientWidth: tableScroll.clientWidth,
       tableScrollWidth: tableScroll.scrollWidth,
       tableLeft: tableBox.left,
@@ -255,7 +258,12 @@ try {
     };
   });
   assert.ok(mobileLayout.documentWidth <= mobileLayout.viewportWidth + 1, `mobile page should not overflow horizontally: ${JSON.stringify(mobileLayout)}`);
-  assert.ok(mobileLayout.typeTop > mobileLayout.yearTop && mobileLayout.searchTop > mobileLayout.typeTop, 'mobile filters should stack vertically');
+  assert.ok(Math.abs(mobileLayout.yearTop - mobileLayout.typeTop) <= 1 && mobileLayout.typeLeft > mobileLayout.yearRight,
+    'bank year and type share one aligned row with a visible gap');
+  assert.ok(mobileLayout.searchTop >= Math.max(mobileLayout.yearBottom, mobileLayout.typeBottom) &&
+    Math.abs(mobileLayout.searchLeft - mobileLayout.yearLeft) <= 1 &&
+    Math.abs(mobileLayout.searchRight - mobileLayout.typeRight) <= 1,
+    'bank search uses the full next row without overlap');
   assert.ok(mobileLayout.tableScrollWidth <= mobileLayout.tableClientWidth + 1, 'compact bank table should fit its container on mobile');
   const fullTable = page.getByRole('checkbox', { name: '完整表格' });
   await fullTable.check();

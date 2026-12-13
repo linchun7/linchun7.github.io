@@ -1,0 +1,65 @@
+/* The approved flat mobile heading; keep each page's existing label and controls. */
+.rank-mode-collapse { display: none; }
+@media (max-width: 680px) {
+  [data-rank-header] :is(.app-header, .rank-title) .app-brand { gap: 10px; }
+  [data-rank-header] :is(.app-header, .rank-title) .app-brand .brand-mark {
+    width: 34px; height: 34px; flex: 0 0 34px; border: 0; border-radius: 8px;
+    color: #0c60bd; background: #edf5ff;
+  }
+  [data-rank-header] :is(.app-header, .rank-title) .app-brand .brand-mark svg { width: 18px; height: 18px; }
+  [data-rank-header] :is(.app-header, .rank-title) .brand-copy strong {
+    color: var(--ink); font-size: 24px; letter-spacing: -.02em; line-height: 1.18;
+    white-space: normal; overflow: visible;
+  }
+  /* The broker title itself pins; it must stay on one line on the smallest phones. */
+  [data-rank-header="broker"] .rank-title .brand-copy strong {
+    font-size: clamp(20px, 6.6vw, 24px); white-space: nowrap;
+  }
+  [data-rank-header] .app-header-inner { box-sizing: border-box; padding-inline: 12px; }
+  [data-rank-header="hospital"] .app-header-inner { padding-block: 8px; flex-wrap: wrap; gap: 2px; }
+  [data-rank-header="hospital"] .app-header .app-brand { flex: 0 0 100%; }
+  /* The selected edition and count already sit directly below the title. Keep load errors visible. */
+  [data-rank-header="hospital"] .app-header #dataStatus:not([data-load-error]) { display: none; }
+  [data-rank-header="hospital"] .app-header #dataStatus {
+    margin-inline-start: 44px; max-width: none; white-space: normal; color: var(--muted); font-size: 12px;
+  }
+  [data-rank-header="hospital"] .workspace-heading #workspaceTitle {
+    color: var(--muted); font-size: 12px; font-weight: 550; line-height: 1.4;
+  }
+  /* The controls already show the field name through the option or placeholder. Preserve accessible names. */
+  [data-rank-header="hospital"] .filter-label,
+  [data-rank-header]:is([data-rank-header="annual"], [data-rank-header="bank"]) .workspace-heading #workspaceTitle {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+  }
+  [data-rank-header] .workspace-heading :is(#resultSummary, #resultStatus) {
+    color: var(--muted); font-size: 12px; line-height: 1.4;
+  }
+  [data-rank-header]:not([data-rank-header="broker"]) .workspace-heading :is(#resultSummary, #resultStatus) {
+    margin-block-start: 0;
+  }
+  [data-rank-header] .filters { gap: 6px 8px; }
+  [data-rank-header] .filters .field-control :is(input, select) { height: 44px; font-size: 16px; }
+  [data-rank-header="hospital"] .workspace-toolbar { gap: 8px; }
+  [data-rank-header="bank"] .filters,
+  .enterprise-ranking.sichuan[data-rank-header="annual"] .filters:has(#cityFilter:not(:disabled), .stable-registered-city:not([hidden]), #sectorFilter:not(:disabled)) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  [data-rank-header="bank"] .filters .search-field,
+  .enterprise-ranking.sichuan[data-rank-header="annual"] .filters .search-field { grid-column: 1 / -1; }
+  .enterprise-ranking.sichuan[data-rank-header="annual"] .filters .year-field { width: auto; }
+  [data-rank-header] .rank-mobile-mode {
+    position: relative; color: var(--accent-dark); font-size: 12px; min-height: 44px;
+    border-top: 0;
+  }
+  [data-rank-header] .rank-mobile-mode input {
+    position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%;
+    margin: 0; cursor: pointer;
+  }
+  [data-rank-header] .rank-mobile-mode .rank-mode-expand::after { content: ' ›'; }
+  [data-rank-header] .rank-mobile-mode .rank-mode-collapse::after { content: ' ‹'; }
+  @supports selector(label:has(:checked)) {
+    [data-rank-header] .rank-mobile-mode:has(:checked) .rank-mode-expand { display: none; }
+    [data-rank-header] .rank-mobile-mode:has(:checked) .rank-mode-collapse { display: inline; }
+  }
+}

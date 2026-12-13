@@ -29,7 +29,7 @@
     }
   }
 }
-.enterprise-ranking[data-sichuan-scroll] .rank-top {
+[data-sichuan-scroll] .rank-top {
   position: fixed; z-index: 5;
   right: max(16px, env(safe-area-inset-right));
   bottom: max(16px, env(safe-area-inset-bottom), var(--rank-top-footer-clearance, 0px));
@@ -38,11 +38,39 @@
   border-radius: 50%; box-shadow: 0 2px 8px #182b3d1a; cursor: pointer;
 }
 @media (min-width: 1392px) {
-  .enterprise-ranking[data-sichuan-scroll] .rank-top {
+  [data-sichuan-scroll] .rank-top {
     right: max(12px, calc((100% - 1280px) / 2 - 56px), env(safe-area-inset-right));
   }
 }
-.enterprise-ranking[data-sichuan-scroll] .rank-top svg { width: 20px; height: 20px; }
-.enterprise-ranking[data-sichuan-scroll] .rank-top:hover { color: var(--accent-dark); border-color: var(--accent); }
-.enterprise-ranking[data-sichuan-scroll] .rank-top[aria-hidden="true"],
-.enterprise-ranking[data-sichuan-scroll]:has(dialog[open]) .rank-top { visibility: hidden; }
+[data-sichuan-scroll] .rank-top svg { width: 20px; height: 20px; }
+[data-sichuan-scroll] .rank-top:hover { color: var(--accent-dark); border-color: var(--accent); }
+[data-sichuan-scroll] .rank-top[aria-hidden="true"],
+[data-sichuan-scroll]:has(dialog[open]) .rank-top { visibility: hidden; }
+
+/* Bank and hospital have wider desktop tables and keep native horizontal scrolling. */
+[data-sichuan-scroll]:is([data-rank-header="bank"], [data-rank-header="hospital"]) .workspace { overflow: visible; }
+[data-sichuan-scroll]:is([data-rank-header="bank"], [data-rank-header="hospital"]) .table-scroll thead th { position: static; }
+@media (min-width: 1080px) {
+  [data-sichuan-scroll]:is([data-rank-header="bank"], [data-rank-header="hospital"]) .table-scroll { overflow: visible; }
+  [data-sichuan-scroll]:is([data-rank-header="bank"], [data-rank-header="hospital"]) .workspace-toolbar {
+    position: sticky; top: 0; z-index: 4; border-radius: 8px 8px 0 0;
+  }
+  [data-sichuan-scroll]:is([data-rank-header="bank"], [data-rank-header="hospital"]) .table-scroll thead th {
+    position: sticky; top: var(--sichuan-sticky-height, 78px);
+  }
+}
+@media (max-width: 1079px) {
+  [data-sichuan-scroll]:is([data-rank-header="bank"], [data-rank-header="hospital"]) .app-header {
+    position: sticky; top: 0; z-index: 4;
+  }
+}
+@supports selector(label:has(:checked)) {
+  @media (max-width: 680px) {
+    [data-sichuan-scroll]:is([data-rank-header="bank"], [data-rank-header="hospital"]) .rank-mobile-mode:not(:has(:checked)) + .table-scroll {
+      overflow: visible;
+    }
+    [data-sichuan-scroll]:is([data-rank-header="bank"], [data-rank-header="hospital"]) .rank-mobile-mode:not(:has(:checked)) + .table-scroll thead th {
+      position: sticky; top: var(--sichuan-sticky-height, 62px);
+    }
+  }
+}

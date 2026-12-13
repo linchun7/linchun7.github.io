@@ -9,7 +9,8 @@
   if (!title || !toolbar || !header || !footer || !button || !full) return;
 
   title.tabIndex = -1;
-  const desktop = matchMedia('(min-width: 920px)');
+  const wideTable = ['bank', 'hospital'].includes(document.body.dataset.rankHeader);
+  const desktop = matchMedia(wideTable ? '(min-width: 1080px)' : '(min-width: 920px)');
   const compact = matchMedia('(max-width: 680px)');
   const root = document.documentElement;
   const mobileTitleTable = document.body.classList.contains('sichuan-all')
