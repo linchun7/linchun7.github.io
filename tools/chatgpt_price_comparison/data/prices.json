@@ -3,7 +3,7 @@
   "channel": "ios-app-store",
   "billing_period": "not_disclosed",
   "purchase_eligibility": "not_verified",
-  "generated_at": "2026-12-13T14:24:42Z",
+  "generated_at": "2026-12-14T01:06:17Z",
   "markets": [
     {
       "code": "us",
@@ -16,7 +16,7 @@
             {
               "amount": "8",
               "display": "$8.00",
-              "cny": "53.56"
+              "cny": "53.50"
             }
           ]
         },
@@ -26,12 +26,12 @@
             {
               "amount": "19.99",
               "display": "$19.99",
-              "cny": "133.85"
+              "cny": "133.69"
             },
             {
               "amount": "200",
               "display": "$200.00",
-              "cny": "1339.12"
+              "cny": "1337.59"
             }
           ]
         },
@@ -41,7 +41,7 @@
             {
               "amount": "100",
               "display": "$100.00",
-              "cny": "669.56"
+              "cny": "668.80"
             }
           ]
         },
@@ -51,7 +51,7 @@
             {
               "amount": "200",
               "display": "$200.00",
-              "cny": "1339.12"
+              "cny": "1337.59"
             }
           ]
         },
@@ -61,12 +61,12 @@
             {
               "amount": "500",
               "display": "$500.00",
-              "cny": "3347.80"
+              "cny": "3343.98"
             }
           ]
         }
       ],
-      "last_checked_at": "2026-12-13T14:24:42Z",
+      "last_checked_at": "2026-12-14T01:06:17Z",
       "currency": "USD",
       "unclassified_labels": [
         "100 Credits",
@@ -74,10 +74,10 @@
         "2500 Credits",
         "500 Credits"
       ],
-      "source_sha256": "fe07a626b975b49191303a703c9fdf5cebfe242e57b2596756cafe23b4b32f8d",
+      "source_sha256": "6c6bd604bedf45e47ef5ca46ebb8ed1ef0c2594e648815a0323abed747e92d5a",
       "fingerprint": "e23b43a341fcd1de008d8e849f917a50debc3a1d3cfd4973f6e7b26988cc109f",
       "status": "verified",
-      "last_verified_at": "2026-12-13T14:24:42Z",
+      "last_verified_at": "2026-12-14T01:06:17Z",
       "history_baseline": {
         "at": "2026-09-24T02:13:15Z",
         "snapshot": {
@@ -123,7 +123,7 @@
             {
               "amount": "6.99",
               "display": "£6.99",
-              "cny": "60.48"
+              "cny": "60.40"
             }
           ]
         },
@@ -133,12 +133,12 @@
             {
               "amount": "19.99",
               "display": "£19.99",
-              "cny": "172.97"
+              "cny": "172.74"
             },
             {
               "amount": "200",
               "display": "£200.00",
-              "cny": "1730.60"
+              "cny": "1728.22"
             }
           ]
         },
@@ -148,7 +148,7 @@
             {
               "amount": "88.9",
               "display": "£88.90",
-              "cny": "769.25"
+              "cny": "768.19"
             }
           ]
         },
@@ -158,7 +158,7 @@
             {
               "amount": "200",
               "display": "£200.00",
-              "cny": "1730.60"
+              "cny": "1728.22"
             }
           ]
         },
@@ -168,23 +168,23 @@
             {
               "amount": "444.99",
               "display": "£444.99",
-              "cny": "3850.49"
+              "cny": "3845.20"
             }
           ]
         }
       ],
-      "last_checked_at": "2026-12-13T14:24:42Z",
+      "last_checked_at": "2026-12-14T01:06:17Z",
       "currency": "GBP",
       "unclassified_labels": [
         "100 Credits",
-        "125 Credits",
-        "2500 Credits",
+        "1000 Credits",
+        "250 Credits, $10",
         "500 Credits"
       ],
-      "source_sha256": "98e3bd58519420b0f21ffdd1bba1002467bb09967b75cad52ef88490c8da9615",
+      "source_sha256": "d3388f41a92ccb0cdef2f121a0c9350952f1a751c7a4fd3cd219eaee76750f8b",
       "fingerprint": "5e006f799506322c8a283d60971ebeeec0592487bab7c2110394ef7494ea540e",
       "status": "verified",
-      "last_verified_at": "2026-12-13T14:24:42Z",
+      "last_verified_at": "2026-12-14T01:06:17Z",
       "history_baseline": {
         "at": "2026-09-24T02:13:15Z",
         "snapshot": {
@@ -230,7 +230,7 @@
             {
               "amount": "12.99",
               "display": "$12.99",
-              "cny": "60.53"
+              "cny": "60.44"
             }
           ]
         },
@@ -240,12 +240,12 @@
             {
               "amount": "24.99",
               "display": "$24.99",
-              "cny": "116.44"
+              "cny": "116.27"
             },
             {
               "amount": "249",
               "display": "$249.00",
-              "cny": "1160.22"
+              "cny": "1158.49"
             }
           ]
         },
@@ -255,7 +255,7 @@
             {
               "amount": "152.99",
               "display": "$152.99",
-              "cny": "712.86"
+              "cny": "711.80"
             }
           ]
         },
@@ -265,7 +265,7 @@
             {
               "amount": "249",
               "display": "$249.00",
-              "cny": "1160.22"
+              "cny": "1158.49"
             }
           ]
         },
@@ -275,12 +275,12 @@
             {
               "amount": "759.99",
               "display": "$759.99",
-              "cny": "3541.18"
+              "cny": "3535.90"
             }
           ]
         }
       ],
-      "last_checked_at": "2026-12-13T14:24:42Z",
+      "last_checked_at": "2026-12-14T01:06:17Z",
       "currency": "CAD",
       "unclassified_labels": [
         "100 Credits",
@@ -288,10 +288,10 @@
         "2500 Credits",
         "500 Credits"
       ],
-      "source_sha256": "587868226e1e25c997427de15009ffb2742edd81378b243b75b8004e2663c109",
+      "source_sha256": "416179d517c470a6ae08a766961f32937bc7662cc47303a98920e5764129def8",
       "fingerprint": "b9ad4f0bae30e2584d380984716fe9208289d3e8397798e110768581e5867f5b",
       "status": "verified",
-      "last_verified_at": "2026-12-13T14:24:42Z",
+      "last_verified_at": "2026-12-14T01:06:17Z",
       "history_baseline": {
         "at": "2026-09-24T02:13:15Z",
         "snapshot": {
@@ -337,7 +337,7 @@
             {
               "amount": "13",
               "display": "$13.00",
-              "cny": "56.75"
+              "cny": "56.72"
             }
           ]
         },
@@ -347,12 +347,12 @@
             {
               "amount": "29.99",
               "display": "$29.99",
-              "cny": "130.92"
+              "cny": "130.85"
             },
             {
               "amount": "300",
               "display": "$300.00",
-              "cny": "1309.60"
+              "cny": "1308.94"
             }
           ]
         },
@@ -362,7 +362,7 @@
             {
               "amount": "154.99",
               "display": "$154.99",
-              "cny": "676.58"
+              "cny": "676.24"
             }
           ]
         },
@@ -372,7 +372,7 @@
             {
               "amount": "300",
               "display": "$300.00",
-              "cny": "1309.60"
+              "cny": "1308.94"
             }
           ]
         },
@@ -382,12 +382,12 @@
             {
               "amount": "769.99",
               "display": "$769.99",
-              "cny": "3361.25"
+              "cny": "3359.57"
             }
           ]
         }
       ],
-      "last_checked_at": "2026-12-13T14:24:42Z",
+      "last_checked_at": "2026-12-14T01:06:17Z",
       "currency": "AUD",
       "unclassified_labels": [
         "100 Credits",
@@ -395,10 +395,10 @@
         "2500 Credits",
         "500 Credits"
       ],
-      "source_sha256": "7d974d5cd015b10cb622f251fbe5afe6e8ee9ab871eb99c70177e535f8d110bc",
+      "source_sha256": "bfb8049f07f2b1356f622dd9cf10a05e56dc737d8ed49eb8c2d8721112d1985f",
       "fingerprint": "2fd9616bbdcfb03d4bf4ea294c02fe2aff90483fbda55a7674231f007bdf85c1",
       "status": "verified",
-      "last_verified_at": "2026-12-13T14:24:42Z",
+      "last_verified_at": "2026-12-14T01:06:17Z",
       "history_baseline": {
         "at": "2026-09-24T02:13:15Z",
         "snapshot": {
@@ -444,7 +444,7 @@
             {
               "amount": "13.99",
               "display": "$13.99",
-              "cny": "50.44"
+              "cny": "50.40"
             }
           ]
         },
@@ -454,12 +454,12 @@
             {
               "amount": "39.99",
               "display": "$39.99",
-              "cny": "144.19"
+              "cny": "144.06"
             },
             {
               "amount": "400",
               "display": "$400.00",
-              "cny": "1442.28"
+              "cny": "1440.92"
             }
           ]
         },
@@ -469,7 +469,7 @@
             {
               "amount": "190",
               "display": "$190.00",
-              "cny": "685.08"
+              "cny": "684.44"
             }
           ]
         },
@@ -479,7 +479,7 @@
             {
               "amount": "400",
               "display": "$400.00",
-              "cny": "1442.28"
+              "cny": "1440.92"
             }
           ]
         },
@@ -489,12 +489,12 @@
             {
               "amount": "949.99",
               "display": "$949.99",
-              "cny": "3425.39"
+              "cny": "3422.14"
             }
           ]
         }
       ],
-      "last_checked_at": "2026-12-13T14:24:42Z",
+      "last_checked_at": "2026-12-14T01:06:17Z",
       "currency": "NZD",
       "unclassified_labels": [
         "100 Credits",
@@ -502,10 +502,10 @@
         "2500 Credits",
         "500 Credits"
       ],
-      "source_sha256": "6d0e72a2c21f079bd7ffe74c465f2457d95a8c7fb06946acb8f8e8798220161d",
+      "source_sha256": "5e03283704a5df212e98933646eb0c8b47b150ef9d91f688abf4f3d5bbd79358",
       "fingerprint": "56029c95a94f68ad259b327ebe0d92750b3d5abc90b6ba8381663745aa235e5d",
       "status": "verified",
-      "last_verified_at": "2026-12-13T14:24:42Z",
+      "last_verified_at": "2026-12-14T01:06:17Z",
       "history_baseline": {
         "at": "2026-09-24T02:13:15Z",
         "snapshot": {
@@ -551,7 +551,7 @@
             {
               "amount": "1400",
               "display": "¥1,400",
-              "cny": "58.11"
+              "cny": "58.01"
             }
           ]
         },
@@ -561,12 +561,12 @@
             {
               "amount": "3000",
               "display": "¥3,000",
-              "cny": "124.51"
+              "cny": "124.31"
             },
             {
               "amount": "30000",
               "display": "¥30,000",
-              "cny": "1245.12"
+              "cny": "1243.11"
             }
           ]
         },
@@ -576,7 +576,7 @@
             {
               "amount": "16800",
               "display": "¥16,800",
-              "cny": "697.27"
+              "cny": "696.14"
             }
           ]
         },
@@ -586,7 +586,7 @@
             {
               "amount": "30000",
               "display": "¥30,000",
-              "cny": "1245.12"
+              "cny": "1243.11"
             }
           ]
         },
@@ -596,18 +596,18 @@
             {
               "amount": "84000",
               "display": "¥84,000",
-              "cny": "3486.35"
+              "cny": "3480.71"
             }
           ]
         }
       ],
-      "last_checked_at": "2026-12-13T14:24:42Z",
+      "last_checked_at": "2026-12-14T01:06:17Z",
       "currency": "JPY",
       "unclassified_labels": [],
-      "source_sha256": "33f30e075ae0923d1a874ff2d6675b5fc04995ba15966c3032f39e8ce3ee0337",
+      "source_sha256": "24371e041d7ffb0fc32fca2d463a4b5681c4959e0b7de2dff2b42099f7f98ca0",
       "fingerprint": "5c6f7179031cad0a2c03216bfa6840ca4298c4d855be4862d2640cf5681d9403",
       "status": "verified",
-      "last_verified_at": "2026-12-13T14:24:42Z",
+      "last_verified_at": "2026-12-14T01:06:17Z",
       "history_baseline": {
         "at": "2026-09-24T02:13:15Z",
         "snapshot": {
@@ -653,7 +653,7 @@
             {
               "amount": "13000",
               "display": "₩13,000",
-              "cny": "65.67"
+              "cny": "65.60"
             }
           ]
         },
@@ -663,12 +663,12 @@
             {
               "amount": "29000",
               "display": "₩29,000",
-              "cny": "146.48"
+              "cny": "146.34"
             },
             {
               "amount": "299000",
               "display": "₩299,000",
-              "cny": "1510.30"
+              "cny": "1508.85"
             }
           ]
         },
@@ -678,7 +678,7 @@
             {
               "amount": "159000",
               "display": "₩159,000",
-              "cny": "803.14"
+              "cny": "802.37"
             }
           ]
         },
@@ -688,7 +688,7 @@
             {
               "amount": "299000",
               "display": "₩299,000",
-              "cny": "1510.30"
+              "cny": "1508.85"
             }
           ]
         },
@@ -698,12 +698,12 @@
             {
               "amount": "790000",
               "display": "₩790,000",
-              "cny": "3990.43"
+              "cny": "3986.59"
             }
           ]
         }
       ],
-      "last_checked_at": "2026-12-13T14:24:42Z",
+      "last_checked_at": "2026-12-14T01:06:17Z",
       "currency": "KRW",
       "unclassified_labels": [
         "100 Credits",
@@ -711,10 +711,10 @@
         "2500 Credits",
         "500 Credits"
       ],
-      "source_sha256": "9affa434c969894a867f4c90cb8ecafcfdf110195ea328b936447ba2f54999a3",
+      "source_sha256": "6e40447b078612b5029cbe9990a89c45b2e129e8ee5bc63f13f6242ec2233573",
       "fingerprint": "75d836479cf98578e088580a66714a01f38341951af3fdd2d8dd6f683a0de36c",
       "status": "verified",
-      "last_verified_at": "2026-12-13T14:24:42Z",
+      "last_verified_at": "2026-12-14T01:06:17Z",
       "history_baseline": {
         "at": "2026-09-24T02:13:15Z",
         "snapshot": {
@@ -760,7 +760,7 @@
             {
               "amount": "270",
               "display": "NT$270.00",
-              "cny": "54.66"
+              "cny": "54.62"
             }
           ]
         },
@@ -770,12 +770,12 @@
             {
               "amount": "690",
               "display": "NT$690.00",
-              "cny": "139.69"
+              "cny": "139.57"
             },
             {
               "amount": "6990",
               "display": "NT$6,990.00",
-              "cny": "1415.12"
+              "cny": "1413.95"
             }
           ]
         },
@@ -785,7 +785,7 @@
             {
               "amount": "3300",
               "display": "NT$3,300.00",
-              "cny": "668.08"
+              "cny": "667.53"
             }
           ]
         },
@@ -795,7 +795,7 @@
             {
               "amount": "6990",
               "display": "NT$6,990.00",
-              "cny": "1415.12"
+              "cny": "1413.95"
             }
           ]
         },
@@ -805,12 +805,12 @@
             {
               "amount": "16500",
               "display": "NT$16,500.00",
-              "cny": "3340.42"
+              "cny": "3337.66"
             }
           ]
         }
       ],
-      "last_checked_at": "2026-12-13T14:24:42Z",
+      "last_checked_at": "2026-12-14T01:06:17Z",
       "currency": "TWD",
       "unclassified_labels": [
         "100 Credits",
@@ -818,10 +818,10 @@
         "1250 Credits",
         "500 Credits"
       ],
-      "source_sha256": "cba82c9aa47477b91e576425b63e1033ff8db7ee91baa95414a350f199dc311f",
+      "source_sha256": "23a4c01eda8b72b91e42dc92b664b61e30d4225aa1de3d5a0fd498f0fcd482e1",
       "fingerprint": "b015f4c5afec3477a3c721fdc0c56130b7cdf23ac98d3ad16281a7aa5e9f8cc4",
       "status": "verified",
-      "last_verified_at": "2026-12-13T14:24:42Z",
+      "last_verified_at": "2026-12-14T01:06:17Z",
       "history_baseline": {
         "at": "2026-09-24T02:13:15Z",
         "snapshot": {
@@ -867,7 +867,7 @@
             {
               "amount": "10.98",
               "display": "S$ 10.98",
-              "cny": "56.71"
+              "cny": "56.64"
             }
           ]
         },
@@ -877,12 +877,12 @@
             {
               "amount": "29.98",
               "display": "S$ 29.98",
-              "cny": "154.85"
+              "cny": "154.65"
             },
             {
               "amount": "299.98",
               "display": "S$ 299.98",
-              "cny": "1549.41"
+              "cny": "1547.39"
             }
           ]
         },
@@ -892,7 +892,7 @@
             {
               "amount": "137.98",
               "display": "S$ 137.98",
-              "cny": "712.67"
+              "cny": "711.74"
             }
           ]
         },
@@ -902,7 +902,7 @@
             {
               "amount": "299.98",
               "display": "S$ 299.98",
-              "cny": "1549.41"
+              "cny": "1547.39"
             }
           ]
         },
@@ -912,12 +912,12 @@
             {
               "amount": "689.98",
               "display": "S$ 689.98",
-              "cny": "3563.77"
+              "cny": "3559.13"
             }
           ]
         }
       ],
-      "last_checked_at": "2026-12-13T14:24:42Z",
+      "last_checked_at": "2026-12-14T01:06:17Z",
       "currency": "SGD",
       "unclassified_labels": [
         "100 Credits",
@@ -925,10 +925,10 @@
         "2500 Credits",
         "500 Credits"
       ],
-      "source_sha256": "e7cefaade0632d3c6c615592c7ef7e20760e1073d4e157df511b4300d6d810ae",
+      "source_sha256": "8d2f9253ad8bd761e29ea6bc5999c579032be1f54540c503480983de4e1d6118",
       "fingerprint": "ce184c3ee89b8834bfeb9b4fc860098dbdc1edb9195daf1c2dc64aec7e62a332",
       "status": "verified",
-      "last_verified_at": "2026-12-13T14:24:42Z",
+      "last_verified_at": "2026-12-14T01:06:17Z",
       "history_baseline": {
         "at": "2026-09-24T02:13:15Z",
         "snapshot": {
@@ -974,7 +974,7 @@
             {
               "amount": "23.99",
               "display": "RM23.99",
-              "cny": "38.54"
+              "cny": "38.45"
             }
           ]
         },
@@ -984,12 +984,12 @@
             {
               "amount": "99.9",
               "display": "RM99.90",
-              "cny": "160.48"
+              "cny": "160.11"
             },
             {
               "amount": "999.9",
               "display": "RM999.90",
-              "cny": "1606.24"
+              "cny": "1602.54"
             }
           ]
         },
@@ -999,7 +999,7 @@
             {
               "amount": "419.9",
               "display": "RM419.90",
-              "cny": "674.53"
+              "cny": "672.98"
             }
           ]
         },
@@ -1009,7 +1009,7 @@
             {
               "amount": "999.9",
               "display": "RM999.90",
-              "cny": "1606.24"
+              "cny": "1602.54"
             }
           ]
         },
@@ -1019,12 +1019,12 @@
             {
               "amount": "2099.9",
               "display": "RM2,099.90",
-              "cny": "3373.28"
+              "cny": "3365.52"
             }
           ]
         }
       ],
-      "last_checked_at": "2026-12-13T14:24:42Z",
+      "last_checked_at": "2026-12-14T01:06:17Z",
       "currency": "MYR",
       "unclassified_labels": [
         "100 Credits",
@@ -1034,7 +1034,7 @@
       ],
       "source_sha256": "3774f551f98bb1ee49f6ec2d26958390d7678c143fc4b60cc85ca3ce5c497ab0",
       "fingerprint": "b65f1a297ce4f053abb17026ab62b3deb06037d57051dd28b50df74d12585fad",
-      "status": "verified",
+      "status": "pending",
       "last_verified_at": "2026-12-13T14:24:42Z",
       "history_baseline": {
         "at": "2026-09-24T02:13:15Z",
@@ -1068,6 +1068,12 @@
             }
           ]
         }
+      },
+      "pending": {
+        "fingerprint": "72902262205eb4681727b6c6603c29f816bf35dad74bd5a0d959905a6068e67c",
+        "comparison_fingerprint": "e4c11dded0217b1392bdb3b7a8bb7b46f94ff606a64e764ea468e550565644da",
+        "since": "2026-12-14T01:06:17Z",
+        "reason": "plan_removed_or_replaced"
       }
     },
     {
@@ -1081,7 +1087,7 @@
             {
               "amount": "259",
               "display": "฿259.00",
-              "cny": "51.06"
+              "cny": "51.01"
             }
           ]
         },
@@ -1091,12 +1097,12 @@
             {
               "amount": "699",
               "display": "฿699.00",
-              "cny": "137.80"
+              "cny": "137.67"
             },
             {
               "amount": "6990",
               "display": "฿6,990.00",
-              "cny": "1377.97"
+              "cny": "1376.75"
             }
           ]
         },
@@ -1106,7 +1112,7 @@
             {
               "amount": "3350",
               "display": "฿3,350.00",
-              "cny": "660.40"
+              "cny": "659.81"
             }
           ]
         },
@@ -1116,7 +1122,7 @@
             {
               "amount": "6990",
               "display": "฿6,990.00",
-              "cny": "1377.97"
+              "cny": "1376.75"
             }
           ]
         },
@@ -1126,12 +1132,12 @@
             {
               "amount": "16490",
               "display": "฿16,490.00",
-              "cny": "3250.74"
+              "cny": "3247.86"
             }
           ]
         }
       ],
-      "last_checked_at": "2026-12-13T14:24:42Z",
+      "last_checked_at": "2026-12-14T01:06:17Z",
       "currency": "THB",
       "unclassified_labels": [
         "100 Credits",
@@ -1139,10 +1145,10 @@
         "1250 Credits",
         "500 Credits"
       ],
-      "source_sha256": "b84a37e6f683994c4884ebfe54f141cbc9ace4dbcdf3973460b86dbe5c04d2eb",
+      "source_sha256": "b53fd0f5e278633e7bc68a2d85e4c5295264dfccb1116f5990f8d8aa87260dcf",
       "fingerprint": "03653cd69827bc35f6b23b0ecee458353c2011f630c13b1401a886c63f8b0a48",
       "status": "verified",
-      "last_verified_at": "2026-12-13T14:24:42Z",
+      "last_verified_at": "2026-12-14T01:06:17Z",
       "history_baseline": {
         "at": "2026-09-24T02:13:15Z",
         "snapshot": {
@@ -1188,7 +1194,7 @@
             {
               "amount": "132000",
               "display": "132.000đ",
-              "cny": "33.90"
+              "cny": "33.86"
             }
           ]
         },
@@ -1198,12 +1204,12 @@
             {
               "amount": "499000",
               "display": "499.000đ",
-              "cny": "128.13"
+              "cny": "127.98"
             },
             {
               "amount": "4999000",
               "display": "4.999.000đ",
-              "cny": "1283.65"
+              "cny": "1282.16"
             }
           ]
         },
@@ -1213,7 +1219,7 @@
             {
               "amount": "2849000",
               "display": "2.849.000đ",
-              "cny": "731.57"
+              "cny": "730.72"
             }
           ]
         },
@@ -1223,7 +1229,7 @@
             {
               "amount": "4999000",
               "display": "4.999.000đ",
-              "cny": "1283.65"
+              "cny": "1282.16"
             }
           ]
         },
@@ -1233,12 +1239,12 @@
             {
               "amount": "14199000",
               "display": "14.199.000đ",
-              "cny": "3646.03"
+              "cny": "3641.80"
             }
           ]
         }
       ],
-      "last_checked_at": "2026-12-13T14:24:42Z",
+      "last_checked_at": "2026-12-14T01:06:17Z",
       "currency": "VND",
       "unclassified_labels": [
         "100 Credits",
@@ -1246,10 +1252,10 @@
         "2500 Credits",
         "500 Credits"
       ],
-      "source_sha256": "f687010fafd3ade4df1ddd41cb0632606977e84ccc0ebfbb4d6ea2ea40c2d1b8",
+      "source_sha256": "4dae403351226648af11a30d7d3e024b79fc0bd3cbb1d712de045c311ffade00",
       "fingerprint": "7fc1029876e80ed72f481ce5db73c8fb608adefa1b4c42bc95d58a172095777f",
       "status": "verified",
-      "last_verified_at": "2026-12-13T14:24:42Z",
+      "last_verified_at": "2026-12-14T01:06:17Z",
       "history_baseline": {
         "at": "2026-09-24T02:13:15Z",
         "snapshot": {
@@ -1295,7 +1301,7 @@
             {
               "amount": "75000",
               "display": "Rp 75ribu",
-              "cny": "27.28"
+              "cny": "27.24"
             }
           ]
         },
@@ -1305,12 +1311,12 @@
             {
               "amount": "349000",
               "display": "Rp 349ribu",
-              "cny": "126.94"
+              "cny": "126.77"
             },
             {
               "amount": "3499000",
               "display": "Rp 3,499juta",
-              "cny": "1272.69"
+              "cny": "1270.92"
             }
           ]
         },
@@ -1320,7 +1326,7 @@
             {
               "amount": "1889000",
               "display": "Rp 1,889juta",
-              "cny": "687.08"
+              "cny": "686.13"
             }
           ]
         },
@@ -1330,7 +1336,7 @@
             {
               "amount": "3499000",
               "display": "Rp 3,499juta",
-              "cny": "1272.69"
+              "cny": "1270.92"
             }
           ]
         },
@@ -1340,12 +1346,12 @@
             {
               "amount": "9399000",
               "display": "Rp 9,399juta",
-              "cny": "3418.69"
+              "cny": "3413.94"
             }
           ]
         }
       ],
-      "last_checked_at": "2026-12-13T14:24:42Z",
+      "last_checked_at": "2026-12-14T01:06:17Z",
       "currency": "IDR",
       "unclassified_labels": [
         "100 Credits",
@@ -1353,10 +1359,10 @@
         "1250 Credits",
         "500 Credits"
       ],
-      "source_sha256": "7d32d85fbaded2800b68061b572f2d20bcd61ab97d8df84625629857e433bbf3",
+      "source_sha256": "609d1d96dcafed42b6fe53040ad87a08df5545cfde962e9994e9fcc49af34ab1",
       "fingerprint": "7707ad58e86fb751ea899b6e2b09749db1dee2764a08e82ee8d5480893e202b8",
       "status": "verified",
-      "last_verified_at": "2026-12-13T14:24:42Z",
+      "last_verified_at": "2026-12-14T01:06:17Z",
       "history_baseline": {
         "at": "2026-09-24T02:13:15Z",
         "snapshot": {
@@ -1402,7 +1408,7 @@
             {
               "amount": "300",
               "display": "₱ 300.00",
-              "cny": "31.34"
+              "cny": "31.31"
             }
           ]
         },
@@ -1412,12 +1418,12 @@
             {
               "amount": "999",
               "display": "₱ 999.00",
-              "cny": "104.37"
+              "cny": "104.27"
             },
             {
               "amount": "9990",
               "display": "₱ 9,990.00",
-              "cny": "1043.68"
+              "cny": "1042.72"
             }
           ]
         },
@@ -1427,7 +1433,7 @@
             {
               "amount": "6490",
               "display": "₱ 6,490.00",
-              "cny": "678.02"
+              "cny": "677.40"
             }
           ]
         },
@@ -1437,7 +1443,7 @@
             {
               "amount": "9990",
               "display": "₱ 9,990.00",
-              "cny": "1043.68"
+              "cny": "1042.72"
             }
           ]
         },
@@ -1447,12 +1453,12 @@
             {
               "amount": "32490",
               "display": "₱ 32,490.00",
-              "cny": "3394.30"
+              "cny": "3391.18"
             }
           ]
         }
       ],
-      "last_checked_at": "2026-12-13T14:24:42Z",
+      "last_checked_at": "2026-12-14T01:06:17Z",
       "currency": "PHP",
       "unclassified_labels": [
         "100 Credits",
@@ -1460,10 +1466,10 @@
         "2500 Credits",
         "500 Credits"
       ],
-      "source_sha256": "9347afcd1afb260bbff2d1021954eaf7daccd2c4e5868178dab276468660bb22",
+      "source_sha256": "be581164f71e770fd13815cda5b9155aeafdd203a3efd495e2ca8ee838b3fec3",
       "fingerprint": "f1d8bea17d20c637303d6bdb1b94f55a4bf530488c4ccbd6a2934a4ce6064519",
       "status": "verified",
-      "last_verified_at": "2026-12-13T14:24:42Z",
+      "last_verified_at": "2026-12-14T01:06:17Z",
       "history_baseline": {
         "at": "2026-09-24T02:13:15Z",
         "snapshot": {
@@ -1509,7 +1515,7 @@
             {
               "amount": "399",
               "display": "₹ 399",
-              "cny": "28.87"
+              "cny": "28.83"
             }
           ]
         },
@@ -1519,12 +1525,12 @@
             {
               "amount": "1999",
               "display": "₹ 1,999",
-              "cny": "144.62"
+              "cny": "144.45"
             },
             {
               "amount": "19900",
               "display": "₹ 19,900",
-              "cny": "1439.67"
+              "cny": "1437.98"
             }
           ]
         },
@@ -1534,7 +1540,7 @@
             {
               "amount": "10699",
               "display": "₹ 10,699",
-              "cny": "774.02"
+              "cny": "773.11"
             }
           ]
         },
@@ -1544,7 +1550,7 @@
             {
               "amount": "19900",
               "display": "₹ 19,900",
-              "cny": "1439.67"
+              "cny": "1437.98"
             }
           ]
         },
@@ -1554,12 +1560,12 @@
             {
               "amount": "52900",
               "display": "₹ 52,900",
-              "cny": "3827.07"
+              "cny": "3822.58"
             }
           ]
         }
       ],
-      "last_checked_at": "2026-12-13T14:24:42Z",
+      "last_checked_at": "2026-12-14T01:06:17Z",
       "currency": "INR",
       "unclassified_labels": [
         "100 Credits",
@@ -1567,10 +1573,10 @@
         "1250 Credits",
         "500 Credits"
       ],
-      "source_sha256": "f10b025c27920e3dfb9e072728b774f5e05b036b9386d5d780d3a2002863053c",
+      "source_sha256": "24b650e3b9612a8bae820a4e9fd7d9e1944513523c097bea56689e229889249a",
       "fingerprint": "cf1fe72d03fab0a9b659200aff22ce4fb59bc2c79aa531855eac1a4d221d6301",
       "status": "verified",
-      "last_verified_at": "2026-12-13T14:24:42Z",
+      "last_verified_at": "2026-12-14T01:06:17Z",
       "history_baseline": {
         "at": "2026-09-24T02:13:15Z",
         "snapshot": {
@@ -1616,7 +1622,7 @@
             {
               "amount": "1400",
               "display": "Rs 1,400.00",
-              "cny": "33.81"
+              "cny": "33.80"
             }
           ]
         },
@@ -1626,12 +1632,12 @@
             {
               "amount": "4900",
               "display": "Rs 4,900.00",
-              "cny": "118.33"
+              "cny": "118.30"
             },
             {
               "amount": "49900",
               "display": "Rs 49,900.00",
-              "cny": "1205.06"
+              "cny": "1204.75"
             }
           ]
         },
@@ -1641,7 +1647,7 @@
             {
               "amount": "27999",
               "display": "Rs 27,999.00",
-              "cny": "676.16"
+              "cny": "675.99"
             }
           ]
         },
@@ -1651,7 +1657,7 @@
             {
               "amount": "49900",
               "display": "Rs 49,900.00",
-              "cny": "1205.06"
+              "cny": "1204.75"
             }
           ]
         },
@@ -1661,12 +1667,12 @@
             {
               "amount": "139999",
               "display": "Rs 139,999.00",
-              "cny": "3380.92"
+              "cny": "3380.04"
             }
           ]
         }
       ],
-      "last_checked_at": "2026-12-13T14:24:42Z",
+      "last_checked_at": "2026-12-14T01:06:17Z",
       "currency": "PKR",
       "unclassified_labels": [
         "100 Credits",
@@ -1674,10 +1680,10 @@
         "1250 Credits",
         "500 Credits"
       ],
-      "source_sha256": "e150dd8f058e035c52699a9bbf94579a53ede077bb135359da617e007f9963f6",
+      "source_sha256": "26ae127cdcb1127a096846d36295ffc9a176481ed1894186046b6535a778aa19",
       "fingerprint": "9535c7d69d8d55be17e1729cea21887a14580d3dfe7df6da4f5a5692b7e5a30e",
       "status": "verified",
-      "last_verified_at": "2026-12-13T14:24:42Z",
+      "last_verified_at": "2026-12-14T01:06:17Z",
       "history_baseline": {
         "at": "2026-09-24T02:13:15Z",
         "snapshot": {
@@ -1723,7 +1729,7 @@
             {
               "amount": "5",
               "display": "USD 5.00",
-              "cny": "33.48"
+              "cny": "33.44"
             }
           ]
         },
@@ -1733,12 +1739,12 @@
             {
               "amount": "19.99",
               "display": "USD 19.99",
-              "cny": "133.85"
+              "cny": "133.69"
             },
             {
               "amount": "200",
               "display": "USD 200.00",
-              "cny": "1339.12"
+              "cny": "1337.59"
             }
           ]
         },
@@ -1748,7 +1754,7 @@
             {
               "amount": "100",
               "display": "USD 100.00",
-              "cny": "669.56"
+              "cny": "668.80"
             }
           ]
         },
@@ -1758,7 +1764,7 @@
             {
               "amount": "200",
               "display": "USD 200.00",
-              "cny": "1339.12"
+              "cny": "1337.59"
             }
           ]
         },
@@ -1768,12 +1774,12 @@
             {
               "amount": "500",
               "display": "USD 500.00",
-              "cny": "3347.80"
+              "cny": "3343.98"
             }
           ]
         }
       ],
-      "last_checked_at": "2026-12-13T14:24:42Z",
+      "last_checked_at": "2026-12-14T01:06:17Z",
       "currency": "USD",
       "unclassified_labels": [
         "100 Credits",
@@ -1781,10 +1787,10 @@
         "1250 Credits",
         "500 Credits"
       ],
-      "source_sha256": "34316bc8f91a477a45513d8968b917bd1c2949e9d9140c55d08dfe99c60df417",
+      "source_sha256": "fb67f1e1627f64455275c6cea5645144bbc254d9406a9ca1e40f2246b5b74014",
       "fingerprint": "37659de9e050d98d5052700f992d4f2a0f152bb1df283bf617a494ec7e788c2d",
       "status": "verified",
-      "last_verified_at": "2026-12-13T14:24:42Z",
+      "last_verified_at": "2026-12-14T01:06:17Z",
       "history_baseline": {
         "at": "2026-09-24T02:13:15Z",
         "snapshot": {
@@ -1830,7 +1836,7 @@
             {
               "amount": "5.69",
               "display": "USD 5.69",
-              "cny": "38.10"
+              "cny": "38.05"
             }
           ]
         },
@@ -1840,12 +1846,12 @@
             {
               "amount": "19.99",
               "display": "USD 19.99",
-              "cny": "133.85"
+              "cny": "133.69"
             },
             {
               "amount": "250",
               "display": "USD 250.00",
-              "cny": "1673.90"
+              "cny": "1671.99"
             }
           ]
         },
@@ -1855,7 +1861,7 @@
             {
               "amount": "112.99",
               "display": "USD 112.99",
-              "cny": "756.54"
+              "cny": "755.67"
             }
           ]
         },
@@ -1865,12 +1871,12 @@
             {
               "amount": "250",
               "display": "USD 250.00",
-              "cny": "1673.90"
+              "cny": "1671.99"
             }
           ]
         }
       ],
-      "last_checked_at": "2026-12-13T14:24:42Z",
+      "last_checked_at": "2026-12-14T01:06:17Z",
       "currency": "USD",
       "unclassified_labels": [
         "100 Credits",
@@ -1879,10 +1885,10 @@
         "2500 Credits",
         "375 Credits"
       ],
-      "source_sha256": "63383fc476b289a2e893ed69c9f44ea911b567b3c01b663e20c8f5bfd9baa014",
+      "source_sha256": "11a3a8131ff51794e105b78da553038dcfd6f471991c6b8095f610e3c312e5fe",
       "fingerprint": "9e1e33ec11a886feae32bc9c6c5bfe94ba7ed306552de7691e4c380df22d5e42",
       "status": "verified",
-      "last_verified_at": "2026-12-13T14:24:42Z",
+      "last_verified_at": "2026-12-14T01:06:17Z",
       "history_baseline": {
         "at": "2026-09-24T02:13:15Z",
         "snapshot": {
@@ -1928,7 +1934,7 @@
             {
               "amount": "249.99",
               "display": "₺249,99",
-              "cny": "32.67"
+              "cny": "32.63"
             }
           ]
         },
@@ -1938,12 +1944,12 @@
             {
               "amount": "999.99",
               "display": "₺999,99",
-              "cny": "130.69"
+              "cny": "130.53"
             },
             {
               "amount": "9999.99",
               "display": "₺9.999,99",
-              "cny": "1306.91"
+              "cny": "1305.31"
             }
           ]
         },
@@ -1953,7 +1959,7 @@
             {
               "amount": "5299.99",
               "display": "₺5.299,99",
-              "cny": "692.66"
+              "cny": "691.81"
             }
           ]
         },
@@ -1963,7 +1969,7 @@
             {
               "amount": "9999.99",
               "display": "₺9.999,99",
-              "cny": "1306.91"
+              "cny": "1305.31"
             }
           ]
         },
@@ -1973,12 +1979,12 @@
             {
               "amount": "26499",
               "display": "₺26.499,00",
-              "cny": "3463.17"
+              "cny": "3458.94"
             }
           ]
         }
       ],
-      "last_checked_at": "2026-12-13T14:24:42Z",
+      "last_checked_at": "2026-12-14T01:06:17Z",
       "currency": "TRY",
       "unclassified_labels": [
         "100 Credits",
@@ -1986,10 +1992,10 @@
         "2500 Credits",
         "500 Credits"
       ],
-      "source_sha256": "a137232eeef5f893e19e2974c6da335171963ac54d446d5d5bf0ab7f91f38ef1",
+      "source_sha256": "b4a87b3f0f3b1df9402c5df8df114a36ae88bd51b84b1c882419d43b068bb8a5",
       "fingerprint": "2638e3d43c57eabdfc9ef93a99c509ce00eb9ef435ffadd47c6a7c589a237f5b",
       "status": "verified",
-      "last_verified_at": "2026-12-13T14:24:42Z",
+      "last_verified_at": "2026-12-14T01:06:17Z",
       "history_baseline": {
         "at": "2026-09-24T02:13:15Z",
         "snapshot": {
@@ -2035,7 +2041,7 @@
             {
               "amount": "39.9",
               "display": "R$ 39,90",
-              "cny": "46.40"
+              "cny": "46.46"
             }
           ]
         },
@@ -2045,12 +2051,12 @@
             {
               "amount": "99.9",
               "display": "R$ 99,90",
-              "cny": "116.17"
+              "cny": "116.32"
             },
             {
               "amount": "999.9",
               "display": "R$ 999,90",
-              "cny": "1162.77"
+              "cny": "1164.25"
             }
           ]
         },
@@ -2060,7 +2066,7 @@
             {
               "amount": "524.9",
               "display": "R$ 524,90",
-              "cny": "610.40"
+              "cny": "611.18"
             }
           ]
         },
@@ -2070,7 +2076,7 @@
             {
               "amount": "999.9",
               "display": "R$ 999,90",
-              "cny": "1162.77"
+              "cny": "1164.25"
             }
           ]
         },
@@ -2080,12 +2086,12 @@
             {
               "amount": "2599.9",
               "display": "R$ 2.599,90",
-              "cny": "3023.39"
+              "cny": "3027.25"
             }
           ]
         }
       ],
-      "last_checked_at": "2026-12-13T14:24:42Z",
+      "last_checked_at": "2026-12-14T01:06:17Z",
       "currency": "BRL",
       "unclassified_labels": [
         "100 Credits",
@@ -2093,10 +2099,10 @@
         "2500 Credits",
         "500 Credits"
       ],
-      "source_sha256": "60b36d2ab0de4e521c78ba5d4a61d2dce1a2a124cd499deb3204ec055bb48738",
+      "source_sha256": "c23107105321c64654afa03d214048dd5acd04dbe9e47778def54a6653295824",
       "fingerprint": "8fb8679167d0d4c2f9d4567891745dfd2e556e793cecf727998013289cefe31d",
       "status": "verified",
-      "last_verified_at": "2026-12-13T14:24:42Z",
+      "last_verified_at": "2026-12-14T01:06:17Z",
       "history_baseline": {
         "at": "2026-09-24T02:13:15Z",
         "snapshot": {
@@ -2142,7 +2148,7 @@
             {
               "amount": "129",
               "display": "$129.00",
-              "cny": "43.50"
+              "cny": "43.47"
             }
           ]
         },
@@ -2152,12 +2158,12 @@
             {
               "amount": "399",
               "display": "$399.00",
-              "cny": "134.56"
+              "cny": "134.45"
             },
             {
               "amount": "3999",
               "display": "$3,999.00",
-              "cny": "1348.59"
+              "cny": "1347.54"
             }
           ]
         },
@@ -2167,7 +2173,7 @@
             {
               "amount": "1989",
               "display": "$1,989.00",
-              "cny": "670.76"
+              "cny": "670.23"
             }
           ]
         },
@@ -2177,7 +2183,7 @@
             {
               "amount": "3999",
               "display": "$3,999.00",
-              "cny": "1348.59"
+              "cny": "1347.54"
             }
           ]
         },
@@ -2187,12 +2193,12 @@
             {
               "amount": "9899",
               "display": "$9,899.00",
-              "cny": "3338.27"
+              "cny": "3335.66"
             }
           ]
         }
       ],
-      "last_checked_at": "2026-12-13T14:24:42Z",
+      "last_checked_at": "2026-12-14T01:06:17Z",
       "currency": "MXN",
       "unclassified_labels": [
         "100 Credits",
@@ -2200,10 +2206,10 @@
         "2500 Credits",
         "500 Credits"
       ],
-      "source_sha256": "0f7a672c9b1238b1f4c9fed55dc542701f142889f71167ebcbcd8e04f44298d0",
+      "source_sha256": "90e71eec190acfb9cf24e23990dd11462426be3b8ffdd6d492674126e4b913f8",
       "fingerprint": "e31344d3154fa582bbd31426bdc92ff4a03107d37d50eb60fa4fa8930a28f0a6",
       "status": "verified",
-      "last_verified_at": "2026-12-13T14:24:42Z",
+      "last_verified_at": "2026-12-14T01:06:17Z",
       "history_baseline": {
         "at": "2026-09-24T02:13:15Z",
         "snapshot": {
@@ -2249,7 +2255,7 @@
             {
               "amount": "5.99",
               "display": "USD 5.99",
-              "cny": "40.11"
+              "cny": "40.06"
             }
           ]
         },
@@ -2259,12 +2265,12 @@
             {
               "amount": "19.99",
               "display": "USD 19.99",
-              "cny": "133.85"
+              "cny": "133.69"
             },
             {
               "amount": "200",
               "display": "USD 200.00",
-              "cny": "1339.12"
+              "cny": "1337.59"
             }
           ]
         },
@@ -2274,7 +2280,7 @@
             {
               "amount": "100",
               "display": "USD 100.00",
-              "cny": "669.56"
+              "cny": "668.80"
             }
           ]
         },
@@ -2284,7 +2290,7 @@
             {
               "amount": "200",
               "display": "USD 200.00",
-              "cny": "1339.12"
+              "cny": "1337.59"
             }
           ]
         },
@@ -2294,12 +2300,12 @@
             {
               "amount": "500",
               "display": "USD 500.00",
-              "cny": "3347.80"
+              "cny": "3343.98"
             }
           ]
         }
       ],
-      "last_checked_at": "2026-12-13T14:24:42Z",
+      "last_checked_at": "2026-12-14T01:06:17Z",
       "currency": "USD",
       "unclassified_labels": [
         "100 Credits",
@@ -2307,10 +2313,10 @@
         "2500 Credits",
         "500 Credits"
       ],
-      "source_sha256": "eb01a7f0f255b5ef2f8843ce856c72ea5d0b6452eb429a7bd69c80256f9820f6",
+      "source_sha256": "fc242680f6a951af124f1244f1f16968be93347957b391c5022676621f4f98cc",
       "fingerprint": "23af09300c1e5718fcfab3cab7dae274bf44fe3425fbfa4e4412954f6ccf6c04",
       "status": "verified",
-      "last_verified_at": "2026-12-13T14:24:42Z",
+      "last_verified_at": "2026-12-14T01:06:17Z",
       "history_baseline": {
         "at": "2026-09-24T02:13:15Z",
         "snapshot": {
@@ -2356,7 +2362,7 @@
             {
               "amount": "7990",
               "display": "$7.990",
-              "cny": "51.64"
+              "cny": "51.63"
             }
           ]
         },
@@ -2366,12 +2372,12 @@
             {
               "amount": "19990",
               "display": "$19.990",
-              "cny": "129.19"
+              "cny": "129.17"
             },
             {
               "amount": "229990",
               "display": "$229.990",
-              "cny": "1486.42"
+              "cny": "1486.10"
             }
           ]
         },
@@ -2381,7 +2387,7 @@
             {
               "amount": "102990",
               "display": "$102.990",
-              "cny": "665.62"
+              "cny": "665.48"
             }
           ]
         },
@@ -2391,12 +2397,12 @@
             {
               "amount": "199990",
               "display": "$199.990",
-              "cny": "1292.53"
+              "cny": "1292.25"
             }
           ]
         }
       ],
-      "last_checked_at": "2026-12-13T14:24:42Z",
+      "last_checked_at": "2026-12-14T01:06:17Z",
       "currency": "CLP",
       "unclassified_labels": [
         "100 Credits",
@@ -2405,10 +2411,10 @@
         "2500 Credits",
         "500 Credits"
       ],
-      "source_sha256": "fec9a6130c3a10b08de0c50470573f610635a0b587a56ec942e2d6ead7e35dbb",
+      "source_sha256": "3c7e07f11fa279287ee0b6e5a038823a5535abfa59aeaf6617d3933ef4bc95f6",
       "fingerprint": "40ace29d7e2e481c70d5f77fa9726393639b5a9fd9bf6a42a6a004d3f60c228e",
       "status": "verified",
-      "last_verified_at": "2026-12-13T14:24:42Z",
+      "last_verified_at": "2026-12-14T01:06:17Z",
       "history_baseline": {
         "at": "2026-09-24T02:13:15Z",
         "snapshot": {
@@ -2454,7 +2460,7 @@
             {
               "amount": "24900",
               "display": "$ 24.900,00",
-              "cny": "47.55"
+              "cny": "47.30"
             }
           ]
         },
@@ -2464,12 +2470,12 @@
             {
               "amount": "99900",
               "display": "$ 99.900,00",
-              "cny": "190.79"
+              "cny": "189.78"
             },
             {
               "amount": "999900",
               "display": "$ 999.900,00",
-              "cny": "1909.62"
+              "cny": "1899.56"
             }
           ]
         },
@@ -2479,7 +2485,7 @@
             {
               "amount": "364900",
               "display": "$ 364.900,00",
-              "cny": "696.89"
+              "cny": "693.22"
             }
           ]
         },
@@ -2489,7 +2495,7 @@
             {
               "amount": "999900",
               "display": "$ 999.900,00",
-              "cny": "1909.62"
+              "cny": "1899.56"
             }
           ]
         },
@@ -2499,12 +2505,12 @@
             {
               "amount": "1819900",
               "display": "$ 1.819.900,00",
-              "cny": "3475.67"
+              "cny": "3457.35"
             }
           ]
         }
       ],
-      "last_checked_at": "2026-12-13T14:24:42Z",
+      "last_checked_at": "2026-12-14T01:06:17Z",
       "currency": "COP",
       "unclassified_labels": [
         "100 Credits",
@@ -2512,10 +2518,10 @@
         "1250 Credits",
         "500 Credits"
       ],
-      "source_sha256": "b50b52691a219bb666b594fc7461ce61e333a47bab1dc7e679ef6e6de1d45311",
+      "source_sha256": "e432d0a3be6b921e9f8cd62a5cc34fce95da13eda9107a0d58d488d37d914464",
       "fingerprint": "7763a68e559239ef561a7b2238796936ecd3835ef96a1ee8abe9f2f90eb68681",
       "status": "verified",
-      "last_verified_at": "2026-12-13T14:24:42Z",
+      "last_verified_at": "2026-12-14T01:06:17Z",
       "history_baseline": {
         "at": "2026-09-24T02:13:15Z",
         "snapshot": {
@@ -2561,7 +2567,7 @@
             {
               "amount": "19.9",
               "display": "S/ 19.90",
-              "cny": "38.39"
+              "cny": "38.29"
             }
           ]
         },
@@ -2571,12 +2577,12 @@
             {
               "amount": "79.9",
               "display": "S/ 79.90",
-              "cny": "154.15"
+              "cny": "153.73"
             },
             {
               "amount": "899.9",
               "display": "S/ 899.90",
-              "cny": "1736.13"
+              "cny": "1731.41"
             }
           ]
         },
@@ -2586,7 +2592,7 @@
             {
               "amount": "394.9",
               "display": "S/ 394.90",
-              "cny": "761.86"
+              "cny": "759.79"
             }
           ]
         },
@@ -2596,7 +2602,7 @@
             {
               "amount": "799.9",
               "display": "S/ 799.90",
-              "cny": "1543.20"
+              "cny": "1539.01"
             }
           ]
         },
@@ -2606,12 +2612,12 @@
             {
               "amount": "1969.9",
               "display": "S/ 1,969.90",
-              "cny": "3800.42"
+              "cny": "3790.09"
             }
           ]
         }
       ],
-      "last_checked_at": "2026-12-13T14:24:42Z",
+      "last_checked_at": "2026-12-14T01:06:17Z",
       "currency": "PEN",
       "unclassified_labels": [
         "100 Credits",
@@ -2619,10 +2625,10 @@
         "2500 Credits",
         "500 Credits"
       ],
-      "source_sha256": "26af8193906478ebb1eb6ea96bf759e164c3c46f3d05917c2fa102aa8a09178f",
+      "source_sha256": "6fb3423278327f7a555bb94d0cc67338006c1af42e1d2a267e3d1bf6b091fa0d",
       "fingerprint": "8ceaa1ef3cb6c5b97a8818824c5992f1fea979bba63833da9a0bdbbca12dc6a0",
       "status": "verified",
-      "last_verified_at": "2026-12-13T14:24:42Z",
+      "last_verified_at": "2026-12-14T01:06:17Z",
       "history_baseline": {
         "at": "2026-09-24T02:13:15Z",
         "snapshot": {
@@ -2668,7 +2674,7 @@
             {
               "amount": "8.99",
               "display": "USD 8.99",
-              "cny": "60.19"
+              "cny": "60.12"
             }
           ]
         },
@@ -2678,12 +2684,12 @@
             {
               "amount": "19.99",
               "display": "USD 19.99",
-              "cny": "133.85"
+              "cny": "133.69"
             },
             {
               "amount": "200",
               "display": "USD 200.00",
-              "cny": "1339.12"
+              "cny": "1337.59"
             }
           ]
         },
@@ -2693,7 +2699,7 @@
             {
               "amount": "121.99",
               "display": "USD 121.99",
-              "cny": "816.80"
+              "cny": "815.86"
             }
           ]
         },
@@ -2703,7 +2709,7 @@
             {
               "amount": "200",
               "display": "USD 200.00",
-              "cny": "1339.12"
+              "cny": "1337.59"
             }
           ]
         },
@@ -2713,12 +2719,12 @@
             {
               "amount": "609.99",
               "display": "USD 609.99",
-              "cny": "4084.25"
+              "cny": "4079.59"
             }
           ]
         }
       ],
-      "last_checked_at": "2026-12-13T14:24:42Z",
+      "last_checked_at": "2026-12-14T01:06:17Z",
       "currency": "USD",
       "unclassified_labels": [
         "100 Credits",
@@ -2726,10 +2732,10 @@
         "1250 Credits",
         "500 Credits"
       ],
-      "source_sha256": "50e8009dbbf1fcee14cb736d52ea3ff32d6dd3201df8f7ae5ba46ae12dad49aa",
+      "source_sha256": "4e2f05e6f39fb1afbb90d2e336ec9ff3a241767f6909ee01102607c95a55534a",
       "fingerprint": "7c91f5d2692377d79af46a225c22243b3b39f086b58254629cead83c7a4eae51",
       "status": "verified",
-      "last_verified_at": "2026-12-13T14:24:42Z",
+      "last_verified_at": "2026-12-14T01:06:17Z",
       "history_baseline": {
         "at": "2026-09-24T02:13:15Z",
         "snapshot": {
@@ -2775,7 +2781,7 @@
             {
               "amount": "149.99",
               "display": "R149.99",
-              "cny": "57.49"
+              "cny": "57.45"
             }
           ]
         },
@@ -2785,12 +2791,12 @@
             {
               "amount": "399.99",
               "display": "R399.99",
-              "cny": "153.32"
+              "cny": "153.21"
             },
             {
               "amount": "3999.99",
               "display": "R3,999.99",
-              "cny": "1533.26"
+              "cny": "1532.13"
             }
           ]
         },
@@ -2800,7 +2806,7 @@
             {
               "amount": "1839",
               "display": "R1,839.00",
-              "cny": "704.92"
+              "cny": "704.40"
             }
           ]
         },
@@ -2810,7 +2816,7 @@
             {
               "amount": "3999.99",
               "display": "R3,999.99",
-              "cny": "1533.26"
+              "cny": "1532.13"
             }
           ]
         },
@@ -2820,12 +2826,12 @@
             {
               "amount": "9199",
               "display": "R9,199.00",
-              "cny": "3526.12"
+              "cny": "3523.52"
             }
           ]
         }
       ],
-      "last_checked_at": "2026-12-13T14:24:42Z",
+      "last_checked_at": "2026-12-14T01:06:17Z",
       "currency": "ZAR",
       "unclassified_labels": [
         "100 Credits",
@@ -2833,10 +2839,10 @@
         "2500 Credits",
         "500 Credits"
       ],
-      "source_sha256": "7f06eaaf9d04961f18b0552a1dffe9661bd68f759248c4b8fd60994e995f69db",
+      "source_sha256": "6b843994ccc3f3ef2022e856ec7e7a350113f4bc2c0e90630219d44264203c4f",
       "fingerprint": "c64845b2685938b99b6ac0965b9200d19340de54a729364ff2db867c1b838743",
       "status": "verified",
-      "last_verified_at": "2026-12-13T14:24:42Z",
+      "last_verified_at": "2026-12-14T01:06:17Z",
       "history_baseline": {
         "at": "2026-09-24T02:13:15Z",
         "snapshot": {
@@ -2882,7 +2888,7 @@
             {
               "amount": "249.99",
               "display": "EGP 249.99",
-              "cny": "30.86"
+              "cny": "30.91"
             }
           ]
         },
@@ -2892,12 +2898,12 @@
             {
               "amount": "999.99",
               "display": "EGP 999.99",
-              "cny": "123.44"
+              "cny": "123.64"
             },
             {
               "amount": "9999.99",
               "display": "EGP 9,999.99",
-              "cny": "1234.39"
+              "cny": "1236.41"
             }
           ]
         },
@@ -2907,7 +2913,7 @@
             {
               "amount": "5399.99",
               "display": "EGP 5,399.99",
-              "cny": "666.57"
+              "cny": "667.66"
             }
           ]
         },
@@ -2917,7 +2923,7 @@
             {
               "amount": "9999.99",
               "display": "EGP 9,999.99",
-              "cny": "1234.39"
+              "cny": "1236.41"
             }
           ]
         },
@@ -2927,12 +2933,12 @@
             {
               "amount": "26999.99",
               "display": "EGP 26,999.99",
-              "cny": "3332.85"
+              "cny": "3338.30"
             }
           ]
         }
       ],
-      "last_checked_at": "2026-12-13T14:24:42Z",
+      "last_checked_at": "2026-12-14T01:06:17Z",
       "currency": "EGP",
       "unclassified_labels": [
         "100 Credits",
@@ -2940,10 +2946,10 @@
         "2500 Credits",
         "500 Credits"
       ],
-      "source_sha256": "8050a89aef6a5b737d02baa0a30f60d4f6208657b4e727759375aab6d9f20ac6",
+      "source_sha256": "3f10797945e351ae7b39e1ebb71935fc68e434f7c1b9c2bfabf7596608348d14",
       "fingerprint": "cb65ffa70ac93eb4b52a95adf0b6fb54c46cbdbd99c1e2ff45d8f036c8647ade",
       "status": "verified",
-      "last_verified_at": "2026-12-13T14:24:42Z",
+      "last_verified_at": "2026-12-14T01:06:17Z",
       "history_baseline": {
         "at": "2026-09-24T02:13:15Z",
         "snapshot": {
@@ -2989,7 +2995,7 @@
             {
               "amount": "35",
               "display": "SAR 35.00",
-              "cny": "62.49"
+              "cny": "62.42"
             }
           ]
         },
@@ -2999,12 +3005,12 @@
             {
               "amount": "89.99",
               "display": "SAR 89.99",
-              "cny": "160.68"
+              "cny": "160.49"
             },
             {
               "amount": "899.99",
               "display": "SAR 899.99",
-              "cny": "1606.93"
+              "cny": "1605.09"
             }
           ]
         },
@@ -3014,7 +3020,7 @@
             {
               "amount": "429.99",
               "display": "SAR 429.99",
-              "cny": "767.74"
+              "cny": "766.87"
             }
           ]
         },
@@ -3024,7 +3030,7 @@
             {
               "amount": "899.99",
               "display": "SAR 899.99",
-              "cny": "1606.93"
+              "cny": "1605.09"
             }
           ]
         },
@@ -3034,12 +3040,12 @@
             {
               "amount": "2149.99",
               "display": "SAR 2,149.99",
-              "cny": "3838.79"
+              "cny": "3834.41"
             }
           ]
         }
       ],
-      "last_checked_at": "2026-12-13T14:24:42Z",
+      "last_checked_at": "2026-12-14T01:06:17Z",
       "currency": "SAR",
       "unclassified_labels": [
         "100 Credits",
@@ -3047,10 +3053,10 @@
         "2500 Credits",
         "500 Credits"
       ],
-      "source_sha256": "f39b07aec72b773f572af5101208be226638017e1ab459a51773ea3e31cadf47",
+      "source_sha256": "f3f536f22517dd6fa69342e5c64b67ba8327a755d427e115e5f47363b7407579",
       "fingerprint": "88d73d64d2c288d52d81cfd6f13247d60ef004d429c335eae0b7bb45a003e4f2",
       "status": "verified",
-      "last_verified_at": "2026-12-13T14:24:42Z",
+      "last_verified_at": "2026-12-14T01:06:17Z",
       "history_baseline": {
         "at": "2026-09-24T02:13:15Z",
         "snapshot": {
@@ -3096,7 +3102,7 @@
             {
               "amount": "29.99",
               "display": "AED 29.99",
-              "cny": "54.68"
+              "cny": "54.61"
             }
           ]
         },
@@ -3106,12 +3112,12 @@
             {
               "amount": "79.99",
               "display": "AED 79.99",
-              "cny": "145.84"
+              "cny": "145.67"
             },
             {
               "amount": "799.99",
               "display": "AED 799.99",
-              "cny": "1458.52"
+              "cny": "1456.85"
             }
           ]
         },
@@ -3121,7 +3127,7 @@
             {
               "amount": "384.99",
               "display": "AED 384.99",
-              "cny": "701.90"
+              "cny": "701.10"
             }
           ]
         },
@@ -3131,7 +3137,7 @@
             {
               "amount": "799.99",
               "display": "AED 799.99",
-              "cny": "1458.52"
+              "cny": "1456.85"
             }
           ]
         },
@@ -3141,23 +3147,23 @@
             {
               "amount": "1919.99",
               "display": "AED 1,919.99",
-              "cny": "3500.47"
+              "cny": "3496.48"
             }
           ]
         }
       ],
-      "last_checked_at": "2026-12-13T14:24:42Z",
+      "last_checked_at": "2026-12-14T01:06:17Z",
       "currency": "AED",
       "unclassified_labels": [
         "100 Credits",
-        "125 Credits",
-        "2500 Credits",
+        "1000 Credits",
+        "250 Credits, $10",
         "500 Credits"
       ],
-      "source_sha256": "ea736ceb348e504c76843ad000328346e65f1fb614f597a3975f0e0a867c6973",
+      "source_sha256": "25cfbb0a7e7945ecb4517b8a947374fcf807fa9acdb2f366fa10f96bb853bdde",
       "fingerprint": "d7c0422085b8323cf96094a421dad4d056aef7bc51f8f4dd47012f7ed1fefdcc",
       "status": "verified",
-      "last_verified_at": "2026-12-13T14:24:42Z",
+      "last_verified_at": "2026-12-14T01:06:17Z",
       "history_baseline": {
         "at": "2026-09-24T02:13:15Z",
         "snapshot": {
@@ -3203,7 +3209,7 @@
             {
               "amount": "25",
               "display": "₪25.00",
-              "cny": "50.35"
+              "cny": "50.28"
             }
           ]
         },
@@ -3213,12 +3219,12 @@
             {
               "amount": "69.9",
               "display": "₪69.90",
-              "cny": "140.78"
+              "cny": "140.59"
             },
             {
               "amount": "699.9",
               "display": "₪699.90",
-              "cny": "1409.64"
+              "cny": "1407.74"
             }
           ]
         },
@@ -3228,7 +3234,7 @@
             {
               "amount": "309.9",
               "display": "₪309.90",
-              "cny": "624.16"
+              "cny": "623.32"
             }
           ]
         },
@@ -3238,7 +3244,7 @@
             {
               "amount": "699.9",
               "display": "₪699.90",
-              "cny": "1409.64"
+              "cny": "1407.74"
             }
           ]
         },
@@ -3248,12 +3254,12 @@
             {
               "amount": "1549.9",
               "display": "₪1,549.90",
-              "cny": "3121.58"
+              "cny": "3117.39"
             }
           ]
         }
       ],
-      "last_checked_at": "2026-12-13T14:24:42Z",
+      "last_checked_at": "2026-12-14T01:06:17Z",
       "currency": "ILS",
       "unclassified_labels": [
         "100 Credits",
@@ -3261,10 +3267,10 @@
         "1250 Credits",
         "500 Credits"
       ],
-      "source_sha256": "f534ee893fd163ce4fa6e76a0e920598526f24f821781de57550ad9d499204f6",
+      "source_sha256": "00f41b9c6e0886a12c06c605be4d9d9f40c1eca9ea4e4e87701e37f5f33ed392",
       "fingerprint": "ebf69c564d9d5767415ed0635bae2fec63ee5147c12cedc4caf664fbe6fc66e0",
       "status": "verified",
-      "last_verified_at": "2026-12-13T14:24:42Z",
+      "last_verified_at": "2026-12-14T01:06:17Z",
       "history_baseline": {
         "at": "2026-09-24T02:13:15Z",
         "snapshot": {
@@ -3310,7 +3316,7 @@
             {
               "amount": "29.99",
               "display": "QAR 29.99",
-              "cny": "55.17"
+              "cny": "55.10"
             }
           ]
         },
@@ -3320,12 +3326,12 @@
             {
               "amount": "69.99",
               "display": "QAR 69.99",
-              "cny": "128.74"
+              "cny": "128.60"
             },
             {
               "amount": "699.99",
               "display": "QAR 699.99",
-              "cny": "1287.60"
+              "cny": "1286.13"
             }
           ]
         },
@@ -3335,7 +3341,7 @@
             {
               "amount": "364.99",
               "display": "QAR 364.99",
-              "cny": "671.38"
+              "cny": "670.61"
             }
           ]
         },
@@ -3345,7 +3351,7 @@
             {
               "amount": "699.99",
               "display": "QAR 699.99",
-              "cny": "1287.60"
+              "cny": "1286.13"
             }
           ]
         },
@@ -3355,12 +3361,12 @@
             {
               "amount": "1819.99",
               "display": "QAR 1,819.99",
-              "cny": "3347.78"
+              "cny": "3343.96"
             }
           ]
         }
       ],
-      "last_checked_at": "2026-12-13T14:24:42Z",
+      "last_checked_at": "2026-12-14T01:06:17Z",
       "currency": "QAR",
       "unclassified_labels": [
         "100 Credits",
@@ -3368,10 +3374,10 @@
         "2500 Credits",
         "500 Credits"
       ],
-      "source_sha256": "a4924e947cb5dff249e8bb2696146e3b0fe913208bf438fa06f847626fd34a21",
+      "source_sha256": "7c5753060e9ce7fc0f80dc4ed4d9922161f46e711cdf25f536aad6cb41900ddc",
       "fingerprint": "976e57e73bfb744cd2e6ed42cf09c29620521f9720775d652377724cb11693e2",
       "status": "verified",
-      "last_verified_at": "2026-12-13T14:24:42Z",
+      "last_verified_at": "2026-12-14T01:06:17Z",
       "history_baseline": {
         "at": "2026-09-24T02:13:15Z",
         "snapshot": {
@@ -3417,7 +3423,7 @@
             {
               "amount": "7.99",
               "display": "$7.99",
-              "cny": "53.50"
+              "cny": "53.44"
             }
           ]
         },
@@ -3427,12 +3433,12 @@
             {
               "amount": "19.99",
               "display": "$19.99",
-              "cny": "133.85"
+              "cny": "133.69"
             },
             {
               "amount": "200",
               "display": "$200.00",
-              "cny": "1339.12"
+              "cny": "1337.59"
             }
           ]
         },
@@ -3442,7 +3448,7 @@
             {
               "amount": "100",
               "display": "$100.00",
-              "cny": "669.56"
+              "cny": "668.80"
             }
           ]
         },
@@ -3452,7 +3458,7 @@
             {
               "amount": "200",
               "display": "$200.00",
-              "cny": "1339.12"
+              "cny": "1337.59"
             }
           ]
         },
@@ -3462,12 +3468,12 @@
             {
               "amount": "500",
               "display": "$500.00",
-              "cny": "3347.80"
+              "cny": "3343.98"
             }
           ]
         }
       ],
-      "last_checked_at": "2026-12-13T14:24:42Z",
+      "last_checked_at": "2026-12-14T01:06:17Z",
       "currency": "USD",
       "unclassified_labels": [
         "100 Credits",
@@ -3475,10 +3481,10 @@
         "2500 Credits",
         "500 Credits"
       ],
-      "source_sha256": "53983c378f71d92488ecec981b460079fdd0ea66c85b8d04df0f611383a098ed",
+      "source_sha256": "b771faaa1b8fabd93ca7dafcd2c19f8974f39d4fb073b9b11741b75d0cf5a1a2",
       "fingerprint": "ed63a35b37558c3e540c3f0d43630013cb0232367e8d8de5ac3fb041997e45e1",
       "status": "verified",
-      "last_verified_at": "2026-12-13T14:24:42Z",
+      "last_verified_at": "2026-12-14T01:06:17Z",
       "history_baseline": {
         "at": "2026-09-24T02:13:15Z",
         "snapshot": {
@@ -3524,7 +3530,7 @@
             {
               "amount": "7.99",
               "display": "$7.99",
-              "cny": "53.50"
+              "cny": "53.44"
             }
           ]
         },
@@ -3534,12 +3540,12 @@
             {
               "amount": "19.99",
               "display": "$19.99",
-              "cny": "133.85"
+              "cny": "133.69"
             },
             {
               "amount": "200",
               "display": "$200.00",
-              "cny": "1339.12"
+              "cny": "1337.59"
             }
           ]
         },
@@ -3549,7 +3555,7 @@
             {
               "amount": "109",
               "display": "$109.00",
-              "cny": "729.82"
+              "cny": "728.99"
             }
           ]
         },
@@ -3559,7 +3565,7 @@
             {
               "amount": "200",
               "display": "$200.00",
-              "cny": "1339.12"
+              "cny": "1337.59"
             }
           ]
         },
@@ -3569,12 +3575,12 @@
             {
               "amount": "549.99",
               "display": "$549.99",
-              "cny": "3682.51"
+              "cny": "3678.31"
             }
           ]
         }
       ],
-      "last_checked_at": "2026-12-13T14:24:42Z",
+      "last_checked_at": "2026-12-14T01:06:17Z",
       "currency": "USD",
       "unclassified_labels": [
         "100 Credits",
@@ -3582,10 +3588,10 @@
         "1250 Credits",
         "500 Credits"
       ],
-      "source_sha256": "8050f097f4de0d9f5f9ef9acae0f3b0f8c7f6eac3ddb3cabcf65b62aafc2f5a6",
+      "source_sha256": "3765cc1632b419cc7f8c3b420ee9c1fd7887168995a6432cf262284c9edf2f88",
       "fingerprint": "4e43be5f7e909482a30873be9b67c24e9df1225e4e067de78b56f1731fcc49aa",
       "status": "verified",
-      "last_verified_at": "2026-12-13T14:24:42Z",
+      "last_verified_at": "2026-12-14T01:06:17Z",
       "history_baseline": {
         "at": "2026-09-24T02:13:15Z",
         "snapshot": {
@@ -3631,7 +3637,7 @@
             {
               "amount": "7.99",
               "display": "$7.99",
-              "cny": "53.50"
+              "cny": "53.44"
             }
           ]
         },
@@ -3641,12 +3647,12 @@
             {
               "amount": "19.99",
               "display": "$19.99",
-              "cny": "133.85"
+              "cny": "133.69"
             },
             {
               "amount": "200",
               "display": "$200.00",
-              "cny": "1339.12"
+              "cny": "1337.59"
             }
           ]
         },
@@ -3656,7 +3662,7 @@
             {
               "amount": "104.99",
               "display": "$104.99",
-              "cny": "702.97"
+              "cny": "702.17"
             }
           ]
         },
@@ -3666,7 +3672,7 @@
             {
               "amount": "200",
               "display": "$200.00",
-              "cny": "1339.12"
+              "cny": "1337.59"
             }
           ]
         },
@@ -3676,12 +3682,12 @@
             {
               "amount": "519.99",
               "display": "$519.99",
-              "cny": "3481.65"
+              "cny": "3477.67"
             }
           ]
         }
       ],
-      "last_checked_at": "2026-12-13T14:24:42Z",
+      "last_checked_at": "2026-12-14T01:06:17Z",
       "currency": "USD",
       "unclassified_labels": [
         "100 Credits",
@@ -3689,10 +3695,10 @@
         "1250 Credits",
         "500 Credits"
       ],
-      "source_sha256": "0fcf11ae23d7bba5b29a13d8b435dfffd9ef7716cf7accfc187501ea7b8dd186",
+      "source_sha256": "ea6a3309c90dd930b6ea5084a1e6c2c6ff48296c84c5f9112bb8c51a36572f50",
       "fingerprint": "a7d774fda7b03898867bc4dddeec8ec2ac6ab17df654277e0e3cf75cd576c22f",
       "status": "verified",
-      "last_verified_at": "2026-12-13T14:24:42Z",
+      "last_verified_at": "2026-12-14T01:06:17Z",
       "history_baseline": {
         "at": "2026-09-24T02:13:15Z",
         "snapshot": {
@@ -3738,7 +3744,7 @@
             {
               "amount": "7.99",
               "display": "7,99 €",
-              "cny": "57.74"
+              "cny": "57.65"
             }
           ]
         },
@@ -3748,12 +3754,12 @@
             {
               "amount": "22.99",
               "display": "22,99 €",
-              "cny": "166.15"
+              "cny": "165.88"
             },
             {
               "amount": "229",
               "display": "229,00 €",
-              "cny": "1655.00"
+              "cny": "1652.29"
             }
           ]
         },
@@ -3763,7 +3769,7 @@
             {
               "amount": "102.99",
               "display": "102,99 €",
-              "cny": "744.32"
+              "cny": "743.10"
             }
           ]
         },
@@ -3773,12 +3779,12 @@
             {
               "amount": "229",
               "display": "229,00 €",
-              "cny": "1655.00"
+              "cny": "1652.29"
             }
           ]
         }
       ],
-      "last_checked_at": "2026-12-13T14:24:42Z",
+      "last_checked_at": "2026-12-14T01:06:17Z",
       "currency": "EUR",
       "unclassified_labels": [
         "100 Credits",
@@ -3787,10 +3793,10 @@
         "2500 Credits",
         "500 Credits"
       ],
-      "source_sha256": "b127aef0c0fe6bfd063c02bf6ab779bb81cd33fbfc64044de84d85a7d3d61b95",
+      "source_sha256": "9162e29dfed77739cfe3ae33910d60fbb156b50ff23104dc0ba00ef0e33a0473",
       "fingerprint": "bf071f1f876dc3804fd826eae579325eecdfa427cd614a60d45512c8d85591e3",
       "status": "verified",
-      "last_verified_at": "2026-12-13T14:24:42Z",
+      "last_verified_at": "2026-12-14T01:06:17Z",
       "history_baseline": {
         "at": "2026-09-24T02:13:15Z",
         "snapshot": {
@@ -3836,7 +3842,7 @@
             {
               "amount": "7.99",
               "display": "7,99 €",
-              "cny": "57.74"
+              "cny": "57.65"
             }
           ]
         },
@@ -3846,12 +3852,12 @@
             {
               "amount": "22.99",
               "display": "22,99 €",
-              "cny": "166.15"
+              "cny": "165.88"
             },
             {
               "amount": "229",
               "display": "229,00 €",
-              "cny": "1655.00"
+              "cny": "1652.29"
             }
           ]
         },
@@ -3861,7 +3867,7 @@
             {
               "amount": "102.99",
               "display": "102,99 €",
-              "cny": "744.32"
+              "cny": "743.10"
             }
           ]
         },
@@ -3871,7 +3877,7 @@
             {
               "amount": "229",
               "display": "229,00 €",
-              "cny": "1655.00"
+              "cny": "1652.29"
             }
           ]
         },
@@ -3881,12 +3887,12 @@
             {
               "amount": "509.99",
               "display": "509,99 €",
-              "cny": "3685.75"
+              "cny": "3679.69"
             }
           ]
         }
       ],
-      "last_checked_at": "2026-12-13T14:24:42Z",
+      "last_checked_at": "2026-12-14T01:06:17Z",
       "currency": "EUR",
       "unclassified_labels": [
         "100 Credits",
@@ -3894,10 +3900,10 @@
         "1250 Credits",
         "500 Credits"
       ],
-      "source_sha256": "a2deba32381009bc4d6005e606f83b2841c24ec83e927b085482099606d5ce63",
+      "source_sha256": "a2adaa55623f1bec9e910945bcb1ca116d8175fbb8c5953eb247f348200c0a2f",
       "fingerprint": "df90f51a3715524ed96f5e3e7dab146a4a655de5ddc932d5b879818a4fa80c06",
       "status": "verified",
-      "last_verified_at": "2026-12-13T14:24:42Z",
+      "last_verified_at": "2026-12-14T01:06:17Z",
       "history_baseline": {
         "at": "2026-09-24T02:13:15Z",
         "snapshot": {
@@ -3943,7 +3949,7 @@
             {
               "amount": "7.99",
               "display": "7,99 €",
-              "cny": "57.74"
+              "cny": "57.65"
             }
           ]
         },
@@ -3953,12 +3959,12 @@
             {
               "amount": "22.99",
               "display": "22,99 €",
-              "cny": "166.15"
+              "cny": "165.88"
             },
             {
               "amount": "229",
               "display": "229,00 €",
-              "cny": "1655.00"
+              "cny": "1652.29"
             }
           ]
         },
@@ -3968,7 +3974,7 @@
             {
               "amount": "102.99",
               "display": "102,99 €",
-              "cny": "744.32"
+              "cny": "743.10"
             }
           ]
         },
@@ -3978,7 +3984,7 @@
             {
               "amount": "229",
               "display": "229,00 €",
-              "cny": "1655.00"
+              "cny": "1652.29"
             }
           ]
         },
@@ -3988,12 +3994,12 @@
             {
               "amount": "509.99",
               "display": "509,99 €",
-              "cny": "3685.75"
+              "cny": "3679.69"
             }
           ]
         }
       ],
-      "last_checked_at": "2026-12-13T14:24:42Z",
+      "last_checked_at": "2026-12-14T01:06:17Z",
       "currency": "EUR",
       "unclassified_labels": [
         "100 Credits",
@@ -4001,10 +4007,10 @@
         "2500 Credits",
         "500 Credits"
       ],
-      "source_sha256": "cc8f0ac91532c782c096e1f65df2efa02f6e86ad9069aeceb2db4278c37e8095",
+      "source_sha256": "4fa7de55b96cfd8628657791086e5c2145ce85ef6c07954b4cc606a6dc74a6b9",
       "fingerprint": "df90f51a3715524ed96f5e3e7dab146a4a655de5ddc932d5b879818a4fa80c06",
       "status": "verified",
-      "last_verified_at": "2026-12-13T14:24:42Z",
+      "last_verified_at": "2026-12-14T01:06:17Z",
       "history_baseline": {
         "at": "2026-09-24T02:13:15Z",
         "snapshot": {
@@ -4050,7 +4056,7 @@
             {
               "amount": "7.99",
               "display": "7,99 €",
-              "cny": "57.74"
+              "cny": "57.65"
             }
           ]
         },
@@ -4060,12 +4066,12 @@
             {
               "amount": "22.99",
               "display": "22,99 €",
-              "cny": "166.15"
+              "cny": "165.88"
             },
             {
               "amount": "229",
               "display": "229,00 €",
-              "cny": "1655.00"
+              "cny": "1652.29"
             }
           ]
         },
@@ -4075,7 +4081,7 @@
             {
               "amount": "102.99",
               "display": "102,99 €",
-              "cny": "744.32"
+              "cny": "743.10"
             }
           ]
         },
@@ -4085,7 +4091,7 @@
             {
               "amount": "229",
               "display": "229,00 €",
-              "cny": "1655.00"
+              "cny": "1652.29"
             }
           ]
         },
@@ -4095,23 +4101,23 @@
             {
               "amount": "509.99",
               "display": "509,99 €",
-              "cny": "3685.75"
+              "cny": "3679.69"
             }
           ]
         }
       ],
-      "last_checked_at": "2026-12-13T14:24:42Z",
+      "last_checked_at": "2026-12-14T01:06:17Z",
       "currency": "EUR",
       "unclassified_labels": [
         "100 Credits",
-        "1000 Credits",
-        "250 Credits, $10",
+        "125 Credits",
+        "2500 Credits",
         "500 Credits"
       ],
-      "source_sha256": "4534d65e50e8108cd34ce78952471e0f8cc04e9dd3391139342c6e29fc83107e",
+      "source_sha256": "3fb103913fd3062d0bb28743e55b65cebb4e7dc6ec5e897e412b0a5b3dc5a9c1",
       "fingerprint": "df90f51a3715524ed96f5e3e7dab146a4a655de5ddc932d5b879818a4fa80c06",
       "status": "verified",
-      "last_verified_at": "2026-12-13T14:24:42Z",
+      "last_verified_at": "2026-12-14T01:06:17Z",
       "history_baseline": {
         "at": "2026-09-24T02:13:15Z",
         "snapshot": {
@@ -4157,7 +4163,7 @@
             {
               "amount": "7.99",
               "display": "7,99 €",
-              "cny": "57.74"
+              "cny": "57.65"
             }
           ]
         },
@@ -4167,12 +4173,12 @@
             {
               "amount": "22.99",
               "display": "22,99 €",
-              "cny": "166.15"
+              "cny": "165.88"
             },
             {
               "amount": "229",
               "display": "229,00 €",
-              "cny": "1655.00"
+              "cny": "1652.29"
             }
           ]
         },
@@ -4182,7 +4188,7 @@
             {
               "amount": "102.99",
               "display": "102,99 €",
-              "cny": "744.32"
+              "cny": "743.10"
             }
           ]
         },
@@ -4192,12 +4198,12 @@
             {
               "amount": "229",
               "display": "229,00 €",
-              "cny": "1655.00"
+              "cny": "1652.29"
             }
           ]
         }
       ],
-      "last_checked_at": "2026-12-13T14:24:42Z",
+      "last_checked_at": "2026-12-14T01:06:17Z",
       "currency": "EUR",
       "unclassified_labels": [
         "100 Credits",
@@ -4208,7 +4214,7 @@
       ],
       "source_sha256": "3b6182e7ea75a1cbf85087a11fe08083e5bfbe36c08aa8d4529d50312f370c7b",
       "fingerprint": "bf071f1f876dc3804fd826eae579325eecdfa427cd614a60d45512c8d85591e3",
-      "status": "verified",
+      "status": "pending",
       "last_verified_at": "2026-12-13T14:24:42Z",
       "history_baseline": {
         "at": "2026-09-24T02:13:15Z",
@@ -4242,6 +4248,12 @@
             }
           ]
         }
+      },
+      "pending": {
+        "fingerprint": "df90f51a3715524ed96f5e3e7dab146a4a655de5ddc932d5b879818a4fa80c06",
+        "comparison_fingerprint": "f3edf26c2100c2ce8186704b0e8c1217df82b4d925c5aad7455771741a300930",
+        "since": "2026-12-14T01:06:17Z",
+        "reason": "plan_added"
       }
     },
     {
@@ -4255,7 +4267,7 @@
             {
               "amount": "7.99",
               "display": "€ 7,99",
-              "cny": "57.74"
+              "cny": "57.65"
             }
           ]
         },
@@ -4265,12 +4277,12 @@
             {
               "amount": "22.99",
               "display": "€ 22,99",
-              "cny": "166.15"
+              "cny": "165.88"
             },
             {
               "amount": "229",
               "display": "€ 229,00",
-              "cny": "1655.00"
+              "cny": "1652.29"
             }
           ]
         },
@@ -4280,7 +4292,7 @@
             {
               "amount": "102.99",
               "display": "€ 102,99",
-              "cny": "744.32"
+              "cny": "743.10"
             }
           ]
         },
@@ -4290,12 +4302,12 @@
             {
               "amount": "229",
               "display": "€ 229,00",
-              "cny": "1655.00"
+              "cny": "1652.29"
             }
           ]
         }
       ],
-      "last_checked_at": "2026-12-13T14:24:42Z",
+      "last_checked_at": "2026-12-14T01:06:17Z",
       "currency": "EUR",
       "unclassified_labels": [
         "100 Credits",
@@ -4306,7 +4318,7 @@
       ],
       "source_sha256": "dc02b5d2c166ce675eb8711785cff34fed2e5b29f9969e7b2e19bc5f1ed99928",
       "fingerprint": "bf071f1f876dc3804fd826eae579325eecdfa427cd614a60d45512c8d85591e3",
-      "status": "verified",
+      "status": "pending",
       "last_verified_at": "2026-12-13T14:24:42Z",
       "history_baseline": {
         "at": "2026-09-24T02:13:15Z",
@@ -4340,6 +4352,12 @@
             }
           ]
         }
+      },
+      "pending": {
+        "fingerprint": "df90f51a3715524ed96f5e3e7dab146a4a655de5ddc932d5b879818a4fa80c06",
+        "comparison_fingerprint": "f3edf26c2100c2ce8186704b0e8c1217df82b4d925c5aad7455771741a300930",
+        "since": "2026-12-14T01:06:17Z",
+        "reason": "plan_added"
       }
     },
     {
@@ -4353,7 +4371,7 @@
             {
               "amount": "7.99",
               "display": "7,99 €",
-              "cny": "57.74"
+              "cny": "57.65"
             }
           ]
         },
@@ -4363,12 +4381,12 @@
             {
               "amount": "22.99",
               "display": "22,99 €",
-              "cny": "166.15"
+              "cny": "165.88"
             },
             {
               "amount": "229",
               "display": "229,00 €",
-              "cny": "1655.00"
+              "cny": "1652.29"
             }
           ]
         },
@@ -4378,7 +4396,7 @@
             {
               "amount": "102.99",
               "display": "102,99 €",
-              "cny": "744.32"
+              "cny": "743.10"
             }
           ]
         },
@@ -4388,7 +4406,7 @@
             {
               "amount": "229",
               "display": "229,00 €",
-              "cny": "1655.00"
+              "cny": "1652.29"
             }
           ]
         },
@@ -4398,23 +4416,23 @@
             {
               "amount": "509.99",
               "display": "509,99 €",
-              "cny": "3685.75"
+              "cny": "3679.69"
             }
           ]
         }
       ],
-      "last_checked_at": "2026-12-13T14:24:42Z",
+      "last_checked_at": "2026-12-14T01:06:17Z",
       "currency": "EUR",
       "unclassified_labels": [
         "100 Credits",
         "125 Credits",
-        "2500 Credits",
+        "1250 Credits",
         "500 Credits"
       ],
-      "source_sha256": "e2025f541a5a22d1752690056c3cb03e574c4f2dee42580ceeb0ec01bfcf684b",
+      "source_sha256": "b294dbe394f788b5015ae5c556edbcf66090a4acdcb0f84d9588fd54c7279ca4",
       "fingerprint": "df90f51a3715524ed96f5e3e7dab146a4a655de5ddc932d5b879818a4fa80c06",
       "status": "verified",
-      "last_verified_at": "2026-12-13T14:24:42Z",
+      "last_verified_at": "2026-12-14T01:06:17Z",
       "history_baseline": {
         "at": "2026-09-24T02:13:15Z",
         "snapshot": {
@@ -4460,7 +4478,7 @@
             {
               "amount": "7.99",
               "display": "7,99 €",
-              "cny": "57.74"
+              "cny": "57.65"
             }
           ]
         },
@@ -4470,12 +4488,12 @@
             {
               "amount": "22.99",
               "display": "22,99 €",
-              "cny": "166.15"
+              "cny": "165.88"
             },
             {
               "amount": "229",
               "display": "229,00 €",
-              "cny": "1655.00"
+              "cny": "1652.29"
             }
           ]
         },
@@ -4485,7 +4503,7 @@
             {
               "amount": "102.99",
               "display": "102,99 €",
-              "cny": "744.32"
+              "cny": "743.10"
             }
           ]
         },
@@ -4495,12 +4513,12 @@
             {
               "amount": "229",
               "display": "229,00 €",
-              "cny": "1655.00"
+              "cny": "1652.29"
             }
           ]
         }
       ],
-      "last_checked_at": "2026-12-13T14:24:42Z",
+      "last_checked_at": "2026-12-14T01:06:17Z",
       "currency": "EUR",
       "unclassified_labels": [
         "100 Credits",
@@ -4509,10 +4527,10 @@
         "2500 Credits",
         "500 Credits"
       ],
-      "source_sha256": "176ddec962afd72c4a07331b176f8d5e2a3d7f6a8326a15e619662b74dc07588",
+      "source_sha256": "139d37e6217688eb378662260db3edebb025801634e63f9b49e5a3699f8d6ba2",
       "fingerprint": "bf071f1f876dc3804fd826eae579325eecdfa427cd614a60d45512c8d85591e3",
-      "status": "pending",
-      "last_verified_at": "2026-12-13T01:06:20Z",
+      "status": "verified",
+      "last_verified_at": "2026-12-14T01:06:17Z",
       "history_baseline": {
         "at": "2026-09-24T02:13:15Z",
         "snapshot": {
@@ -4545,12 +4563,6 @@
             }
           ]
         }
-      },
-      "pending": {
-        "fingerprint": "df90f51a3715524ed96f5e3e7dab146a4a655de5ddc932d5b879818a4fa80c06",
-        "comparison_fingerprint": "f3edf26c2100c2ce8186704b0e8c1217df82b4d925c5aad7455771741a300930",
-        "since": "2026-12-13T14:24:42Z",
-        "reason": "plan_added"
       }
     },
     {
@@ -4564,7 +4576,7 @@
             {
               "amount": "7.99",
               "display": "€7.99",
-              "cny": "57.74"
+              "cny": "57.65"
             }
           ]
         },
@@ -4574,12 +4586,12 @@
             {
               "amount": "22.99",
               "display": "€22.99",
-              "cny": "166.15"
+              "cny": "165.88"
             },
             {
               "amount": "229",
               "display": "€229.00",
-              "cny": "1655.00"
+              "cny": "1652.29"
             }
           ]
         },
@@ -4589,7 +4601,7 @@
             {
               "amount": "102.99",
               "display": "€102.99",
-              "cny": "744.32"
+              "cny": "743.10"
             }
           ]
         },
@@ -4599,7 +4611,7 @@
             {
               "amount": "229",
               "display": "€229.00",
-              "cny": "1655.00"
+              "cny": "1652.29"
             }
           ]
         },
@@ -4609,12 +4621,12 @@
             {
               "amount": "509.99",
               "display": "€509.99",
-              "cny": "3685.75"
+              "cny": "3679.69"
             }
           ]
         }
       ],
-      "last_checked_at": "2026-12-13T14:24:42Z",
+      "last_checked_at": "2026-12-14T01:06:17Z",
       "currency": "EUR",
       "unclassified_labels": [
         "100 Credits",
@@ -4622,10 +4634,10 @@
         "2500 Credits",
         "500 Credits"
       ],
-      "source_sha256": "3b7c7e71b9f0433b3c9adebb48fa89409efa6fc32116680696d609cf5a03ab73",
+      "source_sha256": "11e66b39ab284547358dfd0ea997b16809322b5d04b3cffefa5d61edf52dcd74",
       "fingerprint": "df90f51a3715524ed96f5e3e7dab146a4a655de5ddc932d5b879818a4fa80c06",
       "status": "verified",
-      "last_verified_at": "2026-12-13T14:24:42Z",
+      "last_verified_at": "2026-12-14T01:06:17Z",
       "history_baseline": {
         "at": "2026-09-24T02:13:15Z",
         "snapshot": {
@@ -4671,7 +4683,7 @@
             {
               "amount": "7.99",
               "display": "7,99 €",
-              "cny": "57.74"
+              "cny": "57.65"
             }
           ]
         },
@@ -4681,12 +4693,12 @@
             {
               "amount": "22.99",
               "display": "22,99 €",
-              "cny": "166.15"
+              "cny": "165.88"
             },
             {
               "amount": "229",
               "display": "229,00 €",
-              "cny": "1655.00"
+              "cny": "1652.29"
             }
           ]
         },
@@ -4696,7 +4708,7 @@
             {
               "amount": "102.99",
               "display": "102,99 €",
-              "cny": "744.32"
+              "cny": "743.10"
             }
           ]
         },
@@ -4706,12 +4718,12 @@
             {
               "amount": "229",
               "display": "229,00 €",
-              "cny": "1655.00"
+              "cny": "1652.29"
             }
           ]
         }
       ],
-      "last_checked_at": "2026-12-13T14:24:42Z",
+      "last_checked_at": "2026-12-14T01:06:17Z",
       "currency": "EUR",
       "unclassified_labels": [
         "100 Credits",
@@ -4720,10 +4732,10 @@
         "2500 Credits",
         "500 Credits"
       ],
-      "source_sha256": "0b2016fd1877bfede3b5c24eb3187cc1ebcd721880997df57a7a47503932e593",
+      "source_sha256": "4720da1bc8c58404c2d9d978dd26f9558bdb35a78a412977ca194724289b5992",
       "fingerprint": "bf071f1f876dc3804fd826eae579325eecdfa427cd614a60d45512c8d85591e3",
       "status": "verified",
-      "last_verified_at": "2026-12-13T14:24:42Z",
+      "last_verified_at": "2026-12-14T01:06:17Z",
       "history_baseline": {
         "at": "2026-09-24T02:13:15Z",
         "snapshot": {
@@ -4769,7 +4781,7 @@
             {
               "amount": "7.99",
               "display": "7,99 €",
-              "cny": "57.74"
+              "cny": "57.65"
             }
           ]
         },
@@ -4779,12 +4791,12 @@
             {
               "amount": "22.99",
               "display": "22,99 €",
-              "cny": "166.15"
+              "cny": "165.88"
             },
             {
               "amount": "229",
               "display": "229,00 €",
-              "cny": "1655.00"
+              "cny": "1652.29"
             }
           ]
         },
@@ -4794,7 +4806,7 @@
             {
               "amount": "102.99",
               "display": "102,99 €",
-              "cny": "744.32"
+              "cny": "743.10"
             }
           ]
         },
@@ -4804,7 +4816,7 @@
             {
               "amount": "229",
               "display": "229,00 €",
-              "cny": "1655.00"
+              "cny": "1652.29"
             }
           ]
         },
@@ -4814,12 +4826,12 @@
             {
               "amount": "509.99",
               "display": "509,99 €",
-              "cny": "3685.75"
+              "cny": "3679.69"
             }
           ]
         }
       ],
-      "last_checked_at": "2026-12-13T14:24:42Z",
+      "last_checked_at": "2026-12-14T01:06:17Z",
       "currency": "EUR",
       "unclassified_labels": [
         "100 Credits",
@@ -4827,10 +4839,10 @@
         "2500 Credits",
         "500 Credits"
       ],
-      "source_sha256": "63cbaf8968317727a5d4d3b804a6ec95160e413b766c978bdc0a8d2b36cd3ce6",
+      "source_sha256": "99d43298f957d8bfb8419397c6fbafe5c0e082eacb4b8d5d2126e48a934f7473",
       "fingerprint": "df90f51a3715524ed96f5e3e7dab146a4a655de5ddc932d5b879818a4fa80c06",
       "status": "verified",
-      "last_verified_at": "2026-12-13T14:24:42Z",
+      "last_verified_at": "2026-12-14T01:06:17Z",
       "history_baseline": {
         "at": "2026-09-24T02:13:15Z",
         "snapshot": {
@@ -4876,7 +4888,7 @@
             {
               "amount": "200",
               "display": "200,00 Kč",
-              "cny": "59.03"
+              "cny": "58.94"
             }
           ]
         },
@@ -4886,12 +4898,12 @@
             {
               "amount": "499",
               "display": "499,00 Kč",
-              "cny": "147.27"
+              "cny": "147.07"
             },
             {
               "amount": "4990",
               "display": "4 990,00 Kč",
-              "cny": "1472.74"
+              "cny": "1470.66"
             }
           ]
         },
@@ -4901,7 +4913,7 @@
             {
               "amount": "2490",
               "display": "2 490,00 Kč",
-              "cny": "734.89"
+              "cny": "733.85"
             }
           ]
         },
@@ -4911,7 +4923,7 @@
             {
               "amount": "4990",
               "display": "4 990,00 Kč",
-              "cny": "1472.74"
+              "cny": "1470.66"
             }
           ]
         },
@@ -4921,12 +4933,12 @@
             {
               "amount": "12390",
               "display": "12 390,00 Kč",
-              "cny": "3656.77"
+              "cny": "3651.59"
             }
           ]
         }
       ],
-      "last_checked_at": "2026-12-13T14:24:42Z",
+      "last_checked_at": "2026-12-14T01:06:17Z",
       "currency": "CZK",
       "unclassified_labels": [
         "100 Credits",
@@ -4934,10 +4946,10 @@
         "1250 Credits",
         "500 Credits"
       ],
-      "source_sha256": "0b42a84f805aaf39faaec0fcb4645c17bb5d739d16b65f063072c69704513051",
+      "source_sha256": "cade8d0e996b7a1f1ffbc061e77b58d285e7ca309a29367e87d139823dbee4f2",
       "fingerprint": "15abe03a1e91df654c6660559c8e1407aa0f2f20fe3a64caaa781382d1a80263",
       "status": "verified",
-      "last_verified_at": "2026-12-13T14:24:42Z",
+      "last_verified_at": "2026-12-14T01:06:17Z",
       "history_baseline": {
         "at": "2026-09-24T02:13:15Z",
         "snapshot": {
@@ -4983,7 +4995,7 @@
             {
               "amount": "34.99",
               "display": "34,99 zł",
-              "cny": "56.60"
+              "cny": "56.50"
             }
           ]
         },
@@ -4993,12 +5005,12 @@
             {
               "amount": "99.99",
               "display": "99,99 zł",
-              "cny": "161.76"
+              "cny": "161.47"
             },
             {
               "amount": "999.99",
               "display": "999,99 zł",
-              "cny": "1617.71"
+              "cny": "1614.86"
             }
           ]
         },
@@ -5008,7 +5020,7 @@
             {
               "amount": "439",
               "display": "439,00 zł",
-              "cny": "710.18"
+              "cny": "708.93"
             }
           ]
         },
@@ -5018,7 +5030,7 @@
             {
               "amount": "999.99",
               "display": "999,99 zł",
-              "cny": "1617.71"
+              "cny": "1614.86"
             }
           ]
         },
@@ -5028,12 +5040,12 @@
             {
               "amount": "2199",
               "display": "2 199,00 zł",
-              "cny": "3557.37"
+              "cny": "3551.12"
             }
           ]
         }
       ],
-      "last_checked_at": "2026-12-13T14:24:42Z",
+      "last_checked_at": "2026-12-14T01:06:17Z",
       "currency": "PLN",
       "unclassified_labels": [
         "100 Credits",
@@ -5041,10 +5053,10 @@
         "2500 Credits",
         "500 Credits"
       ],
-      "source_sha256": "e81e6e29e9c9bfa5c9614c3dcb3d33f21ca759e2a4f43462ded5ad7e06c88ef3",
+      "source_sha256": "87a39ccbc301dfc3327c378d64193f919cabfabdee6e375804574bc5930af427",
       "fingerprint": "dbef0519a62a075b104f2493820d0a802e5d9911b627f7a9061d1c2c91581dba",
       "status": "verified",
-      "last_verified_at": "2026-12-13T14:24:42Z",
+      "last_verified_at": "2026-12-14T01:06:17Z",
       "history_baseline": {
         "at": "2026-09-24T02:13:15Z",
         "snapshot": {
@@ -5090,7 +5102,7 @@
             {
               "amount": "29.99",
               "display": "29,99 lei",
-              "cny": "40.66"
+              "cny": "40.57"
             }
           ]
         },
@@ -5100,12 +5112,12 @@
             {
               "amount": "99.99",
               "display": "99,99 lei",
-              "cny": "135.56"
+              "cny": "135.28"
             },
             {
               "amount": "999.99",
               "display": "999,99 lei",
-              "cny": "1355.73"
+              "cny": "1352.88"
             }
           ]
         },
@@ -5115,7 +5127,7 @@
             {
               "amount": "519.99",
               "display": "519,99 lei",
-              "cny": "704.97"
+              "cny": "703.49"
             }
           ]
         },
@@ -5125,7 +5137,7 @@
             {
               "amount": "999.99",
               "display": "999,99 lei",
-              "cny": "1355.73"
+              "cny": "1352.88"
             }
           ]
         },
@@ -5135,12 +5147,12 @@
             {
               "amount": "2599.99",
               "display": "2 599,99 lei",
-              "cny": "3524.91"
+              "cny": "3517.52"
             }
           ]
         }
       ],
-      "last_checked_at": "2026-12-13T14:24:42Z",
+      "last_checked_at": "2026-12-14T01:06:17Z",
       "currency": "RON",
       "unclassified_labels": [
         "100 Credits",
@@ -5148,10 +5160,10 @@
         "2500 Credits",
         "500 Credits"
       ],
-      "source_sha256": "06c4ab100962eabb1b570017800bbb14d54009570a46175422786ffdc448f84c",
+      "source_sha256": "9fff612f8441aa2105737ac53b2ba5834ee7aea6e0f75a54f8df2061db350658",
       "fingerprint": "981ca6274eb15df3a78665fda9ee5d2293435a06daa5d77ceacb3675bbadb60f",
       "status": "verified",
-      "last_verified_at": "2026-12-13T14:24:42Z",
+      "last_verified_at": "2026-12-14T01:06:17Z",
       "history_baseline": {
         "at": "2026-09-24T02:13:15Z",
         "snapshot": {
@@ -5197,7 +5209,7 @@
             {
               "amount": "2990",
               "display": "HUF2,990.00",
-              "cny": "58.75"
+              "cny": "58.66"
             }
           ]
         },
@@ -5207,12 +5219,12 @@
             {
               "amount": "8990",
               "display": "HUF8,990.00",
-              "cny": "176.64"
+              "cny": "176.38"
             },
             {
               "amount": "89990",
               "display": "HUF89,990.00",
-              "cny": "1768.16"
+              "cny": "1765.53"
             }
           ]
         },
@@ -5222,7 +5234,7 @@
             {
               "amount": "40490",
               "display": "HUF40,490.00",
-              "cny": "795.56"
+              "cny": "794.38"
             }
           ]
         },
@@ -5232,7 +5244,7 @@
             {
               "amount": "89990",
               "display": "HUF89,990.00",
-              "cny": "1768.16"
+              "cny": "1765.53"
             }
           ]
         },
@@ -5242,12 +5254,12 @@
             {
               "amount": "199990",
               "display": "HUF199,990.00",
-              "cny": "3929.48"
+              "cny": "3923.63"
             }
           ]
         }
       ],
-      "last_checked_at": "2026-12-13T14:24:42Z",
+      "last_checked_at": "2026-12-14T01:06:17Z",
       "currency": "HUF",
       "unclassified_labels": [
         "100 Credits",
@@ -5255,10 +5267,10 @@
         "2500 Credits",
         "500 Credits"
       ],
-      "source_sha256": "db0ee20970e0898559a2aa52a6e2de190880989f2ba766ca4c4db2ea8516f4b5",
+      "source_sha256": "51fd8ff4ca681ea35e354686a513874b19a3a7f36fd57f2e340166c72d81331f",
       "fingerprint": "48819bf4878f0d60ec375915f60b84b60c22a19659c72ed912d37c454da95575",
       "status": "verified",
-      "last_verified_at": "2026-12-13T14:24:42Z",
+      "last_verified_at": "2026-12-14T01:06:17Z",
       "history_baseline": {
         "at": "2026-09-24T02:13:15Z",
         "snapshot": {
@@ -5304,7 +5316,7 @@
             {
               "amount": "85",
               "display": "85,00 kr",
-              "cny": "54.47"
+              "cny": "54.43"
             }
           ]
         },
@@ -5314,12 +5326,12 @@
             {
               "amount": "249",
               "display": "249,00 kr",
-              "cny": "159.56"
+              "cny": "159.43"
             },
             {
               "amount": "2495",
               "display": "2 495,00 kr",
-              "cny": "1598.83"
+              "cny": "1597.54"
             }
           ]
         },
@@ -5329,7 +5341,7 @@
             {
               "amount": "1120",
               "display": "1 120,00 kr",
-              "cny": "717.71"
+              "cny": "717.13"
             }
           ]
         },
@@ -5339,7 +5351,7 @@
             {
               "amount": "2495",
               "display": "2 495,00 kr",
-              "cny": "1598.83"
+              "cny": "1597.54"
             }
           ]
         },
@@ -5349,12 +5361,12 @@
             {
               "amount": "5599",
               "display": "5 599,00 kr",
-              "cny": "3587.92"
+              "cny": "3585.03"
             }
           ]
         }
       ],
-      "last_checked_at": "2026-12-13T14:24:42Z",
+      "last_checked_at": "2026-12-14T01:06:17Z",
       "currency": "SEK",
       "unclassified_labels": [
         "100 Credits",
@@ -5362,10 +5374,10 @@
         "2500 Credits",
         "500 Credits"
       ],
-      "source_sha256": "3f3f499fb97fe575d19b879535ca3be1acae4d84bff0c873d6cd11a7d67cc60f",
+      "source_sha256": "0ce2653aedb69ffd7660556b830aff6d79e4432fc8d5bb6924c06b0dd60a2969",
       "fingerprint": "d9c89fa61cf30ac72c6e0e33ebcb2888057c7e23589bdf6b0ffbf4dc99d6f146",
       "status": "verified",
-      "last_verified_at": "2026-12-13T14:24:42Z",
+      "last_verified_at": "2026-12-14T01:06:17Z",
       "history_baseline": {
         "at": "2026-09-24T02:13:15Z",
         "snapshot": {
@@ -5411,7 +5423,7 @@
             {
               "amount": "99",
               "display": "99,00 kr",
-              "cny": "66.58"
+              "cny": "66.46"
             }
           ]
         },
@@ -5421,12 +5433,12 @@
             {
               "amount": "249",
               "display": "249,00 kr",
-              "cny": "167.47"
+              "cny": "167.15"
             },
             {
               "amount": "2490",
               "display": "2.490,00 kr",
-              "cny": "1674.67"
+              "cny": "1671.51"
             }
           ]
         },
@@ -5436,7 +5448,7 @@
             {
               "amount": "1190",
               "display": "1.190,00 kr",
-              "cny": "800.35"
+              "cny": "798.83"
             }
           ]
         },
@@ -5446,7 +5458,7 @@
             {
               "amount": "2490",
               "display": "2.490,00 kr",
-              "cny": "1674.67"
+              "cny": "1671.51"
             }
           ]
         },
@@ -5456,12 +5468,12 @@
             {
               "amount": "5899",
               "display": "5.899,00 kr",
-              "cny": "3967.43"
+              "cny": "3959.93"
             }
           ]
         }
       ],
-      "last_checked_at": "2026-12-13T14:24:42Z",
+      "last_checked_at": "2026-12-14T01:06:17Z",
       "currency": "NOK",
       "unclassified_labels": [
         "100 Credits",
@@ -5469,10 +5481,10 @@
         "1250 Credits",
         "500 Credits"
       ],
-      "source_sha256": "a571e2650f44396031de405ae12e555b85e5d5aa8b1f856b023014e1145bcffe",
+      "source_sha256": "8f527e9962e1d904c137b25cf148f38e25270612875a49ebc146c0b054caa66d",
       "fingerprint": "9aa797486a42904774ebfa052ab22ee81ae0fcc11e676fdff43db708727cf29a",
       "status": "verified",
-      "last_verified_at": "2026-12-13T14:24:42Z",
+      "last_verified_at": "2026-12-14T01:06:17Z",
       "history_baseline": {
         "at": "2026-09-24T02:13:15Z",
         "snapshot": {
@@ -5518,7 +5530,7 @@
             {
               "amount": "64",
               "display": "64,00 kr",
-              "cny": "62.00"
+              "cny": "61.84"
             }
           ]
         },
@@ -5528,12 +5540,12 @@
             {
               "amount": "179",
               "display": "179,00 kr",
-              "cny": "173.40"
+              "cny": "172.95"
             },
             {
               "amount": "1799",
               "display": "1.799,00 kr",
-              "cny": "1742.73"
+              "cny": "1738.23"
             }
           ]
         },
@@ -5543,7 +5555,7 @@
             {
               "amount": "789",
               "display": "789,00 kr",
-              "cny": "764.32"
+              "cny": "762.35"
             }
           ]
         },
@@ -5553,7 +5565,7 @@
             {
               "amount": "1799",
               "display": "1.799,00 kr",
-              "cny": "1742.73"
+              "cny": "1738.23"
             }
           ]
         },
@@ -5563,12 +5575,12 @@
             {
               "amount": "3899",
               "display": "3.899,00 kr",
-              "cny": "3777.04"
+              "cny": "3767.28"
             }
           ]
         }
       ],
-      "last_checked_at": "2026-12-13T14:24:42Z",
+      "last_checked_at": "2026-12-14T01:06:17Z",
       "currency": "DKK",
       "unclassified_labels": [
         "100 Credits",
@@ -5576,10 +5588,10 @@
         "2500 Credits",
         "500 Credits"
       ],
-      "source_sha256": "844c41826b37b3c6bd8b7200b1be02cb34bdeaad1a7f4774e2b92cfa40b27681",
+      "source_sha256": "bee833bcb453344e21fc8f8bdff65698fa86ca21ba5cafb9b760f1575aa4e9a7",
       "fingerprint": "a85dacb68f294c8007495c977e00b09b5f40b1573921f691834eac491ce83211",
       "status": "verified",
-      "last_verified_at": "2026-12-13T14:24:42Z",
+      "last_verified_at": "2026-12-14T01:06:17Z",
       "history_baseline": {
         "at": "2026-09-24T02:13:15Z",
         "snapshot": {
@@ -5625,7 +5637,7 @@
             {
               "amount": "7",
               "display": "CHF 7.00",
-              "cny": "54.35"
+              "cny": "54.28"
             }
           ]
         },
@@ -5635,12 +5647,12 @@
             {
               "amount": "20",
               "display": "CHF 20.00",
-              "cny": "155.29"
+              "cny": "155.10"
             },
             {
               "amount": "200",
               "display": "CHF 200.00",
-              "cny": "1552.92"
+              "cny": "1550.98"
             }
           ]
         },
@@ -5650,7 +5662,7 @@
             {
               "amount": "83",
               "display": "CHF 83.00",
-              "cny": "644.46"
+              "cny": "643.66"
             }
           ]
         },
@@ -5660,7 +5672,7 @@
             {
               "amount": "200",
               "display": "CHF 200.00",
-              "cny": "1552.92"
+              "cny": "1550.98"
             }
           ]
         },
@@ -5670,12 +5682,12 @@
             {
               "amount": "415",
               "display": "CHF 415.00",
-              "cny": "3222.30"
+              "cny": "3218.28"
             }
           ]
         }
       ],
-      "last_checked_at": "2026-12-13T14:24:42Z",
+      "last_checked_at": "2026-12-14T01:06:17Z",
       "currency": "CHF",
       "unclassified_labels": [
         "100 Credits",
@@ -5683,10 +5695,10 @@
         "2500 Credits",
         "500 Credits"
       ],
-      "source_sha256": "df97d7a99459f11de9a9675c309d7d6d2c2228809fcc6f91f4db10580c90b95d",
+      "source_sha256": "a6a32d03f2c129088c882d4884854f826ee095a468c7a24d1207a8844f94df7b",
       "fingerprint": "8afcef3a7b8272618fa05d3ca93221984ad2c11af9e42883b041cf17d050b201",
       "status": "verified",
-      "last_verified_at": "2026-12-13T14:24:42Z",
+      "last_verified_at": "2026-12-14T01:06:17Z",
       "history_baseline": {
         "at": "2026-09-24T02:13:15Z",
         "snapshot": {
@@ -5732,7 +5744,7 @@
             {
               "amount": "6.99",
               "display": "6,99 USD",
-              "cny": "46.80"
+              "cny": "46.75"
             }
           ]
         },
@@ -5742,12 +5754,12 @@
             {
               "amount": "22.99",
               "display": "22,99 USD",
-              "cny": "153.93"
+              "cny": "153.76"
             },
             {
               "amount": "250",
               "display": "250,00 USD",
-              "cny": "1673.90"
+              "cny": "1671.99"
             }
           ]
         },
@@ -5757,7 +5769,7 @@
             {
               "amount": "119",
               "display": "119,00 USD",
-              "cny": "796.78"
+              "cny": "795.87"
             }
           ]
         },
@@ -5767,7 +5779,7 @@
             {
               "amount": "250",
               "display": "250,00 USD",
-              "cny": "1673.90"
+              "cny": "1671.99"
             }
           ]
         },
@@ -5777,12 +5789,12 @@
             {
               "amount": "599",
               "display": "599,00 USD",
-              "cny": "4010.66"
+              "cny": "4006.08"
             }
           ]
         }
       ],
-      "last_checked_at": "2026-12-13T14:24:42Z",
+      "last_checked_at": "2026-12-14T01:06:17Z",
       "currency": "USD",
       "unclassified_labels": [
         "100 Credits",
@@ -5790,10 +5802,10 @@
         "2500 Credits",
         "500 Credits"
       ],
-      "source_sha256": "b5a29bfddb25071e661ab6244e5453b115c1fd71b690a109ef1d3c01309a797c",
+      "source_sha256": "a8d0de11ec48403998c87ad3819672f8dbf9cec40304206cf3bb97436f1e046b",
       "fingerprint": "042a794d4a4736eea87f67e3956175bea799cacd9b4b403160e57c1a98d4fb85",
       "status": "verified",
-      "last_verified_at": "2026-12-13T14:24:42Z",
+      "last_verified_at": "2026-12-14T01:06:17Z",
       "history_baseline": {
         "at": "2026-09-24T02:13:15Z",
         "snapshot": {
@@ -5839,7 +5851,7 @@
             {
               "amount": "3390",
               "display": "3,390.00₸",
-              "cny": "48.26"
+              "cny": "48.15"
             }
           ]
         },
@@ -5849,12 +5861,12 @@
             {
               "amount": "9990",
               "display": "9,990.00₸",
-              "cny": "142.23"
+              "cny": "141.89"
             },
             {
               "amount": "99990",
               "display": "99,990.00₸",
-              "cny": "1423.55"
+              "cny": "1420.17"
             }
           ]
         },
@@ -5864,7 +5876,7 @@
             {
               "amount": "54990",
               "display": "54,990.00₸",
-              "cny": "782.89"
+              "cny": "781.03"
             }
           ]
         },
@@ -5874,7 +5886,7 @@
             {
               "amount": "99990",
               "display": "99,990.00₸",
-              "cny": "1423.55"
+              "cny": "1420.17"
             }
           ]
         },
@@ -5884,23 +5896,23 @@
             {
               "amount": "274990",
               "display": "274,990.00₸",
-              "cny": "3915.01"
+              "cny": "3905.70"
             }
           ]
         }
       ],
-      "last_checked_at": "2026-12-13T14:24:42Z",
+      "last_checked_at": "2026-12-14T01:06:17Z",
       "currency": "KZT",
       "unclassified_labels": [
         "100 Credits",
         "125 Credits",
-        "1250 Credits",
+        "2500 Credits",
         "500 Credits"
       ],
-      "source_sha256": "22b521089e9cacd3b8591871164f495543fcd2b7fae693f3c9d96c1b421a479e",
+      "source_sha256": "05bc0c9b41ad6e8605df23fa26a5f7798052043ccaa01e3c03d0a9f391778c85",
       "fingerprint": "825f9a6be43a75a8fa48d2434d9972190bcdfd34c4f535d45e3d63f13e52a197",
       "status": "verified",
-      "last_verified_at": "2026-12-13T14:24:42Z",
+      "last_verified_at": "2026-12-14T01:06:17Z",
       "history_baseline": {
         "at": "2026-09-24T02:13:15Z",
         "snapshot": {
@@ -5946,7 +5958,7 @@
             {
               "amount": "6900",
               "display": "₦ 6,900.00",
-              "cny": "33.31"
+              "cny": "33.50"
             }
           ]
         },
@@ -5956,12 +5968,12 @@
             {
               "amount": "31500",
               "display": "₦ 31,500.00",
-              "cny": "152.07"
+              "cny": "152.94"
             },
             {
               "amount": "299900",
               "display": "₦ 299,900.00",
-              "cny": "1447.84"
+              "cny": "1456.13"
             }
           ]
         },
@@ -5971,7 +5983,7 @@
             {
               "amount": "144900",
               "display": "₦ 144,900.00",
-              "cny": "699.54"
+              "cny": "703.54"
             }
           ]
         },
@@ -5981,7 +5993,7 @@
             {
               "amount": "299900",
               "display": "₦ 299,900.00",
-              "cny": "1447.84"
+              "cny": "1456.13"
             }
           ]
         },
@@ -5991,12 +6003,12 @@
             {
               "amount": "699900",
               "display": "₦ 699,900.00",
-              "cny": "3378.94"
+              "cny": "3398.28"
             }
           ]
         }
       ],
-      "last_checked_at": "2026-12-13T14:24:42Z",
+      "last_checked_at": "2026-12-14T01:06:17Z",
       "currency": "NGN",
       "unclassified_labels": [
         "100 Credits",
@@ -6004,10 +6016,10 @@
         "1250 Credits",
         "500 Credits"
       ],
-      "source_sha256": "537a06bed2ab138cd384694500760a88ebaa7a7216650569765eec378ea435df",
+      "source_sha256": "35b8507d649f9f3c028ac940dbb3d81b254728ba5d0252a85283befeffa104c3",
       "fingerprint": "264ffa5f433899266cbd5f47282a9abd1777b135ec426004ab6e87f5aa2f23c3",
       "status": "verified",
-      "last_verified_at": "2026-12-13T14:24:42Z",
+      "last_verified_at": "2026-12-14T01:06:17Z",
       "history_baseline": {
         "at": "2026-09-24T02:13:15Z",
         "snapshot": {
@@ -6053,7 +6065,7 @@
             {
               "amount": "5.99",
               "display": "USD 5.99",
-              "cny": "40.11"
+              "cny": "40.06"
             }
           ]
         },
@@ -6063,12 +6075,12 @@
             {
               "amount": "22.99",
               "display": "USD 22.99",
-              "cny": "153.93"
+              "cny": "153.76"
             },
             {
               "amount": "250",
               "display": "USD 250.00",
-              "cny": "1673.90"
+              "cny": "1671.99"
             }
           ]
         },
@@ -6078,7 +6090,7 @@
             {
               "amount": "115.99",
               "display": "USD 115.99",
-              "cny": "776.62"
+              "cny": "775.74"
             }
           ]
         },
@@ -6088,7 +6100,7 @@
             {
               "amount": "250",
               "display": "USD 250.00",
-              "cny": "1673.90"
+              "cny": "1671.99"
             }
           ]
         },
@@ -6098,12 +6110,12 @@
             {
               "amount": "579.99",
               "display": "USD 579.99",
-              "cny": "3883.38"
+              "cny": "3878.95"
             }
           ]
         }
       ],
-      "last_checked_at": "2026-12-13T14:24:42Z",
+      "last_checked_at": "2026-12-14T01:06:17Z",
       "currency": "USD",
       "unclassified_labels": [
         "100 Credits",
@@ -6111,10 +6123,10 @@
         "1250 Credits",
         "500 Credits"
       ],
-      "source_sha256": "00a83c819a0ef859c09d9881644c7f3446908a0a72b515103dfded7ff4cb820f",
+      "source_sha256": "6959f61cd3dd4535e9a738880989b829bcd47a692258a5783afcb52e0fbda0d8",
       "fingerprint": "46ebf53dd348d38221028d4b4adffc802dbf9576a5f7e4211f1d152b32fa5c45",
       "status": "verified",
-      "last_verified_at": "2026-12-13T14:24:42Z",
+      "last_verified_at": "2026-12-14T01:06:17Z",
       "history_baseline": {
         "at": "2026-09-24T02:13:15Z",
         "snapshot": {
@@ -6160,7 +6172,7 @@
             {
               "amount": "5.99",
               "display": "$5.99",
-              "cny": "40.11"
+              "cny": "40.06"
             }
           ]
         },
@@ -6170,12 +6182,12 @@
             {
               "amount": "19.99",
               "display": "$19.99",
-              "cny": "133.85"
+              "cny": "133.69"
             },
             {
               "amount": "200",
               "display": "$200.00",
-              "cny": "1339.12"
+              "cny": "1337.59"
             }
           ]
         },
@@ -6185,7 +6197,7 @@
             {
               "amount": "100",
               "display": "$100.00",
-              "cny": "669.56"
+              "cny": "668.80"
             }
           ]
         },
@@ -6195,7 +6207,7 @@
             {
               "amount": "200",
               "display": "$200.00",
-              "cny": "1339.12"
+              "cny": "1337.59"
             }
           ]
         },
@@ -6205,12 +6217,12 @@
             {
               "amount": "500",
               "display": "$500.00",
-              "cny": "3347.80"
+              "cny": "3343.98"
             }
           ]
         }
       ],
-      "last_checked_at": "2026-12-13T14:24:42Z",
+      "last_checked_at": "2026-12-14T01:06:17Z",
       "currency": "USD",
       "unclassified_labels": [
         "100 Credits",
@@ -6218,10 +6230,10 @@
         "1250 Credits",
         "500 Credits"
       ],
-      "source_sha256": "44aa3d915de36ba560ee85bc61a3e996768a6826ff1b233aaa185d34356e4446",
+      "source_sha256": "7daad8a2d14f63d53a2e6122420749de7a6191734fbbdbf4f7d268f602f8ea2b",
       "fingerprint": "23af09300c1e5718fcfab3cab7dae274bf44fe3425fbfa4e4412954f6ccf6c04",
       "status": "verified",
-      "last_verified_at": "2026-12-13T14:24:42Z",
+      "last_verified_at": "2026-12-14T01:06:17Z",
       "history_baseline": {
         "at": "2026-09-24T02:13:15Z",
         "snapshot": {
@@ -6259,48 +6271,48 @@
   ],
   "fx": {
     "source_url": "https://open.er-api.com/v6/latest/USD",
-    "updated_at": "2026-12-13T00:02:32Z",
+    "updated_at": "2026-12-14T00:02:31Z",
     "rates": {
       "AED": "3.6725",
-      "AUD": "1.533816",
-      "BRL": "5.757748",
-      "CAD": "1.436977",
-      "CHF": "0.862325",
-      "CLP": "1035.992619",
-      "CNY": "6.6956",
-      "COP": "3505.89134",
-      "CZK": "22.686295",
-      "DKK": "6.911806",
-      "EGP": "54.242194",
-      "EUR": "0.926458",
-      "GBP": "0.773791",
-      "HUF": "340.771271",
-      "IDR": "18408.228629",
-      "ILS": "3.324437",
-      "INR": "92.55053",
-      "JPY": "161.323582",
-      "KRW": "1325.551385",
-      "KZT": "470.298563",
-      "MXN": "19.854526",
-      "MYR": "4.168077",
-      "NGN": "1386.901274",
-      "NOK": "9.955391",
-      "NZD": "1.856944",
-      "PEN": "3.470577",
-      "PHP": "64.089883",
-      "PKR": "277.255445",
-      "PLN": "4.138906",
+      "AUD": "1.532834",
+      "BRL": "5.743835",
+      "CAD": "1.437478",
+      "CHF": "0.862417",
+      "CLP": "1035.031029",
+      "CNY": "6.687954",
+      "COP": "3520.447521",
+      "CZK": "22.692511",
+      "DKK": "6.921784",
+      "EGP": "54.091842",
+      "EUR": "0.926923",
+      "GBP": "0.77397",
+      "HUF": "340.889332",
+      "IDR": "18412.772552",
+      "ILS": "3.325111",
+      "INR": "92.553405",
+      "JPY": "161.400256",
+      "KRW": "1325.312547",
+      "KZT": "470.880592",
+      "MXN": "19.84738",
+      "MYR": "4.172921",
+      "NGN": "1377.432163",
+      "NOK": "9.962871",
+      "NZD": "1.856584",
+      "PEN": "3.476069",
+      "PHP": "64.075541",
+      "PKR": "277.010245",
+      "PLN": "4.141459",
       "QAR": "3.64",
-      "RON": "4.9387",
+      "RON": "4.943436",
       "SAR": "3.75",
-      "SEK": "10.448565",
-      "SGD": "1.296333",
-      "THB": "33.964674",
-      "TRY": "51.232411",
-      "TWD": "33.072938",
+      "SEK": "10.445063",
+      "SGD": "1.296539",
+      "THB": "33.95596",
+      "TRY": "51.236587",
+      "TWD": "33.062467",
       "USD": "1",
-      "VND": "26075.178322",
-      "ZAR": "17.467607"
+      "VND": "26075.640095",
+      "ZAR": "17.460524"
     },
     "fallback": false
   },
@@ -10926,5 +10938,5 @@
       }
     }
   ],
-  "revision": "979a2b5cbd58e37f6d4114fa4de4edf57f03f24b05ec7eddee7dac76d06a346c"
+  "revision": "a9aa1c4144ce7f1b7ef4c2c6dca5fb27696644ec53817173b95bc28c688855ee"
 }
