@@ -150,7 +150,19 @@ try {
     await lineagePage.locator('.hospital-history-button').filter({ hasText: '孙逸仙' }).click();
     const history = lineagePage.locator('#historyDialogBody');
     await history.getByText(/获批更名为中山大学孙逸仙纪念医院/).waitFor();
-    assert.equal(await history.getByRole('link', { name: '中山大学' }).count(), 1);
+    assert.equal(await history.getByRole('link', { name: '来源：中山大学', exact: true }).count(), 1);
+    await lineagePage.locator('#historyDialogClose').click();
+    await lineagePage.locator('#historyDialog').waitFor({ state: 'hidden' });
+    await lineagePage.locator('#hospitalSearch').fill('阜外');
+    await lineagePage.locator('.hospital-history-button').filter({ hasText: '中国医学科学院阜外医院' }).click();
+    const sources = history.locator('details.history-source-details');
+    const toggle = sources.locator('summary');
+    await toggle.waitFor();
+    assert.equal(await toggle.innerText(), '来源');
+    assert.equal(await sources.locator('ul').isVisible(), false);
+    await toggle.press('Enter');
+    await sources.getByRole('link', { name: '院方年报' }).waitFor();
+    assert.equal(await sources.getByRole('link').count(), 2);
   } finally { await lineagePage.close(); }
 
   const privateRefreshPage = await browser.newPage({ viewport: { width: 1348, height: 844 } });
@@ -1973,7 +1985,8 @@ try {
     }
     for (const [name, expected] of [["国泰海通证券股份有限公司", 1], ["上海国泰海通证券资产管理有限公司", 0]]) {
       await openBrokerFact(2025, name);
-      const event = detail.locator(".detail-important-changes").getByText(/2024 年为原国泰君安单体；2025 年单体数据自交割日起反映承接的原海通业务及相关资产负债。/);
+      const event = detail.locator(".detail-important-changes").getByText(/国泰君安完成吸收合并海通证券交割。/);
+      assert.equal(await detail.locator(".detail-reference-notes").getByText(/2024 年为原国泰君安单体；2025 年单体自交割日起包含承接的原海通业务及相关资产负债/).count(), expected);
       assert.equal(await event.count(), expected);
       if (expected) assert.equal(await event.evaluate(el => el.previousElementSibling.textContent), "2025-03-14");
       await close();
@@ -2526,7 +2539,7 @@ try {
     for (const [name, expected] of deltas) assert.equal(await rowNamed(name).locator('.rank-delta').textContent(), expected[i], name + ' ' + metric);
   }
   for (const [year, name, note, movedToOrigin] of [
-    [2023, '北京高华证券有限责任公司', /证券经纪等相关业务迁至高盛高华.*独立法人/],
+    [2023, '北京高华证券有限责任公司', /证券经纪等业务迁至高盛高华.*独立法人/],
     [2023, '高盛（中国）证券有限责任公司', /承接北京高华迁移的证券经纪等业务/],
     [2023, '麦高证券有限责任公司', /一次性收益，2023 年净利润名次不与上年比较/],
     [2006, '天风证券经纪有限责任公司', /2006 年 11 月更名为天风证券经纪有限责任公司/, true],
@@ -2542,6 +2555,10 @@ try {
       assert.equal(await detail.locator('.detail-company-history').getByText(note).count(), 1);
       assert.equal(await important.getByText(note).count(), 0);
     } else assert.equal(await important.getByText(note).count(), 1);
+    if (name === '北京高华证券有限责任公司') {
+      assert.equal(await important.getByText(/名次不与上年比较/).count(), 0);
+      assert.equal(await detail.locator('.detail-reference-notes').getByText(/因证券经纪等业务迁出，2023 年名次不与上年比较/).count(), 1);
+    }
     await detail.getByRole('button', { name: '关闭详情' }).click();
   }
   const expectedShortRoster = [

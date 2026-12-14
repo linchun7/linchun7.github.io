@@ -1,5 +1,5 @@
 import {cityAllLabel, cityLabel, compareEdition, compile2020Comparisons, compile2021Comparisons, displayCity, editionSummary, mobileEditionSummary, formatRevenue, historyEvidenceFor, identityKey, isArchiveEdition, isJointRankingEntry, mainSource, publishedRenameFor, query, sameHistoryScope, sortFields, unpackEditions} from './model.mjs?v=15';
-import {sichuanSubjectNote} from '../annual_rankings/sichuan-subject-notes.mjs?v=1';
+import {sichuanSubjectNote} from '../annual_rankings/sichuan-subject-notes.mjs?v=2';
 const $ = id => document.getElementById(id);
 const {manifest,documents,approved2020,approved2021} = JSON.parse($('rankManifest').textContent);
 const metaByYear = new Map(manifest.editions.map(meta => [meta.edition, meta]));
