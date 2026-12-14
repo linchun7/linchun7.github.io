@@ -226,8 +226,23 @@ try {
     await page.keyboard.press('Escape');
     await mergerDialog.waitFor({ state: 'hidden' });
     await page.locator('#bankSearch').fill('');
-    for (const relation of files['relations.json']) {
-      const bank = banks.get(relation.bankId);
+    const verifiedHistoryNames = {
+      '张家口市商业银行': 'b_343911bfcb', '玉溪市商业银行': 'b_129d8ed57c',
+      '淄博市商业银行': 'b_a8caef0421', '沧州市商业银行': 'b_93361582dc',
+      '石家庄市商业银行': 'b_162a36e319', '石家庄城市合作银行': 'b_162a36e319',
+    };
+    for (const [oldName, expectedId] of Object.entries(verifiedHistoryNames)) {
+      const block = [...manifest.years].reverse().find(item => files[item.recordsFile].some(row => row.bankId === expectedId));
+      await page.locator('#yearSelect').selectOption(String(block.rankingYear));
+      await page.locator('#bankSearch').fill(oldName);
+      const searchHits = page.locator('.bank-history-button[data-bank-id]');
+      assert.equal(await searchHits.count(), 1, oldName);
+      assert.equal(await searchHits.getAttribute('data-bank-id'), expectedId);
+    }
+    await page.locator('#bankSearch').fill('');
+    const relationBankIds = new Set(files['relations.json'].map(event => event.bankId));
+    for (const bankId of relationBankIds) {
+      const bank = banks.get(bankId);
       const block = [...manifest.years].reverse().find(item => files[item.recordsFile].some(row => row.bankId === bank.id));
       await page.locator('#yearSelect').selectOption(String(block.rankingYear));
       await page.locator('#bankSearch').fill(bank.name);
@@ -236,7 +251,15 @@ try {
       const dialog = page.locator('#historyDialog');
       assert.equal(await dialog.isVisible(), true);
       assert.match(await dialog.innerText(), /财务数据对应上一年末；单位：亿元/);
-      assert.ok((await dialog.innerText()).includes(relation.date));
+      const events = files['relations.json'].filter(event => event.bankId === bankId);
+      assert.equal(await dialog.locator('.history-event').count(), events.length);
+      const detail = await dialog.innerText();
+      for (const event of events) assert.ok(detail.includes(event.date), `${bank.name}: ${event.date}`);
+      if (bankId === 'b_5c8eb51009') {
+        assert.match(detail, /120\.45/);
+        assert.match(detail, /124\.18/);
+        assert.doesNotMatch(detail, /合并口径变化/);
+      }
       assert.equal(await dialog.locator('.history-table tbody tr').count(), manifest.years.filter(item => files[item.recordsFile].some(row => row.bankId === bank.id)).length);
       for (const key of ['Tab', 'Shift+Tab']) {
         for (let i = 0; i < 5; i += 1) {
