@@ -35,9 +35,9 @@ const HOSPITAL_HISTORY_NOTES = Object.freeze({
     h_8def121e57: ["1981 年定名广州医学院第一附属医院，2013 年更名为广州医科大学附属第一医院。",[["医院披露","https://gdee.gd.gov.cn/attachment/0/358/358814/2957279.pdf#page=6"]]],
     h_cbbb96ded5: ["2002 年，四川省人民医院与四川省医学科学院合并，组成四川省医学科学院·四川省人民医院。",[["医院官网","https://www.samsph.cn/introduce/"]]],
     h_18ffe4dd12: ["1994 年更名为中国医学科学院阜外心血管病医院，2014 年恢复中国医学科学院阜外医院名称。",[["院方年报","https://www.fuwaihospital.org/Sites/Uploaded/File/2018/4/2017wknb_0420.pdf#page=6"],["院方沿革","https://www.fuwaihospital.org/Sites/Uploaded/File/2017/10/%E6%95%B0%E8%AF%B4%E9%98%9C%E5%A4%96%E7%A0%A5%E7%A0%BA%E5%A5%8B%E7%9A%84%E4%BA%94%E5%B9%B4.pdf#page=1"]]],
-    h_54b321e8b0: ["原第三〇二医院现为解放军总医院第五医学中心北院区。原第三〇七医院为南院区，不是本条历史排名的主体。",[["中国军网","https://www.81.cn/jy_208587/16392430.html"],["国防部","https://www.mod.gov.cn/gfbw/gfjy_index/xjdx/4841614.html"]]],
+    h_54b321e8b0: ["原第三〇二医院现为解放军总医院第五医学中心北院区；旧榜仅列原第三〇二医院。",[["中国军网","https://www.81.cn/jy_208587/16392430.html"],["国防部","https://www.mod.gov.cn/gfbw/gfjy_index/xjdx/4841614.html"]]],
     h_3b0a8e74db: ["原第三〇四医院现为解放军总医院第四医学中心，历史排名不并入解放军总医院。",[["北京市医保局","https://ybj.beijing.gov.cn/2020_zwfw/2020_bmcx/202409/t20240920_3901905.html"]]],
-    h_8a3da598ab: ["2025 年，首都儿科研究所附属儿童医院更名为首都医科大学附属首都儿童医学中心。更名的是附属医院，原榜仍为首都儿科研究所。",[["北京市人社局","https://rsj.beijing.gov.cn/xxgk/gkzp/202509/t20250910_4198144.html"]]]
+    h_8a3da598ab: ["2025 年，首都儿科研究所附属儿童医院更名为首都医科大学附属首都儿童医学中心；原榜列研究所。",[["北京市人社局","https://rsj.beijing.gov.cn/xxgk/gkzp/202509/t20250910_4198144.html"]]]
 });
 
 function appendHospitalHistoryNote(body, hospitalId) {
@@ -49,13 +49,29 @@ function appendHospitalHistoryNote(body, hospitalId) {
     const label = document.createElement('strong');
     label.textContent = '机构沿革：';
     paragraph.append(label, document.createTextNode(note));
-    for (const [title, url] of links) {
+    const makeSource = (title, url, caption = title) => {
         const link = document.createElement('a');
         link.href = url;
-        link.textContent = title;
-        paragraph.append(document.createTextNode(' '), link);
-    }
+        link.textContent = caption;
+        if (caption !== title) link.setAttribute('aria-label', '来源：' + title);
+        return link;
+    };
+    if (links.length === 1) paragraph.append(' ', makeSource(...links[0], '来源'));
     body.appendChild(paragraph);
+    if (links.length > 1) {
+        const details = document.createElement('details');
+        details.className = 'history-source-details';
+        const summary = document.createElement('summary');
+        summary.textContent = '来源';
+        const list = document.createElement('ul');
+        for (const [title, url] of links) {
+            const item = document.createElement('li');
+            item.appendChild(makeSource(title, url));
+            list.appendChild(item);
+        }
+        details.append(summary, list);
+        body.appendChild(details);
+    }
 }
 
 function normalizeHospitalSearch(value) {
@@ -522,7 +538,7 @@ function openHistoryDialog(hospitalId, trigger) {
             sourceName.className = 'dialog-history-source';
             sourceName.textContent = predecessor
                 ? `原榜机构：${predecessor}`
-                : `当年来源页面名称：${record.sourceName}`;
+                : `原榜名称：${record.sourceName}`;
             item.appendChild(sourceName);
         }
 

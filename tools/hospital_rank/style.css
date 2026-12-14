@@ -141,6 +141,9 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .history-dialog-body { padding: 16px 20px 20px; overflow: auto; overscroll-behavior: contain; }
 .history-aliases { margin: 0 0 14px; padding: 9px 11px; color: var(--ink-soft); background: var(--surface-soft); border: 1px solid var(--line); border-radius: 7px; font-size: 12px; line-height: 1.55; }
 .history-aliases strong { color: var(--ink); }
+.history-source-details { margin: -.25rem 0 .65rem; font-size: .875em; }
+.history-source-details summary { cursor: pointer; }
+.history-source-details ul { margin: .3rem 0 0; padding-inline-start: 1.4em; }
 .dialog-history-list { margin: 0; padding: 0; display: grid; gap: 7px; list-style: none; }
 .dialog-history-item { padding: 10px 11px; display: grid; grid-template-columns: 60px 86px minmax(110px, 1fr); align-items: start; gap: 8px 10px; background: #fbfcfd; border: 1px solid var(--line); border-radius: 8px; }
 .dialog-history-year { color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
