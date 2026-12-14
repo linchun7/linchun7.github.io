@@ -99,7 +99,7 @@ const entries = [
       "蜀道投资集团有限责任公司"
     ],
     "四川交投集团与四川铁投集团新设合并组建蜀道集团，2021 年 5 月 28 日交割；不接续前身名次。",
-    "https://www.sse.com.cn/disclosure/listedinfo/announcement/c/new/2024-03-28/601107_20240328_64I0.pdf#page=120"
+    "https://epaper.cs.com.cn/zgzqb/html/2021-05/29/nw.D110000zgzqb_20210529_4-B051.htm"
   ],
   [
     [
