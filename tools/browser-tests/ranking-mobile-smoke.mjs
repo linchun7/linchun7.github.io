@@ -4282,7 +4282,7 @@ try {
       assert.equal(await financial.locator('th[aria-sort="descending"] button').innerText(), '净利润');
       if (viewport.width < 590) assert.equal(await financial.getByLabel('查看指标').inputValue(), 'profit');
       await yearSelect.selectOption('2016');
-      await area.getByText('西藏', { exact: true }).waitFor();
+      await area.getByText('拉萨', { exact: true }).waitFor();
       assert.match(await activeYear.innerText(), /^2016 年/);
       assert.equal(await dialog.locator('.detail-selected-alias').count(), 0);
       assert.deepEqual(await date.evaluate(el => [el.parentElement.tagName, el.previousElementSibling.textContent]), ['DL', '林立']);
