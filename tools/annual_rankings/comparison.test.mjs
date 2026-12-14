@@ -1,6 +1,9 @@
 import {test} from "node:test";
 import assert from "node:assert/strict";
-import {priorFor,changeFor,changeSort,historyFor,companyDisplayName,registrationView,entityKey} from "./comparison.mjs";
+import {readFileSync} from "node:fs";
+import {queryRows as chainRows} from "../chain_rank/model.mjs";
+import {queryRows as marketRows} from "../supermarket_rank/model.mjs";
+import {priorFor,changeFor,changeSort,historyFor,companyDisplayName,registrationView,entityKey,companyDetailNote} from "./comparison.mjs";
 test("compare reporting years, even when editions are 2026 and 2024",()=>{
  const e={edition:2026,dataYear:2025},p={edition:2024,dataYear:2024};
  const now=[{rank:1,name:"甲（中国） "},{rank:2,name:"乙"},{rank:3,name:"改名公司"}],last=[{rank:2,name:"甲(中国)"},{rank:1,name:"乙"}];
@@ -63,4 +66,25 @@ test("verified aliases join histories without joining unrelated group companies"
   assert.equal(changeFor(n,priorFor(e,[e,p],lookup,"supermarket")).delta,null);
   assert.notEqual(entityKey("成都蛟龙投资有限责任公司","sichuan"),entityKey("成都蛟龙港","sichuan"));
   assert.notEqual(entityKey("重庆商社（集团）有限公司","chain"),entityKey("重庆重百科技集团股份有限公司","chain"));
+});
+
+const retailData=(slug,year)=>JSON.parse(readFileSync(new URL(`../${slug}/data/${year}.json`,import.meta.url))).rows;
+test("published Wushang editions reconnect only the same chain entity",()=>{
+  const before=retailData("chain_rank",2020),after=retailData("chain_rank",2021);
+  const newName="武商集团股份有限公司",oldName="武汉武商集团股份有限公司";
+  assert.deepEqual(chainRows(after,oldName,"rank","asc").map(r=>[r.name,r.rank]),[[newName,16]]);
+  assert.deepEqual(chainRows(before,newName,"rank","asc").map(r=>[r.name,r.rank]),[[oldName,19]]);
+  assert.equal(marketRows(retailData("supermarket_rank",2026),oldName,"rank","asc").length,0);
+  const prev={dataYear:2020,edition:2020},now={dataYear:2021,edition:2021};
+  assert.equal(changeFor(after.find(r=>r.name===newName),priorFor(now,[prev,now],y=>y===2021?after:before,"chain")).delta,3);
+});
+test("the Hema note describes the original 2026 published totals, not other rows or years",()=>{
+  for(const kind of ["chain","supermarket"]){
+    const rows=retailData(kind+"_rank",2026);
+    const hema=rows.find(r=>r.name==="盒马(中国)有限公司");
+    assert.deepEqual([rows.length,hema.rank,hema.stores,hema.salesWan],[100,2,970,10700000]);
+    assert.equal(companyDetailNote(hema,{edition:2026},kind),"970 家含盒马鲜生和超盒算 NB；盒马鲜生超过 490 家。");
+    assert.equal(companyDetailNote(hema,{edition:2024},kind),null);
+    assert.equal(companyDetailNote(rows[0],{edition:2026},kind),null);
+  }
 });

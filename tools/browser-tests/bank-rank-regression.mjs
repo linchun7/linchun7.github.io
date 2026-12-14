@@ -180,7 +180,10 @@ try {
         const previous = prior && files[prior.recordsFile].find(row => row.bankId === record.bankId);
         const earlier = manifest.years.some(item => item.rankingYear < block.rankingYear && files[item.recordsFile].some(row => row.bankId === record.bankId));
         const delta = previous ? previous.rank - record.rank : null;
-        const change = delta === null ? (earlier ? '上年未上榜' : '首次记录') : delta > 0 ? `↑ ${delta} 位` : delta < 0 ? `↓ ${-delta} 位` : '— 持平';
+        // Zhongyuan's 2023 edition spans its 2022 absorption of three banks.
+        // Keep this expected exception independent of the app's relation-driven implementation.
+        const crossesZhongyuanMerger = block.rankingYear === 2023 && record.bankId === 'b_d38ec23de1';
+        const change = crossesZhongyuanMerger ? '合并口径变化' : delta === null ? (earlier ? '上年未上榜' : '首次记录') : delta > 0 ? `↑ ${delta} 位` : delta < 0 ? `↓ ${-delta} 位` : '— 持平';
         return [String(record.rank), record.sourceName, banks.get(record.bankId).type,
           ...[record.coreTier1Capital, record.assets, record.netProfit].map(value => formatter.format(value)), change];
       });
@@ -213,6 +216,16 @@ try {
       }
     }
     completed += 1;
+    await page.locator('#yearSelect').selectOption('2023');
+    await page.locator('#bankSearch').fill('中原银行');
+    const zhongyuanTrigger = page.locator('.bank-history-button[data-bank-id="b_d38ec23de1"]');
+    await zhongyuanTrigger.click();
+    const mergerDialog = page.locator('#historyDialog');
+    assert.match(await mergerDialog.innerText(), /洛阳银行、平顶山银行和焦作中旅银行/);
+    assert.match(await mergerDialog.innerText(), /合并口径变化/);
+    await page.keyboard.press('Escape');
+    await mergerDialog.waitFor({ state: 'hidden' });
+    await page.locator('#bankSearch').fill('');
     for (const relation of files['relations.json']) {
       const bank = banks.get(relation.bankId);
       const block = [...manifest.years].reverse().find(item => files[item.recordsFile].some(row => row.bankId === bank.id));

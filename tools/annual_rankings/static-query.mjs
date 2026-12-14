@@ -1,4 +1,4 @@
-import {priorFor,changeFor,changeSort,historyFor,companyDisplayName,registrationView,registrationNote,sourceNote} from "./comparison.mjs?v=12";
+import {priorFor,changeFor,changeSort,historyFor,companyDisplayName,registrationView,registrationNote,sourceNote,companyDetailNote} from "./comparison.mjs?v=13";
 export function mount({validateIndex,validateRows,queryRows,kind,shareUrl=false}) {
   const el=id=>document.getElementById(id);
   const sel=el("editions"),search=el("companySearch"),table=el("resultTable"),body=el("resultRows"),status=el("resultStatus"),source=el("datasetSource"),dialog=el("companyDetail");
@@ -45,7 +45,10 @@ export function mount({validateIndex,validateRows,queryRows,kind,shareUrl=false}
     const hint=document.createElement("p");hint.className="history-source-name";
     hint.textContent="仅列能唯一确认是同一企业的记录。";
     const detail=document.createElement("div");detail.className="enterprise-history-wrap";detail.append(history);
-    out.replaceChildren(dl,detail,hint);
+    const note=companyDetailNote(row,active,kind);
+    const scope=note?document.createElement("p"):null;
+    if(scope){scope.className="history-source-name";scope.textContent=note;}
+    out.replaceChildren(dl,...(scope?[scope]:[]),detail,hint);
     focusTarget=trigger;dialog.showModal();
   }
   dialog.addEventListener("close",()=>{if(focusTarget?.isConnected)focusTarget.focus();focusTarget=null;});

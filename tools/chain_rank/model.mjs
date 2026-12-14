@@ -1,4 +1,4 @@
-import {matchesVerifiedAlias} from "../annual_rankings/comparison.mjs?v=12";
+import {matchesVerifiedAlias} from "../annual_rankings/comparison.mjs?v=13";
 export function validateIndex(index) {
   if (!index || index.version !== 1 || !Array.isArray(index.editions) || !index.editions.length) throw new Error("missing index");
   const seen = new Set();

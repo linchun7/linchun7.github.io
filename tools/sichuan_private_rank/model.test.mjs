@@ -389,3 +389,13 @@ test("uses the 2021 joint applicant, not the stand-alone shareholder, as the 202
   assert.notEqual(entityKey("成都蛟龙投资有限责任公司","sichuan"),entityKey(row21.name,"sichuan"));
   assert.notEqual(entityKey("成都蛟龙经济开发有限公司","sichuan"),entityKey(row21.name,"sichuan"));
 });
+
+test("Bangtai is searchable by either full published name without rewriting rows",()=>{
+  const before=editions.find(e=>e.edition===2022), after=editions.find(e=>e.edition===2023);
+  const oldName="四川邦泰投资有限责任公司",newName="四川邦泰投资集团有限责任公司";
+  for(const [edition, search, name, rank] of [[before,newName,oldName,17],[after,oldName,newName,41]]) {
+    const rows=validateRows(json(edition.file),edition);
+    assert.deepEqual(queryRows(rows,search,"rank","asc",edition.columns).map(r=>[r.rank,r.name]),[[rank,name]]);
+  }
+  assert.equal(entityKey(oldName,"sichuan"),entityKey(newName,"sichuan"));
+});

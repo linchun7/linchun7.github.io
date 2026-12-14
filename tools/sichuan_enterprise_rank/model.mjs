@@ -34,8 +34,21 @@ export function mobileEditionSummary(meta, count, filtered = false) {
   const inferred = Number.isInteger(meta.estimatedFiscalYear) ? ' · 推定统计 ' + meta.estimatedFiscalYear + ' 年' : '';
   return period + inferred + (filtered ? ' · 找到 ' + count + ' 家' : '');
 }
+// Permit only this regulator-documented link across restored archive editions.
+const daduheRename = Object.freeze({
+  former: '国电大渡河流域水电开发有限公司',
+  current: '国能大渡河流域水电开发有限公司',
+  source: 'https://scb.nea.gov.cn/xxgk/xzxk/202310/t20231009_134856.html',
+});
+export function publishedRenameFor(name, edition) {
+  const publishedName = edition === 2019 || edition === 2020 ? daduheRename.former
+    : edition === 2021 ? daduheRename.current : null;
+  return publishedName && key(name) === publishedName ? daduheRename : null;
+}
 export function historicalNameMatches(name, search, edition) {
   const needle = key(search).toLowerCase(), id = identityKey(name, edition);
+  const rename = publishedRenameFor(name, edition);
+  if (rename && [rename.former,rename.current].some(alias=>key(alias).toLowerCase().includes(needle))) return true;
   if (isArchiveEdition(edition)) return key(name).toLowerCase().includes(needle);
   return key(name).toLowerCase().includes(needle) || id.toLowerCase().includes(needle)
     || [...aliases].some(([old, current])=>current===id && old.slice(old.indexOf(':')+1).toLowerCase().includes(needle));

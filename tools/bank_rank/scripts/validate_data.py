@@ -263,7 +263,7 @@ def validate_dataset(data: dict[str, Any], snapshot: dict[str, Any]) -> list[str
         bank = bank_by_id[bank_id]
         names = {bank["name"], *bank.get("aliases", [])}
         kind, old, new = relation.get("type"), relation.get("fromName"), relation.get("toName")
-        if kind not in ("renamed", "formed_from"):
+        if kind not in ("renamed", "formed_from", "absorbed"):
             errors.append(f"{bank_id}: invalid relation type")
         if not iso_date(relation.get("date")):
             errors.append(f"{bank_id}: invalid relation date")

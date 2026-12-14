@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
-import {cityAllLabel, compareEdition, formatRevenue, identityKey, key, query, sameHistoryScope, unpackEditions, validateEdition} from './model.mjs';
+import {cityAllLabel, compareEdition, formatRevenue, identityKey, publishedRenameFor, key, query, sameHistoryScope, unpackEditions, validateEdition} from './model.mjs';
 const read = async n => JSON.parse(await readFile(new URL(n,import.meta.url),'utf8'));
 const meta = await read('./data/index.json');
 const datasets = new Map();
@@ -133,4 +133,19 @@ test('keeps 2020 in its own history scope and preserves 2021 and later rank chan
   assert.ok(compareEdition(later,next).some(r=>r.delta!==null));
   assert.deepEqual(meta.editions.filter(m=>sameHistoryScope(2020,m.edition)).map(m=>m.edition),[2020]);
   assert.deepEqual(meta.editions.filter(m=>sameHistoryScope(2021,m.edition)).map(m=>m.edition),[2021,2022,2023,2024,2025]);
+});
+
+test('Daduhe has a narrow registered rename in search and detail metadata without joining archive histories', async ()=>{
+  const former='国电大渡河流域水电开发有限公司', current='国能大渡河流域水电开发有限公司';
+  const rowsFor=async edition=>(await read('./data/'+edition+'.json')).rows.map(row=>({...row,edition}));
+  for (const [edition, search, rank, name] of [[2019,current,61,former],[2020,current,59,former],[2021,former,69,current]]) {
+    const hits=query(await rowsFor(edition),{search});
+    assert.deepEqual(hits.map(row=>[row.rank,row.name]), [[rank,name]]);
+    assert.deepEqual(publishedRenameFor(name,edition),{former,current,source:'https://scb.nea.gov.cn/xxgk/xzxk/202310/t20231009_134856.html'});
+  }
+  assert.equal(publishedRenameFor(current,2022),null);
+  assert.equal(publishedRenameFor('国能大渡河瀑布沟发电有限公司',2021),null);
+  assert.equal(sameHistoryScope(2021,2020),false);
+  const page=await readFile(new URL('./query.mjs',import.meta.url),'utf8');
+  assert.match(page,/publishedRenameFor\(row\.name,loadedYear\)/);
 });
