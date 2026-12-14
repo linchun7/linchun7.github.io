@@ -469,8 +469,12 @@ try {
       assert.equal(await dialog.locator('#companyDetailTitle').textContent(), name, term);
       assert.deepEqual(await dialog.locator('#companyDetailBody tr td:first-child').allTextContents(), history, term);
       await dialog.locator('form button').click();
+      await dialog.waitFor({ state: 'hidden' });
+      await privateCityPage.waitForFunction(() => document.activeElement?.matches('#resultRows button'));
     }
+    await privateSearch.click();
     await privateSearch.fill('');
+    assert.equal(await privateSearch.inputValue(), '');
     await privateCityPage.waitForFunction(() => document.querySelector('#resultRows').rows.length === 100);
     assert.equal(await rows.count(), 100);
   } finally {
@@ -1904,7 +1908,7 @@ try {
     await selectBrokerYear(evidencePage, 2007);
     await evidencePage.locator("#companySearch").fill("国金证券");
     await evidencePage.getByRole("button", { name: "国金证券有限责任公司", exact: true }).click();
-    assert.match(await detail.locator(".detail-profile-origin").textContent(), /2006 年更名为国金证券有限责任公司/);
+    assert.match(await detail.locator(".detail-profile-origin").textContent(), /2005 年 11 月获批更名为国金证券有限责任公司/);
     assert.doesNotMatch(await detail.locator(".detail-profile-origin").textContent(), /已在上交所上市的成都建投/);
     await close();
     for (const [year, name, copy] of [[2025,"广发证券股份有限公司","证券业务始于 1991 年设立的广东发展银行证券业务部，后组建广东广发证券公司。1999 年获准成为国内首批综合类证券公司之一，2001 年原广发证券完成股份制改造。2010 年，已在深交所上市的延边公路吸收合并原广发证券，存续公司更为现名，原广发证券注销。2015 年在港交所上市。"],[2025,"华泰证券股份有限公司","前身江苏省证券公司于 1991 年开业。1998 年获准更名为江苏证券有限责任公司，1999 年更名为华泰证券有限责任公司，2007 年整体变更为股份有限公司。2010 年在上交所上市，2015 年在港交所上市。2019 年发行沪伦通首只全球存托凭证（GDR），在伦交所挂牌。"],[2015,"东吴证券股份有限公司","前身苏州证券公司于 1993 年 4 月登记成立。2002 年 4 月工商更名为东吴证券有限责任公司，2010 年 5 月完成工商变更，整体改制为股份有限公司。2011 年 12 月在上交所上市。"],[2015,"平安证券有限责任公司","前身为 1991 年成立的平安保险证券业务部。1996 年 7 月由平安信托发起设立，原名平安证券有限责任公司；2016 年 9 月改制并更为现名。"]]) {
