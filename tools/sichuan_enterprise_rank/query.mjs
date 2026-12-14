@@ -1,4 +1,5 @@
 import {cityAllLabel, cityLabel, compareEdition, compile2020Comparisons, compile2021Comparisons, displayCity, editionSummary, mobileEditionSummary, formatRevenue, historyEvidenceFor, identityKey, isArchiveEdition, isJointRankingEntry, mainSource, publishedRenameFor, query, sameHistoryScope, sortFields, unpackEditions} from './model.mjs?v=15';
+import {sichuanSubjectNote} from '../annual_rankings/sichuan-subject-notes.mjs?v=1';
 const $ = id => document.getElementById(id);
 const {manifest,documents,approved2020,approved2021} = JSON.parse($('rankManifest').textContent);
 const metaByYear = new Map(manifest.editions.map(meta => [meta.edition, meta]));
@@ -168,6 +169,11 @@ function showCompany(row) {
     const [description,url]=evidence;
     const note=make('p',description,{class:'history-source-name'});
     note.append(' ',make('a','核对依据',{href:url}));body.append(note);
+  }
+  const subjectNote=sichuanSubjectNote(row.name,loadedYear,'enterprise');
+  if(!publishedRename && !evidence && subjectNote){
+    const note=make('p',subjectNote.text,{class:'history-source-name'});
+    note.append(' ',make('a','核对依据',{href:subjectNote.source}));body.append(note);
   }
   if(id===identityKey('四川能源发展集团有限责任公司')){
     const note=make('p','2025 年由原川投集团和四川能投集团新设合并，不直接接续原企业排名。',{class:'history-source-name'});

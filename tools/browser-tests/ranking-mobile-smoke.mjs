@@ -128,6 +128,31 @@ try {
     assert.match(await retailDetailsPage.locator('#companyDetailMeta').innerText(), /上升 3 位/);
   } finally { await retailDetailsPage.close(); }
 
+  const lineagePage = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  try {
+    for (const [slug, year, query, note] of [
+      ['chain_rank', '2026', '孩子王', /并非全部为母婴门店/],
+      ['supermarket_rank', '2026', '新华都', /并非该上市公司更名/],
+      ['sichuan_enterprise_rank', '2021', '蜀道投资', /新设合并组建蜀道集团/],
+      ['sichuan_private_rank', '2024', '成都治金实验厂', /企业官网使用「成都冶金实验厂有限公司」/],
+    ]) {
+      await lineagePage.goto(base + '/tools/' + slug + '/');
+      await lineagePage.locator('#editions').selectOption(year);
+      await lineagePage.locator('#companySearch').fill(query);
+      await lineagePage.locator('#resultRows tr').filter({ hasText: query }).getByRole('button').click();
+      const detail = lineagePage.locator(slug === 'sichuan_enterprise_rank' ? '#detailBody' : '#companyDetailBody');
+      await detail.getByText(note).waitFor();
+      assert.equal(await detail.getByText(note).count(), 1, slug);
+    }
+    await lineagePage.goto(base + '/tools/hospital_rank/');
+    await lineagePage.locator('#yearSelect').selectOption('2010');
+    await lineagePage.locator('#hospitalSearch').fill('孙逸仙');
+    await lineagePage.locator('.hospital-history-button').filter({ hasText: '孙逸仙' }).click();
+    const history = lineagePage.locator('#historyDialogBody');
+    await history.getByText(/获批更名为中山大学孙逸仙纪念医院/).waitFor();
+    assert.equal(await history.getByRole('link', { name: '中山大学' }).count(), 1);
+  } finally { await lineagePage.close(); }
+
   const privateRefreshPage = await browser.newPage({ viewport: { width: 1348, height: 844 } });
   let resumePrivateQuery;
   const privateQueryGate = new Promise(resolve => { resumePrivateQuery = resolve; });
@@ -444,8 +469,12 @@ try {
       assert.equal(await dialog.locator('#companyDetailTitle').textContent(), name, term);
       assert.deepEqual(await dialog.locator('#companyDetailBody tr td:first-child').allTextContents(), history, term);
       await dialog.locator('form button').click();
+      await dialog.waitFor({ state: 'hidden' });
+      await privateCityPage.waitForFunction(() => document.activeElement?.matches('#resultRows button'));
     }
+    await privateSearch.click();
     await privateSearch.fill('');
+    assert.equal(await privateSearch.inputValue(), '');
     await privateCityPage.waitForFunction(() => document.querySelector('#resultRows').rows.length === 100);
     assert.equal(await rows.count(), 100);
   } finally {
@@ -1832,7 +1861,7 @@ try {
     assert.equal(await huachuang.count(), 1);
     assert.equal(await huachuang.evaluate(el => el.previousElementSibling.textContent), "2016-09");
     await close();
-    for (const [year, name, copy] of [[2014,"国信证券股份有限公司","1994 年 6 月，深圳国投证券有限公司领取营业执照；1997 年更名为国信证券有限公司，2000 年更名为国信证券有限责任公司，2008 年改制为股份有限公司。2014 年在深交所上市。"],[2018,"中信建投证券股份有限公司","2005 年 11 月 2 日由中信证券与中国建银共同出资设立，受让华夏证券的证券业务及相关资产。2016 年在港交所上市，2018 年在上交所上市。"],[2023,"信达证券股份有限公司","2007 年由中国信达等发起设立，承接中国信达的投行业务，并受让辽宁证券的证券类资产及汉唐证券在贵州以外的相关证券类资产。同年 9 月获准开业，2023 年在上交所上市。"],[2016,"华安证券股份有限公司","前身安徽省证券公司于 1991 年设立；华安证券有限责任公司于 2001 年 1 月登记成立。2012 年 12 月完成工商变更，整体改制为股份有限公司。2016 年在上交所上市。"]]) {
+    for (const [year, name, copy] of [[2014,"国信证券股份有限公司","1994 年 6 月，深圳国投证券有限公司领取营业执照；1997 年更名为国信证券有限公司，2000 年更名为国信证券有限责任公司，2008 年改制为股份有限公司。2014 年在深交所上市。"],[2018,"中信建投证券股份有限公司","2005 年 11 月 2 日由中信证券与中国建银共同出资设立，受让华夏证券的证券业务及相关资产。2016 年在港交所上市，2018 年在上交所上市。"],[2023,"信达证券股份有限公司","由中国信达等发起，2007 年 9 月 3 日获准开业，9 月 4 日登记成立。承接中国信达的投行业务，并受让辽宁证券和汉唐证券（贵州以外）的相关证券类资产。2023 年在上交所上市。"],[2016,"华安证券股份有限公司","前身安徽省证券公司于 1991 年设立；华安证券有限责任公司于 2001 年 1 月登记成立。2012 年 12 月完成工商变更，整体改制为股份有限公司。2016 年在上交所上市。"]]) {
       await open(year, name);
       assert.ok((await detail.locator(".detail-profile-origin").textContent()).includes(copy));
       assert.equal(await detail.locator(".detail-important-changes").getByText(/在(上交所|深交所|港交所)上市/).count(), 0);
@@ -1879,7 +1908,7 @@ try {
     await selectBrokerYear(evidencePage, 2007);
     await evidencePage.locator("#companySearch").fill("国金证券");
     await evidencePage.getByRole("button", { name: "国金证券有限责任公司", exact: true }).click();
-    assert.match(await detail.locator(".detail-profile-origin").textContent(), /2006 年更名为国金证券有限责任公司/);
+    assert.match(await detail.locator(".detail-profile-origin").textContent(), /2005 年 11 月获批更名为国金证券有限责任公司/);
     assert.doesNotMatch(await detail.locator(".detail-profile-origin").textContent(), /已在上交所上市的成都建投/);
     await close();
     for (const [year, name, copy] of [[2025,"广发证券股份有限公司","证券业务始于 1991 年设立的广东发展银行证券业务部，后组建广东广发证券公司。1999 年获准成为国内首批综合类证券公司之一，2001 年原广发证券完成股份制改造。2010 年，已在深交所上市的延边公路吸收合并原广发证券，存续公司更为现名，原广发证券注销。2015 年在港交所上市。"],[2025,"华泰证券股份有限公司","前身江苏省证券公司于 1991 年开业。1998 年获准更名为江苏证券有限责任公司，1999 年更名为华泰证券有限责任公司，2007 年整体变更为股份有限公司。2010 年在上交所上市，2015 年在港交所上市。2019 年发行沪伦通首只全球存托凭证（GDR），在伦交所挂牌。"],[2015,"东吴证券股份有限公司","前身苏州证券公司于 1993 年 4 月登记成立。2002 年 4 月工商更名为东吴证券有限责任公司，2010 年 5 月完成工商变更，整体改制为股份有限公司。2011 年 12 月在上交所上市。"],[2015,"平安证券有限责任公司","前身为 1991 年成立的平安保险证券业务部。1996 年 7 月由平安信托发起设立，原名平安证券有限责任公司；2016 年 9 月改制并更为现名。"]]) {
@@ -2061,7 +2090,7 @@ try {
       await close();
     }
     await openBrokerFact(2025, '上海东方证券资产管理有限公司');
-    assert.equal(await detail.locator('.detail-profile-origin').innerText(), '2010 年 7 月在上海登记成立，是首家获证监会批准设立的券商系资产管理公司；2013 年 8 月获批公开募集证券投资基金管理业务资格。');
+    assert.equal(await detail.locator('.detail-profile-origin').innerText(), '2010 年 6 月在上海登记成立，7 月开业，是首家获证监会批准设立的券商系资产管理公司；2013 年 8 月获批公开募集证券投资基金管理业务资格。');
     assert.equal(await detail.locator('.detail-important-changes').getByText('获批开展公募基金管理业务。', { exact: true }).count(), 0);
     await close();
     for (const [name, origin, copy] of [
@@ -2409,8 +2438,8 @@ try {
   }
   // A later company name must open the same legal entity in older annual rows.
   for (const [year, search, name, origin, events] of [
-    [2007,"宏源证券股份有限公司","宏源证券股份有限公司","前身为 1993 年设立的新疆宏源信托投资股份有限公司，1994 年 2 月 2 日在深交所上市。2000 年改组为综合类证券公司，更名为宏源证券。",[["2015-01-26","宏源证券股票终止上市；本次重组由申银万国换股吸收合并宏源证券。"]]],
-    [2007,"申银万国证券股份有限公司","申银万国证券股份有限公司","1996 年 9 月 16 日由上海申银证券与上海万国证券合并设立。",[["2015-01-16","申银万国在与宏源证券的换股合并中更名为申万宏源集团。"]]],
+    [2007,"宏源证券股份有限公司","宏源证券股份有限公司","前身为 1993 年设立的新疆宏源信托投资股份有限公司，1994 年 2 月 2 日在深交所上市。2000 年改组为综合类证券公司，更名为宏源证券。2015 年 1 月被申银万国证券吸收合并。",[["2015-01-26","宏源证券股票终止上市；本次重组由申银万国换股吸收合并宏源证券。"]]],
+    [2007,"申银万国证券股份有限公司","申银万国证券股份有限公司","1996 年 9 月 16 日由上海申银证券与上海万国证券合并设立。2015 年 1 月吸收合并宏源证券，证券业务由新设证券子公司承继。",[["2015-01-16","申银万国在与宏源证券的换股合并中更名为申万宏源集团。"]]],
     [2025,"长城证券股份有限公司","长城证券股份有限公司","1996 年在原深圳长城证券部与海南汇通旗下证券机构合并的基础上成立。2015 年 4 月改制为股份有限公司，2018 年 10 月在深交所上市。",[]],
     [2008,"广发证券股份有限公司","广发证券股份有限公司","证券业务始于 1991 年设立的广东发展银行证券业务部，后组建广东广发证券公司。1999 年获准成为国内首批综合类证券公司之一，2001 年原广发证券完成股份制改造。2010 年，已在深交所上市的延边公路吸收合并原广发证券，存续公司更为现名，原广发证券注销。2015 年在港交所上市。",[["2009-01-06","迁址"]]],
     [2025,"申万宏源证券有限公司","申万宏源证券有限公司","2015 年 1 月在上海新设。原申银万国与宏源证券的证券业务由申万宏源证券及其承销保荐、西部两家子公司分别承继。",[["2015-01","申银万国吸收合并宏源证券后更名为申万宏源集团。"]]],
@@ -4360,7 +4389,16 @@ try {
         assert.equal(await dialog.locator('.detail-reference-notes li').count(), 1);
         if (origin) {
           assert.equal(await dialog.locator('.detail-profile-origin').innerText(), origin);
-          assert.equal(await important.count(), 0);
+          const newLegacyEvent = {
+            "中期证券经纪有限责任公司": ["2006-11-24","业务处置：获准自行关闭并撤销营业部；其 9 家证券营业部由信泰证券收购。"],
+            "新疆证券有限责任公司": ["2006-11-07","业务许可撤销：被撤销业务许可；同月与宏源证券签署证券类资产转让协议，原公司债权债务不在转让范围内。"],
+            "中富证券有限责任公司": ["2007","业务处置：风险处置期间，原中富证券的 13 家证券营业部由上海证券收购。"],
+            "广发北方证券经纪有限责任公司": ["2006-11","吸收合并获批：获准由广发证券吸收合并，合并后终止证券业协会会员资格。"],
+          }[name];
+          if (newLegacyEvent) {
+            assert.equal(await important.locator('dd').count(), 1);
+            await eventAt(...newLegacyEvent);
+          } else assert.equal(await important.count(), 0, name);
         } else {
           assert.equal(await dialog.locator('.detail-company-history').count(), 0);
           const oldHebei = name === '河北证券有限责任公司';
@@ -4386,7 +4424,7 @@ try {
     ["华西证券股份有限公司","2000 年 7 月由原四川省证券与四川证券交易中心合并重组设立，2014 年 7 月改制为股份有限公司。2018 年 2 月 5 日在深交所上市。",["2018-02-05"],[]],
     ["汇丰前海证券有限责任公司","2017 年 8 月 28 日成立，12 月 7 日揭牌开业，为境内首家外资控股的综合类证券公司。",["2017-12-07"],[["2022-04","香港上海汇丰银行将持股增至 90%。"]]],
     ["金圆统一证券有限公司","2020 年 2 月 17 日获批设立，9 月 25 日揭牌开业，为全国首家两岸合资证券公司。",["2020-09-25"],[]],
-    ["上海东方证券资产管理有限公司","2010 年 7 月在上海登记成立，是首家获证监会批准设立的券商系资产管理公司；2013 年 8 月获批公开募集证券投资基金管理业务资格。",["2013-08"],[]],
+    ["上海东方证券资产管理有限公司","2010 年 6 月在上海登记成立，7 月开业，是首家获证监会批准设立的券商系资产管理公司；2013 年 8 月获批公开募集证券投资基金管理业务资格。",["2013-08"],[]],
     ["华源证券股份有限公司","前身三江源证券经纪有限公司于 2002 年 12 月设立。2007 年 5 月 28 日更名为天源证券经纪有限公司，2012 年 6 月 26 日更名为天源证券有限公司，2015 年 4 月 1 日更名为九州证券有限公司。2016 年 2 月整体改制为股份有限公司。2023 年 9 月 18 日更名为华源证券股份有限公司，法人主体不变。",["2023-09-18","2007-05-28","2012-06-26","2015-04-01"],[["2023-01-19","股权变更：股权转让完成工商变更，武汉金融控股集团成为实际控制人。"],["2024-05","业务协议：签约受让北京中植基金销售的部分基金销售业务及相关资产；相关基金销售服务随后分批迁移。"]]],
   ];
   for (const viewport of [{ width: 320, height: 800 }, { width: 390, height: 844 }, { width: 1280, height: 900 }]) {
@@ -4542,7 +4580,7 @@ try {
     ["华兴证券有限公司","2016 年 8 月在上海登记成立，原名华菁证券，同年 10 月取得证券期货业务许可证。2020 年 12 月，华菁证券更名为华兴证券。",["2020-12"],["华菁证券","华兴证券"],[[2025,"华兴证券有限公司"],[2020,"华兴证券有限公司"],[2019,"华菁证券有限公司"],[2017,"华菁证券有限公司"],[2016,"华菁证券有限公司"]],[]],
   ];
   const heldGroupedOrigins = [
-    ["上海国泰海通证券资产管理有限公司","2010 年在上海成立，原名上海国泰君安证券资产管理有限公司。",[["2020-12","获批开展公募基金管理业务。"],["2025-07-25","更名：由上海国泰君安证券资产管理有限公司更为现名。"],["2026-04-30","吸收合并交割：吸收合并上海海通证券资产管理有限公司完成交割。2025年度财务不包含这次合并。"]]],
+    ["上海国泰海通证券资产管理有限公司","由国泰君安证券出资设立，2010 年 8 月 27 日在上海登记成立，10 月 18 日开业。原名上海国泰君安证券资产管理有限公司。",[["2020-12","获批开展公募基金管理业务。"],["2025-07-25","更名：由上海国泰君安证券资产管理有限公司更为现名。"],["2026-04-30","吸收合并交割：吸收合并上海海通证券资产管理有限公司完成交割。2025年度财务不包含这次合并。"]]],
     ["国投证券资产管理有限公司","2020-01-16 在深圳成立，原名安信证券资产管理有限公司。",[["2020-06","获业务许可证并开业。"],["2024-11-25","安信证券资产管理有限公司完成工商更名，改称国投证券资产管理有限公司。"]]],
     ["华宝证券股份有限公司","前身富成证券经纪于2002年3月4日在上海登记成立。",[["2007-06","富成证券经纪更名为华宝证券经纪。"],["2009-08","更名为华宝证券有限责任公司。"],["2021-03-05","整体变更为华宝证券股份有限公司并获换发营业执照。"]]],
   ];

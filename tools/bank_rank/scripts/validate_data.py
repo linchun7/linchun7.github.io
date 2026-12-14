@@ -263,9 +263,13 @@ def validate_dataset(data: dict[str, Any], snapshot: dict[str, Any]) -> list[str
         bank = bank_by_id[bank_id]
         names = {bank["name"], *bank.get("aliases", [])}
         kind, old, new = relation.get("type"), relation.get("fromName"), relation.get("toName")
-        if kind not in ("renamed", "formed_from", "absorbed"):
+        if kind not in ("renamed", "formed_from", "absorbed", "event"):
             errors.append(f"{bank_id}: invalid relation type")
-        if not iso_date(relation.get("date")):
+        event_date = relation.get("date")
+        normalized = (f"{event_date}-01-01" if len(event_date) == 4 else
+                      f"{event_date}-01" if len(event_date) == 7 else event_date) if isinstance(event_date, str) else None
+        valid_event_date = iso_date(normalized)
+        if not valid_event_date:
             errors.append(f"{bank_id}: invalid relation date")
         if not https_url(relation.get("sourceUrl")):
             errors.append(f"{bank_id}: invalid relation sourceUrl")
@@ -277,7 +281,16 @@ def validate_dataset(data: dict[str, Any], snapshot: dict[str, Any]) -> list[str
             errors.append(f"{bank_id}: relation must change name or entity")
         if not isinstance(relation.get("note", ""), str):
             errors.append(f"{bank_id}: relation note must be text")
-        key = json.dumps(relation, sort_keys=True, ensure_ascii=False)
+        if "dateLabel" in relation and relation["dateLabel"] not in ("批复", "开业"):
+            errors.append(f"{bank_id}: invalid relation date label")
+        if kind == "event" and (not isinstance(relation.get("note"), str) or not relation["note"].strip()):
+            errors.append(f"{bank_id}: event requires a note")
+        if "comparisonDataYear" in relation:
+            comparison_year = relation["comparisonDataYear"]
+            if (kind != "absorbed" or type(comparison_year) is not int
+                    or not valid_event_date or comparison_year != int(event_date[:4])):
+                errors.append(f"{bank_id}: invalid comparison data year")
+        key = (bank_id, kind, event_date, old, new) if all(isinstance(v, str) for v in (bank_id, kind, event_date, old, new)) else json.dumps(relation, sort_keys=True, ensure_ascii=False)
         if key in seen_relations:
             errors.append(f"{bank_id}: duplicate relation")
         seen_relations.add(key)

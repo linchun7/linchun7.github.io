@@ -1,5 +1,5 @@
 import {priorFor,changeFor,changeSort,historyFor,companyDisplayName,registrationView,registrationNote,sourceNote,companyDetailNote} from "./comparison.mjs?v=13";
-export function mount({validateIndex,validateRows,queryRows,kind,shareUrl=false}) {
+export function mount({validateIndex,validateRows,queryRows,kind,shareUrl=false,subjectNote=null}) {
   const el=id=>document.getElementById(id);
   const sel=el("editions"),search=el("companySearch"),table=el("resultTable"),body=el("resultRows"),status=el("resultStatus"),source=el("datasetSource"),dialog=el("companyDetail");
   const buttons=[...table.querySelectorAll("button[data-sort]")], sc=kind==="sichuan", market=kind==="supermarket", city=el("cityFilter");
@@ -48,7 +48,13 @@ export function mount({validateIndex,validateRows,queryRows,kind,shareUrl=false}
     const note=companyDetailNote(row,active,kind);
     const scope=note?document.createElement("p"):null;
     if(scope){scope.className="history-source-name";scope.textContent=note;}
-    out.replaceChildren(dl,...(scope?[scope]:[]),detail,hint);
+    const evidence=subjectNote?.(row.name,active.edition,active);
+    const verified=evidence?document.createElement("p"):null;
+    if(verified){
+      verified.className="history-source-name";
+      verified.append(evidence.text," ",makeLink(evidence.source,"核对依据"));
+    }
+    out.replaceChildren(dl,...(scope?[scope]:[]),...(verified?[verified]:[]),detail,hint);
     focusTarget=trigger;dialog.showModal();
   }
   dialog.addEventListener("close",()=>{if(focusTarget?.isConnected)focusTarget.focus();focusTarget=null;});

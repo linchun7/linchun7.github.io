@@ -37,6 +37,12 @@ function isIsoDate(value) {
   return Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === value;
 }
 
+function isEventDate(value) {
+  return typeof value === 'string' && (isIsoDate(value)
+    || /^\d{4}$/.test(value) && value !== '0000'
+    || /^\d{4}-\d{2}$/.test(value) && isIsoDate(`${value}-01`) && !value.startsWith('0000-'));
+}
+
 function validateManifest(manifest) {
   requireData(isObject(manifest) && manifest.schemaVersion === 1, '清单版本');
   requireData(manifest.banksFile === 'banks.json' && manifest.relationsFile === 'relations.json', '实体文件路径');
@@ -101,12 +107,16 @@ function validateLoadedDataset(data) {
   const seenRelations = new Set();
   data.relations.forEach(relation => {
     requireData(isObject(relation) && banks.has(relation.bankId), '沿革实体未登记');
-    requireData(['renamed', 'formed_from', 'absorbed'].includes(relation.type) && isIsoDate(relation.date), '沿革类型或日期');
+    requireData(['renamed', 'formed_from', 'absorbed', 'event'].includes(relation.type) && isEventDate(relation.date), '沿革类型或日期');
     requireData(isHttpsSource(relation.sourceUrl), '沿革来源链接');
     requireData(isText(relation.fromName) && names.get(relation.toName) === relation.bankId
       && relation.fromName !== relation.toName, '沿革名称');
     requireData(relation.type !== 'renamed' || names.get(relation.fromName) === relation.bankId, '更名关联到不同实体');
     requireData(relation.note === undefined || typeof relation.note === 'string', '沿革说明');
+    requireData(relation.dateLabel === undefined || ['批复', '开业'].includes(relation.dateLabel), '沿革日期标记');
+    requireData(relation.type !== 'event' || isText(relation.note), '沿革事件说明');
+    requireData(relation.comparisonDataYear === undefined || (relation.type === 'absorbed'
+      && Number.isInteger(relation.comparisonDataYear) && relation.comparisonDataYear === Number(relation.date.slice(0, 4))), '排名统计范围发生变化的财务年度');
     const key = JSON.stringify([relation.bankId, relation.type, relation.date, relation.fromName, relation.toName]);
     requireData(!seenRelations.has(key), '沿革事件重复');
     seenRelations.add(key);
@@ -191,8 +201,7 @@ function rankChange(record) {
     return { text: hasEarlierRecord ? '上年未上榜' : '首次记录', className: 'new' };
   }
   const scopeChanged = dataset.relations.some(relation =>
-    relation.type === 'absorbed' && relation.bankId === record.bankId
-    && Number(relation.date.slice(0, 4)) === record.dataYear
+    relation.bankId === record.bankId && relation.comparisonDataYear === record.dataYear
   );
   if (scopeChanged) return { text: '合并口径变化', className: 'same' };
   const delta = Number(previous.rank) - Number(record.rank);
@@ -398,10 +407,15 @@ function initControls() {
 }
 
 function relationText(relation) {
-  if (relation.type === 'renamed') return `${relation.date}：${relation.fromName}更名为${relation.toName}。${relation.note || ''}`;
-  if (relation.type === 'formed_from') return `${relation.date}：${relation.toName}由${relation.fromName}以新设合并方式组建。${relation.note || ''}`;
-  if (relation.type === 'absorbed') return `${relation.date}：${relation.toName}吸收合并${relation.fromName}。${relation.note || ''}`;
-  return relation.note || '';
+  const prefix = `${relation.date}${relation.dateLabel ? `（${relation.dateLabel}）` : ''}：`;
+  if (relation.type === 'renamed') {
+    return `${prefix}${relation.fromName}${relation.dateLabel === '批复' ? '获准更名为' : '更名为'}${relation.toName}。${relation.note || ''}`;
+  }
+  if (relation.type === 'formed_from') return `${prefix}${relation.toName}由${relation.fromName}以新设合并方式组建。${relation.note || ''}`;
+  if (relation.type === 'absorbed') {
+    return `${prefix}${relation.toName}${relation.dateLabel === '批复' ? '获准吸收合并' : '吸收合并'}${relation.fromName}。${relation.note || ''}`;
+  }
+  return `${prefix}${relation.note}`;
 }
 
 function escapeHtml(value) {
@@ -442,7 +456,8 @@ function openHistory(bankId) {
     aliases.innerHTML = `<strong>历史名称 / 榜单名称：</strong>${bank.aliases.map(value => escapeHtml(value)).join('、')}`;
     body.appendChild(aliases);
   }
-  (dataset.relations || []).filter(item => item.bankId === bankId).forEach(relation => {
+  (dataset.relations || []).filter(item => item.bankId === bankId)
+    .sort((a, b) => b.date.localeCompare(a.date)).forEach(relation => {
     const p = document.createElement('p');
     p.className = 'history-event';
     p.append(document.createTextNode(relationText(relation)));

@@ -88,8 +88,8 @@ def render(data: dict, current_html: str) -> str:
             has_earlier_record(data, record["bankId"], latest_year),
             prior_year_missing=(latest_year > min(b["rankingYear"] for b in data["years"])
                                 and not any(b["rankingYear"] == latest_year - 1 for b in data["years"])),
-            scope_changed=any(relation["type"] == "absorbed" and relation["bankId"] == record["bankId"]
-                              and int(relation["date"][:4]) == latest["dataYear"] for relation in data["relations"]),
+            scope_changed=any(relation["bankId"] == record["bankId"]
+                              and relation.get("comparisonDataYear") == latest["dataYear"] for relation in data["relations"]),
         )
         bank_id = html.escape(record["bankId"])
         shown_name = html.escape(record["sourceName"])
