@@ -97,8 +97,12 @@ try {
         await dialog.waitFor({ state: 'hidden' });
         await page.locator('#yearSelect').selectOption('2018');
         await page.locator('#hospitalSearch').fill('南京军区南京总医院');
+        // Search and year selection redraw asynchronously; the prior match can still be on screen.
+        await page.waitForFunction(() => {
+            const rows = document.querySelectorAll('#hospitalList tr.data-row');
+            return rows.length === 1 && rows[0].dataset.hospitalId === 'h_3d6078f899' && rows[0].dataset.year === '2018';
+        });
         const east = page.locator('#hospitalList tr.data-row');
-        assert.equal(await east.count(), 1);
         assert.equal(await east.getAttribute('data-hospital-id'), 'h_3d6078f899');
         await east.locator('.hospital-history-button').click();
         assert.match(await rankHistoryText(2018), /第39名[\s\S]*合并组建，不直接比较/);
