@@ -4390,6 +4390,7 @@ try {
         if (origin) {
           assert.equal(await dialog.locator('.detail-profile-origin').innerText(), origin);
           const newLegacyEvent = {
+            "中期证券经纪有限责任公司": ["2006-11-24","业务处置：获准自行关闭并撤销营业部；其 9 家证券营业部由信泰证券收购。"],
             "新疆证券有限责任公司": ["2006-11-07","业务许可撤销：被撤销业务许可；同月与宏源证券签署证券类资产转让协议，原公司债权债务不在转让范围内。"],
             "中富证券有限责任公司": ["2007","业务处置：风险处置期间，原中富证券的 13 家证券营业部由上海证券收购。"],
             "广发北方证券经纪有限责任公司": ["2006-11","吸收合并获批：获准由广发证券吸收合并，合并后终止证券业协会会员资格。"],
@@ -4397,7 +4398,7 @@ try {
           if (newLegacyEvent) {
             assert.equal(await important.locator('dd').count(), 1);
             await eventAt(...newLegacyEvent);
-          } else assert.equal(await important.count(), 0);
+          } else assert.equal(await important.count(), 0, name);
         } else {
           assert.equal(await dialog.locator('.detail-company-history').count(), 0);
           const oldHebei = name === '河北证券有限责任公司';
