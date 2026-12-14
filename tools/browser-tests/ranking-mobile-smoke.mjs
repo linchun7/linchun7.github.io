@@ -1162,7 +1162,7 @@ try {
   });
   assert.equal(await founder.locator('td').first().innerText(), '—');
   await rosterPage.locator('#regionFilter').selectOption('浙江');
-  assert.equal(await founder.locator('button .row-region').innerText(), '浙江');
+  assert.equal(await founder.locator('button .row-region').innerText(), '浙江 · 杭州');
   await rosterPage.locator('#regionFilter').selectOption('');
   await rosterPage.locator('#companySearch').fill('英大证券');
   const historical = resultRows.getByRole('button', { name: '蔚深证券有限责任公司', exact: true });
@@ -4129,6 +4129,14 @@ try {
 
       // Load each edition once and group exact row assertions by province and city.
       const auditedRegisteredCities = [
+        [2005,"海南","海口","万和证券经纪有限公司","58"],
+        [2005,"陕西","西安","西安华弘证券经纪有限责任公司","65"],
+        [2005,"江西","南昌","国盛证券有限责任公司","71"],
+        [2005,"河北","石家庄","河北证券有限责任公司","—"],
+        [2005,"湖南","长沙","泰阳证券有限责任公司","—"],
+        [2005,"陕西","西安","健桥证券股份有限公司","—"],
+        [2005,"浙江","杭州","方正证券有限责任公司","—"],
+        [2005,"新疆","乌鲁木齐","新疆证券有限责任公司","—"],
         [2009,"河南","许昌","中原证券股份有限公司","32"],
         [2010,"河南","郑州","中原证券股份有限公司","39"],
         [2010,"湖南","长沙","方正证券股份有限公司","21"],
@@ -4424,7 +4432,7 @@ try {
         [2025,"陕西","西安","中邮证券有限责任公司","81"],
         [2025,"黑龙江","哈尔滨","江海证券有限公司","77"],
       ];
-      for (const [year, ranked, refs] of [[2009,105,1],[2010,106,2],[2011,108,3],[2012,110,4],[2013,113,2],[2014,112,8],[2015,119,6],[2016,125,4],[2017,127,4],[2018,130,1],[2019,129,4],[2020,131,7],[2021,139,1],[2022,140,0],[2023,143,3],[2024,147,3],[2025,149,2]]) {
+      for (const [year, ranked, refs] of [[2005,82,34],[2009,105,1],[2010,106,2],[2011,108,3],[2012,110,4],[2013,113,2],[2014,112,8],[2015,119,6],[2016,125,4],[2017,127,4],[2018,130,1],[2019,129,4],[2020,131,7],[2021,139,1],[2022,140,0],[2023,143,3],[2024,147,3],[2025,149,2]]) {
         await page.goto(base + '/tools/broker_rank/?year=' + year + '&metric=revenue&dir=desc');
         await page.waitForFunction(y => !document.querySelector('#editions').disabled && document.querySelector('#editions').value === String(y), year);
         assert.equal(await rows.count(), ranked + refs, year + ' total count');
