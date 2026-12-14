@@ -113,6 +113,7 @@ function validateLoadedDataset(data) {
       && relation.fromName !== relation.toName, '沿革名称');
     requireData(relation.type !== 'renamed' || names.get(relation.fromName) === relation.bankId, '更名关联到不同实体');
     requireData(relation.note === undefined || typeof relation.note === 'string', '沿革说明');
+    requireData(relation.displaySummary === undefined || isText(relation.displaySummary), '沿革摘要');
     requireData(relation.dateLabel === undefined || ['批复', '开业'].includes(relation.dateLabel), '沿革日期标记');
     requireData(relation.type !== 'event' || isText(relation.note), '沿革事件说明');
     requireData(relation.comparisonDataYear === undefined || (relation.type === 'absorbed'
@@ -407,6 +408,7 @@ function initControls() {
 }
 
 function relationText(relation) {
+  if (relation.displaySummary) return `${relation.date.slice(0, 4)} 年：${relation.displaySummary}`;
   const prefix = `${relation.date}${relation.dateLabel ? `（${relation.dateLabel}）` : ''}：`;
   if (relation.type === 'renamed') {
     return `${prefix}${relation.fromName}${relation.dateLabel === '批复' ? '获准更名为' : '更名为'}${relation.toName}。${relation.note || ''}`;
@@ -456,22 +458,25 @@ function openHistory(bankId) {
     aliases.innerHTML = `<strong>历史名称 / 榜单名称：</strong>${bank.aliases.map(value => escapeHtml(value)).join('、')}`;
     body.appendChild(aliases);
   }
-  (dataset.relations || []).filter(item => item.bankId === bankId)
-    .sort((a, b) => b.date.localeCompare(a.date)).forEach(relation => {
-    const p = document.createElement('p');
-    p.className = 'history-event';
-    p.append(document.createTextNode(relationText(relation)));
-    if (isHttpsSource(relation.sourceUrl)) {
-      p.append(' ');
-      const link = document.createElement('a');
-      link.href = relation.sourceUrl;
-      link.target = '_blank';
-      link.rel = 'noopener noreferrer';
-      link.textContent = '查看来源';
-      p.appendChild(link);
+  const relations = (dataset.relations || []).filter(item => item.bankId === bankId)
+    .sort((a, b) => b.date.localeCompare(a.date));
+  if (relations.length) {
+    const section = document.createElement('section');
+    section.className = 'history-lineage';
+    section.setAttribute('aria-labelledby', 'bankLineageTitle');
+    const heading = document.createElement('h3');
+    heading.id = 'bankLineageTitle';
+    heading.textContent = '机构沿革';
+    const list = document.createElement('ul');
+    for (const relation of relations) {
+      const item = document.createElement('li');
+      item.className = 'history-event';
+      item.textContent = relationText(relation);
+      list.appendChild(item);
     }
-    body.appendChild(p);
-  });
+    section.append(heading, list);
+    body.appendChild(section);
+  }
 
   const scroll = document.createElement('div');
   scroll.style.overflowX = 'auto';

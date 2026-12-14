@@ -254,8 +254,16 @@ try {
       const events = files['relations.json'].filter(event => event.bankId === bankId);
       assert.equal(await dialog.locator('.history-event').count(), events.length);
       const detail = await dialog.innerText();
-      for (const event of events) assert.ok(detail.includes(event.date), `${bank.name}: ${event.date}`);
+      assert.equal(await dialog.locator('.history-lineage').count(), 1);
+      assert.equal(await dialog.locator('.history-lineage a').count(), 0, 'No source link on each event');
+      for (const event of events) {
+        const displayed = event.displaySummary ? event.date.slice(0, 4) + ' 年：' + event.displaySummary : event.date;
+        assert.ok(detail.includes(displayed), bank.name + ': ' + displayed);
+      }
       if (bankId === 'b_5c8eb51009') {
+        assert.equal(await dialog.locator('.history-lineage li').count(), 5);
+        assert.doesNotMatch(detail, /查看来源|所列日期|账务并入日/);
+        assert.match(detail, /获批吸收合并合阳惠民村镇银行/);
         assert.match(detail, /120\.45/);
         assert.match(detail, /124\.18/);
         assert.doesNotMatch(detail, /合并口径变化/);

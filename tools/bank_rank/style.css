@@ -128,8 +128,10 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 6 6 18'/%3E%3Cpath d='m6 6 12 12'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 .history-dialog-body { padding: 16px 20px 20px; overflow: auto; }
-.history-aliases, .history-event { margin: 0 0 12px; padding: 9px 11px; color: var(--ink-soft); background: var(--surface-soft); border: 1px solid var(--line); border-radius: 7px; font-size: 12px; }
-.history-event { border-left: 3px solid var(--accent); }
+.history-aliases, .history-lineage { margin: 0 0 12px; padding: 9px 11px; color: var(--ink-soft); background: var(--surface-soft); border: 1px solid var(--line); border-radius: 7px; font-size: 12px; }
+.history-lineage h3 { margin: 0 0 5px; font-size: inherit; color: var(--ink); }
+.history-lineage ul { margin: 0; padding-inline-start: 1.15em; }
+.history-lineage li + li { margin-top: 3px; }
 .history-table { width: 100%; border-collapse: collapse; font-size: 12px; }
 .history-table th, .history-table td { padding: 9px 8px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .history-table th { color: var(--muted); background: var(--surface-soft); font-weight: 700; }
