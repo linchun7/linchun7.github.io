@@ -140,7 +140,7 @@ try {
       await lineagePage.locator('#editions').selectOption(year);
       await lineagePage.locator('#companySearch').fill(query);
       await lineagePage.locator('#resultRows tr').filter({ hasText: query }).getByRole('button').click();
-      const detail = lineagePage.locator('#companyDetailBody');
+      const detail = lineagePage.locator(slug === 'sichuan_enterprise_rank' ? '#detailBody' : '#companyDetailBody');
       await detail.getByText(note).waitFor();
       assert.equal(await detail.getByText(note).count(), 1, slug);
     }
