@@ -105,6 +105,29 @@ try {
       } finally { await page.close(); }
     }
   }
+  const retailDetailsPage = await browser.newPage({ viewport: { width: 390, height: 760 } });
+  try {
+    const scopeText = '970 家含盒马鲜生和超盒算 NB；盒马鲜生超过 490 家。';
+    for (const slug of ['chain_rank', 'supermarket_rank']) {
+      await retailDetailsPage.goto(`${base}/tools/${slug}/`);
+      await retailDetailsPage.locator('#companySearch').fill('盒马');
+      const openHema = () => retailDetailsPage.locator('#resultRows tr').filter({ hasText: '盒马' }).getByRole('button').click();
+      await openHema();
+      await retailDetailsPage.locator('#companyDetailBody').getByText(scopeText, { exact: true }).waitFor();
+      await retailDetailsPage.locator('#companyDetail form button').click();
+      await retailDetailsPage.locator('#editions').selectOption('2024');
+      await openHema();
+      assert.equal(await retailDetailsPage.locator('#companyDetailBody').getByText(scopeText, { exact: true }).count(), 0, slug);
+      await retailDetailsPage.locator('#companyDetail form button').click();
+    }
+    await retailDetailsPage.goto(`${base}/tools/chain_rank/`);
+    await retailDetailsPage.locator('#editions').selectOption('2021');
+    await retailDetailsPage.locator('#companySearch').fill('武汉武商集团股份有限公司');
+    const result = retailDetailsPage.locator('#resultRows tr').filter({ hasText: '武商集团股份有限公司' });
+    await result.getByRole('button').click();
+    assert.match(await retailDetailsPage.locator('#companyDetailMeta').innerText(), /上升 3 位/);
+  } finally { await retailDetailsPage.close(); }
+
   const privateRefreshPage = await browser.newPage({ viewport: { width: 1348, height: 844 } });
   let resumePrivateQuery;
   const privateQueryGate = new Promise(resolve => { resumePrivateQuery = resolve; });

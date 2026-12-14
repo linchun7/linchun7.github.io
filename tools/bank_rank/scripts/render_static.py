@@ -54,9 +54,10 @@ def has_earlier_record(data: dict, bank_id: str, before_year: int) -> bool:
     )
 
 
-def rank_change(record: dict, previous: dict | None, has_earlier: bool = False, prior_year_missing: bool = False) -> tuple[str, str]:
+def rank_change(record: dict, previous: dict | None, has_earlier: bool = False, prior_year_missing: bool = False, scope_changed: bool = False) -> tuple[str, str]:
     if previous is None and prior_year_missing: return "上年未收录", "new"
     if previous is None: return ("上年未上榜" if has_earlier else "首次记录"), "new"
+    if scope_changed: return "合并口径变化", "same"
     delta = previous["rank"] - record["rank"]
     if delta > 0: return f"↑ {delta} 位", "up"
     if delta < 0: return f"↓ {abs(delta)} 位", "down"
@@ -87,6 +88,8 @@ def render(data: dict, current_html: str) -> str:
             has_earlier_record(data, record["bankId"], latest_year),
             prior_year_missing=(latest_year > min(b["rankingYear"] for b in data["years"])
                                 and not any(b["rankingYear"] == latest_year - 1 for b in data["years"])),
+            scope_changed=any(relation["type"] == "absorbed" and relation["bankId"] == record["bankId"]
+                              and int(relation["date"][:4]) == latest["dataYear"] for relation in data["relations"]),
         )
         bank_id = html.escape(record["bankId"])
         shown_name = html.escape(record["sourceName"])

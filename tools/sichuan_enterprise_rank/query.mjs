@@ -1,4 +1,4 @@
-import {cityAllLabel, cityLabel, compareEdition, compile2020Comparisons, compile2021Comparisons, displayCity, editionSummary, mobileEditionSummary, formatRevenue, historyEvidenceFor, identityKey, isArchiveEdition, isJointRankingEntry, mainSource, query, sameHistoryScope, sortFields, unpackEditions} from './model.mjs?v=14';
+import {cityAllLabel, cityLabel, compareEdition, compile2020Comparisons, compile2021Comparisons, displayCity, editionSummary, mobileEditionSummary, formatRevenue, historyEvidenceFor, identityKey, isArchiveEdition, isJointRankingEntry, mainSource, publishedRenameFor, query, sameHistoryScope, sortFields, unpackEditions} from './model.mjs?v=15';
 const $ = id => document.getElementById(id);
 const {manifest,documents,approved2020,approved2021} = JSON.parse($('rankManifest').textContent);
 const metaByYear = new Map(manifest.editions.map(meta => [meta.edition, meta]));
@@ -156,6 +156,12 @@ function showCompany(row) {
     if (jointSource) note.append(' ',make('a','合报主体依据',{href:jointSource}));
     if (source) note.append(' ',make('a',loadedYear===2024?'民企榜发布':'民企榜原图',{href:source}));
     body.append(note);
+  }
+  const publishedRename=publishedRenameFor(row.name,loadedYear);
+  if(publishedRename){
+    const {former,current,source}=publishedRename;
+    const note=make('p','企业更名：'+former+' → '+current+'。',{class:'history-source-name'});
+    note.append(' ',make('a','能源监管部门更名依据',{href:source}));body.append(note);
   }
   const evidence=names && historyEvidenceFor(id);
   if(evidence){

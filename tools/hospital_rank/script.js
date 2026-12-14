@@ -24,7 +24,10 @@ const ORIGINAL_RANK_SEARCH_NAMES = Object.freeze({
 // The former hospital is a predecessor, not a spelling variant of the merged institution.
 // https://jdjyw.jlu.edu.cn/portal/company/details?id=b4f9e5d3a7be44a29193374cdd4c0cbe
 const HOSPITAL_HISTORY_TRANSITIONS = Object.freeze({
-    h_39ffe58b62: Object.freeze({ year: 2018, predecessor: '沈阳军区总医院' })
+    h_39ffe58b62: Object.freeze({ year: 2018, predecessor: '沈阳军区总医院' }),
+    // Hospital recruitment profile: multi-hospital reorganization, not a simple rename.
+    // https://career.csu.edu.cn/company/view/id/524414
+    h_3d6078f899: Object.freeze({ year: 2018, predecessor: '南京军区南京总医院' })
 });
 
 function normalizeHospitalSearch(value) {

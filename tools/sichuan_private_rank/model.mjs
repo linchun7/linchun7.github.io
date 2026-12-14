@@ -30,6 +30,8 @@ const collator=new Intl.Collator("zh-CN");
 const normalize=s=>s.normalize("NFKC").replace(/\s+/g,"").toLocaleLowerCase("zh-CN");
 // Search aliases do not change the original rows or the shared year-to-year comparison.
 const searchAliasGroups=[
+  // Same identity already drives the verified year-to-year comparison.
+  ["四川邦泰投资有限责任公司","四川邦泰投资集团有限责任公司"],
   ["益海(广汉)粮油饲料有限公司","益海嘉里(广汉)粮油食品工业有限公司"],
   ["中建凯德电子工程设计有限公司","楷德电子工程设计有限公司"],
   ["四川四环锌锗科技有限公司","四川盛屯锌锗科技有限公司"],
