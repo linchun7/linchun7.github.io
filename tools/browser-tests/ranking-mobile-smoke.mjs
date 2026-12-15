@@ -675,9 +675,11 @@ try {
       await page.locator('#companyDetails').getByRole('button', { name: '关闭详情' }).click();
       await page.locator('#companyDetails').waitFor({ state: 'hidden' });
       await search.fill('成都世纪贸易');
+      const jdRow = rows.filter({ has: page.getByRole('button', { name: '成都京东世纪贸易有限公司', exact: true }) });
+      await jdRow.waitFor({ state: 'visible' });
       assert.equal(await rows.count(),1);
-      assert.equal(await rows.first().locator('[data-col=delta]').textContent(),'持平');
-      await rows.first().getByRole('button',{name:'成都京东世纪贸易有限公司'}).click();
+      assert.equal(await jdRow.locator('[data-col=delta]').textContent(),'持平');
+      await jdRow.getByRole('button',{name:'成都京东世纪贸易有限公司',exact:true}).click();
       assert.match(await page.locator('#detailHistory').textContent(),/2024 年版.*成都世纪贸易有限公司/s);
       await page.locator('#companyDetails').getByRole('button',{name:'关闭详情'}).click();
       await page.locator('#companyDetails').waitFor({ state: 'hidden' });
@@ -1478,7 +1480,7 @@ try {
     ['2025', [['山西证券股份有限公司','↓ 4','持平'], ['山证（上海）资产管理有限公司','↑ 3','持平'], ['华安证券股份有限公司','↓ 4','↓ 2'], ['华安证券资产管理有限公司','↑ 7','↑ 9']]],
   ]) {
     await selectBrokerYear(rosterPage, year);
-    const counts = {2023:[124,122,128,128],2024:[119,119,130,130],2025:[123,123,134,134]}[year];
+    const counts = {2023:[125,123,129,129],2024:[119,119,130,130],2025:[123,123,134,134]}[year];
     for (const [i, metric] of orientalMetrics.entries()) {
       await rosterPage.locator('#metric').selectOption(metric);
       assert.equal((await resultRows.locator('.rank-delta').allTextContents()).filter(v=>v!=='—').length, counts[i], year + ' ' + metric);
@@ -2588,7 +2590,7 @@ try {
   const metricKeys = ['revenue','profit','assets','equity'];
   for (const [year, counts, guotai, haitong] of [
     ['2022', [128, 128, 127, 128], ['持平','↓ 2','持平','↓ 1'], ['持平','持平','—','持平']],
-    ['2023', [124, 122, 128, 128], ['↓ 1','—','—','—'], ['↓ 2','↓ 2','持平','↓ 1']],
+    ['2023', [125, 123, 129, 129], ['↓ 1','—','—','—'], ['↓ 2','↓ 2','持平','↓ 1']],
   ]) {
     await selectBrokerYear(rosterPage, year);
     for (const [i, metric] of metricKeys.entries()) {
@@ -2599,6 +2601,7 @@ try {
     }
   }
   const deltas = [
+    ['民生证券股份有限公司', ['↑ 4','↑ 28','↓ 4','↑ 1']],
     ['东海证券股份有限公司', ['↓ 39','↓ 42','↓ 7','↓ 3']],
     ['中山证券有限责任公司', ['↑ 7','↑ 2','↓ 3','↓ 3']],
     ['华金证券股份有限公司', ['↓ 11','↓ 16','↓ 3','↓ 4']],

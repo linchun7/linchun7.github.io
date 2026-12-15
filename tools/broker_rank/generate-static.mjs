@@ -55,6 +55,14 @@ const reviewedComparablePairs={
     }
   },
   2023:{
+    // Same later-audited standalone FY2022/FY2023 columns. The subsequent
+    // ownership and business transfer do not change these two earlier periods.
+    // https://www.hkexnews.hk/listedco/listconews/sehk/2024/0808/2024080801066_c.pdf#page=13
+    // https://www.hkexnews.hk/listedco/listconews/sehk/2024/0808/2024080801066_c.pdf#page=11
+    'issuer-e1937ae86700e67ffc3830ff':{
+      revenue:['261709580498','367104309092'],profit:['29533520768','73829278734'],
+      assets:['5393818704720','5495352694528'],equity:['1414765679306','1487672535230']
+    },
     // 2023 Guotai Junan mother-company income statement, PDF p. 175.
     // https://static.cninfo.com.cn/finalpage/2024-03-29/1219461243.pdf#page=175
     'issuer-7f5b6f5cd0e9af760175daf1':{
