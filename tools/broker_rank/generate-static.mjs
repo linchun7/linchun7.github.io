@@ -84,6 +84,34 @@ const orientalDeltaNotes={
 // transfer year is not a full-year flow benchmark; both year ends follow it.
 // https://www.goldmansachs.cn/GSGH-renaming-announcement
 const gaoHuaTransfer=new Set(['issuer-1613de7779845ee5a83fc6ed','issuer-f861498fe069d4ad6100a4a8']);
+// Securities asset management move: issuer notice 2024-07-22; Huá'ān
+// FY2025 audited parent income statement (PDF p15) retains a partial FY2024 comparator.
+// https://www.hunan-bank.com/96599/attachDir/2024/07/2024072217210598940.pdf#page=1
+// https://static.cninfo.com.cn/finalpage/2026-03-27/1225036278.PDF#page=15
+// Shanxi: September 2023 collective-plan migration and February 2025 public-fund
+// transfer. The standalone statements confirm changes on both sides, not just
+// a branch closure. Exclude flows for the adjacent transition-period pairs only.
+// https://static.cninfo.com.cn/finalpage/2024-12-02/1221906669.PDF#page=70
+// https://static.cninfo.com.cn/finalpage/2024-04-30/1219915224.PDF#page=153
+// https://static.cninfo.com.cn/finalpage/2026-04-28/1225215363.PDF#page=15
+const assetManagerFlowNotes={
+  'issuer-d02377c837d78cb9fb99b6ab':{
+    2024:'7 月起资管业务迁至华安资管，营业收入和净利润名次不与上年比较。',
+    2025:'上年年中迁出资管业务，营业收入和净利润名次不与上年比较。'
+  },
+  'issuer-41a53029ff897e3d60f82441':{
+    2025:'上年年中承接华安证券资管业务，营业收入和净利润名次不与上年比较。'
+  },
+  'issuer-a3b6c4de1a5285649382ef57':{
+    2023:'部分资管业务迁至山证资管，营业收入和净利润名次不与上年比较。',
+    2024:'上年年中迁出部分资管业务，营业收入和净利润名次不与上年比较。',
+    2025:'部分公募基金转由山证资管管理，营业收入和净利润名次不与上年比较。'
+  },
+  'issuer-81a9e06b5811c6b7508ccbdc':{
+    2024:'上年年中承接部分资管业务，营业收入和净利润名次不与上年比较。',
+    2025:'当年承接部分公募基金，营业收入和净利润名次不与上年比较。'
+  }
+};
 const flowMetric=metric=>metric==='revenue'||metric==='profit';
 const deltas=(y,all)=>{
   const prior=y<=2021?[]:rowMap.get(y-1)??[];
@@ -106,7 +134,7 @@ const deltas=(y,all)=>{
     const match=x=>{
       const id=key(x.id);
       if(id===oriental&&(y===2024||(y===2025&&flowMetric(metric))))return false;
-      if(y===2024&&flowMetric(metric)&&gaoHuaTransfer.has(id))return false;
+      if(flowMetric(metric)&&(assetManagerFlowNotes[id]?.[y]||(y===2024&&gaoHuaTransfer.has(id))))return false;
       if(y===2023&&(id==='issuer-1613de7779845ee5a83fc6ed'||(metric==='profit'&&id==='issuer-30db92b3409bb29b4930104b')))return false;
       return oldMap.has(id)&&nowMap.has(id)&&
         (verified(id,metric)||(!exceptions.test(x.name)&&!exceptions.test(oldMap.get(id).name)));
@@ -132,7 +160,7 @@ for(const id of identities.keys()){
   data[key]={
     ids,
     history:ids.flatMap(i=>identities.get(i)??[]).map(row=>{
-      const note=row.id===oriental?orientalDeltaNotes[row.year]:row.year===2024&&gaoHuaTransfer.has(row.id)?'上年发生业务迁移，营业收入和净利润名次不与上年比较。':null;
+      const note=assetManagerFlowNotes[row.id]?.[row.year]??(row.id===oriental?orientalDeltaNotes[row.year]:row.year===2024&&gaoHuaTransfer.has(row.id)?'上年发生业务迁移，营业收入和净利润名次不与上年比较。':null);
       return note?{...row,sourceNote:row.sourceNote?row.sourceNote+' '+note:note}:row;
     }).sort((a,b)=>b.year-a.year),
     profiles:Object.fromEntries(ids.filter(i=>Object.hasOwn(model.profilesById,i)).map(i=>[i,model.profilesById[i]])),

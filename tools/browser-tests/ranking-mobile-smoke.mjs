@@ -1472,6 +1472,27 @@ try {
   assert.match(await orientalDetail.locator('.detail-reference-notes').innerText(), /2024 年：吸收合并改变单体财务范围/);
   assert.match(await orientalDetail.locator('.detail-reference-notes').innerText(), /2025 年：上年仅自 9 月承接东方投行业务/);
   await orientalDetail.getByRole('button', { name: '关闭详情' }).click();
+  for (const [year, expected] of [
+    ['2023', [['山西证券股份有限公司','↓ 1','持平']]],
+    ['2024', [['山西证券股份有限公司','↓ 2','↓ 6'], ['山证（上海）资产管理有限公司','持平','↑ 2'], ['华安证券股份有限公司','↑ 3','持平']]],
+    ['2025', [['山西证券股份有限公司','↓ 4','持平'], ['山证（上海）资产管理有限公司','↑ 3','持平'], ['华安证券股份有限公司','↓ 4','↓ 2'], ['华安证券资产管理有限公司','↑ 7','↑ 9']]],
+  ]) {
+    await selectBrokerYear(rosterPage, year);
+    const counts = {2023:[128,126,128,128],2024:[127,127,132,132],2025:[129,129,134,134]}[year];
+    for (const [i, metric] of orientalMetrics.entries()) {
+      await rosterPage.locator('#metric').selectOption(metric);
+      assert.equal((await resultRows.locator('.rank-delta').allTextContents()).filter(v=>v!=='—').length, counts[i], year + ' ' + metric);
+      for (const [name, assets, equity] of expected) {
+        assert.equal(await rowNamed(name).locator('.rank-delta').textContent(), ['—','—',assets,equity][i], year + ' ' + name + ' ' + metric);
+      }
+    }
+  }
+  for (const [name, note] of [['华安证券股份有限公司', '7 月起资管业务迁至华安资管'], ['山西证券股份有限公司', '部分公募基金转由山证资管管理']]) {
+    await rowNamed(name).getByRole('button').click();
+    await rosterPage.locator('#issuerDetail[open]').waitFor();
+    assert.ok((await orientalDetail.locator('.detail-reference-notes').innerText()).includes(note));
+    await orientalDetail.getByRole('button', { name: '关闭详情' }).click();
+  }
   // Search-only aliases do not combine the two broker statements or include the absorbed company.
   for (const [year, queryText, expectedName, absentName] of [
     ['2024', '国泰海通证券股份有限公司', '国泰君安证券股份有限公司', '国泰海通证券股份有限公司'],
@@ -2249,7 +2270,7 @@ try {
   await selectBrokerYear(rosterPage, '2024');
   await rosterPage.locator('#companySearch').fill('安信资管');
   for (const [metric, rank, change] of [
-    // Absolute rank stays 115. Only the comparable cohort changes after excluding the transfer years.
+    // Absolute rank stays 115; the transfer-year exclusions change the common cohort.
     ['revenue', '115', '↓ 5'],
     ['profit', '100', '↓ 12'],
     ['assets', '119', '持平'],
@@ -2552,7 +2573,7 @@ try {
   const metricKeys = ['revenue','profit','assets','equity'];
   for (const [year, counts, guotai, haitong] of [
     ['2022', [128, 128, 127, 128], ['持平','↓ 2','持平','↓ 1'], ['持平','持平','—','持平']],
-    ['2023', [129, 127, 128, 128], ['↓ 1','—','—','—'], ['↓ 2','↓ 2','持平','↓ 1']],
+    ['2023', [128, 126, 128, 128], ['↓ 1','—','—','—'], ['↓ 2','↓ 2','持平','↓ 1']],
   ]) {
     await selectBrokerYear(rosterPage, year);
     for (const [i, metric] of metricKeys.entries()) {
