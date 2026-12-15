@@ -28,6 +28,43 @@ import {
 } from './market-registry.mjs';
 
 const APPLE_URL = 'https://support.apple.com/en-us/108047';
+const APPLE_BULGARIA_NOTICE_URL = 'https://www.apple.com/legal/currency/Bulgaria-Euro-Adoption.pdf#page=1';
+const APPLE_BULGARIA_EURO_EFFECTIVE = '2026-01-01';
+// Page 1, prices inclusive of VAT. These are published tier prices, not FX conversions.
+const APPLE_BULGARIA_EURO_TIERS = Object.freeze([
+  ['50GB', 50, 1.99, 0.99],
+  ['200GB', 200, 5.99, 2.99],
+  ['2TB', 2048, 20.99, 9.99],
+  ['6TB', 6144, 64.99, 29.99],
+  ['12TB', 12288, 129.99, 59.99]
+]);
+
+export function applyAppleBulgariaEuroNotice(parsed) {
+  if (parsed.parser !== 'cross-checked'
+      || publicationDateKey(parsed.sourcePublishedDate) < APPLE_BULGARIA_EURO_EFFECTIVE) return parsed;
+  const rows = parsed.countries.filter(({ country }) => country === 'Bulgaria');
+  if (!rows.length) return parsed; // Do not invent a removed market.
+  const [row] = rows;
+  if (rows.length === 1 && row.currency === 'EUR') return parsed; // Use the authoritative table once aligned.
+  const tiers = new Map(parsed.tiers.map(({ id, capacityGb }) => [id, capacityGb]));
+  if (rows.length !== 1 || row.currency !== 'BGN'
+      || tiers.size !== APPLE_BULGARIA_EURO_TIERS.length
+      || Object.keys(row.plans ?? {}).length !== APPLE_BULGARIA_EURO_TIERS.length
+      || !APPLE_BULGARIA_EURO_TIERS.every(([id, capacity, bgn]) =>
+        tiers.get(id) === capacity && row.plans[id]?.price === bgn)) {
+    throw new Error('APPLE_BULGARIA_SOURCE_CONFLICT: unexpected market, currency or tiers; review both Apple sources before updating');
+  }
+  return {
+    ...parsed,
+    countries: parsed.countries.map((country) => country === row ? {
+      ...country,
+      currency: 'EUR',
+      plans: Object.fromEntries(APPLE_BULGARIA_EURO_TIERS.map(([id, , , eur]) =>
+        [id, { price: eur, formattedPrice: `€${eur.toFixed(2)}` }]))
+    } : country),
+    parserStatus: `${parsed.parserStatus}; Bulgaria: Apple EUR notice (effective ${APPLE_BULGARIA_EURO_EFFECTIVE}) ${APPLE_BULGARIA_NOTICE_URL}`
+  };
+}
 const FX_AUTH_URL = 'https://v6.exchangerate-api.com/v6/latest/USD';
 const FX_OPEN_URL = 'https://open.er-api.com/v6/latest/USD';
 const ALLOWED_FX_SOURCE_URLS = new Set([FX_AUTH_URL, FX_OPEN_URL]);
@@ -2566,6 +2603,9 @@ export async function main({
     throw new Error('Apple published date was not found or has an unsupported format');
   }
   validatePrices(parsed.countries, { tiers: parsed.tiers });
+  parsed = applyAppleBulgariaEuroNotice(parsed);
+  validatePrices(parsed.countries, { tiers: parsed.tiers });
+  lastAppleSnapshot = normalizeAppleSnapshot(parsed);
   let confirmedRemovedCountries = [];
   let appleSemanticConfirmed = false;
   if (!previousData || appleSemanticChanged(previousData, parsed)) {
@@ -2586,7 +2626,9 @@ export async function main({
         const sampleParsed = parseApplePrices(sampleHtml, { allowUnknownCountries: true });
         if (sampleParsed.parser !== 'cross-checked') return { parsed: null, error: new Error('Apple confirmation parser redundancy degraded') };
         validatePrices(sampleParsed.countries, { tiers: sampleParsed.tiers });
-        return { parsed: sampleParsed, error: null };
+        const reconciled = applyAppleBulgariaEuroNotice(sampleParsed);
+        validatePrices(reconciled.countries, { tiers: reconciled.tiers });
+        return { parsed: reconciled, error: null };
       } catch (error) {
         return { parsed: null, error };
       }

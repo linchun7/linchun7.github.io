@@ -1,69 +1,8 @@
 {
   "schemaVersion": 1,
   "retention": 90,
-  "updatedAtUtc": "2026-12-15T00:06:15.312Z",
+  "updatedAtUtc": "2026-12-15T08:27:12.533Z",
   "runs": [
-    {
-      "schemaVersion": 1,
-      "id": "2026-09-27T00:58:20.003Z",
-      "status": "success",
-      "trigger": "cloudflare",
-      "automaticRunDateBeijing": "2026-09-27",
-      "startedAtUtc": "2026-09-27T00:58:19.403Z",
-      "finishedAtUtc": "2026-09-27T00:58:20.003Z",
-      "durationMs": 600,
-      "observedAtBeijing": "2026-09-27",
-      "source": {
-        "appleUrl": "https://support.apple.com/en-us/108047",
-        "applePublishedDate": "September 16, 2026",
-        "appleParser": "cross-checked",
-        "appleParserStatus": "Both DOM association paths agreed",
-        "exchangeRatesFetchedAtUtc": "2026-09-27T00:00:01.000Z",
-        "exchangeRatesStale": false,
-        "exchangeRatesSourceMode": "api-key",
-        "exchangeRatesFallbackUsed": false,
-        "exchangeRatesFallbackReason": null
-      },
-      "counts": {
-        "countries": 157,
-        "pricePoints": 785,
-        "currencies": 44,
-        "tiers": [
-          {
-            "id": "50GB",
-            "label": "50 GB"
-          },
-          {
-            "id": "200GB",
-            "label": "200 GB"
-          },
-          {
-            "id": "2TB",
-            "label": "2 TB"
-          },
-          {
-            "id": "6TB",
-            "label": "6 TB"
-          },
-          {
-            "id": "12TB",
-            "label": "12 TB"
-          }
-        ]
-      },
-      "changes": {
-        "publishedDate": {
-          "changed": false,
-          "from": "September 16, 2026",
-          "to": "September 16, 2026"
-        },
-        "addedTiers": [],
-        "removedTiers": [],
-        "addedCountries": [],
-        "removedCountries": [],
-        "changedCountries": []
-      }
-    },
     {
       "schemaVersion": 1,
       "id": "2026-09-28T00:06:12.986Z",
@@ -5491,6 +5430,103 @@
         "addedCountries": [],
         "removedCountries": [],
         "changedCountries": []
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "2026-12-15T08:27:12.533Z",
+      "status": "success",
+      "trigger": "local",
+      "automaticRunDateBeijing": null,
+      "startedAtUtc": "2026-12-15T08:26:47.632Z",
+      "finishedAtUtc": "2026-12-15T08:27:12.533Z",
+      "durationMs": 24901,
+      "observedAtBeijing": "2026-12-15",
+      "source": {
+        "appleUrl": "https://support.apple.com/en-us/108047",
+        "applePublishedDate": "December 14, 2026",
+        "appleParser": "cross-checked",
+        "appleParserStatus": "Both DOM association paths agreed; Bulgaria: Apple EUR notice (effective 2026-01-01) https://www.apple.com/legal/currency/Bulgaria-Euro-Adoption.pdf#page=1",
+        "exchangeRatesFetchedAtUtc": "2026-12-15T00:02:31.000Z",
+        "exchangeRatesStale": false,
+        "exchangeRatesSourceMode": "open-access",
+        "exchangeRatesFallbackUsed": false,
+        "exchangeRatesFallbackReason": null
+      },
+      "counts": {
+        "countries": 157,
+        "pricePoints": 785,
+        "currencies": 43,
+        "tiers": [
+          {
+            "id": "50GB",
+            "label": "50 GB"
+          },
+          {
+            "id": "200GB",
+            "label": "200 GB"
+          },
+          {
+            "id": "2TB",
+            "label": "2 TB"
+          },
+          {
+            "id": "6TB",
+            "label": "6 TB"
+          },
+          {
+            "id": "12TB",
+            "label": "12 TB"
+          }
+        ]
+      },
+      "changes": {
+        "publishedDate": {
+          "changed": false,
+          "from": "December 14, 2026",
+          "to": "December 14, 2026"
+        },
+        "addedTiers": [],
+        "removedTiers": [],
+        "addedCountries": [],
+        "removedCountries": [],
+        "changedCountries": [
+          {
+            "country": "Bulgaria",
+            "nameZh": "保加利亚",
+            "fromCurrency": "BGN",
+            "toCurrency": "EUR",
+            "fromRegion": "Europe, Middle East & Africa",
+            "toRegion": "Europe, Middle East & Africa",
+            "tiers": [
+              {
+                "id": "50GB",
+                "from": 1.99,
+                "to": 0.99
+              },
+              {
+                "id": "200GB",
+                "from": 5.99,
+                "to": 2.99
+              },
+              {
+                "id": "2TB",
+                "from": 20.99,
+                "to": 9.99
+              },
+              {
+                "id": "6TB",
+                "from": 64.99,
+                "to": 29.99
+              },
+              {
+                "id": "12TB",
+                "from": 129.99,
+                "to": 59.99
+              }
+            ]
+          }
+        ]
       }
     }
   ]

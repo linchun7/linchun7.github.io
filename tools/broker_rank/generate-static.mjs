@@ -68,6 +68,23 @@ const reviewedComparablePairs={
     }
   }
 };
+// Oriental Securities absorbed the brokerage subsidiary's business, contracts and
+// debt on 2024-09-02. Parent-only figures in the year of transfer cannot be
+// compared to 2023; only the year-end balance-sheet perimeter is alike in
+// 2024 and 2025. Neither annual report restates an entire 2024 year of the business.
+// https://static.cninfo.com.cn/finalpage/2024-09-02/1221106761.PDF#page=1
+// https://static.sse.com.cn/bond/bridge2/disclosure/announcement/c/202512/e09996_20251224_5I3D.pdf#page=115
+// https://static.cninfo.com.cn/finalpage/2026-03-28/1225042384.PDF#page=111
+const oriental='issuer-ca1323c5c90c24a85280c9f9';
+const orientalDeltaNotes={
+  2024:'吸收合并改变单体财务范围，四项名次不与上年比较。',
+  2025:'上年仅自 9 月承接东方投行业务，营业收入和净利润名次不与上年比较。'
+};
+// Goldman’s official disclosures date completion to 2023-02-18. The
+// transfer year is not a full-year flow benchmark; both year ends follow it.
+// https://www.goldmansachs.cn/GSGH-renaming-announcement
+const gaoHuaTransfer=new Set(['issuer-1613de7779845ee5a83fc6ed','issuer-f861498fe069d4ad6100a4a8']);
+const flowMetric=metric=>metric==='revenue'||metric==='profit';
 const deltas=(y,all)=>{
   const prior=y<=2021?[]:rowMap.get(y-1)??[];
   const oldManager='issuer-0428b57ace6fd9086e72f9e3',newManager='issuer-758318b2e203c263f028bae7';
@@ -88,6 +105,8 @@ const deltas=(y,all)=>{
   return Object.fromEntries(metrics.map(metric=>{
     const match=x=>{
       const id=key(x.id);
+      if(id===oriental&&(y===2024||(y===2025&&flowMetric(metric))))return false;
+      if(y===2024&&flowMetric(metric)&&gaoHuaTransfer.has(id))return false;
       if(y===2023&&(id==='issuer-1613de7779845ee5a83fc6ed'||(metric==='profit'&&id==='issuer-30db92b3409bb29b4930104b')))return false;
       return oldMap.has(id)&&nowMap.has(id)&&
         (verified(id,metric)||(!exceptions.test(x.name)&&!exceptions.test(oldMap.get(id).name)));
@@ -112,7 +131,10 @@ for(const id of identities.keys()){
   if(Object.hasOwn(data,key))continue;
   data[key]={
     ids,
-    history:ids.flatMap(i=>identities.get(i)??[]).sort((a,b)=>b.year-a.year),
+    history:ids.flatMap(i=>identities.get(i)??[]).map(row=>{
+      const note=row.id===oriental?orientalDeltaNotes[row.year]:row.year===2024&&gaoHuaTransfer.has(row.id)?'上年发生业务迁移，营业收入和净利润名次不与上年比较。':null;
+      return note?{...row,sourceNote:row.sourceNote?row.sourceNote+' '+note:note}:row;
+    }).sort((a,b)=>b.year-a.year),
     profiles:Object.fromEntries(ids.filter(i=>Object.hasOwn(model.profilesById,i)).map(i=>[i,model.profilesById[i]])),
     events:Object.fromEntries(ids.filter(i=>Object.hasOwn(model.eventsById,i)).map(i=>[i,model.eventsById[i]]))
   };

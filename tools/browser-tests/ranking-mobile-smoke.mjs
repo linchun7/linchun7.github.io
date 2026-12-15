@@ -1446,6 +1446,32 @@ try {
     assert.equal(await rowNamed('上海国泰海通证券资产管理有限公司').locator('.rank-delta').textContent(), delta);
     assert.equal(await rowNamed('国泰海通证券股份有限公司').locator('.rank-delta').textContent(), '—');
   }
+  // Oriental's 2024 transfer changes the standalone reporting perimeter, not its absolute ranking.
+  const orientalRow = rowNamed('东方证券股份有限公司');
+  const orientalMetrics = ['revenue','profit','assets','equity'];
+  for (const [year, changes] of [['2024',['—','—','—','—']], ['2025',['—','—','↑ 1','持平']]]) {
+    await selectBrokerYear(rosterPage, year);
+    for (const [i, metric] of orientalMetrics.entries()) {
+      await rosterPage.locator('#metric').selectOption(metric);
+      assert.equal(await orientalRow.locator('.rank-delta').textContent(), changes[i], year + ' 东方证券 ' + metric);
+    }
+  }
+  await selectBrokerYear(rosterPage, '2024');
+  for (const [name, changes] of [
+    ['北京高华证券有限责任公司',['—','—','↑ 1','↓ 4']],
+    ['高盛（中国）证券有限责任公司',['—','—','↓ 1','↑ 2']],
+  ]) {
+    for (const [i, metric] of orientalMetrics.entries()) {
+      await rosterPage.locator('#metric').selectOption(metric);
+      assert.equal(await rowNamed(name).locator('.rank-delta').textContent(), changes[i], name + ' ' + metric);
+    }
+  }
+  await orientalRow.getByRole('button').click();
+  await rosterPage.locator('#issuerDetail[open]').waitFor();
+  const orientalDetail = rosterPage.locator('#issuerDetail');
+  assert.match(await orientalDetail.locator('.detail-reference-notes').innerText(), /2024 年：吸收合并改变单体财务范围/);
+  assert.match(await orientalDetail.locator('.detail-reference-notes').innerText(), /2025 年：上年仅自 9 月承接东方投行业务/);
+  await orientalDetail.getByRole('button', { name: '关闭详情' }).click();
   // Search-only aliases do not combine the two broker statements or include the absorbed company.
   for (const [year, queryText, expectedName, absentName] of [
     ['2024', '国泰海通证券股份有限公司', '国泰君安证券股份有限公司', '国泰海通证券股份有限公司'],
