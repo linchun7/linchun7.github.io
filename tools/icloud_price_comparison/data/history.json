@@ -1,6 +1,6 @@
 {
   "schemaVersion": 4,
-  "updatedAt": "2026-09-17T05:51:45.489Z",
+  "updatedAt": "2026-12-15T00:06:15.312Z",
   "markets": {
     "bs": {
       "country": "Bahamas",
@@ -4025,6 +4025,20 @@
       "observedAt": "2026-09-17",
       "observedAtBeijing": "2026-09-17",
       "observedAtUtc": "2026-09-17T05:51:45.489Z",
+      "kind": "change",
+      "changes": {
+        "addedTiers": [],
+        "removedTiers": [],
+        "addedCountries": [],
+        "removedCountries": [],
+        "changedCountries": []
+      }
+    },
+    {
+      "publishedDate": "December 14, 2026",
+      "observedAt": "2026-12-15",
+      "observedAtBeijing": "2026-12-15",
+      "observedAtUtc": "2026-12-15T00:06:15.312Z",
       "kind": "change",
       "changes": {
         "addedTiers": [],
