@@ -55,6 +55,14 @@ const reviewedComparablePairs={
     }
   },
   2023:{
+    // Same later-audited standalone FY2022/FY2023 columns. The subsequent
+    // ownership and business transfer do not change these two earlier periods.
+    // https://www.hkexnews.hk/listedco/listconews/sehk/2024/0808/2024080801066_c.pdf#page=13
+    // https://www.hkexnews.hk/listedco/listconews/sehk/2024/0808/2024080801066_c.pdf#page=11
+    'issuer-e1937ae86700e67ffc3830ff':{
+      revenue:['261709580498','367104309092'],profit:['29533520768','73829278734'],
+      assets:['5393818704720','5495352694528'],equity:['1414765679306','1487672535230']
+    },
     // 2023 Guotai Junan mother-company income statement, PDF p. 175.
     // https://static.cninfo.com.cn/finalpage/2024-03-29/1219461243.pdf#page=175
     'issuer-7f5b6f5cd0e9af760175daf1':{
@@ -94,7 +102,81 @@ const gaoHuaTransfer=new Set(['issuer-1613de7779845ee5a83fc6ed','issuer-f861498f
 // https://static.cninfo.com.cn/finalpage/2024-12-02/1221906669.PDF#page=70
 // https://static.cninfo.com.cn/finalpage/2024-04-30/1219915224.PDF#page=153
 // https://static.cninfo.com.cn/finalpage/2026-04-28/1225215363.PDF#page=15
+// 21 branch transfers include assets and margin receivables, not only
+// servicing agreements. Dates in the client notice are confirmed by Q3 filing.
+// https://www.cs.ecitic.com/newsite/tzgg/ywgg/202407/t20240725_1190047.html
+// https://www.cs.ecitic.com/newsite/tzzgx/cwbgyzy/cwbg/202410/P020241030293947747597.pdf#page=7
+const citicBranchTransfer=new Set(['citic-securities','issuer-9b90a005ad379442d8ecc7c2']);
+const citicBranchNotes={
+  'citic-securities':{
+    2024:'资管业务迁移，另有 21 家分支机构转至中信证券华南，四项名次不与上年比较。',
+    2025:'上年年中向中信证券华南转让 21 家分支机构，营业收入和净利润名次不与上年比较。'
+  },
+  'issuer-9b90a005ad379442d8ecc7c2':{
+    2024:'承接中信证券 21 家分支机构及相关业务资产，四项名次不与上年比较。',
+    2025:'上年年中承接中信证券 21 家分支机构，营业收入和净利润名次不与上年比较。'
+  }
+};
 const assetManagerFlowNotes={
+  // Shenwan Hongyuan Securities rather than the listed holding company:
+  // actual product migration 2023-10-09, standalone fee net ¥444.16m to ¥0.23m.
+  // https://epaper.cs.com.cn/zgzqb/html/2023-10/25/nw.D110000zgzqb_20231025_9-B023.htm
+  // https://static.cninfo.com.cn/finalpage/2025-04-30/1223442727.PDF#page=163
+  'issuer-a6c87062c411a4b41bfe2e06':{
+    2023:'10 月起资管业务由申万宏源资管承接，营业收入和净利润名次不与上年比较。',
+    2024:'上年年中迁出资管业务，营业收入和净利润名次不与上年比较。'
+  },
+  'issuer-bc2050d6c14a8528f1589b06':{
+    2024:'上年仅第四季度开展资管业务，营业收入和净利润名次不与上年比较。'
+  },
+  // Material changes to standalone fee-earning activity. Managed customers'
+  // portfolio assets are not the manager's own balance sheet.
+  // Guoxin: 2025-03-21 effective notice and audited standalone statement.
+  // https://epaper.cs.com.cn/zgzqb/html/2025-03/19/nw.D110000zgzqb_20250319_7-B002.htm
+  // https://static.cninfo.com.cn/finalpage/2026-04-18/1225120975.PDF#page=16
+  'issuer-619c4f6f4c33ab0e64d4fb84':{
+    2025:'3 月起部分资管业务由国信资管承接，营业收入和净利润名次不与上年比较。'
+  },
+  // Changcheng: securities asset management transfer effective 2025-04-18.
+  // https://www.cgws.com/cczq/amc/cpzq/zxlc/YFBLYQ_10149/cpgg/202505/W020250513609957496615.pdf#page=2
+  // https://static.cninfo.com.cn/finalpage/2026-04-21/1225132496.PDF#page=119
+  'issuer-99aac9eeea58e04c34b3932b':{
+    2025:'4 月起资管业务由长城资管承接，营业收入和净利润名次不与上年比较。'
+  },
+  'issuer-e9449a55fb2ba6ef21ef4b6b':{
+    2025:'4 月起承接长城证券资管业务，营业收入和净利润名次不与上年比较。'
+  },
+  // Wanlian: 2023-08-18 effective transfer, confirmed in issuer's assessment.
+  // https://epaper.cs.com.cn/zgzqb/html/2023-08/18/nw.D110000zgzqb_20230818_6-B008.htm
+  // https://www.lhratings.com/reports/A0010196-P79910-2025-GZ2025.pdf#page=13
+  'issuer-ce9ef7057831704c7e5744c2':{
+    2023:'8 月起资管业务由万联资管承接，营业收入和净利润名次不与上年比较。',
+    2024:'上年年中迁出资管业务，营业收入和净利润名次不与上年比较。'
+  },
+  // Guojin: April 11 trading start and parent standalone statement confirm
+  // migration in 2023, a partial comparison year for both legal entities.
+  // https://www.sse.com.cn/disclosure/listedinfo/announcement/c/new/2024-04-25/600109_20240425_2RZ5.pdf#page=32
+  // https://static.cninfo.com.cn/finalpage/2024-04-26/1219853904.pdf#page=145
+  'guojin-securities':{
+    2023:'资管业务由国金资管承接，营业收入和净利润名次不与上年比较。',
+    2024:'上年年中迁出资管业务，营业收入和净利润名次不与上年比较。'
+  },
+  'issuer-18ad739193223ff95590d939':{
+    2024:'上年仅部分期间开展资管业务，营业收入和净利润名次不与上年比较。'
+  },
+  // Huafu issuer records actual launch/transfer in Sep 2024, not CSRC approval.
+  // https://www.hfzqzcgl.com/zjgs/lsyg/index.html
+  // https://qxb-pdf-osscache.qixin.com/AnBaseinfo/28f89ac5a532c175d1e55bba3f2f086c.pdf#page=12
+  'issuer-365e936bf0c6a766cba367c0':{
+    2024:'9 月起资管业务由华福资管承接，营业收入和净利润名次不与上年比较。',
+    2025:'上年年中迁出资管业务，营业收入和净利润名次不与上年比较。'
+  },
+  // CITIC completed transfer of investment products (not pensions) in Nov 2023.
+  // https://epaper.cs.com.cn/zgzqb/html/2023-11/01/nw.D110000zgzqb_20231101_5-B003.htm
+  // https://static.cninfo.com.cn/finalpage/2026-03-27/1225036081.PDF#page=186
+  'citic-securities':{
+    2023:'11 月起部分资管业务由中信证券资管承接，营业收入和净利润名次不与上年比较。'
+  },
   'issuer-d02377c837d78cb9fb99b6ab':{
     2024:'7 月起资管业务迁至华安资管，营业收入和净利润名次不与上年比较。',
     2025:'上年年中迁出资管业务，营业收入和净利润名次不与上年比较。'
@@ -133,6 +215,7 @@ const deltas=(y,all)=>{
   return Object.fromEntries(metrics.map(metric=>{
     const match=x=>{
       const id=key(x.id);
+      if(citicBranchTransfer.has(id)&&(y===2024||(y===2025&&flowMetric(metric))))return false;
       if(id===oriental&&(y===2024||(y===2025&&flowMetric(metric))))return false;
       if(flowMetric(metric)&&(assetManagerFlowNotes[id]?.[y]||(y===2024&&gaoHuaTransfer.has(id))))return false;
       if(y===2023&&(id==='issuer-1613de7779845ee5a83fc6ed'||(metric==='profit'&&id==='issuer-30db92b3409bb29b4930104b')))return false;
@@ -160,7 +243,7 @@ for(const id of identities.keys()){
   data[key]={
     ids,
     history:ids.flatMap(i=>identities.get(i)??[]).map(row=>{
-      const note=assetManagerFlowNotes[row.id]?.[row.year]??(row.id===oriental?orientalDeltaNotes[row.year]:row.year===2024&&gaoHuaTransfer.has(row.id)?'上年发生业务迁移，营业收入和净利润名次不与上年比较。':null);
+      const note=citicBranchNotes[row.id]?.[row.year]??assetManagerFlowNotes[row.id]?.[row.year]??(row.id===oriental?orientalDeltaNotes[row.year]:row.year===2024&&gaoHuaTransfer.has(row.id)?'上年发生业务迁移，营业收入和净利润名次不与上年比较。':null);
       return note?{...row,sourceNote:row.sourceNote?row.sourceNote+' '+note:note}:row;
     }).sort((a,b)=>b.year-a.year),
     profiles:Object.fromEntries(ids.filter(i=>Object.hasOwn(model.profilesById,i)).map(i=>[i,model.profilesById[i]])),
