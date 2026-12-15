@@ -17,8 +17,8 @@ importers:
         version: 1.2.0
     devDependencies:
       lucide:
-        specifier: 1.88.0
-        version: 1.88.0
+        specifier: 1.89.0
+        version: 1.89.0
       playwright:
         specifier: 1.65.2
         version: 1.65.2
@@ -77,8 +77,8 @@ packages:
     resolution: {integrity: sha512-4fCk79wshMdzMp2rH06qWrJE4iolqLhCUH+OiuIgU++RB0+94NlDL81atO7GX55uUKueo0txHNtvEyI6D7WdMw==}
     engines: {node: '>=0.10.0'}
 
-  lucide@1.88.0:
-    resolution: {integrity: sha512-Dxp2j4fuvfYSrjOtQj+xMAN45fhSGbiajM3xrwXy9rO5D09W+e1/8IMgIBNSZnHuS/7RcTWGgeeL4SyfuLCfeA==}
+  lucide@1.89.0:
+    resolution: {integrity: sha512-FfmPs2o8+2Rhl3kYxrr8MPL6kyi/73J7Gz94QU4NSG0axhajZPPsBoAUVSNRjBfvBGMEONe0U7YqrmKZVljPTQ==}
 
   nth-check@2.1.1:
     resolution: {integrity: sha512-lqjrjmaOoAnWfMmBPL+XNnynZh2+swxiX3WUE0s4yEHI6m+AwrK2UZOimIRl3X/4QctVqS8AiZjFqyOGrMXb/w==}
@@ -195,7 +195,7 @@ snapshots:
     dependencies:
       safer-buffer: 2.1.2
 
-  lucide@1.88.0: {}
+  lucide@1.89.0: {}
 
   nth-check@2.1.1:
     dependencies:
