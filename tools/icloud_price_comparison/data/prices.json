@@ -1,6 +1,6 @@
 {
   "schemaVersion": 4,
-  "generatedAt": "2026-12-15T08:27:12.533Z",
+  "generatedAt": "2026-12-15T19:25:42.526Z",
   "source": {
     "name": "Apple Support",
     "url": "https://support.apple.com/en-us/108047",
@@ -9,10 +9,10 @@
     "parserStatus": "Both DOM association paths agreed; Bulgaria: Apple EUR notice (effective 2026-01-01) https://www.apple.com/legal/currency/Bulgaria-Euro-Adoption.pdf#page=1"
   },
   "run": {
-    "startedAtUtc": "2026-12-15T08:26:47.632Z",
-    "finishedAtUtc": "2026-12-15T08:27:12.533Z",
-    "observedAtBeijing": "2026-12-15",
-    "observedAtUtc": "2026-12-15T08:27:12.533Z",
+    "startedAtUtc": "2026-12-15T19:25:41.695Z",
+    "finishedAtUtc": "2026-12-15T19:25:42.526Z",
+    "observedAtBeijing": "2026-12-16",
+    "observedAtUtc": "2026-12-15T19:25:42.526Z",
     "countries": 157,
     "pricePoints": 785
   },
@@ -20,8 +20,8 @@
     "comparisonFingerprint": "b9718a57e53c8902438f721d51c89bf23228649874745cfcab6beb4184bfa783",
     "sourceUrl": "https://open.er-api.com/v6/latest/USD",
     "sourceMode": "open-access",
-    "fallbackUsed": false,
-    "fallbackReason": null,
+    "fallbackUsed": true,
+    "fallbackReason": "stale-response",
     "base": "USD",
     "fetchedAt": "2026-12-15T00:02:31.000Z",
     "stale": false,
