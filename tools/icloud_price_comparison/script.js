@@ -92,6 +92,7 @@ const elements = {
   historyCnyPrice: document.querySelector('#historyCnyPrice'),
   historyEventCount: document.querySelector('#historyEventCount'),
   historyRows: document.querySelector('#historyRows'),
+  historyMarketNotes: document.querySelectorAll('#historyDialog [data-history-market-note]'),
   publishedDateDialog: document.querySelector('#publishedDateDialog'),
   closePublishedDate: document.querySelector('#closePublishedDate'),
   publishedDateDialogCurrent: document.querySelector('#publishedDateDialogCurrent'),
@@ -1157,6 +1158,9 @@ function renderHistorySubtitle(country, record) {
 }
 function renderHistoryContent() {
   const country = state.activeCountry;
+  elements.historyMarketNotes.forEach(note => {
+    note.hidden = note.dataset.historyMarketNote !== country.marketId;
+  });
   const record = getHistoryRecord(country);
   const plan = country.plans[state.historyTier];
   const cny = plan.cnyPrice;

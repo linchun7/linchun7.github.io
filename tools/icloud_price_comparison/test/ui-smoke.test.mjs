@@ -1185,10 +1185,24 @@ test('keeps the simplified price table hierarchy and affordances consistent', { 
       (await page.locator('.data-disclaimer > p').first().textContent()).trim(),
       '价格来自 Apple 官方支持页，人民币金额按参考汇率换算，仅用于比较。实际费用可能受税费、账号地区等因素影响，请以 Apple 实际结算为准。'
     );
-    const koreaScope = page.locator('.data-disclaimer > p').nth(1);
-    assert.match(await koreaScope.textContent(), /韩国.*2024 年 8 月 21 日.*新订阅.*原订阅价格/);
-    assert.equal(await koreaScope.locator('a').getAttribute('href'), 'https://support.apple.com/zh-cn/108047');
-    assert.equal(await page.locator('.data-disclaimer details').count(), 0);
+    assert.equal(await page.locator('.workspace .data-disclaimer > p').count(), 1);
+    assert.doesNotMatch(await page.locator('#sourceLinks').innerText(), /保加利亚|欧元切换/);
+    const notes = page.locator('#historyDialog [data-history-market-note]:visible');
+    for (const [id, description, source] of [
+      ['bg', /2026 年 1 月 1 日.*欧元计费/, 'https://www.apple.com/legal/currency/Bulgaria-Euro-Adoption.pdf#page=1'],
+      ['kr', /2024 年 8 月 21 日.*新订阅.*原订阅价格/, 'https://support.apple.com/zh-cn/108047'],
+    ]) {
+      await page.locator(`tr[data-market-id="${id}"] .country-history-button`).click();
+      await notes.waitFor({ state: 'visible' });
+      assert.equal(await notes.count(), 1);
+      assert.equal(await notes.getAttribute('data-history-market-note'), id);
+      assert.match(await notes.textContent(), description);
+      assert.equal(await notes.locator('a').getAttribute('href'), source);
+      await page.locator('#closeHistory').click();
+    }
+    await page.locator('tr[data-market-id]:not([data-market-id="bg"]):not([data-market-id="kr"]) .country-history-button').first().click();
+    assert.equal(await notes.count(), 0);
+    await page.locator('#closeHistory').click();
   } finally {
     await page.close();
     await browser.close();
