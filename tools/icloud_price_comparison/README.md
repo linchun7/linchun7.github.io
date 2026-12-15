@@ -2,7 +2,7 @@
 
 [打开价格页](https://www.linchun.com.cn/tools/icloud_price_comparison/) · [维护与排障](OPERATIONS.md)
 
-比较 Apple 各地区 iCloud+ 当地月费及人民币参考价。价格、币种、容量和发布日期以 [Apple 英文价格页](https://support.apple.com/en-us/108047) 为准；中文名称仅用人工核对的 [Apple 简体中文价格页](https://support.apple.com/zh-cn/108047) 原文，不自行翻译或猜配，缺失或不确定时保留英文。税费、付款资格和最终结算以 Apple 为准。
+比较 Apple 各地区 iCloud+ 当地月费及人民币参考价。价格、币种、容量和发布日期以 [Apple 英文价格页](https://support.apple.com/en-us/108047) 为准；保加利亚旧币行仍与[苹果专项公告](https://www.apple.com/legal/currency/Bulgaria-Euro-Adoption.pdf#page=1)冲突时，以公告中的欧元含税价为准。中文名称仅用人工核对的 [Apple 简体中文价格页](https://support.apple.com/zh-cn/108047) 原文，不自行翻译或猜配，缺失或不确定时保留英文。税费、付款资格和最终结算以 Apple 为准。
 
 ## 使用与数据
 
@@ -92,3 +92,5 @@ iCloud 更新、ChatGPT 更新及 ChatGPT push 验证统一使用 `.github/scrip
 - 在线汇率不得早于上一份已发布汇率；过旧来源会被跳过，备用来源仍可尝试。全部不可用时，继续遵守既有保留规则，页面标记「沿用上次汇率」并显示原日期，不隐藏价格或排名。
 - 韩国地区的现行 Apple 标价适用于 2024 年 8 月 21 日起的新订阅；这项说明不改变原币金额或全球标价排名。
 - 当日幂等跳过更新后，只有验证器确认 canonical 落后或静态资源版本不一致，且 main 仍是已核验的同一 SHA 时，才允许请求一次 Pages 重建。不得重新抓价、推送数据或恢复未验证工件。
+
+依赖安全：`cheerio-select@2.1.0` 和 `css-select@5.2.2` 的传递依赖 `css-what` 固定为已修复的 8.1.0；Node 22 至少需 22.12，支持 CommonJS 加载此 ESM 依赖。上游依赖声明覆盖修复版本后再评估移除覆盖，保留安全审计门禁。
