@@ -2,7 +2,7 @@
 
 [打开价格页](https://www.linchun.com.cn/tools/icloud_price_comparison/) · [维护与排障](OPERATIONS.md)
 
-比较 Apple 各地区 iCloud+ 当地月费及人民币参考价。价格、币种、容量和发布日期以 [Apple 英文价格页](https://support.apple.com/en-us/108047) 为准；中文名称仅用人工核对的 [Apple 简体中文价格页](https://support.apple.com/zh-cn/108047) 原文，不自行翻译或猜配，缺失或不确定时保留英文。税费、付款资格和最终结算以 Apple 为准。
+比较 Apple 各地区 iCloud+ 当地月费及人民币参考价。价格、币种、容量和发布日期以 [Apple 英文价格页](https://support.apple.com/en-us/108047) 为准；保加利亚旧币行仍与[苹果专项公告](https://www.apple.com/legal/currency/Bulgaria-Euro-Adoption.pdf#page=1)冲突时，以公告中的欧元含税价为准。中文名称仅用人工核对的 [Apple 简体中文价格页](https://support.apple.com/zh-cn/108047) 原文，不自行翻译或猜配，缺失或不确定时保留英文。税费、付款资格和最终结算以 Apple 为准。
 
 ## 使用与数据
 

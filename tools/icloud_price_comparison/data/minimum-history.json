@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "projectSince": "2024-12-08",
   "firstObservedAt": "2026-07-30T01:01:10.212Z",
-  "checkedAt": "2026-12-15T00:06:15.312Z",
-  "observations": 203,
+  "checkedAt": "2026-12-15T08:27:12.533Z",
+  "observations": 204,
   "excludedVersions": 3,
   "pendingGap": false,
   "gaps": [
@@ -505,17 +505,17 @@
     }
   ],
   "checkpoint": {
-    "at": "2026-12-15T00:06:15.312Z",
-    "fingerprint": "7c33bb7f4be99ca89c644c196eb664bae79eb7dca4d4fd730f14d66f5dcd0a17",
+    "at": "2026-12-15T08:27:12.533Z",
+    "fingerprint": "98b1487de5e8de27fb1bfff694f2817b8cbf6d327ee74e00d64db3524db51e24",
     "sourceCommit": null,
     "basis": "stored-ranks",
     "tiers": [
       {
         "id": "50GB",
         "label": "50 GB",
-        "scope": "53ebf84ac1dd1aae737b2396c5014f56f044420938994eebc8b02c5747df89fb",
-        "prices": "daa548bfd0a8b0e0e9aefbe59885573fb7b15d8f26864f73ea0fa5b6dd5da4ad",
-        "fx": "2a3eb058cd0803a67ee3e22d5204bab9b031134d1a399a8b03da8813f1ada836",
+        "scope": "57d1693666316352545a9d3ea144a28d14ed6e05b883fd07f7c64b0eb93b989b",
+        "prices": "0365271e274183eda2e0cbdd1e98d8aa5062342b38954ec62f1c1d7e4a4d8ad0",
+        "fx": "b9718a57e53c8902438f721d51c89bf23228649874745cfcab6beb4184bfa783",
         "winners": [
           {
             "id": "ru",
@@ -529,9 +529,9 @@
       {
         "id": "200GB",
         "label": "200 GB",
-        "scope": "53ebf84ac1dd1aae737b2396c5014f56f044420938994eebc8b02c5747df89fb",
-        "prices": "c02dbe4a726c539086e135f6c84923349572e730a4abf9aaa685608ee59e8134",
-        "fx": "2a3eb058cd0803a67ee3e22d5204bab9b031134d1a399a8b03da8813f1ada836",
+        "scope": "57d1693666316352545a9d3ea144a28d14ed6e05b883fd07f7c64b0eb93b989b",
+        "prices": "c2b2bc8ca4678363c4e17bf2b732b5848116b5fca2b0e72bb46bbb5cd4072770",
+        "fx": "b9718a57e53c8902438f721d51c89bf23228649874745cfcab6beb4184bfa783",
         "winners": [
           {
             "id": "ru",
@@ -545,9 +545,9 @@
       {
         "id": "2TB",
         "label": "2 TB",
-        "scope": "53ebf84ac1dd1aae737b2396c5014f56f044420938994eebc8b02c5747df89fb",
-        "prices": "aa1d3ffe890acaa983a3af6adb275a65f2d2286d9a6553e86a2b9e18b965f434",
-        "fx": "2a3eb058cd0803a67ee3e22d5204bab9b031134d1a399a8b03da8813f1ada836",
+        "scope": "57d1693666316352545a9d3ea144a28d14ed6e05b883fd07f7c64b0eb93b989b",
+        "prices": "00936561e0b1eaea82d84790a7941b693947ebe2c0ae27917d30c1b793b7d62b",
+        "fx": "b9718a57e53c8902438f721d51c89bf23228649874745cfcab6beb4184bfa783",
         "winners": [
           {
             "id": "ru",
@@ -561,9 +561,9 @@
       {
         "id": "6TB",
         "label": "6 TB",
-        "scope": "53ebf84ac1dd1aae737b2396c5014f56f044420938994eebc8b02c5747df89fb",
-        "prices": "0d8ddb20aaf7b64c6004b4d69e4fa2e537850f3c5b22ef12bdf68a71850dbe8f",
-        "fx": "2a3eb058cd0803a67ee3e22d5204bab9b031134d1a399a8b03da8813f1ada836",
+        "scope": "57d1693666316352545a9d3ea144a28d14ed6e05b883fd07f7c64b0eb93b989b",
+        "prices": "9fcc98edb4ade48a8cdc940f3ba0feda433cd06e88fdca515cd766c4af14a71b",
+        "fx": "b9718a57e53c8902438f721d51c89bf23228649874745cfcab6beb4184bfa783",
         "winners": [
           {
             "id": "mx",
@@ -577,9 +577,9 @@
       {
         "id": "12TB",
         "label": "12 TB",
-        "scope": "53ebf84ac1dd1aae737b2396c5014f56f044420938994eebc8b02c5747df89fb",
-        "prices": "fb6d0809fd4065ddbd10f6598e75a6ecf84e3340779cdd48344b4e249bdd4ca3",
-        "fx": "2a3eb058cd0803a67ee3e22d5204bab9b031134d1a399a8b03da8813f1ada836",
+        "scope": "57d1693666316352545a9d3ea144a28d14ed6e05b883fd07f7c64b0eb93b989b",
+        "prices": "fc9fd01e39d6d8304bf06e6ec3d36393bc08ddacc1e62dbc797ede85d320e5b9",
+        "fx": "b9718a57e53c8902438f721d51c89bf23228649874745cfcab6beb4184bfa783",
         "winners": [
           {
             "id": "ng",

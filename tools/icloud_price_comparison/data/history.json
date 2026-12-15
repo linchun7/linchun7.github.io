@@ -1,6 +1,6 @@
 {
   "schemaVersion": 4,
-  "updatedAt": "2026-12-15T00:06:15.312Z",
+  "updatedAt": "2026-12-15T08:27:12.533Z",
   "markets": {
     "bs": {
       "country": "Bahamas",
@@ -301,6 +301,19 @@
             "2TB": 20.99,
             "6TB": 64.99,
             "12TB": 129.99
+          }
+        },
+        {
+          "observedAt": "2026-12-15",
+          "observedAtBeijing": "2026-12-15",
+          "observedAtUtc": "2026-12-15T08:27:12.533Z",
+          "currency": "EUR",
+          "plans": {
+            "50GB": 0.99,
+            "200GB": 2.99,
+            "2TB": 9.99,
+            "6TB": 29.99,
+            "12TB": 59.99
           }
         }
       ]

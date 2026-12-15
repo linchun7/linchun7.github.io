@@ -24,6 +24,7 @@ import { assertSeoProjectionMatches, renderSeoProjection } from '../scripts/rend
 const TIERS = [['50GB', '50 GB', .99], ['200GB', '200 GB', 2.99], ['2TB', '2 TB', 9.99], ['6TB', '6 TB', 29.99], ['12TB', '12 TB', 59.99]];
 const REGIONS = [['nasalac', 'Americas'], ['emea', 'Europe, Middle East & Africa'], ['ap', 'Asia Pacific']];
 const escape = (s) => String(s).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('"', '&quot;');
+const amount = (currency, price) => ({ BGN: 'лв ', EUR: '€', USD: '$' })[currency] + price.toFixed(2);
 const AUTOMATION_ENV_KEYS = ['GITHUB_EVENT_NAME', 'ICLOUD_TRIGGER_SOURCE', 'ICLOUD_AUTOMATIC_RUN_DATE_BEIJING'];
 function canonicalCountries() {
   return REGIONS.flatMap(([, region], r) => Array.from({ length: 22 }, (_, i) => ({
@@ -35,8 +36,8 @@ function sourceHtml(countries, publication, table = true, tiers = TIERS) {
   const body = REGIONS.map(([id, region]) => {
     const header = `<h3 id="${id}">${escape(region)}</h3>`;
     const selected = countries.filter((country) => country.region === region);
-    if (!table) return header + selected.map((c) => `<h4 class="gb-header">${escape(c.country)} (${c.currency})</h4><ul>${tiers.map(([, label], i) => `<li><strong>${label}</strong>: $${c.prices[i].toFixed(2)}</li>`).join('')}</ul>`).join('');
-    return header + `<div><table><thead><tr><th>Country (Currency)</th>${tiers.map(([, label]) => `<th><p>${label}</p></th>`).join('')}</tr></thead><tbody>${selected.map((c) => `<tr><td><p>${escape(c.country)} (${c.currency})</p></td>${c.prices.map((price) => `<td><p>$${price.toFixed(2)}</p></td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+    if (!table) return header + selected.map((c) => `<h4 class="gb-header">${escape(c.country)} (${c.currency})</h4><ul>${tiers.map(([, label], i) => `<li><strong>${label}</strong>: ${amount(c.currency, c.prices[i])}</li>`).join('')}</ul>`).join('');
+    return header + `<div><table><thead><tr><th>Country (Currency)</th>${tiers.map(([, label]) => `<th><p>${label}</p></th>`).join('')}</tr></thead><tbody>${selected.map((c) => `<tr><td><p>${escape(c.country)} (${c.currency})</p></td>${c.prices.map((price) => `<td><p>${amount(c.currency, price)}</p></td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
   }).join('');
   return `<!doctype html><html><body>${body}<p>Published Date: <time datetime="${publication}">${publication}</time></p><!--${'x'.repeat(20000)}--></body></html>`;
 }
@@ -76,7 +77,7 @@ async function run(t, paths, htmls, now, {fxUnavailable = false} = {}) {
       return new Response(html);
     }
     if (fxUnavailable) return new Response(JSON.stringify({result:'error','error-type':'quota-reached'}));
-    const rates = { USD: 1, CNY: 7.2 };
+    const rates = { USD: 1, CNY: 7.2, EUR: 0.91, BGN: 1.78 };
     return new Response(JSON.stringify({ result: 'success', base_code: 'USD', time_last_update_unix: Date.now() / 1000, rates, conversion_rates: rates }));
   };
   try {
@@ -118,6 +119,33 @@ test('synthetic production loop ignores ambient GitHub schedule metadata', async
   const runLog = JSON.parse(await readFile(paths.runLogPath, 'utf8'));
   assert.equal(runLog.runs.at(-1).trigger, 'local');
   assert.equal(runLog.runs.at(-1).automaticRunDateBeijing, null);
+});
+
+test('Bulgaria EUR notice survives the full publication loop without rewriting BGN history', async (t) => {
+  t.mock.timers.enable({ apis: ['Date'], now: new Date('2025-12-31T12:00:00Z') });
+  const { paths } = await fixture(t);
+  const markets = canonicalCountries();
+  markets.push({
+    country: 'Bulgaria', region: REGIONS[1][1], currency: 'BGN',
+    prices: [1.99, 5.99, 20.99, 64.99, 129.99]
+  });
+  const previous = await run(t, paths, [sourceHtml(markets, '2025-12-30')], '2025-12-31T12:00:00Z');
+  assert.equal(previous.prices.countries.find(({ marketId }) => marketId === 'bg').currency, 'BGN');
+  const oldSnapshot = previous.index.snapshots[0].revisions[0];
+  const oldBytes = await readFile(path.join(paths.snapshotsDir, oldSnapshot.dataFile));
+  const staleTable = sourceHtml(markets, '2026-01-02');
+  const changed = await run(t, paths, [staleTable], '2026-01-03T12:00:00Z');
+  assert.equal(changed.appleRequests, 2, 'use the ordinary independent confirmation gate');
+  assert.match(changed.prices.source.parserStatus, /Bulgaria-Euro-Adoption/);
+  const live = changed.prices.countries.find(({ marketId }) => marketId === 'bg');
+  assert.equal(live.currency, 'EUR');
+  assert.equal(live.plans['12TB'].price, 59.99);
+  assert.deepEqual(changed.history.markets.bg.events.map(({ currency }) => currency), ['BGN', 'EUR']);
+  assert.deepEqual(await readFile(path.join(paths.snapshotsDir, oldSnapshot.dataFile)), oldBytes);
+  const later = await run(t, paths, [staleTable], '2026-01-04T12:00:00Z');
+  assert.equal(later.appleRequests, 1, 'identical effective prices continue without re-confirming');
+  assert.equal(later.prices.countries.find(({ marketId }) => marketId === 'bg').currency, 'EUR');
+  assert.deepEqual(later.history.markets.bg.events, changed.history.markets.bg.events);
 });
 
 test('canonical full loop binds live observations, revisions, source aliases and first-published fallback IDs', async (t) => {

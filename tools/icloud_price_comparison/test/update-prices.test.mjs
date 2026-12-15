@@ -20,6 +20,7 @@ import {
   appleStructuralChanges,
   acquireUpdateLock,
   attachDerivedCnyPrices,
+  applyAppleBulgariaEuroNotice,
   normalizeAppleSnapshotIndex,
   savePublishedAppleSnapshot,
   createRunLogEntry,
@@ -48,6 +49,59 @@ import {
   updatePublishedDateHistory,
   writeJsonAtomic
 } from '../scripts/update-prices.mjs';
+
+function bulgariaPriceFixture() {
+  const tiers = [
+    ['50GB', 50, 1.99], ['200GB', 200, 5.99], ['2TB', 2048, 20.99],
+    ['6TB', 6144, 64.99], ['12TB', 12288, 129.99]
+  ];
+  return {
+    sourcePublishedDate: 'December 14, 2026', parser: 'cross-checked', parserStatus: 'ab agreed',
+    tiers: tiers.map(([id, capacityGb]) => ({ id, capacityGb })),
+    countries: [
+      { country: 'Bulgaria', currency: 'BGN', plans: Object.fromEntries(tiers.map(([id, , price]) =>
+        [id, { price, formattedPrice: String(price) }])) },
+      { country: 'Croatia', currency: 'EUR', plans: { '50GB': { price: 0.99 } } }
+    ]
+  };
+}
+
+test('Bulgarian notice changes only the exact obsolete BGN row and preserves source dates', () => {
+  const original = bulgariaPriceFixture();
+  const prior = structuredClone(original);
+  const result = applyAppleBulgariaEuroNotice(original);
+  assert.deepEqual(original, prior);
+  assert.equal(result.sourcePublishedDate, original.sourcePublishedDate);
+  assert.match(result.parserStatus, /Bulgaria-Euro-Adoption\.pdf#page=1/);
+  const [bg, hr] = result.countries;
+  assert.equal(bg.currency, 'EUR');
+  assert.deepEqual(Object.values(bg.plans).map(({ price }) => price), [0.99, 2.99, 9.99, 29.99, 59.99]);
+  assert.equal(bg.plans['12TB'].formattedPrice, '€59.99');
+  assert.equal(hr, original.countries[1]);
+  assert.equal(applyAppleBulgariaEuroNotice(result), result);
+  assert.equal(appleSemanticChanged({ ...result, source: { publishedDate: result.sourcePublishedDate } },
+    applyAppleBulgariaEuroNotice(bulgariaPriceFixture())), false);
+});
+
+test('Bulgaria passes through later EUR quotes and historical samples, and rejects conflicting BGN', () => {
+  const sample = bulgariaPriceFixture();
+  const history = { ...sample, sourcePublishedDate: 'December 31, 2025' };
+  assert.equal(applyAppleBulgariaEuroNotice(history), history);
+  const dropped = { ...sample, countries: sample.countries.slice(1) };
+  assert.equal(applyAppleBulgariaEuroNotice(dropped), dropped);
+  const redundantFailed = { ...sample, parser: 'single' };
+  assert.equal(applyAppleBulgariaEuroNotice(redundantFailed), redundantFailed);
+  const differentTier = structuredClone(sample);
+  differentTier.tiers[1].capacityGb = 250;
+  assert.throws(() => applyAppleBulgariaEuroNotice(differentTier), /SOURCE_CONFLICT/);
+  const differentLev = structuredClone(sample);
+  differentLev.countries[0].plans['50GB'].price = 2;
+  assert.throws(() => applyAppleBulgariaEuroNotice(differentLev), /SOURCE_CONFLICT/);
+  const newEur = applyAppleBulgariaEuroNotice(sample);
+  newEur.countries[0].plans['50GB'] = { price: 1.09, formattedPrice: '€1.09' };
+  assert.equal(applyAppleBulgariaEuroNotice(newEur), newEur);
+  assert.notEqual(appleSemanticHash(newEur), appleSemanticHash(applyAppleBulgariaEuroNotice(sample)));
+});
 
 test('classifies only explicitly tagged operational failures as transient', () => {
   assert.equal(classifyHealthcheckFailure(new Error('unknown integrity failure')), 'severe');
