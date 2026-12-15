@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
@@ -8,6 +9,7 @@ import {
   foldPublicationCountryRenames,
   marketSearchPriority,
   matchesMarketSearch,
+  resolveMarketSearchScope,
   normalizeMarketSearchText,
 } from '../data-model.js';
 import {
@@ -59,6 +61,26 @@ test('search normalization covers compatibility forms and both raw/localized reg
   assert.equal(matchesMarketSearch(ng, 'Middle East'), true);
   assert.equal(matchesMarketSearch(us, 'Americas'), true);
   assert.equal(matchesMarketSearch(cn, 'Asia Pacific'), true);
+});
+
+test('live-price search keeps exact currencies and known names separate from text matches', () => {
+  const { countries } = JSON.parse(readFileSync(new URL('../data/prices.json', import.meta.url), 'utf8'));
+  const hits = (query) => {
+    const scope = resolveMarketSearchScope(countries, query);
+    return countries.filter(country => matchesMarketSearch(country, query, scope));
+  };
+  for (const query of ['EUR', 'ＥＵＲ', '欧元', '港币', '美元']) {
+    const expected = new Map([['ＥＵＲ', 'EUR'], ['欧元', 'EUR'], ['港币', 'HKD'], ['美元', 'USD']]).get(query) ?? query;
+    const result = hits(query);
+    assert.ok(result.length);
+    assert.deepEqual(result.map(country => country.marketId),
+      countries.filter(country => country.currency === expected).map(country => country.marketId));
+  }
+  for (const [alias, id] of [['UK','gb'], ['South Korea','kr'], ['Turkey','tr'],
+    ['Czech Republic','cz'], ['Ivory Coast','ci'], ['Côte d’Ivoire','ci']]) {
+    assert.deepEqual(hits(alias).map(country => country.marketId), [id]);
+  }
+  assert.ok(hits('Middle East').length > 3);
 });
 
 test('reviewed Apple source aliases preserve an already-published fallback identity', () => {
@@ -219,14 +241,17 @@ test('Chinese market monitor is an isolated read-only service triggered after th
 
 
 test('review: Chinese market labels support mixed Unicode footnotes without stripping interior digits', () => {
-  for (const label of ['巴哈马²𝄒³（美元）', '巴哈马²,³（美元）', '巴哈马<sup>2,3</sup>（美元）', '巴哈马（美元）']) {
+  for (const label of ['巴哈马²𝄒³（美元）', '巴哈马²??³（美元）', '巴哈马2??3(美元)', '巴哈马²,³（美元）', '巴哈马<sup>2,3</sup>（美元）', '巴哈马（美元）']) {
     const table = `<main><table><thead><tr><th>国家或地区（货币）</th><th>50 GB</th><th>200 GB</th></tr></thead><tbody><tr><td>${label}</td><td>$0.99</td><td>$2.99</td></tr></tbody></table></main>`;
     assert.deepEqual(extractAppleZhMarketNames(table), ['巴哈马'], label);
     const legacy = `<main><h4>${label}</h4><ul><li>50GB：$0.99</li><li>200GB：$2.99</li><li>2TB：$10.99</li></ul></main>`;
     assert.deepEqual(extractAppleZhMarketNames(legacy), ['巴哈马'], label);
   }
-  const invalid = `<main><table><thead><tr><th>国家或地区（货币）</th><th>50 GB</th></tr></thead><tbody><tr><td>巴2哈马（美元）</td><td>$0.99</td></tr></tbody></table></main>`;
-  assert.throws(() => extractAppleZhMarketNames(invalid), /Chinese market table contains an empty or unexplained country cell/);
+  const simpleTable = (label) => `<main><table><thead><tr><th>国家或地区（货币）</th><th>50 GB</th></tr></thead><tbody><tr><td>${label}</td><td>$0.99</td></tr></tbody></table></main>`;
+  assert.deepEqual(extractAppleZhMarketNames(simpleTable('柬埔寨²??³（美元）')), ['柬埔寨']);
+  for (const invalid of ['巴2哈马', '巴2??3哈马', '巴哈马2??4', '巴哈马??', '巴哈马2??32??3']) {
+    assert.throws(() => extractAppleZhMarketNames(simpleTable(`${invalid}（美元）`)), /Chinese market table contains an empty or unexplained country cell/);
+  }
 });
 
 test('minimum history uses a short guarded FX-gap badge without changing raw evidence', async () => {

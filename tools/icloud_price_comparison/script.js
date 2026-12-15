@@ -8,9 +8,9 @@ import {
   validatePayload,
   assertValidatedPriceHistoryConsistency,
   visiblePublicationEntries
-} from './data-contract.js?v=81b0d024';
+} from './data-contract.js?v=607d62c4';
 let createIcons = null;
-import { foldPublicationCountryRenames, marketSearchPriority, matchesMarketSearch, normalizeMarketSearchText, REGION_LABELS, VALID_REGIONS } from './data-model.js?v=27f94e24';
+import { foldPublicationCountryRenames, marketSearchPriority, matchesMarketSearch, normalizeMarketSearchText, REGION_LABELS, resolveMarketSearchScope, VALID_REGIONS } from './data-model.js?v=01a1592e';
 
 const REQUEST_TIMEOUT_MS = 8_000;
 const ANALYTICS_ID = 'G-K2S9L4CHNP';
@@ -598,8 +598,9 @@ function normalizedSearchQuery() {
 
 function filteredCountries() {
   const query = normalizedSearchQuery();
+  const searchScope = resolveMarketSearchScope(state.data.countries, query);
   return state.data.countries.filter((country) => (
-    matchesMarketSearch(country, query)
+    matchesMarketSearch(country, query, searchScope)
     && (state.region === 'all' || country.region === state.region)
   ));
 }

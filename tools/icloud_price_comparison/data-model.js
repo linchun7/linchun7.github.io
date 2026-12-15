@@ -55,7 +55,31 @@ export function normalizeMarketSearchText(value, locale = 'zh-CN') {
 }
 
 
-export function matchesMarketSearch(country, query, { regionLabels = REGION_LABELS } = {}) {
+// Exact currency codes and familiar currency names must not become text
+// substrings (EUR must not match every source row in Europe).
+const currencySearchAliases = new Map([
+  ['欧元', 'eur'], ['美元', 'usd'], ['人民币', 'cny'], ['港元', 'hkd'],
+  ['港币', 'hkd'], ['英镑', 'gbp'], ['日元', 'jpy'], ['韩元', 'krw'],
+  ['新加坡元', 'sgd'], ['澳元', 'aud'], ['加元', 'cad'], ['卢布', 'rub'],
+]);
+
+export function resolveMarketSearchScope(countries, query) {
+  const normalized = normalizeMarketSearchText(query);
+  if (!normalized) return {};
+  const currencyCode = currencySearchAliases.get(normalized) ?? normalized;
+  if (countries.some(({ currency }) => normalizeMarketSearchText(currency, 'en-US') === currencyCode)) {
+    return { currencyCode };
+  }
+  const reviewedId = reviewedIdentity(normalized);
+  const exactMarketId = countries.find(({ marketId }) => marketId === reviewedId)?.marketId;
+  return exactMarketId ? { exactMarketId } : {};
+}
+
+export function matchesMarketSearch(country, query, {
+  regionLabels = REGION_LABELS, currencyCode = null, exactMarketId = null,
+} = {}) {
+  if (currencyCode) return normalizeMarketSearchText(country.currency, 'en-US') === currencyCode;
+  if (exactMarketId) return country.marketId === exactMarketId;
   const normalizedQuery = normalizeMarketSearchText(query);
   if (!normalizedQuery) return true;
   const marketId = normalizeMarketSearchText(country.marketId, 'en-US');

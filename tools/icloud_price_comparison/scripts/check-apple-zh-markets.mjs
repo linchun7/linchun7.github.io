@@ -27,7 +27,11 @@ export function normalizeVisibleText(value) {
 }
 
 function stripFootnotes(value) {
-  return normalizeVisibleText(value).replace(FOOTNOTE_SUFFIX_RE, '').trim();
+  return normalizeVisibleText(value)
+    // Apple's Chinese page has emitted a damaged ²??³ footnote separator.
+    // Recognize only that observed suffix, not arbitrary ? or inner digits.
+    .replace(/(?<=\p{L})\s*2\?\?3$/u, '')
+    .replace(FOOTNOTE_SUFFIX_RE, '').trim();
 }
 
 function countCapacityMarkers(value) {
