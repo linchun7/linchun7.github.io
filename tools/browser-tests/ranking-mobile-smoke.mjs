@@ -1446,6 +1446,53 @@ try {
     assert.equal(await rowNamed('上海国泰海通证券资产管理有限公司').locator('.rank-delta').textContent(), delta);
     assert.equal(await rowNamed('国泰海通证券股份有限公司').locator('.rank-delta').textContent(), '—');
   }
+  // Oriental's 2024 transfer changes the standalone reporting perimeter, not its absolute ranking.
+  const orientalRow = rowNamed('东方证券股份有限公司');
+  const orientalMetrics = ['revenue','profit','assets','equity'];
+  for (const [year, changes] of [['2024',['—','—','—','—']], ['2025',['—','—','↑ 1','持平']]]) {
+    await selectBrokerYear(rosterPage, year);
+    for (const [i, metric] of orientalMetrics.entries()) {
+      await rosterPage.locator('#metric').selectOption(metric);
+      assert.equal(await orientalRow.locator('.rank-delta').textContent(), changes[i], year + ' 东方证券 ' + metric);
+    }
+  }
+  await selectBrokerYear(rosterPage, '2024');
+  for (const [name, changes] of [
+    ['北京高华证券有限责任公司',['—','—','↑ 1','↓ 4']],
+    ['高盛（中国）证券有限责任公司',['—','—','↓ 1','↑ 2']],
+  ]) {
+    for (const [i, metric] of orientalMetrics.entries()) {
+      await rosterPage.locator('#metric').selectOption(metric);
+      assert.equal(await rowNamed(name).locator('.rank-delta').textContent(), changes[i], name + ' ' + metric);
+    }
+  }
+  await orientalRow.getByRole('button').click();
+  await rosterPage.locator('#issuerDetail[open]').waitFor();
+  const orientalDetail = rosterPage.locator('#issuerDetail');
+  assert.match(await orientalDetail.locator('.detail-reference-notes').innerText(), /2024 年：吸收合并改变单体财务范围/);
+  assert.match(await orientalDetail.locator('.detail-reference-notes').innerText(), /2025 年：上年仅自 9 月承接东方投行业务/);
+  await orientalDetail.getByRole('button', { name: '关闭详情' }).click();
+  for (const [year, expected] of [
+    ['2023', [['山西证券股份有限公司','↓ 1','持平']]],
+    ['2024', [['山西证券股份有限公司','↓ 2','↓ 6'], ['山证（上海）资产管理有限公司','持平','↑ 2'], ['华安证券股份有限公司','↑ 3','持平']]],
+    ['2025', [['山西证券股份有限公司','↓ 4','持平'], ['山证（上海）资产管理有限公司','↑ 3','持平'], ['华安证券股份有限公司','↓ 4','↓ 2'], ['华安证券资产管理有限公司','↑ 7','↑ 9']]],
+  ]) {
+    await selectBrokerYear(rosterPage, year);
+    const counts = {2023:[128,126,128,128],2024:[127,127,132,132],2025:[129,129,134,134]}[year];
+    for (const [i, metric] of orientalMetrics.entries()) {
+      await rosterPage.locator('#metric').selectOption(metric);
+      assert.equal((await resultRows.locator('.rank-delta').allTextContents()).filter(v=>v!=='—').length, counts[i], year + ' ' + metric);
+      for (const [name, assets, equity] of expected) {
+        assert.equal(await rowNamed(name).locator('.rank-delta').textContent(), ['—','—',assets,equity][i], year + ' ' + name + ' ' + metric);
+      }
+    }
+  }
+  for (const [name, note] of [['华安证券股份有限公司', '7 月起资管业务迁至华安资管'], ['山西证券股份有限公司', '部分公募基金转由山证资管管理']]) {
+    await rowNamed(name).getByRole('button').click();
+    await rosterPage.locator('#issuerDetail[open]').waitFor();
+    assert.ok((await orientalDetail.locator('.detail-reference-notes').innerText()).includes(note));
+    await orientalDetail.getByRole('button', { name: '关闭详情' }).click();
+  }
   // Search-only aliases do not combine the two broker statements or include the absorbed company.
   for (const [year, queryText, expectedName, absentName] of [
     ['2024', '国泰海通证券股份有限公司', '国泰君安证券股份有限公司', '国泰海通证券股份有限公司'],
@@ -2223,7 +2270,8 @@ try {
   await selectBrokerYear(rosterPage, '2024');
   await rosterPage.locator('#companySearch').fill('安信资管');
   for (const [metric, rank, change] of [
-    ['revenue', '115', '↓ 4'],
+    // Absolute rank stays 115; the transfer-year exclusions change the common cohort.
+    ['revenue', '115', '↓ 5'],
     ['profit', '100', '↓ 12'],
     ['assets', '119', '持平'],
     ['equity', '112', '持平'],
@@ -2523,6 +2571,18 @@ try {
   assert.equal(await rosterSearch.inputValue(), '');
   await selectBrokerYear(rosterPage, '2023');
   const metricKeys = ['revenue','profit','assets','equity'];
+  for (const [year, counts, guotai, haitong] of [
+    ['2022', [128, 128, 127, 128], ['持平','↓ 2','持平','↓ 1'], ['持平','持平','—','持平']],
+    ['2023', [128, 126, 128, 128], ['↓ 1','—','—','—'], ['↓ 2','↓ 2','持平','↓ 1']],
+  ]) {
+    await selectBrokerYear(rosterPage, year);
+    for (const [i, metric] of metricKeys.entries()) {
+      await rosterPage.locator('#metric').selectOption(metric);
+      assert.equal((await resultRows.locator('.rank-delta').allTextContents()).filter(v => v !== '—').length, counts[i], year + ' ' + metric);
+      assert.equal(await rowNamed('国泰君安证券股份有限公司').locator('.rank-delta').textContent(), guotai[i], year + ' 国泰君安 ' + metric);
+      assert.equal(await rowNamed('海通证券股份有限公司').locator('.rank-delta').textContent(), haitong[i], year + ' 海通 ' + metric);
+    }
+  }
   const deltas = [
     ['东海证券股份有限公司', ['↓ 40','↓ 42','↓ 7','↓ 3']],
     ['中山证券有限责任公司', ['↑ 7','↑ 2','↓ 3','↓ 3']],
@@ -2535,7 +2595,6 @@ try {
   ];
   for (const [i, metric] of metricKeys.entries()) {
     await rosterPage.locator('#metric').selectOption(metric);
-    assert.equal((await resultRows.locator('.rank-delta').allTextContents()).filter(v => v !== '—').length, i === 1 ? 126 : 127);
     for (const [name, expected] of deltas) assert.equal(await rowNamed(name).locator('.rank-delta').textContent(), expected[i], name + ' ' + metric);
   }
   for (const [year, name, note, movedToOrigin] of [
@@ -2607,7 +2666,13 @@ try {
   assert.doesNotMatch(await rosterPage.locator('#resultStatus').innerText(), /找到/);
   for (const [year, name, period] of expectedShortRoster) {
     await setBrokerView(year, name);
-    if (year === 2021) assert.match(await rosterPage.locator('#datasetNotes').innerText(), /本表收录 140 家，其中 139 家参与排名。星展证券首期财报不足全年，仅供查阅。/);
+    if (year === 2021) {
+      const notes = await rosterPage.locator('#datasetNotes').innerText();
+      assert.match(notes, /本年度不提供较上年名次变化。/);
+      assert.match(notes, /本表收录 140 家，其中 139 家参与排名。星展证券首期财报不足全年，仅供查阅。/);
+      assert.doesNotMatch(notes, /共同可比|仅显示到省级/);
+      assert.equal(await rosterPage.locator('#deltaHeader').getAttribute('title'), '本年度不提供较上年名次变化');
+    }
     const match = rowNamed(name);
     assert.equal(await match.count(), 1);
     assert.deepEqual(await match.locator('td[data-metric]').allTextContents(), ['—','—','—','—']);
@@ -3567,7 +3632,7 @@ try {
         assert.equal(await page.locator('#regionCityFilter').inputValue(), '深圳');
         assert.equal(await rows.count(), shenzhen);
         assert.deepEqual(await rows.locator('.row-region').allTextContents(), Array(shenzhen).fill('广东 · 深圳'));
-        assert.match(await page.locator('#datasetNotes').textContent(), /地区据当年公开披露和注册变更资料核实，部分仅显示到省级。/);
+        assert.match(await page.locator('#datasetNotes').textContent(), /地区据当年公开披露和注册变更资料核实。/);
         const citic = rows.filter({has: page.locator('.bank-name').getByText('中信证券股份有限公司', {exact:true})});
         await citic.getByRole('button').click();
         const drawer = page.locator('#issuerDetail[open]');
