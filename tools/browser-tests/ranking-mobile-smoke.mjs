@@ -2249,7 +2249,8 @@ try {
   await selectBrokerYear(rosterPage, '2024');
   await rosterPage.locator('#companySearch').fill('安信资管');
   for (const [metric, rank, change] of [
-    ['revenue', '115', '↓ 4'],
+    // Absolute rank stays 115. Only the comparable cohort changes after excluding the transfer years.
+    ['revenue', '115', '↓ 5'],
     ['profit', '100', '↓ 12'],
     ['assets', '119', '持平'],
     ['equity', '112', '持平'],
