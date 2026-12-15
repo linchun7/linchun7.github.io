@@ -1478,7 +1478,7 @@ try {
     ['2025', [['山西证券股份有限公司','↓ 4','持平'], ['山证（上海）资产管理有限公司','↑ 3','持平'], ['华安证券股份有限公司','↓ 4','↓ 2'], ['华安证券资产管理有限公司','↑ 7','↑ 9']]],
   ]) {
     await selectBrokerYear(rosterPage, year);
-    const counts = {2023:[128,126,128,128],2024:[127,127,132,132],2025:[129,129,134,134]}[year];
+    const counts = {2023:[124,122,128,128],2024:[119,119,130,130],2025:[123,123,134,134]}[year];
     for (const [i, metric] of orientalMetrics.entries()) {
       await rosterPage.locator('#metric').selectOption(metric);
       assert.equal((await resultRows.locator('.rank-delta').allTextContents()).filter(v=>v!=='—').length, counts[i], year + ' ' + metric);
@@ -1492,6 +1492,21 @@ try {
     await rosterPage.locator('#issuerDetail[open]').waitFor();
     assert.ok((await orientalDetail.locator('.detail-reference-notes').innerText()).includes(note));
     await orientalDetail.getByRole('button', { name: '关闭详情' }).click();
+  }
+  // Branch transfers include balance-sheet assets; product management moves do not.
+  const transferChecks = {
+    2023: [['国金证券股份有限公司',['—','—','持平','↓ 2']], ['中信证券股份有限公司',['—','—','持平','持平']]],
+    2024: [['中信证券股份有限公司',['—','—','—','—']], ['中信证券华南股份有限公司',['—','—','—','—']], ['申万宏源证券资产管理有限公司',['—','—','持平','↑ 2']], ['万联证券股份有限公司',['—','—','↑ 3','持平']]],
+    2025: [['中信证券华南股份有限公司',['—','—','↑ 2','持平']], ['国信证券股份有限公司',['—','—','持平','↑ 1']], ['长城证券资产管理有限公司',['—','—','↑ 2','持平']], ['华福证券股份有限公司',['—','—','↑ 4','↓ 1']]],
+  };
+  for (const [year, checks] of Object.entries(transferChecks)) {
+    await selectBrokerYear(rosterPage, year);
+    for (const [i, metric] of orientalMetrics.entries()) {
+      await rosterPage.locator('#metric').selectOption(metric);
+      for (const [name, delta] of checks) {
+        assert.equal(await rowNamed(name).locator('.rank-delta').textContent(), delta[i], year+' '+name+' '+metric);
+      }
+    }
   }
   // Search-only aliases do not combine the two broker statements or include the absorbed company.
   for (const [year, queryText, expectedName, absentName] of [
@@ -2271,8 +2286,8 @@ try {
   await rosterPage.locator('#companySearch').fill('安信资管');
   for (const [metric, rank, change] of [
     // Absolute rank stays 115; the transfer-year exclusions change the common cohort.
-    ['revenue', '115', '↓ 5'],
-    ['profit', '100', '↓ 12'],
+    ['revenue', '115', '↓ 4'],
+    ['profit', '100', '↓ 11'],
     ['assets', '119', '持平'],
     ['equity', '112', '持平'],
   ]) {
