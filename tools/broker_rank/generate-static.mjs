@@ -35,6 +35,39 @@ for(const group of model.detailHistoryGroups??[]){
   const groupAliases=new Set(group.flatMap(id=>[...(aliasMap.get(id)??[])]));
   for(const id of group){detailGroups.set(id,group);aliasMap.set(id,groupAliases);}
 }
+// Published mother-company statements verify these exact cent amounts. Keep the
+// year, issuer and metric bounded: e.g. the 2023 Guotai Junan report restates
+// 2022 profit/assets/equity under Interpretation No. 16; 2022 Haitong assets
+// are a later comparative in this dataset, not the value in its 2022 report.
+const reviewedComparablePairs={
+  2022:{
+    // 2022 Guotai Junan mother-company statements, PDF pp. 162–163, 166.
+    // https://www.nafmii.org.cn/xxpl/crmxxpl/pzlcpxcqpl/202304/P020230426584520050841.pdf#page=166
+    'issuer-7f5b6f5cd0e9af760175daf1':{
+      revenue:['2626606047100','2134082136400'],profit:['1191906616200','915814862400'],
+      assets:['60490240288000','64050142003200'],equity:['13131818643300','13905327085700']
+    },
+    // 2022 Haitong mother-company columns, PDF pp. 139–141.
+    // https://static.sse.com.cn/disclosure/bond/announcement/company/c/new/2023-03-31/122282_20230331_H2BL.pdf#page=141
+    'issuer-74f85b559faece8e199f61d5':{
+      revenue:['2061363456850','1528656748496'],profit:['1030433572844','962495548362'],
+      equity:['14450922983085','14904578289820']
+    }
+  },
+  2023:{
+    // 2023 Guotai Junan mother-company income statement, PDF p. 175.
+    // https://static.cninfo.com.cn/finalpage/2024-03-29/1219461243.pdf#page=175
+    'issuer-7f5b6f5cd0e9af760175daf1':{
+      revenue:['2134082136400','1908488233400']
+    },
+    // 2023 Haitong mother-company columns, PDF pp. 141–143.
+    // https://static.sse.com.cn/disclosure/bond/announcement/company/c/new/2024-04-26/143301_20240426_LJI9.pdf#page=143
+    'issuer-74f85b559faece8e199f61d5':{
+      revenue:['1528656748496','1460071339015'],profit:['962495548362','732107351946'],
+      assets:['47200569092486','49751046295519'],equity:['14904578289820','15327116614886']
+    }
+  }
+};
 const deltas=(y,all)=>{
   const prior=y<=2021?[]:rowMap.get(y-1)??[];
   const oldManager='issuer-0428b57ace6fd9086e72f9e3',newManager='issuer-758318b2e203c263f028bae7';
@@ -46,14 +79,18 @@ const deltas=(y,all)=>{
   const key=id=>y===2025&&id===oldManager?newManager:sdicRename&&id===oldSdic?newSdic:id;
   const oldMap=new Map(prior.map(x=>[key(x.id),x])),nowMap=new Map(all.map(x=>[key(x.id),x]));
   const exceptions=/(国泰|海通证券|国联|民生证券|国盛证券|万和证券|恒泰证券|金融街证券)/;
-  const verified=id=>(y===2024&&id==='issuer-7f5b6f5cd0e9af760175daf1')||
-    (y===2025&&id===newManager&&oldMap.get(id)?.id===oldManager&&nowMap.get(id)?.id===newManager);
+  const verified=(id,metric)=>{
+    if(y===2024&&id==='issuer-7f5b6f5cd0e9af760175daf1')return true;
+    if(y===2025&&id===newManager&&oldMap.get(id)?.id===oldManager&&nowMap.get(id)?.id===newManager)return true;
+    const reviewed=reviewedComparablePairs[y]?.[id]?.[metric];
+    return reviewed!==undefined&&oldMap.get(id)?.[metric]===reviewed[0]&&nowMap.get(id)?.[metric]===reviewed[1];
+  };
   return Object.fromEntries(metrics.map(metric=>{
     const match=x=>{
       const id=key(x.id);
       if(y===2023&&(id==='issuer-1613de7779845ee5a83fc6ed'||(metric==='profit'&&id==='issuer-30db92b3409bb29b4930104b')))return false;
       return oldMap.has(id)&&nowMap.has(id)&&
-        (verified(id)||(!exceptions.test(x.name)&&!exceptions.test(oldMap.get(id).name)));
+        (verified(id,metric)||(!exceptions.test(x.name)&&!exceptions.test(oldMap.get(id).name)));
     };
     const oldRanks=new Map(rank(prior.filter(match),metric).map(([id,r])=>[key(id),r]));
     return [metric,Object.fromEntries(rank(all.filter(match),metric).map(([id,r])=>[id,oldRanks.get(key(id))-r]))];

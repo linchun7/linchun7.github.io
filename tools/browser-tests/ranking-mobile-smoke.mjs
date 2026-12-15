@@ -2523,6 +2523,18 @@ try {
   assert.equal(await rosterSearch.inputValue(), '');
   await selectBrokerYear(rosterPage, '2023');
   const metricKeys = ['revenue','profit','assets','equity'];
+  for (const [year, counts, guotai, haitong] of [
+    ['2022', [128, 128, 127, 128], ['持平','↓ 2','持平','↓ 1'], ['持平','持平','—','持平']],
+    ['2023', [129, 127, 128, 128], ['↓ 1','—','—','—'], ['↓ 2','↓ 2','持平','↓ 1']],
+  ]) {
+    await selectBrokerYear(rosterPage, year);
+    for (const [i, metric] of metricKeys.entries()) {
+      await rosterPage.locator('#metric').selectOption(metric);
+      assert.equal((await resultRows.locator('.rank-delta').allTextContents()).filter(v => v !== '—').length, counts[i], year + ' ' + metric);
+      assert.equal(await rowNamed('国泰君安证券股份有限公司').locator('.rank-delta').textContent(), guotai[i], year + ' 国泰君安 ' + metric);
+      assert.equal(await rowNamed('海通证券股份有限公司').locator('.rank-delta').textContent(), haitong[i], year + ' 海通 ' + metric);
+    }
+  }
   const deltas = [
     ['东海证券股份有限公司', ['↓ 40','↓ 42','↓ 7','↓ 3']],
     ['中山证券有限责任公司', ['↑ 7','↑ 2','↓ 3','↓ 3']],
@@ -2535,7 +2547,6 @@ try {
   ];
   for (const [i, metric] of metricKeys.entries()) {
     await rosterPage.locator('#metric').selectOption(metric);
-    assert.equal((await resultRows.locator('.rank-delta').allTextContents()).filter(v => v !== '—').length, i === 1 ? 126 : 127);
     for (const [name, expected] of deltas) assert.equal(await rowNamed(name).locator('.rank-delta').textContent(), expected[i], name + ' ' + metric);
   }
   for (const [year, name, note, movedToOrigin] of [
@@ -2607,7 +2618,13 @@ try {
   assert.doesNotMatch(await rosterPage.locator('#resultStatus').innerText(), /找到/);
   for (const [year, name, period] of expectedShortRoster) {
     await setBrokerView(year, name);
-    if (year === 2021) assert.match(await rosterPage.locator('#datasetNotes').innerText(), /本表收录 140 家，其中 139 家参与排名。星展证券首期财报不足全年，仅供查阅。/);
+    if (year === 2021) {
+      const notes = await rosterPage.locator('#datasetNotes').innerText();
+      assert.match(notes, /本年度不提供较上年名次变化。/);
+      assert.match(notes, /本表收录 140 家，其中 139 家参与排名。星展证券首期财报不足全年，仅供查阅。/);
+      assert.doesNotMatch(notes, /共同可比|仅显示到省级/);
+      assert.equal(await rosterPage.locator('#deltaHeader').getAttribute('title'), '本年度不提供较上年名次变化');
+    }
     const match = rowNamed(name);
     assert.equal(await match.count(), 1);
     assert.deepEqual(await match.locator('td[data-metric]').allTextContents(), ['—','—','—','—']);
@@ -3567,7 +3584,7 @@ try {
         assert.equal(await page.locator('#regionCityFilter').inputValue(), '深圳');
         assert.equal(await rows.count(), shenzhen);
         assert.deepEqual(await rows.locator('.row-region').allTextContents(), Array(shenzhen).fill('广东 · 深圳'));
-        assert.match(await page.locator('#datasetNotes').textContent(), /地区据当年公开披露和注册变更资料核实，部分仅显示到省级。/);
+        assert.match(await page.locator('#datasetNotes').textContent(), /地区据当年公开披露和注册变更资料核实。/);
         const citic = rows.filter({has: page.locator('.bank-name').getByText('中信证券股份有限公司', {exact:true})});
         await citic.getByRole('button').click();
         const drawer = page.locator('#issuerDetail[open]');
