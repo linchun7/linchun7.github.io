@@ -8,12 +8,12 @@
     <meta property="og:title" content="银行卡号规则计算器（新版）">
     <meta property="og:description" content="按规则计算通过 Luhn 校验的号码组合，可排除指定数字、查看尾号特征并导出 CSV。">
     <title>银行卡号规则计算器（新版）</title>
-    <link rel="stylesheet" href="style.css?v=26f56fdce0">
+    <link rel="stylesheet" href="style.css?v=970d06a787">
     <link rel="shortcut icon" href="/images/favicon.ico">
     <link rel="icon" type="image/png" href="/images/favicon-192x192.png" sizes="192x192">
     <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
     <script data-cfasync="false" src="core.js?v=91a0cab3a1" defer></script>
-    <script data-cfasync="false" src="app.js?v=579db32fcd" defer></script>
+    <script data-cfasync="false" src="app.js?v=eafc456bf9" defer></script>
 </head>
 <body>
     <a class="skip-link" href="#main">跳到主要内容</a>
@@ -24,7 +24,6 @@
         <symbol id="icon-copy" viewBox="0 0 24 24"><rect x="4" y="8" width="12" height="13" rx="2"/><path d="M9 5V4a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1h-1"/></symbol>
         <symbol id="icon-filter" viewBox="0 0 24 24"><path d="M3 7h3m5 0h10M3 17h10m5 0h3"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></symbol>
         <symbol id="icon-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
-        <symbol id="icon-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z"/></symbol>
         <symbol id="icon-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.3 9a2.75 2.75 0 1 1 4.25 2.3C12.55 12 12 12.4 12 13.7M12 17h.01"/></symbol>
         <symbol id="icon-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
     </svg>
@@ -34,9 +33,6 @@
                 <span class="brand-mark"><svg aria-hidden="true"><use href="#icon-card"/></svg></span>
                 银行卡号规则计算器
             </h1>
-            <a class="home-link" href="https://www.linchun.com.cn/" aria-label="林春写字的地方首页" target="_blank" rel="noopener noreferrer">
-                <svg aria-hidden="true"><use href="#icon-home"/></svg>首页
-            </a>
         </header>
         <main id="main" class="page-main">
             <section class="tool-card" aria-labelledby="rule-title">
@@ -45,7 +41,7 @@
                     <button type="button" id="exampleBtn" class="text-button">填入示例</button>
                 </div>
                 <label class="rule-input" for="inputField">
-                    <input type="text" id="inputField" placeholder="例如 0000 1357 **aa bbbb" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-labelledby="rule-title" aria-describedby="ruleHint fieldCount lenWarning">
+                    <input type="text" id="inputField" placeholder="例如 6218 1357 **aa bbbb" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-labelledby="rule-title" aria-describedby="ruleHint fieldCount lenWarning">
                     <span id="fieldCount" class="counter"><span id="validCount">0</span> 位</span>
                 </label>
                 <div class="rule-hint" id="ruleHint">
@@ -148,6 +144,9 @@
             </section>
         </main>
     </div>
+    <footer class="page-footer">
+        <p>&copy; 2026 <a href="https://www.linchun.com.cn/" target="_blank" rel="noopener noreferrer">林春写字的地方</a></p>
+    </footer>
 
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-K2S9L4CHNP"></script>
     <script>
