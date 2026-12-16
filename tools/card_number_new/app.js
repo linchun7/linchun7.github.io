@@ -1,14 +1,96 @@
 'use strict';
 
+// Only the visible page is materialized. availableCount is the bounded range
+// users can browse/export, while expectedCount is the exact decimal count.
 let results = [];
-let currentPattern = '';
+let availableCount = 0;
+let snapshot = null;
 let currentPage = 1;
 let worker = null;
+let exportWorker = null;
 let toastTimeout = null;
 let isRunning = false;
 let expectedCount = null;
 let downloadMode = 'complete';
 let copyRevision = 0;
+let composing = false;
+let ruleWasOverlength = false;
+
+const pageSize = 200;
+const MAX_PATTERN_LENGTH = 100;
+const MAX_RESULTS = 1_000_000;
+const ASSET_VERSION = 'fdae4ae2df';
+const {
+    analyzeCardFeatures, formatIntegerString, formatNumber, getFeatureLabels,
+    normalizeRuleInput, calculate, csvRows, CSV_HEADER
+} = window.CardNumberCore;
+
+const byId = id => document.getElementById(id);
+const ui = {
+    input: byId('inputField'),
+    count: byId('resultCount'),
+    resultContent: byId('result-container'),
+    statusBar: byId('status-bar'),
+    calcBtn: byId('calcBtn'),
+    stopBtn: byId('stopBtn'),
+    clearBtn: byId('clearBtn'),
+    exampleBtn: byId('exampleBtn'),
+    expectedCount: byId('expectedCount'),
+    validCount: byId('validCount'),
+    lenWarning: byId('lenWarning'),
+    spacingHint: byId('spacingHint'),
+    pagination: byId('pagination'),
+    pageInput: byId('pageInput'),
+    totalPages: byId('totalPages'),
+    pageRange: byId('pageRange'),
+    bottomPagination: byId('bottomPagination'),
+    bottomPage: byId('bottomPage'),
+    downloadBtn: byId('downloadBtn'),
+    downloadLabel: byId('downloadLabel'),
+    copyPageBtn: byId('copyPageBtn'),
+    copyLabel: byId('copyLabel'),
+    countUnit: byId('countUnit'),
+    toggleAdvBtn: byId('toggleAdvBtn'),
+    advPanel: byId('advPanel'),
+    excludeOdd: byId('excludeOdd'),
+    excludeEven: byId('excludeEven'),
+    numberCheckboxes: byId('numberCheckboxes'),
+    filterSummary: byId('filterSummary'),
+    resetFilters: byId('resetFilters'),
+    toast: byId('toast'),
+    resultTitle: byId('result-title'),
+    emptyTitle: byId('emptyTitle'),
+    totalStat: byId('totalStat'),
+    expandCount: byId('expandCount'),
+    exactCount: byId('exactCount'),
+    copyHint: byId('copyHint'),
+    staleNotice: byId('staleNotice'),
+    previousRule: byId('previousRule'),
+    refreshBtn: byId('refreshBtn'),
+    welcome: byId('welcome'),
+    themeMode: byId('themeMode'),
+    exportStatus: byId('exportStatus'),
+    exportProgress: byId('exportProgress'),
+    exportLabel: byId('exportLabel'),
+    cancelExport: byId('cancelExport'),
+};
+const filters = Array.from(ui.advPanel.querySelectorAll('input'));
+const digits = Array.from({ length: 10 }, (_, i) => i);
+const themeQuery = window.matchMedia('(prefers-color-scheme: dark)');
+function applyTheme() {
+    const mode = ui.themeMode.value;
+    document.documentElement.dataset.theme = mode === 'auto' ? (themeQuery.matches ? 'dark' : 'light') : mode;
+}
+try {
+    const preferred = localStorage.getItem('card-rule-theme');
+    if (preferred === 'dark' || preferred === 'light') ui.themeMode.value = preferred;
+} catch {}
+ui.themeMode.addEventListener('change', () => {
+    applyTheme();
+    try { localStorage.setItem('card-rule-theme', ui.themeMode.value); } catch {}
+});
+themeQuery.addEventListener('change', applyTheme);
+applyTheme();
 
 function invalidatePendingCopy() {
     copyRevision += 1;
@@ -16,48 +98,6 @@ function invalidatePendingCopy() {
     ui.toast.classList.remove('show');
     ui.toast.textContent = '';
 }
-
-const pageSize = 200;
-const MAX_PATTERN_LENGTH = 100;
-const MAX_RETAINED_RESULTS = 1000000;
-const ASSET_VERSION = '7dbd6ddb';
-
-const {
-    analyzeCardFeatures,
-    formatIntegerString,
-    getFeatureLabels,
-    normalizeRuleInput
-} = window.CardNumberCore;
-
-const ui = {
-    input: document.getElementById('inputField'),
-    calcBtn: document.getElementById('calcBtn'),
-    stopBtn: document.getElementById('stopBtn'),
-    clearBtn: document.getElementById('clearBtn'),
-    count: document.getElementById('resultCount'),
-    expectedCount: document.getElementById('expectedCount'),
-    validCount: document.getElementById('validCount'),
-    lenWarning: document.getElementById('lenWarning'),
-    resultContent: document.getElementById('result-container'),
-    statusBar: document.getElementById('status-bar'),
-    pagination: document.getElementById('pagination'),
-    pageInput: document.getElementById('pageInput'),
-    totalPages: document.getElementById('totalPages'),
-    firstPageBtn: document.getElementById('firstPageBtn'),
-    lastPageBtn: document.getElementById('lastPageBtn'),
-    prevBtn: document.getElementById('prevBtn'),
-    nextBtn: document.getElementById('nextBtn'),
-    downloadBtn: document.getElementById('downloadBtn'),
-    copyPageBtn: document.getElementById('copyPageBtn'),
-    legendBox: document.getElementById('dynamic-legend'),
-    toggleAdvBtn: document.getElementById('toggleAdvBtn'),
-    toggleAdvLabel: document.getElementById('toggleAdvLabel'),
-    advPanel: document.getElementById('advPanel'),
-    excludeOdd: document.getElementById('excludeOdd'),
-    excludeEven: document.getElementById('excludeEven'),
-    numberCheckboxes: document.getElementById('numberCheckboxes'),
-    toast: document.getElementById('toast')
-};
 
 function showToast(message) {
     ui.toast.textContent = message;
@@ -94,6 +134,7 @@ function readCurrentRule(announce = true) {
 function updateLengthWarning(normalized = readCurrentRule(false)) {
     const length = normalized.symbolCount;
     ui.validCount.textContent = length;
+    ui.spacingHint.hidden = length > 0 && (length < 12 || length > 19);
 
     if (normalized.truncated) {
         ui.lenWarning.textContent = `超过 ${MAX_PATTERN_LENGTH} 个有效位，不计算；请缩短后重试`;
@@ -110,295 +151,258 @@ function updateLengthWarning(normalized = readCurrentRule(false)) {
     }
 }
 
-function updateResultActions() {
-    const hasResults = results.length > 0;
-    ui.copyPageBtn.hidden = !hasResults;
-    ui.downloadBtn.hidden = !(hasResults && !isRunning);
+function readRule(normalized = readCurrentRule(false)) {
+    const input = normalized.value.replace(/\s/g, '').toLowerCase();
+    const excluded = new Set(Array.from(ui.numberCheckboxes.querySelectorAll(':checked'), box => Number(box.value)));
+    const validDigits = digits.filter(digit => !excluded.has(digit)
+        && !(ui.excludeOdd.checked && digit % 2 === 1)
+        && !(ui.excludeEven.checked && digit % 2 === 0));
+    const excludedDigits = digits.filter(digit => !validDigits.includes(digit));
+    const summary = excludedDigits.length ? '排除 ' + excludedDigits.join('、') : '未排除数字';
+    // Renaming a letter consistently does not change the visible results.
+    const names = new Map();
+    const key = input.replace(/[a-z]/g, ch => {
+        if (!names.has(ch)) names.set(ch, String.fromCharCode(97 + names.size));
+        return names.get(ch);
+    });
+    const hasVariables = /[a-z*]/.test(input);
+    return { input, validDigits, summary, hasVariables, signature: key + '/' + (hasVariables ? validDigits.join('') : '') };
+}
 
-    if (downloadMode === 'partial') {
-        ui.downloadBtn.textContent = '下载当前结果（部分）';
-    } else if (downloadMode === 'retained') {
-        ui.downloadBtn.textContent = '下载生成结果(.csv)';
-    } else {
-        ui.downloadBtn.textContent = '下载结果(.csv)';
-    }
+function updateDraft(rule = readRule()) {
+    ui.filterSummary.textContent = rule.summary;
+    ui.filterSummary.classList.toggle('active', rule.validDigits.length !== 10);
+    const changed = snapshot !== null && snapshot.signature !== rule.signature && !isRunning;
+    ui.staleNotice.hidden = !changed;
+    ui.previousRule.textContent = changed
+        ? '上次规则 ' + snapshot.input + (snapshot.hasVariables ? ' · ' + snapshot.summary : '') : '';
+    ui.calcBtn.textContent = changed ? '重新生成' : '生成结果';
+    ui.statusBar.hidden = (changed && downloadMode === 'complete') || !ui.statusBar.textContent;
+    ui.copyLabel.textContent = changed ? '复制上次结果' : '复制本页';
+    updateActions();
+}
+
+function updateActions() {
+    const hasPage = results.length > 0 && !isRunning;
+    ui.copyPageBtn.hidden = !hasPage;
+    ui.copyHint.hidden = !hasPage;
+    ui.downloadBtn.hidden = !hasPage || Boolean(exportWorker);
+    ui.exportStatus.hidden = !exportWorker;
+    const label = downloadMode === 'partial' ? '导出部分结果'
+        : downloadMode === 'retained' ? '导出前 100 万条' : '导出 CSV';
+    ui.downloadLabel.textContent = !ui.staleNotice.hidden && downloadMode === 'complete' ? '导出上次结果' : label;
+    ui.downloadBtn.title = '导出 ' + formatIntegerString(availableCount) + ' 条 CSV，含分组和特征标签';
 }
 
 function setRunning(running) {
     isRunning = running;
     ui.calcBtn.hidden = running;
     ui.stopBtn.hidden = !running;
-    ui.input.disabled = running;
-    ui.clearBtn.disabled = running;
-    ui.toggleAdvBtn.disabled = running;
-    ui.advPanel.querySelectorAll('input[type="checkbox"]').forEach((input) => { input.disabled = running; });
-    updateResultActions();
+    for (const control of [ui.input, ui.clearBtn, ui.exampleBtn, ui.toggleAdvBtn, ui.resetFilters, ...filters]) {
+        control.disabled = running;
+    }
+    ui.resultContent.setAttribute('aria-busy', String(running));
+    updateActions();
 }
 
-ui.excludeOdd.addEventListener('change', function () {
-    if (this.checked) ui.excludeEven.checked = false;
+function clearFilters() {
+    for (const input of filters) input.checked = false;
+}
+ui.advPanel.addEventListener('change', ({ target }) => {
+    if (target === ui.excludeOdd && target.checked) ui.excludeEven.checked = false;
+    if (target === ui.excludeEven && target.checked) ui.excludeOdd.checked = false;
+    updateDraft();
 });
-
-ui.excludeEven.addEventListener('change', function () {
-    if (this.checked) ui.excludeOdd.checked = false;
+ui.resetFilters.addEventListener('click', () => {
+    clearFilters();
+    updateDraft();
 });
-
 ui.toggleAdvBtn.addEventListener('click', () => {
-    const expanded = !ui.advPanel.classList.contains('is-open');
-    ui.advPanel.classList.toggle('is-open', expanded);
-    ui.toggleAdvLabel.textContent = expanded ? '收起高级筛选' : '展开高级筛选';
-    ui.toggleAdvBtn.setAttribute('aria-expanded', String(expanded));
+    ui.advPanel.hidden = !ui.advPanel.hidden;
+    ui.toggleAdvBtn.setAttribute('aria-expanded', String(!ui.advPanel.hidden));
+});
+ui.exampleBtn.addEventListener('click', () => {
+    ui.input.value = '0000 1357 **aa bbbb';
+    handleRuleInput();
+    ui.input.focus();
 });
 
-function failCalculation(message) {
-    if (worker) {
-        worker.terminate();
-        worker = null;
-    }
-    setRunning(false);
-    downloadMode = results.length > 0 ? 'partial' : 'complete';
-    updateResultActions();
-    if (expectedCount === null) ui.expectedCount.textContent = '—';
-    setStatus(`计算失败：${message}`, 'error');
-    if (results.length === 0) {
-        ui.resultContent.innerHTML = '<div class="empty-placeholder error-copy">计算线程发生错误，请重试；如果规则包含大量可变位，可增加固定数字后再计算。</div>';
-    }
+function showTotal(value) {
+    const large = value !== null && value.length > 12;
+    ui.totalStat.hidden = value === null;
+    ui.emptyTitle.hidden = !ui.totalStat.hidden;
+    ui.expandCount.hidden = !large;
+    ui.expandCount.setAttribute('aria-expanded', 'false');
+    ui.expandCount.textContent = '查看精确总数';
+    ui.exactCount.hidden = true;
+    ui.exactCount.textContent = large ? formatIntegerString(value) : '';
+    ui.expectedCount.textContent = large ? value.length + ' 位数' : formatIntegerString(value);
+    ui.countUnit.hidden = large;
 }
 
-function initWorker() {
-    if (worker) worker.terminate();
+ui.expandCount.addEventListener('click', () => {
+    ui.exactCount.hidden = !ui.exactCount.hidden;
+    ui.expandCount.setAttribute('aria-expanded', String(!ui.exactCount.hidden));
+    ui.expandCount.textContent = ui.exactCount.hidden ? '查看精确总数' : '收起精确总数';
+});
 
-    const instance = new Worker(`worker.js?v=${ASSET_VERSION}`);
-    worker = instance;
-
-    instance.onmessage = function (event) {
-        if (worker !== instance) return;
-        const data = event.data;
-
-        if (data.type === 'meta') {
-            expectedCount = data.expectedCount;
-            ui.expectedCount.textContent = formatIntegerString(expectedCount);
-            setStatus(`共 ${formatIntegerString(expectedCount)} 条，正在生成`, 'warning');
-            return;
-        }
-
-        if (data.type === 'error') {
-            failCalculation(data.message || '未知错误');
-            return;
-        }
-
-        if (data.type === 'chunk') {
-            const oldLength = results.length;
-            results.push(...data.data);
-            ui.count.textContent = formatIntegerString(results.length);
-            if (oldLength < currentPage * pageSize && results.length > 0) renderPage();
-            updatePaginationUI();
-            return;
-        }
-
-        if (data.type === 'done') {
-            instance.terminate();
-            worker = null;
-            downloadMode = data.truncated ? 'retained' : 'complete';
-            setRunning(false);
-
-            if (results.length === 0) {
-                ui.resultContent.innerHTML = '<div class="empty-placeholder error-copy">未找到符合规则的卡号，请检查规则或放宽排除条件。</div>';
-                setStatus('计算完成，没有符合规则的结果', 'success');
-            } else if (data.truncated) {
-                setStatus(`结果较多，仅生成前 ${formatIntegerString(results.length)} 条`, 'warning');
-                renderPage();
-            } else {
-                setStatus(`计算完成，共 ${formatIntegerString(results.length)} 条`, 'success');
-                renderPage();
-            }
-            updatePaginationUI();
-            updateResultActions();
-        }
-    };
-
-    instance.onerror = function (event) {
-        if (worker !== instance) return;
-        event.preventDefault();
-        failCalculation(event.message || '后台计算线程无法运行');
-    };
-
-    instance.onmessageerror = function () {
-        if (worker !== instance) return;
-        failCalculation('后台计算结果无法读取');
-    };
-}
-
-function renderFeatureTags(features) {
-    return features.map((feature) => (
-        `<span class="tag tag-${feature.type}" title="${feature.title}">${feature.label}</span>`
-    )).join('');
-}
-
-function generateLegend(pattern) {
-    let html = pattern.includes('*') ? '<div class="legend-item"><span class="legend-dot legend-star"></span><span><strong>*</strong>：每位独立取值</span></div>' : '';
-    if (/[a-zA-Z]/.test(pattern)) {
-        html += '<div class="legend-item"><span class="legend-dot legend-letter"></span><span><strong>字母</strong>：同一字母代表同一数字，不区分大小写</span></div>';
+// A text run for fixed digits and one span per colored run within a group.
+function highlightRuns(input) {
+    const runs = [];
+    for (let start = 0; start < input.length;) {
+        const symbol = input[start];
+        const kind = symbol === '*' ? 'star' : /[a-z]/.test(symbol) ? 'letter' : '';
+        let end = start + 1;
+        while (end < input.length && end % 4 && (kind ? input[end] === symbol : /\d/.test(input[end]))) end++;
+        runs.push({ start, end, kind });
+        start = end;
     }
-
-    ui.legendBox.innerHTML = html;
-    ui.legendBox.hidden = !html;
+    return runs;
 }
 
-function formatWithHighlight(cardNumber, pattern) {
-    let html = '<div class="number-part">';
-    const formatted = cardNumber.replace(/\d{4}(?=\d)/g, '$& ');
-
-    for (let index = 0; index < cardNumber.length; index++) {
-        if (index > 0 && index % 4 === 0) html += ' ';
-        const patternChar = pattern[index];
-        const numberChar = cardNumber[index];
-
-        if (patternChar === '*') {
-            html += `<span class="hl-star">${numberChar}</span>`;
-        } else if (/[a-zA-Z]/.test(patternChar)) {
-            html += `<span class="hl-letter">${numberChar}</span>`;
-        } else {
-            html += `<span class="hl-normal">${numberChar}</span>`;
-        }
+function renderRow(number, index, runs) {
+    let body = '';
+    for (const { start, end, kind } of runs) {
+        if (start && start % 4 === 0) body += ' ';
+        const part = number.slice(start, end);
+        body += kind ? '<span class="hl-' + kind + '">' + part + '</span>' : part;
     }
-    html += '</div>';
-
-    const features = analyzeCardFeatures(cardNumber);
-    if (features.length > 0) html += `<div class="tag-part">${renderFeatureTags(features)}</div>`;
-
-    return `<div class="result-row" role="button" tabindex="0" data-clipboard="${cardNumber}" title="点击复制纯数字卡号" aria-label="复制卡号 ${formatted}">${html}</div>`;
+    const features = analyzeCardFeatures(number);
+    const tags = features.map(feature => '<span class="tag tag-' + feature.type
+        + '" title="' + feature.title + '">' + feature.label + '</span>').join('');
+    const label = '复制卡号 ' + formatNumber(number) + (tags ? '，' + getFeatureLabels(features).join('，') : '');
+    return '<button type="button" class="result-row" data-clipboard="' + number
+        + '" title="复制纯数字" aria-label="' + label + '"><span class="row-index" aria-hidden="true">'
+        + index + '</span><span class="row-body"><span class="number-part">' + body + '</span>'
+        + (tags ? '<span class="tag-part">' + tags + '</span>' : '') + '</span>'
+        + '<svg aria-hidden="true"><use href="#icon-copy"/></svg></button>';
 }
 
 function renderPage() {
-    if (!currentPattern || results.length === 0) return;
+    const runs = highlightRuns(snapshot.input);
     const start = (currentPage - 1) * pageSize;
-    const currentData = results.slice(start, start + pageSize);
-    ui.resultContent.innerHTML = currentData.map((result) => formatWithHighlight(result, currentPattern)).join('');
-    ui.pagination.hidden = false;
-    updateResultActions();
+    ui.resultContent.innerHTML = results.map((number, i) => renderRow(number, start + i + 1, runs)).join('');
 }
 
-function resetCalculationOutput() {
+function resetOutput() {
+    invalidatePendingCopy();
+    cancelExport();
+    if (worker) worker.terminate();
+    worker = null;
+    snapshot = null;
     results = [];
+    availableCount = 0;
     currentPage = 1;
     expectedCount = null;
     downloadMode = 'complete';
+    showTotal(null);
+    ui.resultTitle.removeAttribute('aria-label');
     ui.count.textContent = '0';
-    ui.expectedCount.textContent = '—';
-    ui.pagination.hidden = true;
-    ui.legendBox.hidden = true;
-    ui.legendBox.innerHTML = '';
+    ui.resultContent.replaceChildren();
+    ui.statusBar.hidden = true;
+    ui.statusBar.textContent = '';
+    ui.welcome.hidden = false;
+    ui.staleNotice.hidden = true;
+    ui.previousRule.textContent = '';
+    ui.calcBtn.textContent = '生成结果';
+    setRunning(false);
     updatePaginationUI();
-    updateResultActions();
+}
+
+function finishCalculation(reason, message) {
+    if (worker) worker.terminate();
+    worker = null;
+    if (reason === 'done') {
+        const total = BigInt(expectedCount);
+        availableCount = total > BigInt(MAX_RESULTS) ? MAX_RESULTS : Number(total);
+        downloadMode = total > BigInt(MAX_RESULTS) ? 'retained' : 'complete';
+        if (!availableCount) {
+            setStatus('计算完成，没有符合条件的结果。请检查规则或放宽筛选。', 'warning');
+        } else if (downloadMode === 'retained') {
+            setStatus('结果较多，仅生成前 1,000,000 条供浏览和导出。', 'warning');
+        } else {
+            setStatus('计算完成');
+        }
+    } else {
+        availableCount = results.length;
+        downloadMode = availableCount ? 'partial' : 'complete';
+        if (!availableCount) snapshot = null;
+        const suffix = availableCount ? '，仅保留已生成的 ' + availableCount + ' 条' : '，请重试';
+        setStatus(reason === 'stop' ? '已停止' + suffix : '计算失败：' + message + suffix,
+            reason === 'stop' ? 'warning' : 'error');
+    }
+    ui.count.textContent = formatIntegerString(availableCount);
+    if (results.length) renderPage();
+    setRunning(false);
+    updatePaginationUI();
+    updateDraft();
 }
 
 function startCalculation() {
     if (isRunning || composing) return;
-    invalidatePendingCopy();
-    ui.input.classList.remove('input-error');
-    ui.input.setAttribute('aria-invalid', 'false');
-    const normalized = readCurrentRule(true);
+    resetOutput();
+    const normalized = readCurrentRule();
+    const rule = readRule(normalized);
     updateLengthWarning(normalized);
-    currentPattern = normalized.value.replace(/\s/g, '');
-    resetCalculationOutput();
-
-    if (normalized.truncated) {
-        rejectOverlengthRule();
-        ui.input.focus();
-        return;
-    }
-
-    if (currentPattern.length === 0) {
-        ui.resultContent.innerHTML = '<div class="empty-placeholder error-copy">请先输入包含数字、字母或 * 号的卡号规则。</div>';
-        ui.input.classList.add('input-error');
+    ui.welcome.hidden = true;
+    ui.input.setAttribute('aria-invalid', 'false');
+    if (normalized.truncated || !rule.input) {
         ui.input.setAttribute('aria-invalid', 'true');
-        setStatus('请输入有效的卡号规则', 'error');
+        setStatus(normalized.truncated ? '规则过长，未计算' : '请输入包含数字、字母或星号的规则。', 'error');
         ui.input.focus();
         return;
     }
-
-    const excludes = Array.from(ui.numberCheckboxes.querySelectorAll('input[type="checkbox"]:checked'), (checkbox) => checkbox.value);
-    const hasVariables = /[a-zA-Z*]/.test(currentPattern);
-    const validDigits = [];
-
-    for (let digit = 0; digit <= 9; digit++) {
-        if (excludes.includes(String(digit))) continue;
-        if (ui.excludeOdd.checked && digit % 2 !== 0) continue;
-        if (ui.excludeEven.checked && digit % 2 === 0) continue;
-        validDigits.push(digit);
-    }
-
-    if (validDigits.length === 0 && hasVariables) {
-        ui.resultContent.innerHTML = '<div class="empty-placeholder error-copy">排除条件过滤掉了全部数字，无法填写 * 或字母位。</div>';
-        setStatus('排除条件存在冲突', 'error');
+    if (rule.hasVariables && !rule.validDigits.length) {
+        setStatus('全部数字都被排除了，请放宽筛选条件。', 'error');
         return;
     }
 
-    ui.expectedCount.textContent = '计算中';
-    ui.resultContent.innerHTML = '';
-    ui.pagination.hidden = true;
-    generateLegend(currentPattern);
+    snapshot = rule;
     setRunning(true);
-    setStatus('正在分析规则', 'warning');
-
+    setStatus('正在计算…', 'running');
     try {
-        initWorker();
-        worker.postMessage({
-            type: 'start',
-            input: currentPattern,
-            validDigits,
-            limit: MAX_RETAINED_RESULTS
-        });
+        const instance = new Worker('worker.js?v=' + ASSET_VERSION);
+        worker = instance;
+        instance.onmessage = ({ data }) => {
+            if (worker !== instance) return;
+            if (data.type === 'meta') {
+                expectedCount = data.expectedCount;
+                showTotal(expectedCount);
+            } else if (data.type === 'chunk') {
+                results.push(...data.data);
+                ui.count.textContent = formatIntegerString(results.length);
+            } else if (data.type === 'done') {
+                finishCalculation('done');
+            } else if (data.type === 'error') {
+                finishCalculation('error', data.message || '后台计算异常');
+            }
+        };
+        instance.onerror = event => {
+            if (worker !== instance) return;
+            event.preventDefault();
+            finishCalculation('error', event.message || '无法启动后台计算');
+        };
+        instance.onmessageerror = () => {
+            if (worker === instance) finishCalculation('error', '无法读取后台结果');
+        };
+        instance.postMessage({ type: 'start', input: rule.input, validDigits: rule.validDigits, limit: pageSize });
     } catch (error) {
-        failCalculation(error && error.message ? error.message : '无法启动后台计算');
+        finishCalculation('error', error.message || '无法启动后台计算');
     }
 }
 
 ui.stopBtn.addEventListener('click', () => {
-    if (!worker) return;
-    worker.terminate();
-    worker = null;
-    downloadMode = 'partial';
-    setRunning(false);
-    if (expectedCount === null) ui.expectedCount.textContent = '—';
-    setStatus(`已停止，已生成 ${formatIntegerString(results.length)} 条`, 'warning');
-    if (results.length === 0) {
-        ui.resultContent.innerHTML = '<div class="empty-placeholder">已停止计算，暂未生成结果。</div>';
-    } else {
-        renderPage();
-    }
-    updatePaginationUI();
+    if (worker) finishCalculation('stop');
 });
-
 ui.clearBtn.addEventListener('click', () => {
     ruleWasOverlength = false;
-    invalidatePendingCopy();
-    if (worker) {
-        worker.terminate();
-        worker = null;
-    }
-
-    results = [];
-    currentPattern = '';
-    currentPage = 1;
-    expectedCount = null;
-    downloadMode = 'complete';
+    composing = false;
+    resetOutput();
     ui.input.value = '';
-    ui.input.classList.remove('input-error');
     ui.input.setAttribute('aria-invalid', 'false');
-    ui.count.textContent = '0';
-    ui.expectedCount.textContent = '—';
-    ui.statusBar.hidden = true;
-    ui.legendBox.hidden = true;
-    ui.legendBox.innerHTML = '';
-    ui.resultContent.innerHTML = '<div class="empty-placeholder">等待输入规则。支持数字、英文字母和 *；空格不计入位数。</div>';
-    ui.pagination.hidden = true;
-    ui.numberCheckboxes.querySelectorAll('input[type="checkbox"]').forEach((checkbox) => { checkbox.checked = false; });
-    ui.excludeOdd.checked = false;
-    ui.excludeEven.checked = false;
+    clearFilters();
     updateLengthWarning();
-    updateResultActions();
+    updateDraft();
     ui.input.focus();
 });
 
@@ -440,7 +444,7 @@ async function copyResultRow(row) {
     const isCurrent = () => id === copyRevision;
     const text = row.getAttribute('data-clipboard');
     const copied = await copyText(text, isCurrent);
-    if (isCurrent()) showToast(copied ? `复制成功：${text}` : '复制失败，请手动选择号码');
+    if (isCurrent()) showToast(copied ? '复制成功，已复制纯数字' : '复制失败，请手动选择号码');
 }
 
 ui.resultContent.addEventListener('click', (event) => {
@@ -448,23 +452,14 @@ ui.resultContent.addEventListener('click', (event) => {
     if (row) copyResultRow(row);
 });
 
-ui.resultContent.addEventListener('keydown', (event) => {
-    if (event.key !== 'Enter' && event.key !== ' ') return;
-    const row = event.target.closest('.result-row');
-    if (!row) return;
-    event.preventDefault();
-    copyResultRow(row);
-});
-
 ui.copyPageBtn.addEventListener('click', async () => {
     invalidatePendingCopy();
     const id = copyRevision;
     const isCurrent = () => id === copyRevision;
     if (results.length === 0) return;
-    const start = (currentPage - 1) * pageSize;
-    const currentData = results.slice(start, start + pageSize);
+    const currentData = results;
     const content = currentData.map((result) => {
-        const formatted = result.replace(/\d{4}(?=\d)/g, '$& ');
+        const formatted = formatNumber(result);
         const tags = getFeatureLabels(analyzeCardFeatures(result));
         return tags.length > 0 ? `${formatted}  [${tags.join(', ')}]` : formatted;
     }).join('\n');
@@ -472,30 +467,21 @@ ui.copyPageBtn.addEventListener('click', async () => {
     if (isCurrent()) showToast(copied ? `成功复制本页 ${currentData.length} 条数据` : '复制失败，请重试');
 });
 
-function rejectOverlengthRule() {
-    invalidatePendingCopy();
-    currentPattern = '';
-    resetCalculationOutput();
-    ui.input.classList.add('input-error');
-    ui.input.setAttribute('aria-invalid', 'true');
-    ui.resultContent.innerHTML = '<div class="empty-placeholder error-copy">请缩短规则后再计算。</div>';
-    setStatus('规则过长，未计算', 'error');
-}
-
-let composing = false;
-let ruleWasOverlength = false;
 function handleRuleInput() {
-    ui.input.classList.remove('input-error');
-    ui.input.setAttribute('aria-invalid', 'false');
-    const normalized = readCurrentRule(true);
+    const normalized = readCurrentRule();
     updateLengthWarning(normalized);
-    if (normalized.truncated) rejectOverlengthRule();
-    else if (ruleWasOverlength) {
-        ui.statusBar.hidden = true;
-        ui.resultContent.innerHTML = '<div class="empty-placeholder">请点击「生成卡号」开始计算。</div>';
+    ui.input.setAttribute('aria-invalid', String(normalized.truncated));
+    if (normalized.truncated) {
+        resetOutput();
+        ui.welcome.hidden = true;
+        setStatus('规则过长，未计算', 'error');
+    } else if (ruleWasOverlength || (!snapshot && !isRunning && !ui.statusBar.hidden)) {
+        resetOutput();
     }
     ruleWasOverlength = normalized.truncated;
+    updateDraft(readRule(normalized));
 }
+
 ui.input.addEventListener('compositionstart', () => { composing = true; });
 ui.input.addEventListener('compositionend', () => {
     composing = false;
@@ -510,27 +496,59 @@ ui.input.addEventListener('keydown', (event) => {
 });
 ui.calcBtn.addEventListener('click', startCalculation);
 
-function updatePaginationUI() {
-    const total = Math.max(1, Math.ceil(results.length / pageSize));
-    ui.totalPages.textContent = formatIntegerString(total);
-    if (document.activeElement !== ui.pageInput) ui.pageInput.value = currentPage;
+ui.refreshBtn.addEventListener('click', startCalculation);
 
-    const isFirst = currentPage <= 1;
-    const isLast = currentPage >= total;
-    ui.prevBtn.disabled = isFirst;
-    ui.firstPageBtn.disabled = isFirst;
-    ui.nextBtn.disabled = isLast;
-    ui.lastPageBtn.disabled = isLast;
+const paging = [
+    [byId('firstPageBtn'), byId('bottomFirst'), () => 1],
+    [byId('prevBtn'), byId('bottomPrev'), () => currentPage - 1],
+    [byId('nextBtn'), byId('bottomNext'), () => currentPage + 1],
+    [byId('lastPageBtn'), byId('bottomLast'), () => pageCount()]
+];
+
+function pageCount() {
+    return Math.max(1, Math.ceil(availableCount / pageSize));
+}
+
+function updatePaginationUI() {
+    const total = pageCount();
+    ui.pagination.hidden = ui.bottomPagination.hidden = total === 1;
+    ui.totalPages.textContent = formatIntegerString(total);
+    ui.pageInput.value = currentPage;
+    ui.bottomPage.textContent = currentPage + ' / ' + total;
+    const start = (currentPage - 1) * pageSize;
+    ui.pageRange.textContent = results.length ? '第 ' + formatIntegerString(start + 1) + '–' + formatIntegerString(start + results.length) + ' 条' : '';
+    for (const [top, bottom, target] of paging) {
+        const next = target();
+        top.disabled = bottom.disabled = next === currentPage || next < 1 || next > total;
+    }
 }
 
 function goToPage(page) {
-    const total = Math.max(1, Math.ceil(results.length / pageSize));
-    const nextPage = Math.min(Math.max(1, page), total);
-    if (nextPage !== currentPage) invalidatePendingCopy();
-    currentPage = nextPage;
+    const next = Math.min(Math.max(1, page), pageCount());
+    ui.pageInput.value = next;
+    if (!snapshot || isRunning || next === currentPage) return;
+    // Each jump materializes at most 200 rows, even for the last page.
+    const offset = (next - 1) * pageSize;
+    const rows = [];
+    calculate({
+        input: snapshot.input, validDigits: snapshot.validDigits, offset,
+        limit: Math.min(pageSize, availableCount - offset),
+        onChunk(chunk) { rows.push(...chunk); }
+    });
+    invalidatePendingCopy();
+    results = rows;
+    currentPage = next;
     renderPage();
     updatePaginationUI();
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    ui.resultTitle.setAttribute('aria-label', '生成结果，第 ' + currentPage + ' 页，共 ' + pageCount() + ' 页');
+    ui.resultTitle.focus({ preventScroll: true });
+    ui.resultTitle.scrollIntoView({ block: 'start', behavior: 'auto' });
+}
+
+for (const [top, bottom, target] of paging) {
+    for (const button of [top, bottom]) {
+        button.addEventListener('click', () => goToPage(target()));
+    }
 }
 
 ui.pageInput.addEventListener('input', function () {
@@ -538,69 +556,99 @@ ui.pageInput.addEventListener('input', function () {
 });
 ui.pageInput.addEventListener('keydown', function (event) {
     if (event.key === 'Enter') this.blur();
+    if (event.key === 'Escape') {
+        this.value = currentPage;
+        this.blur();
+    }
 });
 ui.pageInput.addEventListener('change', function () {
     goToPage(Number.parseInt(this.value, 10) || 1);
 });
-ui.firstPageBtn.addEventListener('click', () => goToPage(1));
-ui.lastPageBtn.addEventListener('click', () => goToPage(Math.ceil(results.length / pageSize)));
-ui.prevBtn.addEventListener('click', () => goToPage(currentPage - 1));
-ui.nextBtn.addEventListener('click', () => goToPage(currentPage + 1));
 
-function escapeCsv(value) {
-    return `"${String(value).replace(/"/g, '""')}"`;
+function saveCsv(file, count, mode) {
+    const url = URL.createObjectURL(file);
+    const link = document.createElement('a');
+    const suffix = mode === 'partial' ? '_部分结果' : mode === 'retained' ? '_前100万条' : '';
+    link.href = url;
+    link.download = '卡号生成结果_' + count + '条' + suffix + '.csv';
+    document.body.appendChild(link);
+    try {
+        link.click();
+    } finally {
+        link.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 30000);
+    }
 }
 
-ui.downloadBtn.addEventListener('click', async () => {
-    if (results.length === 0 || isRunning || ui.downloadBtn.disabled) return;
+function cancelExport() {
+    if (!exportWorker) return;
+    exportWorker.terminate();
+    exportWorker = null;
+    updateActions();
+}
 
-    const exportResults = results;
-    const exportMode = downloadMode;
-    ui.downloadBtn.disabled = true;
-    ui.downloadBtn.textContent = '正在整理文件...';
+ui.cancelExport.addEventListener('click', () => {
+    cancelExport();
+    ui.downloadBtn.focus({ preventScroll: true });
+    showToast('已取消导出');
+});
 
+function exportFailed() {
+    cancelExport();
+    showToast('导出失败，请重试或缩小结果范围。');
+}
+
+ui.downloadBtn.addEventListener('click', () => {
+    if (!availableCount || isRunning || exportWorker) return;
+    const count = availableCount;
+    const mode = downloadMode;
     try {
-        const parts = [new Blob(['\uFEFF银行卡号,特征标签\n'], { type: 'text/plain;charset=utf-8' })];
-        let lines = [];
-
-        for (let index = 0; index < exportResults.length; index++) {
-            const result = exportResults[index];
-            const formatted = result.replace(/\d{4}(?=\d)/g, '$& ');
-            const tags = getFeatureLabels(analyzeCardFeatures(result));
-            lines.push(`${escapeCsv(formatted)},${escapeCsv(tags.length > 0 ? tags.join(' / ') : '无')}\n`);
-
-            if (lines.length >= 2000) {
-                parts.push(new Blob([lines.join('')], { type: 'text/plain;charset=utf-8' }));
-                lines = [];
-            }
-            if (index > 0 && index % 10000 === 0) {
-                await new Promise((resolve) => setTimeout(resolve, 0));
-            }
+        if (mode === 'partial') {
+            // A stopped/failed worker can leave at most one partial page.
+            // Preserve those exact rows even if a new worker cannot start.
+            saveCsv(new Blob([CSV_HEADER, csvRows(results)], { type: 'text/csv;charset=utf-8' }), count, mode);
+            return;
         }
-        if (lines.length > 0) parts.push(new Blob([lines.join('')], { type: 'text/plain;charset=utf-8' }));
-
-        const blob = new Blob(parts, { type: 'text/csv;charset=utf-8' });
-        const url = URL.createObjectURL(blob);
-        const link = document.createElement('a');
-        const suffix = exportMode === 'partial' ? '_部分结果' : '';
-        link.href = url;
-        link.download = `卡号生成结果_${exportResults.length}条${suffix}.csv`;
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
-        setTimeout(() => URL.revokeObjectURL(url), 1000);
-    } catch (error) {
-        showToast('下载文件生成失败，请关闭其他占用内存的页面后重试');
-    } finally {
-        ui.downloadBtn.disabled = false;
-        updateResultActions();
+        const instance = new Worker('worker.js?v=' + ASSET_VERSION);
+        exportWorker = instance;
+        ui.exportLabel.textContent = '正在导出 0%';
+        ui.exportProgress.value = 0;
+        updateActions();
+        instance.onmessage = ({ data }) => {
+            if (exportWorker !== instance) return;
+            if (data.type === 'progress') {
+                ui.exportLabel.textContent = '正在导出 ' + data.percent + '%';
+                ui.exportProgress.value = data.percent;
+            } else if (data.type === 'file' && data.file instanceof Blob && data.count === count) {
+                cancelExport();
+                try {
+                    saveCsv(data.file, count, mode);
+                } catch {
+                    exportFailed();
+                }
+            } else {
+                exportFailed();
+            }
+        };
+        instance.onerror = event => {
+            if (exportWorker !== instance) return;
+            event.preventDefault();
+            exportFailed();
+        };
+        instance.onmessageerror = () => {
+            if (exportWorker === instance) exportFailed();
+        };
+        instance.postMessage({ type: 'export', input: snapshot.input, validDigits: snapshot.validDigits, limit: count });
+    } catch {
+        exportFailed();
     }
 });
 
-window.addEventListener('beforeunload', () => {
-    if (worker) worker.terminate();
+window.addEventListener('pagehide', () => {
+    cancelExport();
+    if (worker) finishCalculation('stop');
 });
 
 updateLengthWarning();
 updatePaginationUI();
-updateResultActions();
+updateDraft();

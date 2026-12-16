@@ -116,11 +116,14 @@
             input,
             validDigits,
             limit,
+            offset = 0,
             chunkSize = 2000,
             onMeta = () => {},
             onChunk = () => {}
         } = options;
 
+        if (!Number.isSafeInteger(offset) || offset < 0) throw new RangeError('无效的结果偏移量');
+        let skip = BigInt(offset);
         const compiled = compile(input, validDigits);
         const variableCount = compiled.contributions.length;
         const requiredResidue = (10 - compiled.fixedContribution) % 10;
@@ -153,19 +156,26 @@
                 if (retainedCount >= limit) break;
                 const nextResidue = (residue + compiled.contributions[index][digit]) % 10;
                 const suffixNeeded = (10 - ((compiled.fixedContribution + nextResidue) % 10)) % 10;
-                if (compiled.suffixCounts[index + 1][suffixNeeded] === 0n) continue;
+                // Each branch is a contiguous interval in the original traversal order.
+                // Skip the entire branch without constructing the preceding numbers.
+                const size = compiled.suffixCounts[index + 1][suffixNeeded];
+                if (size === 0n) continue;
+                if (skip >= size) {
+                    skip -= size;
+                    continue;
+                }
                 assignment[index] = digit;
                 generate(index + 1, nextResidue);
             }
         }
 
-        generate(0, 0);
+        if (skip < exactCount) generate(0, 0);
         flush();
 
         return {
             expectedCount: exactCount.toString(),
             count: retainedCount,
-            truncated: exactCount > BigInt(retainedCount)
+            truncated: exactCount > BigInt(offset) + BigInt(retainedCount)
         };
     }
 
@@ -272,7 +282,26 @@
         return features.map((feature) => feature.label);
     }
 
+    function formatNumber(value) {
+        return value.replace(/\d{4}(?=\d)/g, '$& ');
+    }
+
+    function csvRows(numbers) {
+        function quote(value) {
+            return '"' + value.replace(/"/g, '""') + '"';
+        }
+        return numbers.map(number => {
+            const tags = getFeatureLabels(analyzeCardFeatures(number));
+            return quote(formatNumber(number)) + ',' + quote(tags.join(' / ') || '无') + '\n';
+        }).join('');
+    }
+
+    const CSV_HEADER = '\uFEFF银行卡号,特征标签\n';
+
     global.CardNumberCore = {
+        CSV_HEADER,
+        csvRows,
+        formatNumber,
         analyzeCardFeatures,
         calculate,
         compile,

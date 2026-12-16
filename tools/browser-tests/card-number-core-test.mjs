@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import vm from 'node:vm';
+import { createHash } from 'node:crypto';
 
 const coreUrl = new URL('../card_number_new/core.js', import.meta.url);
 const source = await readFile(coreUrl, 'utf8');
@@ -92,6 +93,18 @@ function assertMatchesOracle(pattern, validDigits) {
     assert.equal(actual.count, expected.length, `Retained count mismatch for ${pattern} with [${validDigits}]`);
     assert.equal(actual.truncated, false, `Unexpected truncation for ${pattern} with [${validDigits}]`);
     assert.deepEqual(actual.output, expected, `Generated results mismatch for ${pattern} with [${validDigits}]`);
+    const offsets = new Set([0, 1, Math.floor(expected.length / 2), Math.max(0, expected.length - 1), expected.length, expected.length + 1]);
+    for (const offset of offsets) {
+        const rows = [];
+        const page = core.calculate({
+            input: pattern, validDigits, limit: 13, offset, chunkSize: 5,
+            onChunk(batch) { rows.push(...batch); }
+        });
+        assert.equal(page.expectedCount, String(expected.length));
+        assert.equal(page.count, rows.length);
+        assert.equal(page.truncated, expected.length > offset + 13);
+        assert.deepEqual(rows, expected.slice(offset, offset + 13), 'slice with exclusions and repeated variables');
+    }
 }
 
 assertMatchesOracle('7992739871*', [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]);
@@ -149,5 +162,20 @@ function randomValidDigits() {
 for (let caseIndex = 0; caseIndex < 160; caseIndex++) {
     assertMatchesOracle(randomPattern(), randomValidDigits());
 }
+
+assertMatchesOracle('0', []);
+assertMatchesOracle('0aAbB**', [1, 4, 5, 8, 9]);
+assert.throws(() => core.calculate({ input: '*', validDigits: [1], limit: 1, offset: -1 }), /偏移量/);
+assert.equal(core.formatNumber('000012345'), '0000 1234 5');
+assert.equal(core.csvRows(['00112222']), '"0011 2222","4连"\n');
+
+const asset = name => readFile(new URL(name, coreUrl), 'utf8');
+const version = text => createHash('sha256').update(text).digest('hex').slice(0, 10);
+const [html, app, worker, css] = await Promise.all(['index.html', 'app.js', 'worker.js', 'style.css'].map(asset));
+for (const [name, text] of [['app.js', app], ['core.js', source], ['style.css', css]]) {
+    assert.ok(html.includes(name + '?v=' + version(text)), 'stale ' + name);
+}
+assert.ok(worker.includes('core.js?v=' + version(source)));
+assert.ok(app.includes("ASSET_VERSION = '" + version(worker) + "'"));
 
 console.log('Card number core oracle tests passed (160 deterministic randomized cases + fixed edge cases).');
