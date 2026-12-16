@@ -4,16 +4,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="format-detection" content="telephone=no">
-    <meta name="description" content="填上想保留的数字，用星号或字母补齐其他位置。可排除不想要的数字、复制结果或导出表格。计算在浏览器内完成。">
+    <meta name="description" content="按指定规则生成通过校验的卡号组合，支持数字筛选、批量复制和 CSV 导出。计算在浏览器本地完成。">
     <meta property="og:title" content="银行卡号规则计算器（新版）">
-    <meta property="og:description" content="用星号补位，用相同字母表示相同数字。可筛选号码、复制结果或导出表格。">
+    <meta property="og:description" content="按指定规则生成通过校验的卡号组合，支持数字筛选、批量复制和 CSV 导出。">
     <title>银行卡号规则计算器（新版）</title>
-    <link rel="stylesheet" href="style.css?v=970d06a787">
+    <link rel="stylesheet" href="style.css?v=665f11fb7a">
     <link rel="shortcut icon" href="/images/favicon.ico">
     <link rel="icon" type="image/png" href="/images/favicon-192x192.png" sizes="192x192">
     <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
     <script data-cfasync="false" src="core.js?v=91a0cab3a1" defer></script>
-    <script data-cfasync="false" src="app.js?v=5750f9243b" defer></script>
+    <script data-cfasync="false" src="app.js?v=43853046ba" defer></script>
 </head>
 <body>
     <a class="skip-link" href="#main">跳到主要内容</a>
@@ -45,9 +45,9 @@
                     <span id="fieldCount" class="counter"><span id="validCount">0</span> 位</span>
                 </label>
                 <div class="rule-hint" id="ruleHint">
-                    <span><b class="star">*</b> 这一位不限</span>
-                    <span><b class="letter">aa</b> 这两位相同</span>
-                    <span class="spacing-hint">空格只用于分组</span>
+                    <span><b class="star">*</b> 单个数字（0–9）</span>
+                    <span><b class="letter">aa</b> 两位数字相同</span>
+                    <span class="spacing-hint">空格不计入位数</span>
                 </div>
                 <p id="lenWarning" class="length-warning" hidden></p>
                 <button type="button" id="toggleAdvBtn" class="filter-button" aria-expanded="false" aria-controls="advPanel">
@@ -56,7 +56,7 @@
                     <span id="filterSummary">不限</span><span class="chevron" aria-hidden="true"></span>
                 </button>
                 <div id="advPanel" class="advanced-panel" hidden>
-                    <div class="filter-caption"><span>选择要排除的数字</span><button type="button" id="resetFilters" class="text-button">重置筛选</button></div>
+                    <div class="filter-caption"><span>排除指定数字</span><button type="button" id="resetFilters" class="text-button">重置筛选</button></div>
                     <div id="numberCheckboxes" class="checkbox-grid" role="group" aria-label="排除指定数字">
                         <label><input type="checkbox" value="0"><span>0</span></label>
                         <label><input type="checkbox" value="1"><span>1</span></label>
@@ -73,7 +73,7 @@
                         <label><input type="checkbox" id="excludeOdd">排除奇数</label>
                         <label><input type="checkbox" id="excludeEven">排除偶数</label>
                     </div>
-                    <p>只筛选星号和字母，已填的数字不变。</p>
+                    <p>筛选仅适用于星号和字母。</p>
                 </div>
                 <div class="form-actions">
                     <button type="button" id="helpBtn" class="text-button" aria-controls="helpPanel" aria-expanded="false">
@@ -86,14 +86,9 @@
                     <button type="button" id="stopBtn" class="danger-button" hidden>停止</button>
                 </div>
                 <div id="helpPanel" hidden>
-                    <p>数字原样保留，一个星号占一位。</p>
-                    <p>想让几位相同，就用同一个字母。</p>
-                    <p><code>12<span class="star">**</span></code> 后两位不限，如 1206、1222</p>
-                    <p><code>12<span class="letter">aa</span></code> 后两位相同，如 1222、1255</p>
-                    <p><code><span class="letter">a</span>1<span class="letter">A</span></code> 首尾相同，如 414、919</p>
-                    <p>字母不分大小写，空格不占位。</p>
-                    <p>支持全角输入，最多 100 位。</p>
-                    <p>通过校验不代表卡号真实存在。</p>
+                    <p>数字固定，星号独立匹配，相同字母代表相同数字。</p>
+                    <p>支持全角输入，字母不分大小写，最多 100 位（不含空格）。</p>
+                    <p>校验结果不代表卡号真实有效。</p>
                 </div>
             </section>
 
@@ -105,16 +100,16 @@
                             <span class="stat-item" id="totalStat" hidden><span id="countLead">共</span> <strong id="expectedCount">—</strong><span id="countUnit"> 条</span></span>
                         </h2>
                         <span class="stat-item sr-only">生成结果 <strong id="resultCount">0</strong> 条</span>
-                        <button type="button" class="text-button" id="expandCount" aria-expanded="false" aria-controls="exactCount" hidden>查看完整数字</button>
+                        <button type="button" class="text-button" id="expandCount" aria-expanded="false" aria-controls="exactCount" hidden>查看精确总数</button>
                         <div id="exactCount" hidden></div>
                     </div>
                     <div class="result-actions">
-                        <button type="button" id="copyPageBtn" hidden title="复制本页，保留空格和标签"><svg aria-hidden="true"><use href="#icon-copy"/></svg><span id="copyLabel">复制本页</span></button>
-                        <button type="button" id="downloadBtn" hidden><svg aria-hidden="true"><use href="#icon-download"/></svg><span id="downloadLabel">导出表格</span></button>
+                        <button type="button" id="copyPageBtn" hidden title="复制本页，保留分组和标签"><svg aria-hidden="true"><use href="#icon-copy"/></svg><span id="copyLabel">复制本页</span></button>
+                        <button type="button" id="downloadBtn" hidden><svg aria-hidden="true"><use href="#icon-download"/></svg><span id="downloadLabel">导出 CSV</span></button>
                     </div>
                     <div id="status-bar" role="status" aria-live="polite" hidden></div>
                     <div id="staleNotice" role="status" hidden>
-                        <span>条件已更改，仍显示上次的结果。<span id="previousRule"></span></span>
+                        <span>条件已变更，当前显示上次结果。<span id="previousRule"></span></span>
                         <button type="button" class="text-button" id="refreshBtn">重新生成</button>
                     </div>
                     <div id="exportStatus" hidden>
@@ -122,7 +117,7 @@
                         <progress id="exportProgress" max="100" value="0"></progress>
                         <button type="button" class="text-button" id="cancelExport">取消导出</button>
                     </div>
-                    <p id="copyHint" hidden>点号码只复制数字，整页保留空格和标签。</p>
+                    <p id="copyHint" hidden>单条仅复制数字，整页保留分组和标签。</p>
                 </div>
                 <nav id="pagination" class="pagination" aria-label="结果分页" hidden>
                     <span id="pageRange"></span>

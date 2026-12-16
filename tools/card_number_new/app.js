@@ -109,7 +109,7 @@ function readCurrentRule(announce = true) {
     const normalized = normalizeRuleInput(ui.input.value, MAX_PATTERN_LENGTH);
 
     if (announce && normalized.removedChars.length) {
-        showToast(`生成时会跳过${summarizeRemovedChars(normalized.removedChars)}。`);
+        showToast(`已忽略不支持的字符${summarizeRemovedChars(normalized.removedChars)}。`);
     }
     return normalized;
 }
@@ -119,10 +119,10 @@ function updateLengthWarning(normalized = readCurrentRule(false)) {
     ui.validCount.textContent = length;
 
     if (normalized.truncated) {
-        ui.lenWarning.textContent = `超过 ${MAX_PATTERN_LENGTH} 位，请至少删掉 ${length - MAX_PATTERN_LENGTH} 位。`;
+        ui.lenWarning.textContent = `超过 ${MAX_PATTERN_LENGTH} 位，请至少删除 ${length - MAX_PATTERN_LENGTH} 位。`;
         ui.lenWarning.hidden = false;
     } else if (length > 0 && (length < 12 || length > 19)) {
-        ui.lenWarning.textContent = '常见卡号为 12–19 位，仍可生成。';
+        ui.lenWarning.textContent = '常见卡号长度为 12–19 位，可继续生成。';
         ui.lenWarning.hidden = false;
     } else {
         ui.lenWarning.textContent = '';
@@ -154,7 +154,7 @@ function updateDraft(rule = readRule()) {
     const changed = snapshot !== null && snapshot.signature !== rule.signature && !isRunning;
     ui.staleNotice.hidden = !changed;
     ui.previousRule.textContent = changed
-        ? '上次填写 ' + snapshot.input + (snapshot.hasVariables && snapshot.validDigits.length < 10 ? ' · ' + snapshot.summary : '') : '';
+        ? '上次规则 ' + snapshot.input + (snapshot.hasVariables && snapshot.validDigits.length < 10 ? ' · ' + snapshot.summary : '') : '';
     ui.calcLabel.textContent = changed ? '重新生成' : '生成结果';
     ui.statusBar.hidden = (changed && downloadMode === 'complete') || !ui.statusBar.textContent;
     updateActions();
@@ -167,9 +167,9 @@ function updateActions() {
     ui.downloadBtn.hidden = !hasPage || Boolean(exportWorker);
     ui.exportStatus.hidden = !exportWorker;
     const label = downloadMode === 'partial' ? '导出部分结果'
-        : downloadMode === 'retained' ? '导出前 100 万条' : '导出表格';
+        : downloadMode === 'retained' ? '导出前 100 万条' : '导出 CSV';
     ui.downloadLabel.textContent = !ui.staleNotice.hidden && downloadMode === 'complete' ? '导出上次结果' : label;
-    ui.downloadBtn.title = '导出 ' + formatIntegerString(availableCount) + ' 条到 CSV 表格，保留空格和标签';
+    ui.downloadBtn.title = '导出 CSV（' + formatIntegerString(availableCount) + ' 条），保留分组和标签';
 }
 
 function setRunning(running) {
@@ -214,18 +214,18 @@ function showTotal(value) {
     ui.emptyTitle.hidden = !ui.totalStat.hidden;
     ui.expandCount.hidden = !large;
     ui.expandCount.setAttribute('aria-expanded', 'false');
-    ui.expandCount.textContent = '查看完整数字';
+    ui.expandCount.textContent = '查看精确总数';
     ui.exactCount.hidden = true;
     ui.exactCount.textContent = large ? formatIntegerString(value) : '';
-    ui.countLead.textContent = large ? '总数有' : '共';
+    ui.countLead.textContent = large ? '总数为' : '共';
     ui.expectedCount.textContent = large ? value.length : formatIntegerString(value);
-    ui.countUnit.textContent = large ? ' 位' : ' 条';
+    ui.countUnit.textContent = large ? ' 位数' : ' 条';
 }
 
 ui.expandCount.addEventListener('click', () => {
     ui.exactCount.hidden = !ui.exactCount.hidden;
     ui.expandCount.setAttribute('aria-expanded', String(!ui.exactCount.hidden));
-    ui.expandCount.textContent = ui.exactCount.hidden ? '查看完整数字' : '收起';
+    ui.expandCount.textContent = ui.exactCount.hidden ? '查看精确总数' : '收起';
 });
 
 // A text run for fixed digits and one span per colored run within a group.
@@ -300,12 +300,12 @@ function finishCalculation(reason) {
         availableCount = total > BigInt(MAX_RESULTS) ? MAX_RESULTS : Number(total);
         downloadMode = total > BigInt(MAX_RESULTS) ? 'retained' : 'complete';
         if (!availableCount) {
-            const hint = !snapshot.hasVariables ? '这个号码没通过校验，请核对数字。'
-                : snapshot.validDigits.length < 10 ? '没找到匹配的号码，试试少排除几个数字。'
-                : '没找到匹配的号码，试试把其中一位改成星号。';
+            const hint = !snapshot.hasVariables ? '号码未通过校验，请核对数字。'
+                : snapshot.validDigits.length < 10 ? '无匹配结果，请调整筛选条件。'
+                : '无匹配结果，请调整卡号规则。';
             setStatus(hint, 'warning');
         } else if (downloadMode === 'retained') {
-            setStatus('结果较多，只能查看和导出前 100 万条。', 'warning');
+            setStatus('仅支持查看和导出前 100 万条。', 'warning');
         } else {
             setStatus('计算完成');
         }
@@ -315,7 +315,7 @@ function finishCalculation(reason) {
         if (!availableCount) snapshot = null;
         const kept = availableCount ? '已保留前 ' + availableCount + ' 条。' : '';
         if (reason === 'stop') setStatus('已停止生成。' + kept, 'warning');
-        else setStatus('计算失败。' + kept + '请再试一次。', 'error');
+        else setStatus('计算失败，请重试。' + kept, 'error');
     }
     ui.shell.dataset.view = results.length ? 'results' : 'start';
     ui.count.textContent = formatIntegerString(availableCount);
@@ -335,7 +335,7 @@ function startCalculation() {
     if (normalized.truncated || !rule.input) {
         ui.input.setAttribute('aria-invalid', 'true');
         if (!normalized.truncated) {
-            ui.lenWarning.textContent = '请输入卡号格式，或点「填入示例」。';
+            ui.lenWarning.textContent = '请输入卡号格式或填入示例。';
             ui.lenWarning.hidden = false;
         }
         setStatus(ui.lenWarning.textContent, 'error');
@@ -343,7 +343,7 @@ function startCalculation() {
         return;
     }
     if (rule.hasVariables && !rule.validDigits.length) {
-        setStatus('所有数字都被排除了。请至少留一个，或点「重置筛选」。', 'error');
+        setStatus('请至少保留一个可用数字，或重置筛选。', 'error');
         return;
     }
 
@@ -586,7 +586,7 @@ ui.cancelExport.addEventListener('click', () => {
 
 function exportFailed() {
     cancelExport();
-    showToast('导出失败，请重试或用筛选减少结果。');
+    showToast('导出失败，请重试或缩小筛选范围。');
 }
 
 ui.downloadBtn.addEventListener('click', () => {
