@@ -16,6 +16,14 @@ async function waitForDone(page) {
     });
 }
 
+// Compare the visible input outline, not the editable area inside the counter.
+async function formGeometry(page) {
+    return page.evaluate(() => ['header', '.tool-card', '.rule-input', '#calcBtn'].flatMap(selector => {
+        const { x, y, width, height } = document.querySelector(selector).getBoundingClientRect();
+        return [x, y, width, height];
+    }));
+}
+
 try {
     const context = await browser.newContext({ colorScheme: 'dark' });
     const page = await context.newPage();
@@ -27,13 +35,19 @@ try {
 
     await page.goto(`${baseUrl}/tools/card_number_new/`, { waitUntil: 'domcontentloaded' });
     assert.match(await page.locator('.stat-item').nth(1).textContent(), /生成结果/);
-    assert.equal(await page.locator('#themeMode,footer,[data-theme]').count(), 0);
-    assert.doesNotMatch(await page.innerText('body'), /Luhn|请使用测试数据|©|生成结果 0 条/);
-    assert.equal(await page.getAttribute('header a', 'href'), 'https://www.linchun.com.cn/');
+    assert.equal(await page.locator('#themeMode,header a,[data-theme]').count(), 0);
+    assert.doesNotMatch(await page.innerText('body'), /Luhn|请使用测试数据|首页|生成结果 0 条/);
+    assert.equal(await page.innerText('footer'), '© 2026 林春写字的地方');
+    assert.equal(await page.getAttribute('footer a', 'href'), 'https://www.linchun.com.cn/');
+    assert.equal(await page.locator('footer').evaluate(el => getComputedStyle(el).position), 'static');
+    const example = '6218 1357 **aa bbbb';
+    assert.equal(await page.getAttribute('#inputField', 'placeholder'), '例如 ' + example);
     assert.equal(await page.locator('.tool-card').evaluate(el => getComputedStyle(el).backgroundColor), 'rgb(255, 255, 255)');
-    const screens = [[1366, 900], [961, 768], [960, 768], [768, 1024], [390, 844], [320, 640]];
+    const initial = new Map();
+    const screens = [[1536, 864], [1366, 900], [961, 768], [960, 768], [768, 1024], [390, 844], [320, 640]];
     for (const [width, height] of screens) {
         await page.setViewportSize({ width, height });
+        initial.set(width, await formGeometry(page));
         const info = await page.evaluate(() => {
             const rect = s => document.querySelector(s).getBoundingClientRect();
             const form = rect('.tool-card'), head = rect('header'), body = rect('body');
@@ -42,6 +56,7 @@ try {
                 aligned: Math.abs(form.left - head.left) < 1 && Math.abs(form.right - head.right) < 1,
                 noOverflow: document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1,
                 formWidth: form.width, formBottom: form.bottom,
+                footerAtBottom: rect('footer').top >= form.bottom && Math.abs(rect('footer').bottom - innerHeight) <= 1,
                 actionsFit: ['#helpBtn', '#clearBtn', '#calcBtn'].every(s => {
                     const b = rect(s);
                     return b.left >= form.left && b.right <= form.right && b.height >= 44;
@@ -50,7 +65,7 @@ try {
         });
         console.log('card-start', JSON.stringify({ browserName, width, ...info }));
         assert.ok(info.centered && info.aligned && info.noOverflow && info.actionsFit, 'form layout at ' + width);
-        assert.ok(info.formWidth <= 700 && info.formBottom <= height, 'compact initial form at ' + width);
+        assert.ok(info.formWidth <= 720 && info.formBottom <= height && info.footerAtBottom, 'compact initial form at ' + width);
         assert.equal(await page.isVisible('#resultPanel'), false);
     }
     await page.click('#helpBtn');
@@ -89,9 +104,11 @@ try {
 
     await page.click('#clearBtn');
     await page.fill('#inputField', '12aa');
+    const beforeShort = await formGeometry(page);
     await page.click('#calcBtn');
     await waitForDone(page);
     assert.equal(await page.locator('#expectedCount').textContent(), '2');
+    assert.deepEqual(await formGeometry(page), beforeShort, 'no movement when displaying two results');
     const shortForm = await page.locator('.tool-card').boundingBox();
     const shortResult = await page.locator('#resultPanel').boundingBox();
     assert.ok(shortResult.y >= shortForm.y + shortForm.height);
@@ -130,12 +147,15 @@ try {
     assert.equal(await page.isVisible('#staleNotice'), false);
     await page.click('#clearBtn');
     await page.click('#exampleBtn');
+    assert.equal(await page.inputValue('#inputField'), example);
+    const beforeExample = await formGeometry(page);
     await page.click('#calcBtn');
     await waitForDone(page);
     assert.equal(await page.textContent('#expectedCount'), '1,000');
     assert.equal(await page.locator('.result-row').count(), 200);
     assert.equal(await page.locator('.hl-star,.hl-letter').count(), 600);
-    assert.equal(await page.innerText('.result-row:first-child .number-part'), '0000 1357 0011 4444');
+    assert.match(await page.innerText('.result-row:first-child .number-part'), /^6218 1357 \d{2}(\d)\1 (\d)\2{3}$/);
+    assert.deepEqual(await formGeometry(page), beforeExample, 'generating a long list must not move the form');
 
     for (const [width, height] of screens) {
         await page.setViewportSize({ width, height });
@@ -145,8 +165,9 @@ try {
             return {
                 scrollWidth: document.documentElement.scrollWidth,
                 clientWidth: document.documentElement.clientWidth,
-                sideBySide: rect('.tool-card').right <= rect('.result-card').left,
-                columnShare: rect('.tool-card').width / rect('main').width,
+                below: rect('.result-card').top >= rect('.tool-card').bottom,
+                aligned: rect('.result-card').x === rect('.tool-card').x && rect('.result-card').width === rect('.tool-card').width,
+                footerAfterList: rect('footer').top >= rect('.result-card').bottom,
                 firstRow: Math.round(rect('.result-row').top),
                 visibleRows: [...document.querySelectorAll('.result-row')].filter(el => el.getBoundingClientRect().bottom <= innerHeight).length,
                 pagerBottom: rect('#pagination').bottom,
@@ -155,8 +176,9 @@ try {
         });
         console.log('card-layout', JSON.stringify({ browserName, width, ...info }));
         assert.ok(info.scrollWidth <= info.clientWidth + 1, 'no document overflow at ' + width);
-        assert.equal(info.sideBySide, width > 960);
-        if (width > 960) assert.ok(info.columnShare > 0.36 && info.columnShare < 0.41);
+        assert.deepEqual(await formGeometry(page), initial.get(width), 'stable heading, form and actions at ' + width);
+        assert.ok(info.below && info.aligned && info.footerAfterList, 'results and footer follow the form at ' + width);
+        if (width === 1366) assert.ok(info.visibleRows >= 7, 'at least seven desktop results above the fold');
         assert.ok(info.pagerBottom < height, 'paging controls above the fold');
         if (width === 390) assert.ok(info.visibleRows >= 6, 'enough space for results on a phone');
         if (width === 320) assert.ok(info.visibleRows >= 1, 'a full row fits even on a narrow screen');

@@ -212,7 +212,7 @@ for (const [button, panel] of [[ui.toggleAdvBtn, ui.advPanel], [ui.helpBtn, ui.h
     button.addEventListener('click', () => setDisclosure(button, panel, panel.hidden));
 }
 ui.exampleBtn.addEventListener('click', () => {
-    ui.input.value = '0000 1357 **aa bbbb';
+    ui.input.value = '6218 1357 **aa bbbb';
     handleRuleInput();
     ui.input.focus();
 });
@@ -322,8 +322,7 @@ function finishCalculation(reason, message) {
         setStatus(reason === 'stop' ? '已停止' + suffix : '计算失败：' + message + suffix,
             reason === 'stop' ? 'warning' : 'error');
     }
-    // Up to four rows are shorter than the form. Only a longer list needs a second column.
-    ui.shell.dataset.view = results.length > 4 ? 'list' : results.length ? 'summary' : 'start';
+    ui.shell.dataset.view = results.length ? 'results' : 'start';
     ui.count.textContent = formatIntegerString(availableCount);
     if (results.length) renderPage();
     setRunning(false);
@@ -333,7 +332,6 @@ function finishCalculation(reason, message) {
 
 function startCalculation() {
     if (isRunning || composing) return;
-    const previousView = ui.shell.dataset.view;
     resetOutput();
     const normalized = readCurrentRule();
     const rule = readRule(normalized);
@@ -354,8 +352,6 @@ function startCalculation() {
         return;
     }
 
-    // Avoid shifting the form twice when recomputing an existing result.
-    ui.shell.dataset.view = previousView;
     snapshot = rule;
     setRunning(true);
     setStatus('正在计算…', 'running');
