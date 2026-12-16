@@ -528,15 +528,59 @@ function handleRuleInput() {
     updateDraft(readRule(normalized));
 }
 
+// Normalize at the edit boundary, before the browser records the edit.
+function filterRuleInsertion(event, inserted, isPaste = false) {
+    if (!event.cancelable || composing || event.isComposing
+        || document.activeElement !== ui.input || typeof inserted !== 'string' || !inserted) return;
+    const { value, selectionStart: start, selectionEnd: end } = ui.input;
+    if (start === null || end === null) return;
+    if (value.length - (end - start) + inserted.length > MAX_RAW_RULE_LENGTH) {
+        event.preventDefault();
+        showToast(isPaste ? '粘贴内容过长，未替换当前规则。' : '输入内容过长，未替换当前规则。');
+        return;
+    }
+    const left = value.slice(0, start);
+    const right = value.slice(end);
+    const raw = left + inserted + right;
+    const cleaned = cleanVisibleRule(raw);
+    if (raw === cleaned) return;
+
+    event.preventDefault();
+    const removed = [...new Set(foldRuleWidth(inserted).match(/[^a-zA-Z0-9*\s]/gu) ?? [])];
+    // An entirely rejected insertion must not erase the selected text.
+    if (cleanVisibleRule(inserted) && cleaned !== value) {
+        const caret = cleanVisibleRule(left + inserted).length;
+        // Replace the original selection as one native editing transaction.
+        // The span may grow by one separator if the edit joins two spaces.
+        let from = start;
+        let to = end;
+        while (from > 0 && !cleaned.startsWith(value.slice(0, from))) from--;
+        while (to < value.length && (!cleaned.endsWith(value.slice(to))
+            || from + value.length - to > cleaned.length)) to++;
+        const replacement = cleaned.slice(from, cleaned.length - (value.length - to));
+        ui.input.setSelectionRange(from, to);
+        try {
+            document.execCommand(replacement ? 'insertText' : 'delete', false, replacement);
+        } catch {
+            // Non-supporting engines still get a normalized edit.
+        }
+        if (ui.input.value !== cleaned) {
+            ui.input.value = cleaned;
+            handleRuleInput();
+        }
+        ui.input.setSelectionRange(caret, caret);
+    }
+    if (removed.length) showToast(`已忽略不支持的字符${summarizeRemovedChars(removed)}。`);
+}
+
 ui.input.addEventListener('focus', prepareCalculatorWorker);
 ui.input.addEventListener('paste', event => {
-    const pasted = event.clipboardData?.getData('text/plain');
-    if (typeof pasted !== 'string') return;
-    const { value, selectionStart, selectionEnd } = ui.input;
-    const deleted = (selectionEnd ?? 0) - (selectionStart ?? 0);
-    if (value.length - deleted + pasted.length > MAX_RAW_RULE_LENGTH) {
-        event.preventDefault();
-        showToast('粘贴内容过长，未替换当前规则。');
+    filterRuleInsertion(event, event.clipboardData?.getData('text/plain'), true);
+});
+ui.input.addEventListener('beforeinput', event => {
+    if (event.inputType === 'insertText' || event.inputType === 'insertReplacementText'
+        || event.inputType === 'insertFromDrop') {
+        filterRuleInsertion(event, event.data ?? event.dataTransfer?.getData('text/plain'));
     }
 });
 

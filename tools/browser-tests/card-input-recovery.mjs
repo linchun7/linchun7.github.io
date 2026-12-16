@@ -20,7 +20,7 @@ async function editAt(page, value, start, end = start, direction = 'none') {
 
 async function assertInput(page, value, start, end = start) {
     const actual = await state(page);
-    assert.equal(actual.value, value, 'the editable source is preserved exactly');
+    assert.equal(actual.value, value, 'the editable value matches the expected source');
     assert.equal(actual.start, start);
     assert.equal(actual.end, end);
     assert.equal(actual.focus, true);
@@ -59,34 +59,36 @@ export async function checkCardInputRecovery(browser, baseUrl, browserName) {
         }
 
         try {
-            for (const [name, inserted, count] of [
-                ['ASCII', '9', 5],
-                ['full-width', '９', 5],
-                ['unsupported and supplementary characters', '?🙂', 4],
-                ['repeated whitespace', '  ', 4],
-                ['NFKC expansion', '⑩', 6]
+            for (const [name, inserted, count, sanitized, cleanCount = count] of [
+                ['ASCII', '9', 5, '9'],
+                ['full-width', '９', 5, '9'],
+                ['unsupported and supplementary characters', '?🙂', 4, ''],
+                ['repeated whitespace', '  ', 4, ' '],
+                ['NFKC expansion is not a supported full-width digit', '⑩', 6, '', 4]
             ]) {
                 await check(`${name} middle edits keep source, caret and calculation count`, async () => {
                     await editAt(page, '1234', 2);
                     await page.keyboard.insertText(inserted);
-                    await assertInput(page, '12' + inserted + '34', 2 + inserted.length);
-                    assert.equal(await page.locator('#validCount').textContent(), String(count));
+                    const expected = legacy ? inserted : sanitized;
+                    const digits = legacy ? count : cleanCount;
+                    await assertInput(page, '12' + expected + '34', 2 + expected.length);
+                    assert.equal(await page.locator('#validCount').textContent(), String(digits));
                     await page.keyboard.type('8');
-                    await assertInput(page, '12' + inserted + '834', 3 + inserted.length);
-                    assert.equal(await page.locator('#validCount').textContent(), String(count + 1));
+                    await assertInput(page, '12' + expected + '834', 3 + expected.length);
+                    assert.equal(await page.locator('#validCount').textContent(), String(digits + 1));
                 });
             }
 
-            await check('selection replacement preserves the literal replacement and suffix', async () => {
+            await check('selection replacement preserves the accepted characters and suffix', async () => {
                 await editAt(page, '123456', 2, 4, 'backward');
                 await page.keyboard.insertText('９?');
-                await assertInput(page, '12９?56', 4);
+                await assertInput(page, legacy ? '12９?56' : '12956', legacy ? 4 : 3);
                 await page.keyboard.type('8');
-                await assertInput(page, '12９?856', 5);
+                await assertInput(page, legacy ? '12９?856' : '129856', legacy ? 5 : 4);
                 assert.equal(await page.locator('#validCount').textContent(), '6');
             });
 
-            await check('modeled post-paste event never rewrites source or backward selection', async () => {
+            await check('modeled noncancelable paste maps the backward selection', async () => {
                 // This models the post-paste handler contract, not an OS clipboard.
                 await page.locator('#inputField').evaluate(input => {
                     input.focus();
@@ -94,11 +96,11 @@ export async function checkCardInputRecovery(browser, baseUrl, browserName) {
                     input.setSelectionRange(2, 6, 'backward');
                     input.dispatchEvent(new InputEvent('input', { bubbles: true, inputType: 'insertFromPaste', data: '１２?  ３４' }));
                 });
-                await assertInput(page, '１２?  ３４', 2, 6);
+                await assertInput(page, legacy ? '１２?  ３４' : '12 34', 2, legacy ? 6 : 4);
                 assert.equal((await state(page)).direction, 'backward');
                 assert.equal(await page.locator('#validCount').textContent(), '4');
                 await page.keyboard.insertText('９');
-                await assertInput(page, '１２９４', 3);
+                await assertInput(page, legacy ? '１２９４' : '1294', 3);
             });
 
             await check('input processing never steals another control focus', async () => {
@@ -109,12 +111,12 @@ export async function checkCardInputRecovery(browser, baseUrl, browserName) {
                     input.setSelectionRange(2, 3);
                     input.dispatchEvent(new InputEvent('input', { bubbles: true, inputType: 'insertFromPaste' }));
                 });
-                assert.equal(await page.inputValue('#inputField'), '１２?３４');
+                assert.equal(await page.inputValue('#inputField'), legacy ? '１２?３４' : '1234');
                 assert.equal(await page.evaluate(() => document.activeElement.id), button.slice(1));
-                assert.deepEqual(await page.locator('#inputField').evaluate(input => [input.selectionStart, input.selectionEnd]), [2, 3]);
+                assert.deepEqual(await page.locator('#inputField').evaluate(input => [input.selectionStart, input.selectionEnd]), legacy ? [2, 3] : [2, 2]);
             });
 
-            await check('modeled IME commitment preserves source and does not submit confirmation Enter', async () => {
+            await check('modeled IME leaves composition intact, normalizes on commit, and does not submit Enter', async () => {
                 await editAt(page, '1234', 2);
                 await page.locator('#inputField').evaluate(input => {
                     input.dispatchEvent(new CompositionEvent('compositionstart', { bubbles: true }));
@@ -129,31 +131,32 @@ export async function checkCardInputRecovery(browser, baseUrl, browserName) {
                     input.dispatchEvent(new CompositionEvent('compositionend', { bubbles: true, data: '９' }));
                     input.dispatchEvent(new InputEvent('input', { bubbles: true, data: '９', inputType: 'insertText' }));
                 });
-                await assertInput(page, '12９34', 3);
+                await assertInput(page, legacy ? '12９34' : '12934', 3);
                 assert.equal(await page.locator('#validCount').textContent(), '5');
                 await page.keyboard.type('8');
-                await assertInput(page, '12９834', 4);
+                await assertInput(page, legacy ? '12９834' : '129834', 4);
                 if (!legacy) assert.equal(await page.locator('#status-bar').isVisible(), false);
             });
 
-            for (const [name, inserted, count] of [
-                ['ASCII', '7', 1],
-                ['full-width', '９', 1],
-                ['unsupported characters', '?🙂', 0],
-                ['whitespace', '  ', 0]
+            for (const [name, inserted, count, sanitized] of [
+                ['ASCII', '7', 1, '7'],
+                ['full-width', '９', 1, '9'],
+                ['unsupported characters', '?🙂', 0, ''],
+                ['whitespace', '  ', 0, ' ']
             ]) {
                 await check(`${name} native undo and redo round-trip three times without duplication`, async () => {
                     await page.locator('#inputField').focus();
                     // One native insertion from an empty page gives a defined
                     // transaction without assuming how multiple keypresses coalesce.
                     await page.keyboard.insertText(inserted);
-                    assert.equal(await page.inputValue('#inputField'), inserted);
+                    const expected = legacy ? inserted : sanitized;
+                    assert.equal(await page.inputValue('#inputField'), expected);
                     for (let cycle = 0; cycle < 3; cycle++) {
                         await page.keyboard.press('Control+z');
                         assert.equal(await page.inputValue('#inputField'), '', 'undo restores the exact source');
                         assert.equal(await page.locator('#validCount').textContent(), '0');
                         await page.keyboard.press('Control+Shift+z');
-                        assert.equal(await page.inputValue('#inputField'), inserted, 'redo restores one literal insertion');
+                        assert.equal(await page.inputValue('#inputField'), expected, 'redo restores one accepted insertion');
                         assert.equal(await page.locator('#validCount').textContent(), String(count));
                     }
                 });
@@ -168,22 +171,47 @@ export async function checkCardInputRecovery(browser, baseUrl, browserName) {
                 await page.keyboard.press('Shift+ArrowRight');
                 await page.keyboard.press('Shift+ArrowRight');
                 await page.keyboard.insertText('９? ');
-                assert.equal(await page.inputValue('#inputField'), '12９? 56');
+                assert.equal(await page.inputValue('#inputField'), legacy ? '12９? 56' : '129 56');
                 for (let cycle = 0; cycle < 3; cycle++) {
                     await page.keyboard.press('Control+z');
                     assert.equal(await page.inputValue('#inputField'), '123456');
                     await page.keyboard.press('Control+Shift+z');
-                    assert.equal(await page.inputValue('#inputField'), '12９? 56');
+                    assert.equal(await page.inputValue('#inputField'), legacy ? '12９? 56' : '129 56');
                 }
                 await page.keyboard.press('Home');
                 await page.keyboard.press('Shift+End');
                 await page.keyboard.press('Backspace');
                 assert.equal(await page.inputValue('#inputField'), '');
                 await page.keyboard.press('Control+z');
-                assert.equal(await page.inputValue('#inputField'), '12９? 56');
+                assert.equal(await page.inputValue('#inputField'), legacy ? '12９? 56' : '129 56');
                 await page.keyboard.press('Control+Shift+z');
                 assert.equal(await page.inputValue('#inputField'), '');
             });
+
+            if (!legacy) {
+                await check('sanitized paste is a single undoable edit and rejected paste keeps the selection', async () => {
+                    await page.locator('#inputField').focus();
+                    await page.keyboard.insertText('12 3456');
+                    await page.locator('#inputField').evaluate(input => input.setSelectionRange(3, 5, 'backward'));
+                    async function paste(text) {
+                        return page.locator('#inputField').evaluate((input, value) => {
+                            const clipboardData = new DataTransfer();
+                            clipboardData.setData('text/plain', value);
+                            return input.dispatchEvent(new ClipboardEvent('paste', { bubbles: true, cancelable: true, clipboardData }));
+                        }, text);
+                    }
+                    assert.equal(await paste('?🙂'), false);
+                    await assertInput(page, '12 3456', 3, 5);
+                    assert.equal(await paste('　９?  '), false);
+                    await assertInput(page, '12 9 56', 5);
+                    for (let cycle = 0; cycle < 3; cycle++) {
+                        await page.keyboard.press('Control+z');
+                        assert.equal(await page.inputValue('#inputField'), '12 3456');
+                        await page.keyboard.press('Control+Shift+z');
+                        assert.equal(await page.inputValue('#inputField'), '12 9 56');
+                    }
+                });
+            }
 
             await check('clear and keyboard generation use the normalized calculation snapshot', async () => {
                 await page.fill('#inputField', '７９９２７３９８７１＊?');
@@ -192,7 +220,7 @@ export async function checkCardInputRecovery(browser, baseUrl, browserName) {
                 await assertInput(page, '', 0);
                 assert.equal(await page.locator('#validCount').textContent(), '0');
                 await page.keyboard.insertText('７９９２　７３９８?７１３');
-                await assertInput(page, '７９９２　７３９８?７１３', 13);
+                await assertInput(page, legacy ? '７９９２　７３９８?７１３' : '7992 7398713', legacy ? 13 : 12);
                 assert.equal(await page.locator('#validCount').textContent(), '11');
                 if (legacy) {
                     assert.equal(await page.locator('#count').textContent(), '1');
@@ -202,7 +230,7 @@ export async function checkCardInputRecovery(browser, baseUrl, browserName) {
                     await done(page);
                     assert.equal(await page.locator('#resultCount').textContent(), '1');
                     assert.equal(await page.locator('.result-row').getAttribute('data-clipboard'), '79927398713');
-                    assert.equal(await page.inputValue('#inputField'), '７９９２　７３９８?７１３');
+                    assert.equal(await page.inputValue('#inputField'), '7992 7398713');
                 }
             });
 
@@ -237,7 +265,7 @@ export async function checkCardInputRecovery(browser, baseUrl, browserName) {
                     const csv = Buffer.concat(parts).toString('utf8');
                     assert.match(csv, /7992 7398 713/);
                     assert.doesNotMatch(csv, /[０-９＊?]/);
-                    assert.equal(await page.inputValue('#inputField'), '１２**');
+                    assert.equal(await page.inputValue('#inputField'), '12**');
                 });
             }
 
@@ -245,7 +273,7 @@ export async function checkCardInputRecovery(browser, baseUrl, browserName) {
                 await page.fill('#inputField', '0'.repeat(100));
                 await page.locator('#inputField').evaluate(input => input.setSelectionRange(50, 50));
                 await page.keyboard.insertText('１');
-                const raw = '0'.repeat(50) + '１' + '0'.repeat(50);
+                const raw = '0'.repeat(50) + (legacy ? '１' : '1') + '0'.repeat(50);
                 await assertInput(page, raw, 51);
                 if (legacy) {
                     assert.equal(await page.locator('#validCount').textContent(), '101');
@@ -265,7 +293,7 @@ export async function checkCardInputRecovery(browser, baseUrl, browserName) {
                     assert.doesNotMatch(await page.locator('#lenWarning').textContent(), /超过 100/);
                 }
                 await page.fill('#inputField', '７９９２７３９８７１３');
-                assert.equal(await page.inputValue('#inputField'), '７９９２７３９８７１３');
+                assert.equal(await page.inputValue('#inputField'), legacy ? '７９９２７３９８７１３' : '79927398713');
                 assert.equal(await page.locator('#inputField').getAttribute('aria-invalid'), 'false');
                 assert.equal(await page.locator('#validCount').textContent(), '11');
                 if (legacy) assert.equal(await page.locator('#count').textContent(), '1');
