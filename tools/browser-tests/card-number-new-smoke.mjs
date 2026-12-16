@@ -68,16 +68,24 @@ try {
         assert.ok(info.formWidth <= 720 && info.formBottom <= height && info.footerAtBottom, 'compact initial form at ' + width);
         assert.equal(await page.isVisible('#resultPanel'), false);
     }
+    assert.match(await page.innerText('#ruleHint'), /任意一个数字[\s\S]*两个相同的数字/);
+    assert.equal((await page.innerText('#helpBtn')).trim(), '怎么填');
     await page.click('#helpBtn');
     assert.equal(await page.getAttribute('#helpBtn', 'aria-expanded'), 'true');
-    assert.match(await page.innerText('#helpPanel'), /12\*\*.*12aa/);
+    const help = await page.innerText('#helpPanel');
+    assert.match(help, /12\*\*.*后两位不限.*1206、1222/);
+    assert.match(help, /12aa.*后两位相同.*1222、1255/);
+    assert.match(help, /不分大小写/);
+    assert.match(help, /无法确认卡号是否真实/);
     await page.click('#toggleAdvBtn');
     assert.equal(await page.isVisible('#advPanel'), true);
+    assert.match(await page.innerText('#advPanel'), /选中不想用的数字/);
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1), true);
     await page.click('#clearBtn');
     assert.equal(await page.isVisible('#advPanel'), false);
     assert.equal(await page.isVisible('#helpPanel'), false);
     await page.click('#calcBtn');
-    assert.match(await page.innerText('#lenWarning'), /请输入/);
+    assert.match(await page.innerText('#lenWarning'), /请输入.*填入示例/);
     assert.equal(await page.getAttribute('#inputField', 'aria-invalid'), 'true');
     await page.fill('#inputField', '0'.repeat(101));
     assert.match(await page.innerText('#lenWarning'), /超过 100/);
@@ -85,15 +93,21 @@ try {
     await page.fill('#inputField', '1');
     await page.click('#calcBtn');
     await waitForDone(page);
-    assert.match(await page.innerText('#status-bar'), /没有符合条件/);
+    assert.match(await page.innerText('#status-bar'), /请核对数字/);
     assert.equal(await page.isVisible('#result-title'), false);
+    await page.fill('#inputField', '*');
+    await page.click('#toggleAdvBtn');
+    await page.check('#excludeEven');
+    await page.click('#calcBtn');
+    await waitForDone(page);
+    assert.match(await page.innerText('#status-bar'), /少排除几个数字/);
     await page.click('#clearBtn');
     await page.setViewportSize({ width: 1366, height: 900 });
     await page.emulateMedia({ colorScheme: 'light' });
 
     await page.fill('#inputField', '７９９２７３９８７１＊?');
     assert.equal(await page.locator('#inputField').inputValue(), '７９９２７３９８７１＊?');
-    assert.match(await page.locator('#toast').textContent(), /计算时忽略不支持字符/);
+    assert.match(await page.locator('#toast').textContent(), /生成时会跳过“\?”/);
     assert.match(await page.locator('#toast').textContent(), /\?/);
 
     await page.click('#calcBtn');
@@ -109,6 +123,7 @@ try {
     await waitForDone(page);
     assert.equal(await page.locator('#expectedCount').textContent(), '2');
     assert.deepEqual(await formGeometry(page), beforeShort, 'no movement when displaying two results');
+    assert.deepEqual(await page.locator('.number-part').allTextContents(), ['1222', '1255']);
     const shortForm = await page.locator('.tool-card').boundingBox();
     const shortResult = await page.locator('#resultPanel').boundingBox();
     assert.ok(shortResult.y >= shortForm.y + shortForm.height);
@@ -120,6 +135,8 @@ try {
     await waitForDone(page);
     assert.equal(await page.locator('#expectedCount').textContent(), '10');
 
+    const matches = await page.locator('.number-part').allTextContents();
+    assert.ok(matches.includes('1206') && matches.includes('1222'), 'both examples in the help match 12**');
     assert.equal(await page.isVisible('#pagination'), false);
     assert.equal(await page.isVisible('#bottomPagination'), false);
     await page.click('#toggleAdvBtn');
@@ -152,6 +169,9 @@ try {
     await page.click('#calcBtn');
     await waitForDone(page);
     assert.equal(await page.textContent('#expectedCount'), '1,000');
+    assert.equal(await page.innerText('#totalStat'), '共 1,000 条');
+    assert.match(await page.innerText('#copyHint'), /只复制数字.*空格和标签/);
+    assert.equal(await page.innerText('#downloadLabel'), '导出表格');
     assert.equal(await page.locator('.result-row').count(), 200);
     assert.equal(await page.locator('.hl-star,.hl-letter').count(), 600);
     assert.match(await page.innerText('.result-row:first-child .number-part'), /^6218 1357 \d{2}(\d)\1 (\d)\2{3}$/);
@@ -195,6 +215,7 @@ try {
     await waitForDone(page);
     assert.equal(await page.textContent('#totalPages'), '5,000');
     assert.equal(await page.locator('.result-row').count(), 200);
+    assert.equal(await page.innerText('#totalStat'), '总数有 100 位');
     await page.click('#expandCount');
     assert.equal((await page.textContent('#exactCount')).replaceAll(',', ''), '1' + '0'.repeat(99));
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1));

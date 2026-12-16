@@ -36,7 +36,7 @@ try {
         const response = await page.goto(baseUrl + '/tools/card_number_new/', { waitUntil: 'load' });
         assert.equal(response.status(), 200);
         await calculate(page, scenario === 'normal-warning' ? '6222****?' : '6222****');
-        if (scenario === 'normal-warning') assert.match(await page.locator('#toast').textContent(), /计算时忽略不支持字符/, 'starting calculation preserves new input-normalization feedback');
+        if (scenario === 'normal-warning') assert.match(await page.locator('#toast').textContent(), /生成时会跳过“\?”/, 'starting calculation preserves new input-normalization feedback');
         assert.equal(await page.locator('.result-row').count(), 200, 'bounded first page ready');
         const selector = mode === 'row' ? '.result-row:first-child' : '#copyPageBtn';
         await page.evaluate(() => {
@@ -61,7 +61,7 @@ try {
           await settle(page, 1, scenario === 'superseded-reject');
           const status = await page.locator('#toast').textContent();
           const legacy = await page.evaluate(() => [...window.__copyProbe.legacy]);
-          if (scenario === 'superseded-reject') assert.match(status, /成功/);
+          if (scenario === 'superseded-reject') assert.equal(status, mode === 'row' ? '已复制本页 200 条' : '已复制号码，不含空格');
           else assert.match(status, /失败/);
           await settle(page, 0, scenario === 'superseded-resolve');
           assert.deepEqual(await page.evaluate(() => window.__copyProbe.legacy), legacy, 'older copy cannot fall back after a newer copy');
@@ -79,7 +79,7 @@ try {
           const before = await page.evaluate(() => ({ input: document.querySelector('#inputField').value, output: document.querySelector('#result-container').innerHTML, count: document.querySelector('#resultCount').textContent, status: document.querySelector('#toast').textContent }));
           await settle(page, 0, scenario.endsWith('resolve'));
           assert.deepEqual(await page.evaluate(() => window.__copyProbe.legacy), retains && !scenario.endsWith('resolve') ? [expected] : [], 'fallback belongs to the visible calculation snapshot');
-          if (retains) assert.match(await page.locator('#toast').textContent(), /成功/);
+          if (retains) assert.equal(await page.textContent('#toast'), mode === 'row' ? '已复制号码，不含空格' : '已复制本页 200 条');
           else assert.equal(await page.locator('#toast').textContent(), before.status, 'obsolete copy has no feedback');
           assert.deepEqual(await page.evaluate(() => ({ input: document.querySelector('#inputField').value, output: document.querySelector('#result-container').innerHTML, count: document.querySelector('#resultCount').textContent })), { input: before.input, output: before.output, count: before.count });
         }

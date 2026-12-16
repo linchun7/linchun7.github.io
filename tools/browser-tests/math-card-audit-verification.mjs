@@ -84,7 +84,7 @@ try {
         await retained.page.click('#calcBtn');
         await retained.page.waitForFunction(() =>
             document.getElementById('stopBtn').hidden &&
-            document.getElementById('status-bar').textContent.includes('前 1,000,000 条'),
+            document.getElementById('status-bar').textContent.includes('前 100 万条'),
             null, { timeout: 120000 });
         const observed = await retained.page.evaluate(() => ({
             count: results.length,

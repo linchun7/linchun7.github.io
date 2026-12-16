@@ -256,7 +256,7 @@ export async function checkCardInputRecovery(browser, baseUrl, browserName) {
                     assert.match(await page.locator('#lenWarning').textContent(), /超过 100/);
                     assert.equal(await page.locator('#inputField').getAttribute('aria-invalid'), 'true');
                     await page.click('#calcBtn');
-                    assert.match(await page.locator('#status-bar').textContent(), /规则过长，未计算/);
+                    assert.equal(await page.textContent('#status-bar'), '超过 100 位，请至少删掉 1 位。');
                     assert.equal(await page.locator('.result-row').count(), 0);
                     await page.keyboard.press('Home');
                     await page.keyboard.press('Delete');
