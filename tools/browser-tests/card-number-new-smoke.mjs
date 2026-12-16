@@ -31,7 +31,17 @@ try {
     page.on('pageerror', (error) => pageErrors.push(error));
     await page.route('**/googletagmanager.com/**', (route) => route.abort());
     // Simulate returning from the version that persisted a manual dark preference.
-    await page.addInitScript(() => localStorage.setItem('card-rule-theme', 'dark'));
+    await page.addInitScript(() => {
+        localStorage.setItem('card-rule-theme', 'dark');
+        window.calculatorWorkers = [];
+        const OriginalWorker = window.Worker;
+        window.Worker = class extends OriginalWorker {
+            constructor(...args) {
+                super(...args);
+                window.calculatorWorkers.push({ created: performance.now() });
+            }
+        };
+    });
 
     await page.goto(`${baseUrl}/tools/card_number_new/`, { waitUntil: 'domcontentloaded' });
     assert.match(await page.locator('.stat-item').nth(1).textContent(), /生成结果/);
@@ -43,6 +53,7 @@ try {
     const example = '6218 1357 **aa bbbb';
     assert.equal(await page.getAttribute('#inputField', 'placeholder'), '例如 ' + example);
     assert.equal(await page.locator('.tool-card').evaluate(el => getComputedStyle(el).backgroundColor), 'rgb(255, 255, 255)');
+    assert.equal(await page.evaluate(() => window.calculatorWorkers.length), 0, 'initial render does not start a Worker');
     const initial = new Map();
     const screens = [[1536, 864], [1366, 900], [961, 768], [960, 768], [768, 1024], [390, 844], [320, 640]];
     for (const [width, height] of screens) {
@@ -83,6 +94,7 @@ try {
     assert.match(await page.innerText('#advPanel'), /排除指定数字/);
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1), true);
     await page.click('#clearBtn');
+    assert.equal(await page.evaluate(() => window.calculatorWorkers.length), 1, 'input focus prepares one Worker');
     assert.equal(await page.isVisible('#advPanel'), false);
     assert.equal(await page.isVisible('#helpPanel'), false);
     await page.click('#calcBtn');
@@ -92,8 +104,16 @@ try {
     assert.match(await page.innerText('#lenWarning'), /超过 100/);
     assert.equal(await page.locator('#status-bar').evaluate(el => getComputedStyle(el).position), 'absolute');
     await page.fill('#inputField', '1');
+    const startedFirst = await page.evaluate(() => performance.now());
     await page.click('#calcBtn');
     await waitForDone(page);
+    const warmInfo = await page.evaluate(start => ({
+        workerCount: window.calculatorWorkers.length,
+        warmLeadMs: Math.round(start - window.calculatorWorkers[0].created),
+        actionToObservedMs: Math.round(performance.now() - start)
+    }), startedFirst);
+    console.log('card-first-generation', JSON.stringify({ browserName, ...warmInfo }));
+    assert.equal(warmInfo.workerCount, 1, 'first generation reuses the prepared Worker');
     assert.match(await page.innerText('#status-bar'), /请核对数字/);
     assert.equal(await page.isVisible('#result-title'), false);
     await page.fill('#inputField', '*');
@@ -132,6 +152,14 @@ try {
         el.dispatchEvent(new CompositionEvent('compositionend', { bubbles: true }));
     });
     assert.equal(await ruleInput.inputValue(), '7992 739871* A');
+    assert.equal(await ruleInput.evaluate(el => {
+        const event = new Event('paste', { bubbles: true, cancelable: true });
+        Object.defineProperty(event, 'clipboardData', { value: { getData: () => ' '.repeat(9000) } });
+        return !el.dispatchEvent(event);
+    }), true, 'oversized paste is blocked before modifying the field');
+    assert.equal(await ruleInput.inputValue(), '7992 739871* A');
+    await ruleInput.fill(' '.repeat(9000));
+    assert.equal(await ruleInput.inputValue(), '7992 739871* A', 'oversized input fallback restores the entire last draft');
     await ruleInput.press('Backspace');
     await ruleInput.press('Backspace');
     assert.equal(await ruleInput.inputValue(), '7992 739871*');

@@ -7,6 +7,8 @@ let availableCount = 0;
 let snapshot = null;
 let currentPage = 1;
 let worker = null;
+let preparedWorker = null;
+let preparationAttempted = false;
 let exportWorker = null;
 let toastTimeout = null;
 let isRunning = false;
@@ -15,11 +17,13 @@ let downloadMode = 'complete';
 let copyRevision = 0;
 let composing = false;
 let ruleWasOverlength = false;
+let lastCleanRule = '';
 
 const pageSize = 200;
 const MAX_PATTERN_LENGTH = 100;
+const MAX_RAW_RULE_LENGTH = 8192;
 const MAX_RESULTS = 1_000_000;
-const ASSET_VERSION = 'fdae4ae2df';
+const ASSET_VERSION = '2dfeef84b3';
 const {
     analyzeCardFeatures, formatIntegerString, formatNumber, getFeatureLabels,
     normalizeRuleInput, calculate, csvRows, CSV_HEADER
@@ -332,6 +336,23 @@ function finishCalculation(reason) {
     updateDraft();
 }
 
+function prepareCalculatorWorker() {
+    if (preparationAttempted || worker || isRunning) return;
+    preparationAttempted = true;
+    try {
+        const instance = new Worker('worker.js?v=' + ASSET_VERSION);
+        preparedWorker = instance;
+        instance.onerror = event => {
+            event.preventDefault();
+            if (preparedWorker !== instance) return;
+            instance.terminate();
+            preparedWorker = null;
+        };
+    } catch {
+        // The normal generate action can retry, even if preloading fails.
+    }
+}
+
 function startCalculation() {
     if (isRunning || composing) return;
     const normalized = readCurrentRule();
@@ -356,7 +377,9 @@ function startCalculation() {
     setRunning(true);
     setStatus('正在生成…', 'running');
     try {
-        const instance = new Worker('worker.js?v=' + ASSET_VERSION);
+        const instance = preparedWorker ?? new Worker('worker.js?v=' + ASSET_VERSION);
+        preparedWorker = null;
+        preparationAttempted = true;
         worker = instance;
         instance.onmessage = ({ data }) => {
             if (worker !== instance) return;
@@ -394,6 +417,7 @@ ui.clearBtn.addEventListener('click', () => {
     composing = false;
     resetOutput();
     ui.input.value = '';
+    lastCleanRule = '';
     ui.input.setAttribute('aria-invalid', 'false');
     clearFilters();
     setDisclosure(ui.toggleAdvBtn, ui.advPanel, false);
@@ -475,6 +499,12 @@ function cleanVisibleRule(value) {
 
 function handleRuleInput() {
     const { value, selectionStart, selectionEnd, selectionDirection } = ui.input;
+    if (value.length > MAX_RAW_RULE_LENGTH) {
+        ui.input.value = lastCleanRule;
+        ui.input.setSelectionRange(lastCleanRule.length, lastCleanRule.length);
+        showToast('输入内容过长，未替换当前规则。');
+        return;
+    }
     const removed = [...new Set(foldRuleWidth(value).match(/[^a-zA-Z0-9*\s]/gu) ?? [])];
     const cleaned = cleanVisibleRule(value);
     if (cleaned !== value) {
@@ -484,6 +514,7 @@ function handleRuleInput() {
                 cleanVisibleRule(value.slice(0, selectionEnd)).length, selectionDirection);
         }
     }
+    lastCleanRule = cleaned;
     if (removed.length) showToast(`已忽略不支持的字符${summarizeRemovedChars(removed)}。`);
     const normalized = readCurrentRule(false);
     updateLengthWarning(normalized);
@@ -496,6 +527,18 @@ function handleRuleInput() {
     ruleWasOverlength = normalized.truncated;
     updateDraft(readRule(normalized));
 }
+
+ui.input.addEventListener('focus', prepareCalculatorWorker);
+ui.input.addEventListener('paste', event => {
+    const pasted = event.clipboardData?.getData('text/plain');
+    if (typeof pasted !== 'string') return;
+    const { value, selectionStart, selectionEnd } = ui.input;
+    const deleted = (selectionEnd ?? 0) - (selectionStart ?? 0);
+    if (value.length - deleted + pasted.length > MAX_RAW_RULE_LENGTH) {
+        event.preventDefault();
+        showToast('粘贴内容过长，未替换当前规则。');
+    }
+});
 
 ui.input.addEventListener('compositionstart', () => { composing = true; });
 ui.input.addEventListener('compositionend', () => {
@@ -660,6 +703,11 @@ ui.downloadBtn.addEventListener('click', () => {
 });
 
 window.addEventListener('pagehide', () => {
+    if (preparedWorker) {
+        preparedWorker.terminate();
+        preparedWorker = null;
+        preparationAttempted = false;
+    }
     cancelExport();
     if (worker) finishCalculation('stop');
 });
