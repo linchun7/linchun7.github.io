@@ -50,14 +50,14 @@ try {
     });
     await check('full-width input and repeated spaces are normalized before calculation', async page => {
         await page.fill('#inputField', '７９９２　　７３９８　７１３');
-        assert.equal(await page.inputValue('#inputField'), '７９９２　　７３９８　７１３');
+        assert.equal(await page.inputValue('#inputField'), '7992 7398 713');
         assert.equal(await page.locator('#validCount').textContent(), '11');
         await page.click('#calcBtn');
         await done(page);
         assert.equal(await page.locator('.result-row').getAttribute('data-clipboard'), '79927398713');
         await page.click('#clearBtn');
         await page.locator('#inputField').pressSequentially('7992   7398  713');
-        assert.equal(await page.inputValue('#inputField'), '7992   7398  713');
+        assert.equal(await page.inputValue('#inputField'), '7992 7398 713');
         await page.click('#calcBtn');
         await done(page);
         assert.equal(await page.locator('.result-row').getAttribute('data-clipboard'), '79927398713');
