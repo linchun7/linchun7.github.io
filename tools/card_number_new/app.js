@@ -48,6 +48,7 @@ const ui = {
     downloadBtn: byId('downloadBtn'),
     downloadLabel: byId('downloadLabel'),
     copyPageBtn: byId('copyPageBtn'),
+    copyLabel: byId('copyLabel'),
     countLead: byId('countLead'),
     countUnit: byId('countUnit'),
     toggleAdvBtn: byId('toggleAdvBtn'),
@@ -145,13 +146,14 @@ function readRule(normalized = readCurrentRule(false)) {
         return names.get(ch);
     });
     const hasVariables = /[a-z*]/.test(input);
-    return { input, validDigits, summary, hasVariables, signature: key + '/' + (hasVariables ? validDigits.join('') : '') };
+    return { input, validDigits, summary, hasVariables, overlength: normalized.truncated,
+        signature: key + '/' + (hasVariables ? validDigits.join('') : '') };
 }
 
 function updateDraft(rule = readRule()) {
     ui.filterSummary.textContent = rule.summary;
     ui.filterSummary.classList.toggle('active', rule.validDigits.length !== 10);
-    const changed = snapshot !== null && snapshot.signature !== rule.signature && !isRunning;
+    const changed = snapshot !== null && (rule.overlength || snapshot.signature !== rule.signature) && !isRunning;
     ui.staleNotice.hidden = !changed;
     ui.previousRule.textContent = changed
         ? '上次规则 ' + snapshot.input + (snapshot.hasVariables && snapshot.validDigits.length < 10 ? ' · ' + snapshot.summary : '') : '';
@@ -162,7 +164,10 @@ function updateDraft(rule = readRule()) {
 
 function updateActions() {
     const hasPage = results.length > 0 && !isRunning;
+    const stale = !ui.staleNotice.hidden;
     ui.copyPageBtn.hidden = !hasPage;
+    ui.copyLabel.textContent = stale ? '复制上次结果' : '复制本页';
+    ui.copyPageBtn.title = stale ? '复制上次结果的当前页，保留分组和标签' : '复制本页，保留分组和标签';
     ui.copyHint.hidden = !hasPage;
     ui.downloadBtn.hidden = !hasPage || Boolean(exportWorker);
     ui.exportStatus.hidden = !exportWorker;
@@ -189,10 +194,12 @@ function clearFilters() {
 ui.advPanel.addEventListener('change', ({ target }) => {
     if (target === ui.excludeOdd && target.checked) ui.excludeEven.checked = false;
     if (target === ui.excludeEven && target.checked) ui.excludeOdd.checked = false;
+    updateLengthWarning();
     updateDraft();
 });
 ui.resetFilters.addEventListener('click', () => {
     clearFilters();
+    updateLengthWarning();
     updateDraft();
 });
 function setDisclosure(button, panel, open) {
@@ -327,26 +334,24 @@ function finishCalculation(reason) {
 
 function startCalculation() {
     if (isRunning || composing) return;
-    resetOutput();
     const normalized = readCurrentRule();
     const rule = readRule(normalized);
     updateLengthWarning(normalized);
-    ui.input.setAttribute('aria-invalid', 'false');
-    if (normalized.truncated || !rule.input) {
-        ui.input.setAttribute('aria-invalid', 'true');
-        if (!normalized.truncated) {
-            ui.lenWarning.textContent = '请输入卡号格式或填入示例。';
-            ui.lenWarning.hidden = false;
-        }
-        setStatus(ui.lenWarning.textContent, 'error');
-        ui.input.focus();
-        return;
-    }
-    if (rule.hasVariables && !rule.validDigits.length) {
-        setStatus('请至少保留一个可用数字，或重置筛选。', 'error');
+    const invalidInput = normalized.truncated || !rule.input;
+    ui.input.setAttribute('aria-invalid', String(invalidInput));
+    const error = normalized.truncated ? ui.lenWarning.textContent
+        : !rule.input ? '请输入卡号格式或填入示例。'
+        : rule.hasVariables && !rule.validDigits.length ? '请至少保留一个可用数字，或重置筛选。' : '';
+    if (error) {
+        updateDraft(rule);
+        ui.lenWarning.textContent = error;
+        ui.lenWarning.hidden = false;
+        if (!snapshot) setStatus(error, 'error');
+        if (invalidInput) ui.input.focus();
         return;
     }
 
+    resetOutput();
     snapshot = rule;
     setRunning(true);
     setStatus('正在生成…', 'running');
@@ -450,23 +455,42 @@ ui.copyPageBtn.addEventListener('click', async () => {
     const isCurrent = () => id === copyRevision;
     if (results.length === 0) return;
     const currentData = results;
+    const stale = !ui.staleNotice.hidden;
     const content = currentData.map((result) => {
         const formatted = formatNumber(result);
         const tags = getFeatureLabels(analyzeCardFeatures(result));
         return tags.length > 0 ? `${formatted}  [${tags.join(', ')}]` : formatted;
     }).join('\n');
     const copied = await copyText(content, isCurrent);
-    if (isCurrent()) showToast(copied ? `已复制本页 ${currentData.length} 条` : '复制失败，请重试');
+    if (isCurrent()) showToast(copied ? (stale ? `已复制上次结果 ${currentData.length} 条（本页）` : `已复制本页 ${currentData.length} 条`) : '复制失败，请重试');
 });
 
+function foldRuleWidth(value) {
+    return value.replace(/[\uFF01-\uFF5E]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0xFEE0));
+}
+
+function cleanVisibleRule(value) {
+    return foldRuleWidth(value).replace(/[^a-zA-Z0-9*\s]/gu, '').replace(/\s+/gu, ' ');
+}
+
 function handleRuleInput() {
-    const normalized = readCurrentRule();
+    const { value, selectionStart, selectionEnd, selectionDirection } = ui.input;
+    const removed = [...new Set(foldRuleWidth(value).match(/[^a-zA-Z0-9*\s]/gu) ?? [])];
+    const cleaned = cleanVisibleRule(value);
+    if (cleaned !== value) {
+        ui.input.value = cleaned;
+        if (selectionStart !== null && selectionEnd !== null) {
+            ui.input.setSelectionRange(cleanVisibleRule(value.slice(0, selectionStart)).length,
+                cleanVisibleRule(value.slice(0, selectionEnd)).length, selectionDirection);
+        }
+    }
+    if (removed.length) showToast(`已忽略不支持的字符${summarizeRemovedChars(removed)}。`);
+    const normalized = readCurrentRule(false);
     updateLengthWarning(normalized);
     ui.input.setAttribute('aria-invalid', String(normalized.truncated));
-    if (normalized.truncated) {
-        resetOutput();
+    if (normalized.truncated && !snapshot) {
         setStatus(ui.lenWarning.textContent, 'error');
-    } else if (ruleWasOverlength || (!snapshot && !isRunning && !ui.statusBar.hidden)) {
+    } else if (!snapshot && (ruleWasOverlength || (!isRunning && !ui.statusBar.hidden))) {
         resetOutput();
     }
     ruleWasOverlength = normalized.truncated;

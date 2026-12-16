@@ -106,10 +106,35 @@ try {
     await page.setViewportSize({ width: 1366, height: 900 });
     await page.emulateMedia({ colorScheme: 'light' });
 
-    await page.fill('#inputField', '７９９２７３９８７１＊?');
-    assert.equal(await page.locator('#inputField').inputValue(), '７９９２７３９８７１＊?');
+    const ruleInput = page.locator('#inputField');
+    await ruleInput.pressSequentially('12?  aa');
+    assert.equal(await ruleInput.inputValue(), '12 aa');
+    await ruleInput.press('Home');
+    await ruleInput.press('ArrowRight');
+    await ruleInput.pressSequentially('?');
+    assert.equal(await ruleInput.inputValue(), '12 aa');
+    assert.equal(await ruleInput.evaluate(el => el.selectionStart), 1, 'dropping a character keeps the caret');
+
+    // Model an input event from paste, including full-width symbols and consecutive spaces.
+    await ruleInput.evaluate(el => {
+        el.setRangeText('７９９２　 ７３９８７１＊?🙂', 0, el.value.length, 'end');
+        el.dispatchEvent(new InputEvent('input', { bubbles: true, inputType: 'insertFromPaste' }));
+    });
+    assert.equal(await ruleInput.inputValue(), '7992 739871*');
     assert.match(await page.locator('#toast').textContent(), /已忽略不支持的字符“\?”/);
-    assert.match(await page.locator('#toast').textContent(), /\?/);
+    await ruleInput.evaluate(el => {
+        el.dispatchEvent(new CompositionEvent('compositionstart', { bubbles: true }));
+        const value = el.value;
+        el.value = value + '中';
+        el.dispatchEvent(new InputEvent('input', { bubbles: true, isComposing: true }));
+        if (el.value !== value + '中') throw new Error('Composition was modified before commit');
+        el.value = value + '　Ａ';
+        el.dispatchEvent(new CompositionEvent('compositionend', { bubbles: true }));
+    });
+    assert.equal(await ruleInput.inputValue(), '7992 739871* A');
+    await ruleInput.press('Backspace');
+    await ruleInput.press('Backspace');
+    assert.equal(await ruleInput.inputValue(), '7992 739871*');
 
     await page.click('#calcBtn');
     await waitForDone(page);
@@ -146,11 +171,30 @@ try {
     assert.ok(matches.includes('1206') && matches.includes('1222'), 'stars allow both different and repeated digits');
     assert.equal(await page.isVisible('#pagination'), false);
     assert.equal(await page.isVisible('#bottomPagination'), false);
+    for (const invalid of ['0'.repeat(101), '   ']) {
+        await ruleInput.fill(invalid);
+        assert.equal(await page.locator('.result-row').count(), 10, 'invalid edit preserves results');
+        await page.click('#calcBtn');
+        assert.equal(await ruleInput.getAttribute('aria-invalid'), 'true');
+        assert.equal(await page.locator('.result-row').count(), 10, 'invalid submission preserves results');
+        assert.equal(await page.innerText('#copyLabel'), '复制上次结果');
+    }
+    await ruleInput.fill('12**');
     await page.click('#toggleAdvBtn');
+    for (let digit = 0; digit < 10; digit++) await page.check(`#numberCheckboxes input[value="${digit}"]`);
+    await page.click('#calcBtn');
+    assert.match(await page.innerText('#lenWarning'), /至少保留一个可用数字/);
+    assert.equal(await page.locator('.result-row').count(), 10, 'excluding every digit preserves results');
+    await page.click('#resetFilters');
     await page.check('#numberCheckboxes input[value="0"]');
     assert.equal(await page.locator('#expectedCount').textContent(), '10', 'Changing a filter should not invalidate existing results before recalculation');
     assert.equal(await page.locator('#resultCount').textContent(), '10');
     assert.equal(await page.isVisible('#staleNotice'), true);
+    assert.equal(await page.innerText('#copyLabel'), '复制上次结果');
+    await page.setViewportSize({ width: 320, height: 844 });
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth),
+        'stale actions fit a 320px viewport');
+    await page.setViewportSize({ width: 1366, height: 900 });
     assert.match(await page.textContent('#filterSummary'), /排除 0/);
     await page.click('#toggleAdvBtn');
     assert.equal(await page.isVisible('#advPanel'), false);
@@ -158,6 +202,7 @@ try {
     await page.click('#refreshBtn');
     await waitForDone(page);
     assert.equal(await page.isVisible('#staleNotice'), false);
+    assert.equal(await page.innerText('#copyLabel'), '复制本页');
     assert.equal(await page.locator('#expectedCount').textContent(), '8');
     assert.equal(await page.locator('#resultCount').textContent(), '8');
     const filteredResults = await page.locator('.result-row').evaluateAll((rows) => rows.map((row) => row.getAttribute('data-clipboard')));
