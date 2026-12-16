@@ -908,13 +908,13 @@ test('renders current prices, sorting, and country history in a real browser', {
         assert.equal(await page.locator('#sourceLinks .source-group').count(), 2);
         const sourceGroups = await page.locator('#sourceLinks .source-group').allInnerTexts();
         assert.match(sourceGroups[0], /价格来源：Apple/);
-        assert.match(sourceGroups[0], /页面发布日期：/);
+        assert.match(sourceGroups[0], /Apple 来源页发布日期：/);
         assert.match(sourceGroups[0], /查看变更记录/);
-        assert.doesNotMatch(sourceGroups[1], /页面发布日期：/);
+        assert.doesNotMatch(sourceGroups[1], /Apple 来源页发布日期：/);
         assert.match(sourceGroups[1], /汇率来源：ExchangeRate-API/);
         assert.equal(await page.locator('#sourceLinks svg').count(), 0);
         assert.match(sourceText, /价格来源：Apple/);
-        assert.match(sourceText, /页面发布日期/);
+        assert.match(sourceText, /Apple 来源页发布日期/);
         const fxAttribution = page.locator('a[href="https://www.exchangerate-api.com/"]');
         assert.equal((await fxAttribution.textContent()).trim(), 'ExchangeRate-API');
         assert.equal(await fxAttribution.getAttribute('aria-label'), null);
