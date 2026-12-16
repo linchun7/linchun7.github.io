@@ -342,7 +342,7 @@ function initYearSelect() {
 
     const latestYear = years[0];
     const oldestYear = years[years.length - 1];
-    yearSelect.value = String(latestYear);
+    yearSelect.value = hospitalYearFromUrl(yearSelect, String(latestYear));
     document.getElementById('brandSubtitle').textContent = `中国医院综合排行榜 · ${oldestYear}–${latestYear}`;
     document.getElementById('dataStatus').textContent = `最新数据 ${latestYear} 年`;
 }
@@ -753,14 +753,35 @@ function handleSort(event) {
     displayHospitals();
 }
 
+function hospitalYearFromUrl(select, fallback = select.options[0].value) {
+    const year = new URLSearchParams(location.search).get('year');
+    if (year === 'all') return '';
+    return year && [...select.options].some(option => option.value === year) ? year : fallback;
+}
+
+function applyHospitalYear() {
+    currentPage = 1;
+    initProvinceSelect();
+    updateCitySelect(document.getElementById('provinceSelect').value, false);
+    displayHospitals();
+}
+
 function bindEvents() {
     document.getElementById('hospitalTable').querySelector('thead').addEventListener('click', handleSort);
 
-    document.getElementById('yearSelect').addEventListener('change', () => {
-        currentPage = 1;
-        initProvinceSelect();
-        updateCitySelect(document.getElementById('provinceSelect').value, false);
-        displayHospitals();
+    const yearSelect = document.getElementById('yearSelect');
+    yearSelect.addEventListener('change', () => {
+        applyHospitalYear();
+        const url = new URL(location.href);
+        if (yearSelect.value === yearSelect.options[0].value) url.searchParams.delete('year');
+        else url.searchParams.set('year', yearSelect.value || 'all');
+        if (url.href !== location.href) history.pushState(null, '', url);
+    });
+    window.addEventListener('popstate', () => {
+        const year = hospitalYearFromUrl(yearSelect);
+        if (year === yearSelect.value) return;
+        yearSelect.value = year;
+        applyHospitalYear();
     });
 
     document.getElementById('provinceSelect').addEventListener('change', event => {

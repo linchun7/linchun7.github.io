@@ -73,6 +73,17 @@ export function mount({validateIndex,validateRows,queryRows,kind,shareUrl=false,
   // The private ranking opts into the comprehensive ranking's public URL vocabulary.
   const sharedFields=new Map([["rank","rank"],["name","name"],["city","city"],["revenue","revenueWan"],["delta","delta"]]);
   function validSort(key){return key==="delta"||cols(active).includes(key);}
+  const retail = kind==="chain" || kind==="supermarket";
+  function retailEditionFromUrl(){
+    const year=new URLSearchParams(location.search).get("year");
+    return editions.find(e=>String(e.publishedYear)===year) ?? editions[0];
+  }
+  function pushRetailYear(){
+    const url=new URL(location.href);
+    if(active===editions[0])url.searchParams.delete("year");
+    else url.searchParams.set("year",active.publishedYear);
+    if(url.href!==location.href)history.pushState(null,"",url);
+  }
   function readSharedSelection(){
     const params=new URLSearchParams(location.search);
     const year=params.get("year");
@@ -149,6 +160,7 @@ export function mount({validateIndex,validateRows,queryRows,kind,shareUrl=false,
     setEdition(editions[0]);
     if(body.rows.length!==rows.length)throw new Error("static rows differ");
     if(shareUrl)readSharedSelection();
+    if(retail)setEdition(retailEditionFromUrl());
     sel.value=String(active.edition);
   } catch {status.textContent="查询暂不可用，下方仍显示最新完整榜单。";return false;}
   const needsDescribe=active!==editions[0];
@@ -156,11 +168,20 @@ export function mount({validateIndex,validateRows,queryRows,kind,shareUrl=false,
   if(!needsRender)[...body.rows].forEach((tr,i)=>companyCell(tr.cells[1],rows[i]));
   sel.disabled=false;search.disabled=false;populateFilters();
   for(const b of buttons)b.disabled=false;
+  function selectEdition(next){
+    setEdition(next);
+    sel.value=String(next.edition);
+    if(!validSort(sort)){sort="rank";direction="asc";}
+    populateFilters();describe(next);render();
+  }
   sel.addEventListener("change",()=>{
     const next=editions.find(e=>String(e.edition)===sel.value);if(!next)return;
-    setEdition(next);
-    if(!validSort(sort)){sort="rank";direction="asc";}
-    populateFilters();describe(next);render();updateSharedUrl();
+    selectEdition(next);updateSharedUrl();
+    if(retail)pushRetailYear();
+  });
+  if(retail)window.addEventListener("popstate",()=>{
+    const next=retailEditionFromUrl();
+    if(next!==active)selectEdition(next);
   });
   search.addEventListener("input",render);
   if(sc)city.addEventListener("change",render);

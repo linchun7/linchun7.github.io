@@ -105,6 +105,10 @@ def render(data: dict, current_html: str) -> str:
         )
     text = re.sub(r'data-latest-year="\d+"', f'data-latest-year="{latest_year}"', current_html, count=1)
     text = re.sub(r'data-rankings-version="[^"]*"', f'data-rankings-version="{rankings_version}"', text, count=1)
+    source = html.escape(latest["officialUrl"], quote=True)
+    text, count = re.subn(r'(<a id="rankingSource" href=")[^"]*', lambda match: match[1] + source, text, count=1)
+    if count != 1:
+        raise RuntimeError("ranking source link not found exactly once")
     text = replace_marker_block(text, YEAR_START, YEAR_END, options)
     text = replace_marker_block(text, ROWS_START, ROWS_END, "\n".join(rows))
     text = re.sub(r'<h1 id="workspaceTitle">.*?</h1>', f'<h1 id="workspaceTitle">{latest_year} 年中国银行业 100 强榜单</h1>', text, count=1)

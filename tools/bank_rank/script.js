@@ -366,7 +366,21 @@ function render() {
   document.getElementById('bankList').replaceChildren(rows);
   document.getElementById('workspaceTitle').textContent = `${selectedYear} 年中国银行业 100 强榜单`;
   document.getElementById('resultSummary').textContent = `${records.length} 家银行 · 榜单基于 ${block.dataYear} 年末财务数据${filters ? ` · ${filters}` : ''}`;
+  const source = document.getElementById('rankingSource');
+  if (source) {
+    const official = new URL(block.officialUrl || 'https://www.china-cba.net/Index/lists/catid/14/', location.href);
+    if (official.protocol === 'https:' && ['www.china-cba.net', 'china-cba.net'].includes(official.hostname)) {
+      source.href = official.href;
+    } else {
+      source.removeAttribute('href');
+    }
+  }
   updateSortHeaders();
+}
+
+function bankYearFromUrl(select) {
+  const year = new URLSearchParams(location.search).get('year');
+  return Number(year && [...select.options].some(option => option.value === year) ? year : select.options[0].value);
 }
 
 function initControls() {
@@ -375,7 +389,7 @@ function initControls() {
   [...dataset.years].sort((a, b) => b.rankingYear - a.rankingYear).forEach(block => {
     yearSelect.add(new Option(`${block.rankingYear} 年`, String(block.rankingYear)));
   });
-  selectedYear = Math.max(...dataset.years.map(block => Number(block.rankingYear)));
+  selectedYear = bankYearFromUrl(yearSelect);
   yearSelect.value = String(selectedYear);
 
   const typeSelect = document.getElementById('typeSelect');
@@ -387,10 +401,23 @@ function initControls() {
 
   const bankSearch = document.getElementById('bankSearch');
 
-  yearSelect.addEventListener('change', () => {
-    selectedYear = Number(yearSelect.value);
+  function selectYear(year) {
+    selectedYear = year;
+    yearSelect.value = String(year);
     sortState = { field: 'rank', direction: 'asc' };
     render();
+  }
+  yearSelect.addEventListener('change', () => {
+    selectYear(Number(yearSelect.value));
+    const url = new URL(location.href);
+    if (yearSelect.value === yearSelect.options[0].value) url.searchParams.delete('year');
+    else url.searchParams.set('year', yearSelect.value);
+    if (url.href !== location.href) history.pushState(null, '', url);
+  });
+  window.addEventListener('popstate', () => {
+    if (!dataset) return;
+    const year = bankYearFromUrl(yearSelect);
+    if (year !== selectedYear) selectYear(year);
   });
   typeSelect.addEventListener('change', render);
   bankSearch.addEventListener('input', render);

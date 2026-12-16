@@ -17,14 +17,64 @@ async function waitForDone(page) {
 }
 
 try {
-    const context = await browser.newContext();
+    const context = await browser.newContext({ colorScheme: 'dark' });
     const page = await context.newPage();
     const pageErrors = [];
     page.on('pageerror', (error) => pageErrors.push(error));
     await page.route('**/googletagmanager.com/**', (route) => route.abort());
+    // Simulate returning from the version that persisted a manual dark preference.
+    await page.addInitScript(() => localStorage.setItem('card-rule-theme', 'dark'));
 
     await page.goto(`${baseUrl}/tools/card_number_new/`, { waitUntil: 'domcontentloaded' });
     assert.match(await page.locator('.stat-item').nth(1).textContent(), /生成结果/);
+    assert.equal(await page.locator('#themeMode,footer,[data-theme]').count(), 0);
+    assert.doesNotMatch(await page.innerText('body'), /Luhn|请使用测试数据|©|生成结果 0 条/);
+    assert.equal(await page.getAttribute('header a', 'href'), 'https://www.linchun.com.cn/');
+    assert.equal(await page.locator('.tool-card').evaluate(el => getComputedStyle(el).backgroundColor), 'rgb(255, 255, 255)');
+    const screens = [[1366, 900], [961, 768], [960, 768], [768, 1024], [390, 844], [320, 640]];
+    for (const [width, height] of screens) {
+        await page.setViewportSize({ width, height });
+        const info = await page.evaluate(() => {
+            const rect = s => document.querySelector(s).getBoundingClientRect();
+            const form = rect('.tool-card'), head = rect('header'), body = rect('body');
+            return {
+                centered: Math.abs(form.left + form.right - body.left - body.right) <= 1,
+                aligned: Math.abs(form.left - head.left) < 1 && Math.abs(form.right - head.right) < 1,
+                noOverflow: document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1,
+                formWidth: form.width, formBottom: form.bottom,
+                actionsFit: ['#helpBtn', '#clearBtn', '#calcBtn'].every(s => {
+                    const b = rect(s);
+                    return b.left >= form.left && b.right <= form.right && b.height >= 44;
+                })
+            };
+        });
+        console.log('card-start', JSON.stringify({ browserName, width, ...info }));
+        assert.ok(info.centered && info.aligned && info.noOverflow && info.actionsFit, 'form layout at ' + width);
+        assert.ok(info.formWidth <= 700 && info.formBottom <= height, 'compact initial form at ' + width);
+        assert.equal(await page.isVisible('#resultPanel'), false);
+    }
+    await page.click('#helpBtn');
+    assert.equal(await page.getAttribute('#helpBtn', 'aria-expanded'), 'true');
+    assert.match(await page.innerText('#helpPanel'), /12\*\*.*12aa/);
+    await page.click('#toggleAdvBtn');
+    assert.equal(await page.isVisible('#advPanel'), true);
+    await page.click('#clearBtn');
+    assert.equal(await page.isVisible('#advPanel'), false);
+    assert.equal(await page.isVisible('#helpPanel'), false);
+    await page.click('#calcBtn');
+    assert.match(await page.innerText('#lenWarning'), /请输入/);
+    assert.equal(await page.getAttribute('#inputField', 'aria-invalid'), 'true');
+    await page.fill('#inputField', '0'.repeat(101));
+    assert.match(await page.innerText('#lenWarning'), /超过 100/);
+    assert.equal(await page.locator('#status-bar').evaluate(el => getComputedStyle(el).position), 'absolute');
+    await page.fill('#inputField', '1');
+    await page.click('#calcBtn');
+    await waitForDone(page);
+    assert.match(await page.innerText('#status-bar'), /没有符合条件/);
+    assert.equal(await page.isVisible('#result-title'), false);
+    await page.click('#clearBtn');
+    await page.setViewportSize({ width: 1366, height: 900 });
+    await page.emulateMedia({ colorScheme: 'light' });
 
     await page.fill('#inputField', '７９９２７３９８７１＊?');
     assert.equal(await page.locator('#inputField').inputValue(), '７９９２７３９８７１＊?');
@@ -42,6 +92,10 @@ try {
     await page.click('#calcBtn');
     await waitForDone(page);
     assert.equal(await page.locator('#expectedCount').textContent(), '2');
+    const shortForm = await page.locator('.tool-card').boundingBox();
+    const shortResult = await page.locator('#resultPanel').boundingBox();
+    assert.ok(shortResult.y >= shortForm.y + shortForm.height);
+    assert.ok(Math.abs(shortForm.x - shortResult.x) < 1 && Math.abs(shortForm.width - shortResult.width) < 1);
 
     await page.click('#clearBtn');
     await page.fill('#inputField', '12**');
@@ -49,17 +103,118 @@ try {
     await waitForDone(page);
     assert.equal(await page.locator('#expectedCount').textContent(), '10');
 
+    assert.equal(await page.isVisible('#pagination'), false);
+    assert.equal(await page.isVisible('#bottomPagination'), false);
     await page.click('#toggleAdvBtn');
     await page.check('#numberCheckboxes input[value="0"]');
     assert.equal(await page.locator('#expectedCount').textContent(), '10', 'Changing a filter should not invalidate existing results before recalculation');
     assert.equal(await page.locator('#resultCount').textContent(), '10');
-
-    await page.click('#calcBtn');
+    assert.equal(await page.isVisible('#staleNotice'), true);
+    assert.match(await page.textContent('#filterSummary'), /排除 0/);
+    await page.click('#toggleAdvBtn');
+    assert.equal(await page.isVisible('#advPanel'), false);
+    assert.equal(await page.isVisible('#filterSummary'), true);
+    await page.click('#refreshBtn');
     await waitForDone(page);
+    assert.equal(await page.isVisible('#staleNotice'), false);
     assert.equal(await page.locator('#expectedCount').textContent(), '8');
     assert.equal(await page.locator('#resultCount').textContent(), '8');
     const filteredResults = await page.locator('.result-row').evaluateAll((rows) => rows.map((row) => row.getAttribute('data-clipboard')));
     assert.ok(filteredResults.every((result) => !result.includes('0')), 'Excluded digit 0 appeared in a generated variable position');
+
+    await page.fill('#inputField', '１２ ＊＊');
+    assert.equal(await page.isVisible('#staleNotice'), false);
+    await page.fill('#inputField', '12aa');
+    assert.equal(await page.isVisible('#staleNotice'), true);
+    await page.fill('#inputField', '12**');
+    assert.equal(await page.isVisible('#staleNotice'), false);
+    await page.click('#clearBtn');
+    await page.click('#exampleBtn');
+    await page.click('#calcBtn');
+    await waitForDone(page);
+    assert.equal(await page.textContent('#expectedCount'), '1,000');
+    assert.equal(await page.locator('.result-row').count(), 200);
+    assert.equal(await page.locator('.hl-star,.hl-letter').count(), 600);
+    assert.equal(await page.innerText('.result-row:first-child .number-part'), '0000 1357 0011 4444');
+
+    for (const [width, height] of screens) {
+        await page.setViewportSize({ width, height });
+        await page.evaluate(() => window.scrollTo(0, 0));
+        const info = await page.evaluate(() => {
+            const rect = selector => document.querySelector(selector).getBoundingClientRect();
+            return {
+                scrollWidth: document.documentElement.scrollWidth,
+                clientWidth: document.documentElement.clientWidth,
+                sideBySide: rect('.tool-card').right <= rect('.result-card').left,
+                columnShare: rect('.tool-card').width / rect('main').width,
+                firstRow: Math.round(rect('.result-row').top),
+                visibleRows: [...document.querySelectorAll('.result-row')].filter(el => el.getBoundingClientRect().bottom <= innerHeight).length,
+                pagerBottom: rect('#pagination').bottom,
+                inputSize: getComputedStyle(document.querySelector('#inputField')).fontSize
+            };
+        });
+        console.log('card-layout', JSON.stringify({ browserName, width, ...info }));
+        assert.ok(info.scrollWidth <= info.clientWidth + 1, 'no document overflow at ' + width);
+        assert.equal(info.sideBySide, width > 960);
+        if (width > 960) assert.ok(info.columnShare > 0.36 && info.columnShare < 0.41);
+        assert.ok(info.pagerBottom < height, 'paging controls above the fold');
+        if (width === 390) assert.ok(info.visibleRows >= 6, 'enough space for results on a phone');
+        if (width === 320) assert.ok(info.visibleRows >= 1, 'a full row fits even on a narrow screen');
+    }
+
+    await page.click('#bottomNext');
+    assert.equal(await page.inputValue('#pageInput'), '2');
+    assert.equal(await page.evaluate(() => document.activeElement.id), 'result-title');
+    assert.ok(await page.locator('#result-title').evaluate(el => el.getBoundingClientRect().top >= -1 && el.getBoundingClientRect().bottom <= innerHeight));
+    await page.click('#prevBtn');
+    assert.equal(await page.inputValue('#pageInput'), '1');
+    await page.fill('#inputField', '*'.repeat(100));
+    await page.click('#calcBtn');
+    await waitForDone(page);
+    assert.equal(await page.textContent('#totalPages'), '5,000');
+    assert.equal(await page.locator('.result-row').count(), 200);
+    await page.click('#expandCount');
+    assert.equal((await page.textContent('#exactCount')).replaceAll(',', ''), '1' + '0'.repeat(99));
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1));
+
+    // A cancelled or superseded export must never initiate a late download.
+    await page.evaluate(() => {
+        window.savedWorker = window.Worker;
+        window.exportsSeen = [];
+        window.Worker = class {
+            constructor() { window.exportsSeen.push(this); }
+            terminate() { this.stopped = true; }
+            postMessage(data) {
+                this.count = data.limit;
+                this.onmessage({ data: { type: 'progress', percent: 42 } });
+            }
+        };
+        window.downloadsSeen = 0;
+        document.addEventListener('click', event => {
+            if (event.target.closest('a[download]')) {
+                event.preventDefault();
+                window.downloadsSeen++;
+            }
+        });
+    });
+    await page.click('#downloadBtn');
+    assert.equal(await page.isVisible('#exportStatus'), true);
+    assert.match(await page.textContent('#exportLabel'), /42%/);
+    await page.click('#cancelExport');
+    await page.click('#downloadBtn');
+    await page.click('#clearBtn');
+    const stopped = await page.evaluate(() => {
+        for (const worker of window.exportsSeen) {
+            worker.onmessage({ data: { type: 'file', file: new Blob(['late']), count: worker.count } });
+        }
+        window.Worker = window.savedWorker;
+        return { stopped: window.exportsSeen.map(worker => worker.stopped), saved: window.downloadsSeen };
+    });
+    assert.deepEqual(stopped, { stopped: [true, true], saved: 0 });
+    assert.equal(await page.isVisible('#exportStatus'), false);
+    assert.equal(await page.isVisible('#resultPanel'), false);
+    assert.equal(await page.getAttribute('#calculator', 'data-view'), 'start');
+    assert.equal(await page.evaluate(() => document.activeElement.id), 'inputField');
 
     assert.equal(pageErrors.length, 0, `card number page errors: ${pageErrors.map(String).join('; ')}`);
     await context.close();

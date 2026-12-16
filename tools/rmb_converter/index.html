@@ -136,7 +136,7 @@
             <div class="section-heading">
                 <div>
                     <h1 id="input-title">输入金额</h1>
-                    <p>支持整数、最多两位小数、负数及科学计数法；超出分位精度会提示。</p>
+                    <p>支持负数及科学计数法；整数部分最多 16 位，小数精确到分。</p>
                 </div>
                 <a class="help-link" href="https://www.linchun.com.cn/posts/f6f9d33e.html">查看说明</a>
             </div>
@@ -166,6 +166,8 @@
             const validNumber = /^[+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:[eE][+-]?\d+)?$/;
             const MAX_INPUT_LENGTH = 2000;
             const MAX_EXPANDED_DIGITS = 1000;
+            // The converter uses repeated high units from 10^16 onward.
+            const MAX_INTEGER_DIGITS = 16;
             let composing = false;
             let statusTimer;
             let copyRevision = 0;
@@ -261,6 +263,12 @@
                 const normalized = normalizeMoneyValue(value);
                 if (normalized === null) {
                     result.textContent = '人民币大写金额最多支持到分（两位小数），请先调整金额精度。';
+                    result.classList.add('error');
+                    return;
+                }
+
+                if (normalized.replace(/^-/, '').split('.')[0].length > MAX_INTEGER_DIGITS) {
+                    result.textContent = `金额超出转换范围：整数部分最多 ${MAX_INTEGER_DIGITS} 位。`;
                     result.classList.add('error');
                     return;
                 }

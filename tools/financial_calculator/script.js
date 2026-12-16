@@ -354,11 +354,19 @@
                 if (panel === 4) clearElement($('result4-table'));
             };
             document.querySelectorAll(`#content${panel} input`).forEach((input) => {
+                input.addEventListener('keydown', (event) => {
+                    if (event.key !== 'Enter' || event.isComposing || event.keyCode === 229 || event.repeat) return;
+                    event.preventDefault();
+                    $(`calculate${panel}`).click();
+                });
                 input.addEventListener('input', invalidate);
                 input.addEventListener('change', invalidate);
             });
             document.querySelectorAll(`#content${panel} select`).forEach((select) => {
-                select.addEventListener('change', invalidate);
+                select.addEventListener('change', () => {
+                    if (select.id === 'rateType4' && !frequencyConfig[$('compoundingFrequency').value]?.dayBased) return;
+                    invalidate();
+                });
             });
         }
 
