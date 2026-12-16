@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { displayedPublishedDate, validatePricePayload } from '../data-contract.js';
+import { publicationDateKey, validatePricePayload } from '../data-contract.js';
 
 export const STATIC_FRAGMENT_NAMES = Object.freeze([
   'META',
@@ -58,12 +58,7 @@ function beijingDateTime(value) {
 }
 
 function appleDate(value) {
-  const match = String(value).match(/^([A-Za-z]+) (\d{1,2}), (\d{4})$/);
-  if (!match) return escapeHtml(value);
-  const timestamp = Date.parse(`${match[1]} ${match[2]}, ${match[3]} UTC`);
-  if (!Number.isFinite(timestamp)) return escapeHtml(value);
-  const date = new Date(timestamp);
-  return `${date.getUTCFullYear()}/${String(date.getUTCMonth() + 1).padStart(2, '0')}/${String(date.getUTCDate()).padStart(2, '0')}`;
+  return escapeHtml(publicationDateKey(value).replaceAll('-', '/'));
 }
 
 function displayName(country) {
@@ -131,7 +126,7 @@ function renderCountryRow(country, tiers, options) {
 
 export function renderStaticFragments(payload, history = null) {
   validatePricePayload(payload);
-  const publicPublishedDate = displayedPublishedDate(history, payload.source.publishedDate);
+  const publicPublishedDate = payload.source.publishedDate;
   const fingerprint = publicPayloadFingerprint(payload);
   const defaultTier = preferredDefaultTier(payload);
   const fxStale = payload.fx.stale === true;
@@ -170,7 +165,7 @@ export function renderStaticFragments(payload, history = null) {
       defaultTierId: defaultTier.id,
       minimumCuesEnabled: true
     })).join('\n'),
-    APPLE_META: `            <span>页面发布日期：<strong id="applePublishedDate">${appleDate(publicPublishedDate)}</strong></span>`,
+    APPLE_META: `            <span>Apple 来源页发布日期：<strong id="applePublishedDate">${appleDate(publicPublishedDate)}</strong></span>`,
     FX_META: `            <span id="fxStatus">${fxStale ? "汇率沿用：" : "汇率更新："}${beijingDateTime(payload.fx.fetchedAt)}</span>`
   };
 }

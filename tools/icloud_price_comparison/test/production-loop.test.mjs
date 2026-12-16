@@ -532,6 +532,7 @@ test('publication date projection follows later validated observations without p
   assert.equal(publicationDateKey(displayedPublishedDate(changed.history)), '2027-02-11');
   assert.equal(publicationDateKey(displayedPublishedDate(dateOnly.history)), '2027-02-11');
   assert.equal(publicationDateKey(dateOnly.prices.source.publishedDate), '2027-02-12');
+  assert.deepEqual(dateOnly.history.markets, changed.history.markets, 'official date changes alone do not create any local-price change event');
   for (const [label, snapshot] of [['initial', first], ['substantive', changed], ['date-only', dateOnly]]) {
     await t.test(label + ' uses the exact committed-page date assertions', () => {
       const html = renderSeoProjection(
@@ -540,7 +541,7 @@ test('publication date projection follows later validated observations without p
       );
       assertStaticPageMatches(html, snapshot.prices, snapshot.history);
       assertSeoProjectionMatches(html, snapshot.prices);
-      assertPublishedDateProjection(html, snapshot.prices, snapshot.history);
+      assertPublishedDateProjection(html, snapshot.prices);
     });
   }
 });

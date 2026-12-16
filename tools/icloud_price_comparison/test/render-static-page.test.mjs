@@ -3,7 +3,6 @@ import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 import { load } from 'cheerio';
 import { assertPublishedDateProjection } from './helpers/published-date-projection.mjs';
-import { displayedPublishedDate } from '../data-contract.js';
 import { assertSeoProjectionMatches, renderSeoProjection } from '../scripts/render-static-page.mjs';
 import {
   assertStaticPageMatches,
@@ -55,10 +54,10 @@ test('committed raw HTML is the deterministic projection of validated prices', a
   assert.deepEqual(JSON.parse($('#icloud-price-data').text()), {
     schemaVersion: 1,
     prices: payload,
-    publishedDate: displayedPublishedDate(history, payload.source.publishedDate)
+    publishedDate: payload.source.publishedDate
   });
   assert.equal($('#resultSummary').text(), `${payload.countries.length} 个地区 · ${preferredDefaultTier(payload).label} 从低到高`);
-  assertPublishedDateProjection(html, payload, history);
+  assertPublishedDateProjection(html, payload);
   assert.equal($('.price-table thead th[aria-sort="ascending"] i[data-lucide="arrow-up"]').length, 1);
   assert.equal($('.price-table thead th[aria-sort="ascending"]').attr('data-tier'), preferredDefaultTier(payload).id);
   assert.equal($(`.price-cell[data-tier="${preferredDefaultTier(payload).id}"].is-active-tier.is-sorted`).length, payload.countries.length);

@@ -909,7 +909,7 @@ test('renders current prices, sorting, and country history in a real browser', {
         const sourceGroups = await page.locator('#sourceLinks .source-group').allInnerTexts();
         assert.match(sourceGroups[0], /价格来源：Apple/);
         assert.match(sourceGroups[0], /页面发布日期：/);
-        assert.match(sourceGroups[0], /查看发布日期记录/);
+        assert.match(sourceGroups[0], /查看变更记录/);
         assert.doesNotMatch(sourceGroups[1], /页面发布日期：/);
         assert.match(sourceGroups[1], /汇率来源：ExchangeRate-API/);
         assert.equal(await page.locator('#sourceLinks svg').count(), 0);
@@ -1092,7 +1092,7 @@ test('renders current prices, sorting, and country history in a real browser', {
         await page.locator('#publishedDateButton').focus();
         await page.locator('#publishedDateButton').click();
         await page.waitForFunction(() => document.querySelector('#publishedDateDialog')?.open === true);
-        assert.equal(await page.getByRole('dialog', { name: 'Apple 页面发布日期记录' }).count(), 1, 'publication-date dialog must have an accessible name');
+        assert.equal(await page.getByRole('dialog', { name: 'Apple 来源页变更记录' }).count(), 1, 'publication-date dialog must have an accessible name');
         assert.equal(await page.locator('#publishedDateDialog .dialog-eyebrow').count(), 0);
         assert.equal(await page.locator('#publishedDateDialog').getByText('数据来源', { exact: true }).count(), 0);
         if (viewport.width <= 1100) {
@@ -1105,7 +1105,7 @@ test('renders current prices, sorting, and country history in a real browser', {
           (await page.locator('#publishedDateRows tr').first().locator('td').first().textContent()).trim(),
           formatUiDate(visiblePublishedDates.at(-1).publishedDate)
         );
-        assert.equal((await page.locator('#applePublishedDate').textContent()).trim(), formatUiDate(visiblePublishedDates.at(-1).publishedDate));
+        assert.equal((await page.locator('#applePublishedDate').textContent()).trim(), formatUiDate(expectedData.source.publishedDate));
         assert.equal(await page.locator('#publishedDateRows tr').filter({ hasText: formatUiDate('2026-09-16') }).count(), 0);
         const septemberRenameRow = page.locator('#publishedDateRows tr').filter({ hasText: formatUiDate('2026-09-15') });
         assert.equal(await septemberRenameRow.count(), 1, 'the September publication evidence row must remain available');
@@ -1485,9 +1485,7 @@ test('keeps current prices usable when optional history data is unavailable or m
   if (!browserConfig) return;
   const expectedData = await readFixture('prices.json');
   const validHistory = await readFixture('history.json');
-  const expectedFrontendPublishedDate = formatUiDate(
-    visiblePublicationEntries(validHistory.sourcePublishedDates).at(-1).publishedDate
-  );
+  const expectedFrontendPublishedDate = formatUiDate(expectedData.source.publishedDate);
   const staleHistory = structuredClone(validHistory);
   staleHistory.sourcePublishedDates = staleHistory.sourcePublishedDates.slice(0, 1);
   const reversedHistory = structuredClone(validHistory);
@@ -1540,7 +1538,7 @@ test('keeps current prices usable when optional history data is unavailable or m
         assert.equal(
           await page.locator('#applePublishedDate').textContent(),
           expectedFrontendPublishedDate,
-          'raw date-only observations must not leak into the frontend when history is unavailable or stale'
+          'the source date remains visible even when its separate change history is unavailable or stale'
         );
         if (scenario.unavailable) {
           await page.locator('#priceRows tr[data-market-id]').first().click();
@@ -3613,7 +3611,7 @@ test('review: unsupported valid tier is canonicalized without rebuilding static 
   } finally { release(); await browser.close(); }
 });
 
-test('review: changed snapshot preserves the last recorded date while history stays deferred', { timeout: 60000 }, async (context) => {
+test('review: changed snapshot displays the verified Apple date while history stays deferred', { timeout: 60000 }, async (context) => {
   const config = await resolveBrowser(context, 'the changed publication-date regression');
   if (!config) return;
   const original = await readFixture('prices.json');
@@ -3644,7 +3642,7 @@ test('review: changed snapshot preserves the last recorded date while history st
     }] }
   });
   validatePriceHistoryConsistency(next, nextHistory);
-  const oldDate = formatUiDate(visiblePublicationEntries(oldHistory.sourcePublishedDates).at(-1).publishedDate);
+  const oldDate = formatUiDate(original.source.publishedDate);
   const nextDate = formatUiDate(next.source.publishedDate);
   const server = await startServer();
   const url = `http://127.0.0.1:${server.address().port}/`;
@@ -3666,10 +3664,10 @@ test('review: changed snapshot preserves the last recorded date while history st
         await waitForSnapshot(page);
         await page.waitForFunction((at) => document.querySelector('#updatedAt')?.textContent === `更新于 ${new Intl.DateTimeFormat('zh-CN', { year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'Asia/Shanghai' }).format(new Date(at))}`, nextAt);
         assert.equal(historyCalls, 0, 'changed prices must not eagerly fetch the history ledger');
-        assert.equal(await page.locator('#applePublishedDate').textContent(), oldDate);
+        assert.equal(await page.locator('#applePublishedDate').textContent(), nextDate);
         await page.locator('#publishedDateButton').click();
-        const expected = unavailable ? oldDate : nextDate;
-        await page.waitForFunction((text) => document.querySelector('#applePublishedDate')?.textContent === text, expected);
+        await page.waitForFunction((text) => document.querySelector('#publishedDateRows')?.textContent.includes(text), unavailable ? '暂时无法读取发布日期记录' : nextDate);
+        assert.equal(await page.locator('#applePublishedDate').textContent(), nextDate);
         assert.equal(historyCalls, 1);
         assert.equal(await page.locator('#searchInput').isEnabled(), true);
         await page.keyboard.press('Escape');
