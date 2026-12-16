@@ -43,6 +43,36 @@ try {
             await context.close();
         }
     }
+    const mixedContext = await browser.newContext();
+    try {
+        const page = await mixedContext.newPage();
+        await page.route('**/*', route => new URL(route.request().url()).origin === new URL(base).origin ? route.continue() : route.abort());
+        await page.addInitScript(() => {
+            window.RTCPeerConnection = undefined;
+            window.webkitRTCPeerConnection = undefined;
+            window.fetch = async url => {
+                const host = new URL(String(url)).hostname;
+                const v6 = '2001:4860:4860::8888';
+                const fixtures = {
+                    'api.ipify.org': { ip: '8.8.8.8' },
+                    'api.ip.sb': { ip: '2606:4700:4700::1111' },
+                    'ipwho.is': { success: true, ip: v6 },
+                    'api6.ipify.org': { ip: v6 }
+                };
+                if (!fixtures[host]) throw new TypeError('Simulated offline provider');
+                return { ok: true, json: async () => fixtures[host] };
+            };
+        });
+        await page.goto(`${base}/tools/myip/`, { waitUntil: 'domcontentloaded' });
+        await page.waitForFunction(() => document.getElementById('international-status').textContent === '已获取');
+        const detail = await page.locator('#international-detail').textContent();
+        assert.match(detail, /IPv4：仅 1 个来源成功/);
+        assert.match(detail, /IPv6：发现 2 个不同出口/);
+    } catch (error) {
+        failures.push(`mixed protocol agreement: ${error.message}`);
+    } finally {
+        await mixedContext.close();
+    }
     // Exercise provider parsing, adoption, final summaries and retry through the real page.
     // Near-prefix controls preserve existing behavior, not a claim of actual routability.
     const addressCases = [

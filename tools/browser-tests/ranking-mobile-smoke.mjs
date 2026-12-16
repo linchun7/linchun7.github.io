@@ -51,6 +51,58 @@ const specs = [
   ['sichuan_private_rank', 'editions', 'companySearch', 'revenueWan', 3],
 ];
 try {
+  // An older edition must round-trip through the public URL, reload and browser history.
+  for (const [slug, yearId, latest, old, label] of [
+    ['bank_rank', 'yearSelect', '2025', '2024', '2024 年'],
+    ['hospital_rank', 'yearSelect', '2023', '2022', '2022 年'],
+    ['chain_rank', 'editions', '2026', '2025', '2025 年版'],
+    ['supermarket_rank', 'editions', '2026', '2025', '2025 年版'],
+  ]) {
+    const page = await browser.newPage();
+    try {
+      const entry = base + '/tools/' + slug + '/';
+      const picker = page.locator('#' + yearId);
+      const heading = page.locator('#workspaceTitle');
+      const waitReady = () => page.locator('#' + yearId + ':enabled').waitFor();
+      await page.goto(entry + '?keep=1');
+      await waitReady();
+      assert.match(await heading.innerText(), new RegExp(latest));
+      await picker.selectOption({ label });
+      assert.match(await heading.innerText(), new RegExp(old));
+      assert.equal(new URL(page.url()).searchParams.get('year'), old);
+      assert.equal(new URL(page.url()).searchParams.get('keep'), '1');
+      await page.goBack();
+      assert.match(await heading.innerText(), new RegExp(latest));
+      await page.goForward();
+      assert.match(await heading.innerText(), new RegExp(old));
+      await page.reload();
+      await waitReady();
+      assert.match(await heading.innerText(), new RegExp(old));
+      await page.goto(entry + '?year=' + old);
+      await waitReady();
+      assert.match(await heading.innerText(), new RegExp(old));
+      await page.goto(entry + '?year=0000');
+      await waitReady();
+      assert.match(await heading.innerText(), new RegExp(latest));
+      if (slug === 'hospital_rank') {
+        await picker.selectOption({ label: '全部年份' });
+        assert.equal(new URL(page.url()).searchParams.get('year'), 'all');
+        await page.reload();
+        await waitReady();
+        assert.equal(await picker.inputValue(), '');
+      }
+      if (slug === 'bank_rank') {
+        const source = page.locator('#rankingSource');
+        assert.equal(await source.getAttribute('href'),
+          'https://www.china-cba.net/Index/show/catid/14/id/45489.html');
+        await picker.selectOption({ label });
+        assert.equal(await source.getAttribute('href'),
+          'https://www.china-cba.net/Index/show/catid/14/id/43906.html');
+      }
+    } finally {
+      await page.close();
+    }
+  }
   // Shared ranking header rollout: test every entry point, with and without full-table mode.
   for (const [slug, yearId] of [...specs, ['broker_rank', 'editions']]) {
     for (const width of [320, 390]) {

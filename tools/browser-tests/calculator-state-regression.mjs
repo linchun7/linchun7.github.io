@@ -59,7 +59,7 @@ const financialCases = [
       changes: [['startDate', '2026-02-01'], ['endDate', '2027-02-01'], ['startNetValue', '2'], ['endNetValue', '1.2'], ['rateType3', '360', 'select']] },
     { tab: 4, fields: { principal3: '1000', depositPeriod: '2', annualRate3: '5' },
       selects: { compoundingFrequency: 'annually', rateType4: '360' },
-      changes: [['principal3', '2000'], ['depositPeriod', '3'], ['annualRate3', '10'], ['compoundingFrequency', 'monthly', 'select'], ['rateType4', '365', 'select']] }
+      changes: [['principal3', '2000'], ['depositPeriod', '3'], ['annualRate3', '10'], ['compoundingFrequency', 'monthly', 'select']] }
 ];
 
 try {
@@ -82,6 +82,23 @@ try {
             });
         }
     }
+
+    await check('financial Enter submits and year basis only invalidates weekly/daily compounding', 'financial_calculator', async page => {
+        await page.click('#tab4');
+        for (const [id, value] of Object.entries(financialCases[3].fields)) await page.fill('#' + id, value);
+        await page.selectOption('#rateType4', '360');
+        await page.press('#annualRate3', 'Enter');
+        const result = page.locator('#result4');
+        assert.match(await result.textContent(), /1,102\.50/);
+        await page.selectOption('#rateType4', '365');
+        assert.match(await result.textContent(), /1,102\.50/);
+        assert.equal(await page.locator('#result4-table tbody tr').count(), 2);
+        await page.selectOption('#compoundingFrequency', 'weekly');
+        await page.press('#annualRate3', 'Enter');
+        assert.notEqual(await result.textContent(), '');
+        await page.selectOption('#rateType4', '360');
+        assert.equal(await result.textContent(), '');
+    });
 
     await check('financial editing one panel preserves another panel result', 'financial_calculator', async page => {
         await page.fill('#principal1', '1000');

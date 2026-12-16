@@ -252,14 +252,17 @@ export async function checkCardInputRecovery(browser, baseUrl, browserName) {
                     assert.equal(await page.locator('#inputField').getAttribute('aria-invalid'), 'true');
                     assert.match(await page.locator('#count').textContent(), /100/);
                 } else {
-                    assert.equal(await page.locator('#validCount').textContent(), '100');
-                    assert.match(await page.locator('#lenWarning').textContent(), /前 100/);
-                    assert.match(await page.locator('#lenWarning').textContent(), /原输入/);
+                    assert.equal(await page.locator('#validCount').textContent(), '101');
+                    assert.match(await page.locator('#lenWarning').textContent(), /超过 100/);
+                    assert.equal(await page.locator('#inputField').getAttribute('aria-invalid'), 'true');
+                    await page.click('#calcBtn');
+                    assert.match(await page.locator('#status-bar').textContent(), /规则过长，未计算/);
+                    assert.equal(await page.locator('.result-row').count(), 0);
                     await page.keyboard.press('Home');
                     await page.keyboard.press('Delete');
                     assert.equal((await page.inputValue('#inputField')).length, 100, 'the original tail was never discarded');
                     assert.equal(await page.locator('#validCount').textContent(), '100');
-                    assert.doesNotMatch(await page.locator('#lenWarning').textContent(), /前 100/);
+                    assert.doesNotMatch(await page.locator('#lenWarning').textContent(), /超过 100/);
                 }
                 await page.fill('#inputField', '７９９２７３９８７１３');
                 assert.equal(await page.inputValue('#inputField'), '７９９２７３９８７１３');

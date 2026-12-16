@@ -92,6 +92,22 @@ try {
     assert.equal(await resultText(page, '#result1'), 'han zi');
     assert.equal(await resultText(page, '#result4'), 'hz');
 
+    await page.fill('#inputInfo', 'A重庆𠮷野1𠮷!');
+    assert.equal(await resultText(page, '#result1'), 'chong qing 𠮷 ye 𠮷');
+    assert.equal(await resultText(page, '#result2'), 'chóng qìng 𠮷 yě 𠮷');
+    assert.equal(await resultText(page, '#result3'), 'chong2 qing4 𠮷 ye3 𠮷');
+    assert.equal(await resultText(page, '#result4'), 'cq𠮷y𠮷');
+    assert.equal(await resultText(page, '#unknownHanNotice'), '未识别读音，已保留原字：𠮷。');
+
+    await page.fill('#inputInfo', '𠮷');
+    assert.equal(await resultText(page, '#result1'), '𠮷');
+    assert.equal(await resultText(page, '#result5'), '未识别到读音');
+    assert.equal(await page.locator('[data-result="result5"]').isDisabled(), true);
+
+    await page.fill('#inputInfo', 'ABC123!');
+    assert.equal(await resultText(page, '#result1'), '未识别到汉字');
+    assert.equal(await resultText(page, '#unknownHanNotice'), '');
+
     await page.fill('#inputInfo', '中文');
     const beforeComposition = await resultText(page, '#result2');
     await page.evaluate(() => {

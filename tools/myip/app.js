@@ -394,9 +394,10 @@
         const relevant = observations.filter((item) => item.family === family);
         if (!relevant.length) return '';
         const unique = new Set(relevant.map((item) => item.ip));
-        if (relevant.length === 1) return '仅 1 个来源成功';
-        if (unique.size === 1) return `${relevant.length} 个来源一致`;
-        return `发现 ${unique.size} 个不同出口`;
+        const sourceCount = new Set(relevant.map((item) => item.sourceId)).size;
+        if (unique.size > 1) return `IPv${family}：发现 ${unique.size} 个不同出口`;
+        if (sourceCount === 1) return `IPv${family}：仅 1 个来源成功`;
+        return `IPv${family}：${sourceCount} 个来源一致`;
     }
 
     function sourceOutcomeStatus(observation, adopted) {
@@ -558,7 +559,7 @@
                     ...(adoptedV6 && adoptedV6 !== adoptedV4 ? [adoptedV6] : []),
                     ...observations.filter((item) => item !== adoptedV4 && item !== adoptedV6)
                 ],
-                detail: joinText([adopted.detail, agreementSummary(observations, adopted.family)])
+                detail: joinText([adopted.detail, agreementSummary(observations, 4), agreementSummary(observations, 6)])
             };
         } else {
             routeResults.international = { status: 'error', observations: [], detail: '国际网站 IP 暂未获取。' };

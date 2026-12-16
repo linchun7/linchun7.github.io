@@ -14,7 +14,7 @@
     <link rel="icon" type="image/png" href="/images/favicon-192x192.png" sizes="192x192">
     <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
     <script data-cfasync="false" src="https://cdn.jsdelivr.net/npm/pinyin-pro@3.29.5/dist/index.js" integrity="sha384-xVOc29fEvSd2kiehn/G68i0AUsGb67RS3xxFcicOrdV+aizdO11IQHvq0VEMprf/" crossorigin="anonymous" defer></script>
-    <script data-cfasync="false" src="app.js?v=b0bd09bf" defer></script>
+    <script data-cfasync="false" src="app.js?v=804382c8" defer></script>
 </head>
 <body>
     <a class="skip-link" href="#main">跳到主要内容</a>
@@ -41,7 +41,7 @@
             <div class="section-heading">
                 <div>
                     <h1 id="input-title">输入汉字</h1>
-                    <p>非中文字符会从拼音结果中移除；多音字结果仅在输入单个汉字时显示。</p>
+                    <p>非汉字不参与转换；未识别读音的汉字保留原字。多音字结果仅在输入单个汉字时显示。</p>
                 </div>
                 <a class="help-link" href="https://www.linchun.com.cn/posts/db7def30.html">使用说明</a>
             </div>
@@ -52,6 +52,7 @@
                 <span class="input-hint">标准拼音使用 ü；数字声调示例：lü3。</span>
                 <button type="button" id="clearBtn" class="secondary-button">清空</button>
             </div>
+            <div id="unknownHanNotice" class="input-hint" role="status"></div>
         </section>
 
         <section class="result-card" aria-labelledby="result-title">
