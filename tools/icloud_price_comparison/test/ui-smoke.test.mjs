@@ -3178,6 +3178,22 @@ test('prioritizes exact market IDs without hiding partial matches and distinguis
     await page.waitForFunction(() => document.querySelector('#priceRows')?.textContent?.includes('澳大利亚'));
     assert.match(await page.locator('#priceRows').innerText(), /澳大利亚/);
 
+    const priceRows = page.locator('#priceRows tr[data-market-id]');
+    const expectIds = async (query, expected) => {
+      await search.fill(query);
+      const targetIds = [...expected].sort();
+      await page.waitForFunction(ids => {
+        const visibleIds = [...document.querySelectorAll('#priceRows tr[data-market-id]')]
+          .map(row => row.dataset.marketId).sort();
+        return JSON.stringify(visibleIds) === JSON.stringify(ids);
+      }, targetIds);
+      assert.deepEqual((await priceRows.evaluateAll(rows => rows.map(row => row.dataset.marketId))).sort(), targetIds);
+    };
+    const prices = await readFixture('prices.json');
+    await expectIds('EUR', prices.countries.filter(country => country.currency === 'EUR').map(country => country.marketId));
+    await expectIds('UK', ['gb']);
+    await expectIds('South Korea', ['kr']);
+
     await search.fill('');
     await page.locator('button[data-sort="country"]').click();
     await page.waitForFunction(() => document.querySelector('.mobile-rank')?.textContent === '序1');
