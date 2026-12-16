@@ -1,14 +1,11 @@
 import assert from 'node:assert/strict';
 import { load } from 'cheerio';
-import { displayedPublishedDate, publicationDateKey } from '../../data-contract.js';
+import { publicationDateKey } from '../../data-contract.js';
 
 // Shared by the committed-page test and synthetic updater regression tests.
-export function assertPublishedDateProjection(html, payload, history) {
+export function assertPublishedDateProjection(html, payload) {
   const $ = load(html);
-  const publishedDate = displayedPublishedDate(history, payload.source.publishedDate);
-  const expectedDate = /^[A-Za-z]+ \d{1,2}, \d{4}$/.test(publishedDate)
-    ? publicationDateKey(publishedDate).replaceAll('-', '/')
-    : publishedDate;
+  const expectedDate = publicationDateKey(payload.source.publishedDate).replaceAll('-', '/');
   assert.equal($('#applePublishedDate').text(), expectedDate);
   assert.equal(
     JSON.parse($('#icloud-price-data').text()).prices.source.publishedDate,

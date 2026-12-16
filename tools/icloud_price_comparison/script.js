@@ -2,7 +2,6 @@ import {
   canonicalTierDefinition,
   MINIMUM_CAUSE_LABELS,
   validateMinimumHistoryPayload,
-  displayedPublishedDate,
   isValidPublishedDate,
   publicationDateKey,
   validatePayload,
@@ -46,7 +45,6 @@ const state = {
   minimumCuesEnabled: true,
   eventsBound: false,
   historyStatus: 'idle',
-  publishedDatePending: false,
   historyRequestId: 0,
   historyPromise: null,
   historyReturnFocus: null,
@@ -353,7 +351,7 @@ function readEmbeddedSnapshot() {
   if (!hasStaticSnapshot || data.generatedAt !== staticSnapshotGeneratedAt) throw new Error('页面价格数据版本不一致');
   if (typeof snapshot.publishedDate !== 'string' || snapshot.publishedDate.length > 100
     || !isValidPublishedDate(snapshot.publishedDate)
-    || publicationDateKey(snapshot.publishedDate) > formatBeijingDate(data.generatedAt)) {
+    || publicationDateKey(snapshot.publishedDate) !== publicationDateKey(data.source.publishedDate)) {
     throw new Error('页面发布日期无效');
   }
   return { data, publishedDate: snapshot.publishedDate };
@@ -1093,17 +1091,8 @@ function createPublishedDateChangesCell(changes, isInitial = false) {
 function renderPublishedDateHistory() {
   if (!state.data || !elements.applePublishedDate) return;
   const entries = getPublishedDateHistory();
-  if (state.history) {
-    const latest = displayedPublishedDate(state.history);
-    if (latest) {
-      elements.applePublishedDate.textContent = formatPublishedDate(latest);
-      state.publishedDatePending = !state.historyCompatible;
-    } else if (state.publishedDatePending && !elements.applePublishedDate.textContent.trim()) {
-      elements.applePublishedDate.textContent = '暂无可展示日期';
-    }
-  } else if (state.publishedDatePending && !elements.applePublishedDate.textContent.trim()) {
-    elements.applePublishedDate.textContent = '—';
-  }
+  // The source-page date belongs to the accepted price snapshot, not to the filtered change log.
+  elements.applePublishedDate.textContent = publicationDateKey(state.data.source.publishedDate).replaceAll('-', '/');
   elements.publishedDateDialogCurrent.textContent = elements.applePublishedDate.textContent || '--';
   elements.publishedDateRows.replaceChildren();
 
@@ -1727,11 +1716,8 @@ function showUnusableDataError() {
 
 function initialize() {
   try {
-    const { data, publishedDate } = readEmbeddedSnapshot();
+    const { data } = readEmbeddedSnapshot();
     validatePriceFreshness(data);
-    // This date comes from the same history projection as the static page, not
-    // the raw Apple date (which can describe a non-substantive source edit).
-    elements.applePublishedDate.textContent = formatPublishedDate(publishedDate);
     if (!state.data && staticDomMatchesPayload(data)) hydrateStaticPriceData(data);
     else applyPriceData(data);
     staticSnapshotDomDowngraded = false;

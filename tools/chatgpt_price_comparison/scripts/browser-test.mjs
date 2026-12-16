@@ -390,8 +390,8 @@ try {
   await settleSearch();
   await clickPlan(defaultPlan);
   if (fullUi) {
-    for (const [query, code] of [['UK', 'GB'], ['Ｓｏｕｔｈ   Ｋｏｒｅａ', 'KR'], ['GBP', 'GB']]) {
-      if (!expected.markets.some(market => market.code === code)) continue;
+    for (const [query, code] of [['UK', 'gb'], ['South Korea', 'kr'], ['Ｓｏｕｔｈ   Ｋｏｒｅａ', 'kr'], ['GBP', 'gb']]) {
+      assert.ok(expected.markets.some(market => market.code === code), 'required fixture market: ' + code);
       await evaluate(`{const searchAliasInput = document.querySelector('#searchInput'); searchAliasInput.value = ${JSON.stringify(query)}; searchAliasInput.dispatchEvent(new Event('input'));}`);
       await settleSearch();
       const found = await evaluate(`[...document.querySelectorAll('#priceRows tr[data-market-id]')].map(row => row.dataset.marketId)`);

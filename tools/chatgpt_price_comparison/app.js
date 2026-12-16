@@ -527,8 +527,8 @@
 
   // Exact English aliases avoid substring hits in other market codes or currencies.
   const marketSearchAliases = new Map([
-    ['uk', 'GB'], ['united kingdom', 'GB'], ['great britain', 'GB'],
-    ['south korea', 'KR'], ['republic of korea', 'KR']
+    ['uk', 'gb'], ['united kingdom', 'gb'], ['great britain', 'gb'],
+    ['south korea', 'kr'], ['republic of korea', 'kr']
   ]);
 
   function sortedMarkets() {
