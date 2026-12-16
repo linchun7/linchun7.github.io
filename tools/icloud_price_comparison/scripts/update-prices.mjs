@@ -9,6 +9,7 @@ import { fileURLToPath } from 'node:url';
 import {
   getMissingExchangeRates,
   parseApplePrices,
+  validateFxDerivedChangeEvidence,
   validatePriceChangeAnomalies,
   validatePrices
 } from './parse-prices.mjs';
@@ -18,6 +19,7 @@ import {
   validatePriceHistoryConsistency,
   validatePricePayload
 } from '../data-contract.js';
+import { snapshotObservations } from './market-evidence.mjs';
 import { describeTriggerSource, formatBeijingDate, resolveTriggerSource } from './run-context.mjs';
 import {
   MARKET_REGISTRY,
@@ -456,7 +458,8 @@ export async function getExchangeRates(previousData, {
   apiKey = process.env.EXCHANGE_RATE_API_KEY,
   requiredCurrencies = [],
   networkBudget = createNetworkBudget(),
-  now = new Date()
+  now = new Date(),
+  validateDerivedCandidate = null
 } = {}) {
   const normalizedApiKey = typeof apiKey === 'string' ? apiKey.trim() : '';
   const sources = [];
@@ -518,6 +521,7 @@ export async function getExchangeRates(previousData, {
         now,
         currentCurrencies: requiredCurrencies
       });
+      validateDerivedCandidate?.(candidate, sanity);
       const fallbackUsed = Boolean(normalizedApiKey && source.sourceMode === 'open-access');
       const fallbackReason = fallbackUsed ? failures[0]?.reason ?? 'request-failed' : null;
       const apiKeyStatus = normalizedApiKey
@@ -1895,7 +1899,7 @@ export function normalizeAppleSnapshotIndex(index) {
       allFiles.add(normalized.dataFile);
       return normalized;
     }).sort((a, b) => a.firstConfirmedDate.localeCompare(b.firstConfirmedDate));
-    const active = normalizedRevisions.at(-1);
+    const active = snapshotObservations({ ...snapshot, revisions: normalizedRevisions }).at(-1);
     if ((snapshot.activeDataFile && snapshot.activeDataFile !== active.dataFile)
       || (snapshot.activeContentHash && snapshot.activeContentHash !== active.contentHash)) {
       throw new Error(`Apple snapshot index has an invalid active revision for ${publishedDate}`);
@@ -2295,7 +2299,7 @@ export async function preflightProductionState({
   return { bootstrap: false, snapshotIndex };
 }
 
-export function buildAppleSnapshotIndex(existing, entry) {
+export function buildAppleSnapshotIndex(existing, entry, { observedAtUtc = null } = {}) {
   const snapshots = Array.isArray(existing?.snapshots) ? existing.snapshots : [];
   const byDate = new Map(snapshots.map((item) => [item.publishedDate, item]));
   const current = byDate.get(entry.publishedDate);
@@ -2310,8 +2314,23 @@ export function buildAppleSnapshotIndex(existing, entry) {
     const revisions = Array.isArray(current.revisions) ? current.revisions : [current];
     const matchingIndex = revisions.findIndex(({ contentHash }) => contentHash === entry.contentHash);
     const nextRevisions = [...revisions];
+    const existingActive = snapshotObservations({ ...current, revisions }).at(-1);
+    if (observedAtUtc && existingActive?.contentHash === entry.contentHash) return existing;
+    // Archival evidence is not a new live activation and must never reorder an
+    // accepted timeline. Unknown content on these dates needs explicit review.
+    if (!observedAtUtc && current.activations) {
+      if (matchingIndex < 0) throw new Error(`APPLE_ARCHIVE_ACTIVATION_REVIEW_REQUIRED: ${entry.publishedDate}`);
+      return existing;
+    }
+    const activations = observedAtUtc && (current.activations || matchingIndex >= 0)
+      ? [
+        ...(current.activations ?? revisions.map(({ contentHash }) => ({ contentHash }))),
+        { contentHash: entry.contentHash, observedAtUtc }
+      ] : null;
     if (matchingIndex < 0) {
       nextRevisions.push(entry);
+    } else if (activations) {
+      // A known blob has become active again; preserve its original evidence.
     } else if (entry.firstConfirmedDate < revisions[matchingIndex].firstConfirmedDate) {
       nextRevisions[matchingIndex] = {
         ...revisions[matchingIndex],
@@ -2327,11 +2346,12 @@ export function buildAppleSnapshotIndex(existing, entry) {
     const orderedRevisions = nextRevisions.sort((a, b) => (
       (a.firstConfirmedDate ?? '').localeCompare(b.firstConfirmedDate ?? '')
     ));
-    const activeRevision = orderedRevisions.at(-1);
+    const activeRevision = snapshotObservations({ ...current, ...(activations ? { activations } : {}), revisions: orderedRevisions }).at(-1);
     byDate.set(entry.publishedDate, {
       ...current,
       activeDataFile: activeRevision.dataFile,
       activeContentHash: activeRevision.contentHash,
+      ...(activations ? { activations } : {}),
       revisions: orderedRevisions
     });
   }
@@ -2343,7 +2363,8 @@ export function buildAppleSnapshotIndex(existing, entry) {
 
 export async function savePublishedAppleSnapshot(_html, parsed, firstConfirmedDate, {
   snapshotsDir = APPLE_SNAPSHOTS_DIR,
-  indexPath = APPLE_SNAPSHOT_INDEX_PATH
+  indexPath = APPLE_SNAPSHOT_INDEX_PATH,
+  observedAtUtc = null
 } = {}) {
   const publishedDate = publicationDateKey(parsed.sourcePublishedDate);
   const contentHash = appleSnapshotContentHash(parsed);
@@ -2352,7 +2373,13 @@ export async function savePublishedAppleSnapshot(_html, parsed, firstConfirmedDa
   const index = normalizeAppleSnapshotIndex(await readJson(indexPath, { schemaVersion: 2, snapshots: [] }));
   const existing = index.snapshots?.find((item) => item.publishedDate === publishedDate);
   const revisions = Array.isArray(existing?.revisions) ? existing.revisions : existing ? [existing] : [];
-  if (revisions.some((revision) => revision.contentHash === contentHash)) return false;
+  const knownRevision = revisions.find((revision) => revision.contentHash === contentHash);
+  if (knownRevision) {
+    if (!observedAtUtc || existing.activeContentHash === contentHash) return false;
+    const activated = normalizeAppleSnapshotIndex(buildAppleSnapshotIndex(index, knownRevision, { observedAtUtc }));
+    await writeJsonAtomic(indexPath, activated);
+    return true;
+  }
   const dataFile = existing ? `${publishedDate}-${contentHash.slice(0, 12)}.json` : `${publishedDate}.json`;
   const entry = buildAppleSnapshotEntry(parsed.sourcePublishedDate, {
     firstConfirmedDate,
@@ -2363,7 +2390,7 @@ export async function savePublishedAppleSnapshot(_html, parsed, firstConfirmedDa
     dataSha256: snapshotFileSha256(normalizedSnapshotText)
   });
   entry.dataFile = dataFile;
-  const updatedIndex = normalizeAppleSnapshotIndex(buildAppleSnapshotIndex(index, entry));
+  const updatedIndex = normalizeAppleSnapshotIndex(buildAppleSnapshotIndex(index, entry, { observedAtUtc }));
   const dataPath = path.join(snapshotsDir, entry.dataFile);
   const createdPaths = [];
   try {
@@ -2576,7 +2603,7 @@ export async function main({
       readJsonWithExistence(runLogPath, { schemaVersion: 1, retention: 90, runs: [] }),
       readJson(namesPath, {})
     ]);
-    await preflightProductionState({
+    const preflight = await preflightProductionState({
       previousDataState,
       previousHistoryState,
       previousRunLogState,
@@ -2711,7 +2738,16 @@ export async function main({
 
   const fx = await getExchangeRates(previousData, {
     requiredCurrencies: [...new Set(parsedCountries.map(({ currency }) => currency))],
-    networkBudget
+    networkBudget,
+    validateDerivedCandidate: (candidate, sanity) => {
+      const candidateCountries = attachDerivedCnyPrices(parsedCountries, { fx: candidate, previousData });
+      validateFxDerivedChangeEvidence(candidateCountries, {
+        previousData,
+        currentRates: candidate.rates,
+        tiers: parsed.tiers,
+        fxSanity: sanity
+      });
+    }
   });
   const fxSanity = fx.sanity;
   for (const warning of fxSanity.warnings) console.warn(warning);
@@ -2761,6 +2797,15 @@ export async function main({
   const generatedAt = finishedAt.toISOString();
   const observedAt = formatBeijingDate(generatedAt);
   assertPublicationDateNotFuture(parsed.sourcePublishedDate, observedAt);
+  const priorPublication = preflight.snapshotIndex?.snapshots.at(-1);
+  if (appleSemanticConfirmed && priorPublication?.publishedDate === publicationDateKey(parsed.sourcePublishedDate)
+    && generatedAt <= previousData.generatedAt) {
+    const hash = appleSnapshotContentHash(parsed);
+    if (hash !== priorPublication.activeContentHash
+      && (priorPublication.activations || priorPublication.revisions.some(({ contentHash }) => contentHash === hash))) {
+      throw new Error('APPLE_SNAPSHOT_ACTIVATION_OUT_OF_ORDER: live activation must follow the previous accepted observation');
+    }
+  }
   const data = {
     schemaVersion: 4,
     generatedAt,
@@ -2843,7 +2888,8 @@ export async function main({
     try {
       await savePublishedAppleSnapshot(html, parsed, observedAt, {
         snapshotsDir,
-        indexPath: snapshotIndexPath
+        indexPath: snapshotIndexPath,
+        observedAtUtc: generatedAt
       });
       // A successful snapshot save (including deduplication) must agree with the whole candidate.
       // Keep this check inside the transaction so a mismatched active revision is rolled back.

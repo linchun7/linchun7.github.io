@@ -2086,7 +2086,7 @@ test('fetches and confirms complete Apple pricing without the 50GB tier', async 
   });
 });
 
-test('rolls back a candidate that disagrees with the active same-date snapshot', async () => {
+test('rejects an out-of-order same-date snapshot reactivation without modifying production', async (t) => {
   const { root, paths } = await createTemporaryProductionPaths();
   try {
     const original = JSON.parse(await readFile(paths.currentDataPath, 'utf8'));
@@ -2105,12 +2105,13 @@ test('rolls back a candidate that disagrees with the active same-date snapshot',
     const before = await Promise.all(productionPaths.map(filePath => readFile(filePath, 'utf8')));
     const snapshotsBefore = await readSnapshotStoreState(paths);
     const evidenceBefore = await Promise.all(snapshotsBefore.files.map(file => readFile(path.join(paths.snapshotsDir, file))));
+    t.mock.timers.enable({ apis: ['Date'], now: new Date(JSON.parse(before[0]).generatedAt) });
     await assert.rejects(
       () => withMockedFetch(
         { html: buildAppleHtml(original), fxPayload },
         () => main({ dryRun: false, paths, stepSummaryPath: null })
       ),
-      /Apple snapshot active revision does not match current prices/
+      /APPLE_SNAPSHOT_ACTIVATION_OUT_OF_ORDER/
     );
     assert.deepEqual(await Promise.all(productionPaths.map(filePath => readFile(filePath, 'utf8'))), before, 'failed candidates must not replace the last complete prices/history/run-log');
     assert.deepEqual(await readSnapshotStoreState(paths), snapshotsBefore);
@@ -2276,6 +2277,75 @@ test('preserves accepted fallback FX beyond the old age boundary', async (t) => 
       }
     }
   } finally { await rm(root, { recursive: true, force: true }); }
+});
+
+test('an old FX baseline cannot approve a large change with identical local prices', async (t) => {
+  const { root, paths } = await createTemporaryProductionPaths();
+  t.after(() => rm(root, { recursive: true, force: true }));
+  const days = 24 * 60 * 60 * 1_000;
+  const { data, fixedNow, previousFxFetchedAt } = await prepareTemporaryFxFallbackTimeline(paths, {
+    nowAfterLatestRunMs: 60_000,
+    previousFxAgeMs: 8 * days
+  });
+  t.mock.timers.enable({ apis: ['Date'], now: fixedNow });
+  const prices = JSON.parse(await readFile(paths.currentDataPath, 'utf8'));
+  const historyBefore = await readFile(paths.historyPath, 'utf8');
+  const rates = compatibleExchangeRates(data);
+  rates.CNY *= 1.5;
+  assert.equal(validateFxSanity(prices, { rates }, { now: fixedNow }).status, 'skipped');
+  const payload = (rates) => ({
+    result: 'success', base_code: 'USD', time_last_update_unix: recentFxTimestamp(), rates
+  });
+
+  await withMockedFetch({ html: buildAppleHtml(data), fxPayload: payload(rates) },
+    () => main({ dryRun: false, paths, stepSummaryPath: null }));
+  const held = JSON.parse(await readFile(paths.currentDataPath, 'utf8'));
+  assert.equal(held.fx.stale, true);
+  assert.equal(held.fx.fetchedAt, previousFxFetchedAt);
+  assert.deepEqual(held.countries.map(({ plans }) => plans), prices.countries.map(({ plans }) => plans));
+  assert.equal(await readFile(paths.historyPath, 'utf8'), historyBefore);
+
+  // An ordinary fresh quote can recover without changing the published raw prices.
+  const recoveredRates = compatibleExchangeRates(data);
+  recoveredRates.CNY *= 1.01;
+  t.mock.timers.setTime(fixedNow.getTime() + 60_000);
+  await withMockedFetch({ html: buildAppleHtml(data), fxPayload: payload(recoveredRates) },
+    () => main({ dryRun: false, paths, stepSummaryPath: null }));
+  const recovered = JSON.parse(await readFile(paths.currentDataPath, 'utf8'));
+  assert.equal(recovered.fx.stale, false);
+  assert.notEqual(recovered.fx.fetchedAt, previousFxFetchedAt);
+  assert.notEqual(recovered.countries.find(({ marketId }) => marketId === 'jp').plans['2TB'].cnyPrice,
+    held.countries.find(({ marketId }) => marketId === 'jp').plans['2TB'].cnyPrice);
+  assert.deepEqual(recovered.countries.map(({ plans }) => Object.values(plans).map(({ price }) => price)),
+    prices.countries.map(({ plans }) => Object.values(plans).map(({ price }) => price)));
+  assert.equal(await readFile(paths.historyPath, 'utf8'), historyBefore);
+});
+
+test('holds the entire artifact when old derived CNY cannot serve a simultaneous reprice', async (t) => {
+  const { root, paths } = await createTemporaryProductionPaths();
+  t.after(() => rm(root, { recursive: true, force: true }));
+  const { data, fixedNow } = await prepareTemporaryFxFallbackTimeline(paths, {
+    nowAfterLatestRunMs: 60_000,
+    previousFxAgeMs: 8 * 24 * 60 * 60 * 1_000
+  });
+  assert.equal(data.fx.rates, undefined, 'test all-or-nothing reuse of published derived prices');
+  t.mock.timers.enable({ apis: ['Date'], now: fixedNow });
+  const source = structuredClone(data);
+  const repriced = source.countries.find(({ marketId }) => marketId === 'bs').plans['50GB'];
+  repriced.price = 1.19;
+  repriced.formattedPrice = '$1.19';
+  const rates = compatibleExchangeRates(data);
+  rates.CNY *= 1.5;
+  const fxPayload = { result: 'success', base_code: 'USD', time_last_update_unix: recentFxTimestamp(), rates };
+  const outputFiles = [paths.currentDataPath, paths.historyPath, paths.runLogPath, paths.snapshotIndexPath];
+  const before = await Promise.all(outputFiles.map((path) => readFile(path, 'utf8')));
+  await assert.rejects(
+    () => withMockedFetch({ html: buildAppleHtml(source), fxPayload },
+      () => main({ dryRun: false, paths, stepSummaryPath: null })),
+    (error) => error.code === 'EXCHANGE_RATE_SOURCES_UNAVAILABLE'
+      && /Cannot reuse 50GB CNY price and rank for Bahamas/.test(error.message)
+  );
+  assert.deepEqual(await Promise.all(outputFiles.map((path) => readFile(path, 'utf8'))), before);
 });
 
 test('publishes with stale previous CNY values when every online FX candidate fails sanity', async (t) => {

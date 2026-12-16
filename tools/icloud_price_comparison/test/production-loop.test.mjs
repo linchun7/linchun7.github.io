@@ -12,7 +12,7 @@ import { assertPublishedDateProjection } from './helpers/published-date-projecti
 import {stagePricePublication} from '../scripts/stage-price-publication.mjs';
 import { parseApplePrices } from '../scripts/parse-prices.mjs';
 import { createPublishedMarketResolver, resolveMarket } from '../scripts/market-registry.mjs';
-import { main, createNetworkBudget, validateAppleMarketRenameReview, getExchangeRates, fetchResource } from '../scripts/update-prices.mjs';
+import { main, createNetworkBudget, validateAppleMarketRenameReview, buildAppleSnapshotIndex, getExchangeRates, fetchResource } from '../scripts/update-prices.mjs';
 import { validateExtractedDataArtifact } from '../scripts/validate-data-artifact.mjs';
 import { emptyMinimumHistory, writeMinimumHistory, updateMinimumHistory } from '../scripts/minimum-history.mjs';
 import { importAppleArchives } from '../scripts/import-apple-archives.mjs';
@@ -146,6 +146,77 @@ test('Bulgaria EUR notice survives the full publication loop without rewriting B
   assert.equal(later.appleRequests, 1, 'identical effective prices continue without re-confirming');
   assert.equal(later.prices.countries.find(({ marketId }) => marketId === 'bg').currency, 'EUR');
   assert.deepEqual(later.history.markets.bg.events, changed.history.markets.bg.events);
+});
+
+test('same-publication A → B → A reactivates identical evidence with exact Beijing-day observations', async (t) => {
+  t.mock.timers.enable({ apis: ['Date'], now: new Date('2026-04-10T12:00:00Z') });
+  const { root, paths, dataDir } = await fixture(t);
+  const initial = canonicalCountries();
+  const other = structuredClone(initial);
+  other.find(({ country }) => country === 'Ivory Coast').prices[0] = 1.29;
+  const published = '2026-04-09';
+  const a = sourceHtml(initial, published);
+  const b = sourceHtml(other, published);
+  const first = await run(t, paths, [a], '2026-04-10T12:00:00Z');
+  const changed = await run(t, paths, [b], '2026-04-10T12:10:00Z');
+  const pathA = path.join(paths.snapshotsDir, first.index.snapshots[0].activeDataFile);
+  const pathB = path.join(paths.snapshotsDir, changed.index.snapshots[0].activeDataFile);
+  const immutable = await Promise.all([readFile(pathA), readFile(pathB)]);
+  const prior = await allBytes(dataDir);
+  await assert.rejects(run(t, paths, [a, b, a], '2026-04-10T12:15:00Z'), /APPLE_CONFIRMATION_UNSTABLE/);
+  assert.deepEqual(await allBytes(dataDir), prior, 'unstable reinstatement must leave all public evidence untouched');
+
+  const restored = await run(t, paths, [a], '2026-04-10T12:20:00Z');
+  assert.equal(restored.appleRequests, 2);
+  const publication = restored.index.snapshots[0];
+  assert.deepEqual(publication.revisions, changed.index.snapshots[0].revisions);
+  assert.equal(publication.activeDataFile, first.index.snapshots[0].activeDataFile);
+  assert.equal(publication.activeContentHash, first.index.snapshots[0].activeContentHash);
+  assert.deepEqual(publication.activations, [
+    { contentHash: first.index.snapshots[0].activeContentHash },
+    { contentHash: changed.index.snapshots[0].activeContentHash },
+    { contentHash: first.index.snapshots[0].activeContentHash, observedAtUtc: '2026-04-10T12:20:00.000Z' }
+  ]);
+  assert.deepEqual(await Promise.all([readFile(pathA), readFile(pathB)]), immutable);
+  assert.deepEqual(restored.history.markets.ci.events.map(({ observedAt, observedAtUtc, plans }) =>
+    [observedAt, observedAtUtc, plans['50GB']]), [
+    ['2026-04-10', '2026-04-10T12:00:00.000Z', .99],
+    ['2026-04-10', '2026-04-10T12:10:00.000Z', 1.29],
+    ['2026-04-10', '2026-04-10T12:20:00.000Z', .99]
+  ]);
+  assert.deepEqual(buildAppleSnapshotIndex(restored.index, publication.revisions[0], {
+    observedAtUtc: '2026-04-10T12:20:00.000Z'
+  }), restored.index, 'same active blob and exact observation is idempotent');
+  const noop = await run(t, paths, [a], '2026-04-10T12:21:00Z');
+  assert.equal(noop.appleRequests, 1);
+  assert.deepEqual(noop.index, restored.index);
+  assert.deepEqual(noop.history, restored.history);
+
+  const archiveDir = path.join(root, 'archive');
+  await mkdir(archiveDir);
+  await writeFile(path.join(archiveDir, 'current.html'), a
+    + '<!-- https://web.archive.org/web/20260410120000/https://support.apple.com/en-us/108047 -->');
+  await importAppleArchives(archiveDir, { ...paths, pricesPath: paths.currentDataPath });
+  await validateExtractedDataArtifact(dataDir);
+  const imported = JSON.parse(await readFile(paths.historyPath));
+  const importedIndex = JSON.parse(await readFile(paths.snapshotIndexPath));
+  assert.deepEqual(imported.markets.ci.events, restored.history.markets.ci.events);
+  assert.deepEqual(importedIndex, restored.index);
+  assert.deepEqual(await Promise.all([readFile(pathA), readFile(pathB)]), immutable);
+  const third = structuredClone(initial);
+  third.find(({ country }) => country === 'Ivory Coast').prices[0] = 1.09;
+  const c = sourceHtml(third, published);
+  await writeFile(path.join(archiveDir, 'unknown.html'), c
+    + '<!-- https://web.archive.org/web/20260410121900/https://support.apple.com/en-us/108047 -->');
+  const afterImport = await allBytes(dataDir);
+  await assert.rejects(importAppleArchives(archiveDir, { ...paths, pricesPath: paths.currentDataPath }),
+    /APPLE_ARCHIVE_ACTIVATION_REVIEW_REQUIRED/);
+  assert.deepEqual(await allBytes(dataDir), afterImport, 'unplaced archive must not mutate evidence');
+  const novel = await run(t, paths, [c], '2026-04-10T12:30:00Z');
+  assert.equal(novel.index.snapshots[0].revisions.length, 3);
+  const accepted = novel.index.snapshots[0].activations.at(-1);
+  assert.equal(accepted.observedAtUtc, '2026-04-10T12:30:00.000Z');
+  assert.equal(novel.index.snapshots[0].activeContentHash, accepted.contentHash);
 });
 
 test('canonical full loop binds live observations, revisions, source aliases and first-published fallback IDs', async (t) => {
