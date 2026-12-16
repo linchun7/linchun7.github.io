@@ -17,7 +17,7 @@ import {
   validatePayload,
   validatePriceHistoryConsistency
 } from '../data-contract.js';
-import { createSnapshotMarketResolver, evidenceDateAnchors } from './market-evidence.mjs';
+import { createSnapshotMarketResolver, evidenceDateAnchors, snapshotObservations } from './market-evidence.mjs';
 
 const ARCHIVE_ROOT = 'tools/icloud_price_comparison/data';
 const REQUIRED_FILES = new Set([
@@ -45,7 +45,8 @@ const SNAPSHOT_TOP_LEVEL_KEYS = new Set(['schemaVersion', 'publishedDate', 'tier
 const SNAPSHOT_TIER_KEYS = new Set(['id', 'label', 'capacityGb']);
 const SNAPSHOT_COUNTRY_KEYS = new Set(['country', 'region', 'currency', 'plans']);
 const SNAPSHOT_INDEX_TOP_LEVEL_KEYS = new Set(['schemaVersion', 'snapshots']);
-const SNAPSHOT_INDEX_ENTRY_KEYS = new Set(['publishedDate', 'activeDataFile', 'activeContentHash', 'revisions']);
+const SNAPSHOT_INDEX_REQUIRED_ENTRY_KEYS = ['publishedDate', 'activeDataFile', 'activeContentHash', 'revisions'];
+const SNAPSHOT_INDEX_ENTRY_KEYS = new Set([...SNAPSHOT_INDEX_REQUIRED_ENTRY_KEYS, 'activations']);
 const SNAPSHOT_INDEX_REVISION_KEYS = new Set(['publishedDate', 'firstConfirmedDate', 'contentHash', 'dataSha256', 'dataFile', 'sourceUrl', 'archiveUrl', 'parser', 'countries', 'pricePoints']);
 const SNAPSHOT_PARSER_VALUES = new Set(['legacy-archive-cross-checked', 'cross-checked', 'document-order', 'apple-markers-fallback']);
 const WAYBACK_APPLE_URL_PATTERN = /^https:\/\/web\.archive\.org\/web\/\d{14}(?:id_)?\/https:\/\/support\.apple\.com\/en-us\/108047$/;
@@ -417,7 +418,7 @@ export function validateHistoryAgainstSnapshotEvidence(history, snapshotIndex, n
   }
 
   for (const snapshot of snapshotIndex.snapshots) {
-    for (const revision of snapshot.revisions) {
+    for (const revision of snapshotObservations(snapshot)) {
       const pricing = normalizedSnapshots.get(revision.dataFile);
       const seenMarketIds = new Map();
       for (const country of pricing.countries) {
@@ -434,6 +435,7 @@ export function validateHistoryAgainstSnapshotEvidence(history, snapshotIndex, n
         const expectedEvents = expectedByMarketId.get(marketId) ?? [];
         const event = {
           observedAtCandidates: evidenceDateAnchors(snapshot, revision),
+          observedAtUtc: revision.observedAtUtc,
           currency: country.currency,
           plans: country.plans
         };
@@ -456,6 +458,7 @@ export function validateHistoryAgainstSnapshotEvidence(history, snapshotIndex, n
       const actual = actualEvents[index];
       const expected = expectedEvents[index];
       if (!expected.observedAtCandidates.includes(actual.observedAt)
+        || (expected.observedAtUtc && actual.observedAtUtc !== expected.observedAtUtc)
         || actual.currency !== expected.currency
         || !samePlans(actual.plans, expected.plans)) {
         fail(`history events do not match snapshot evidence for marketId ${marketId}${sourceNames ? ` (${sourceNames})` : ''}`);
@@ -594,7 +597,7 @@ function validateSnapshotIndex(index) {
   const latestAllowedDate = latestAllowedSnapshotDate();
   for (const snapshot of index.snapshots) {
     const publishedDate = snapshot?.publishedDate;
-    if (!hasExactKeys(snapshot, SNAPSHOT_INDEX_ENTRY_KEYS)
+    if (!hasAllowedKeys(snapshot, SNAPSHOT_INDEX_ENTRY_KEYS, SNAPSHOT_INDEX_REQUIRED_ENTRY_KEYS)
       || !isValidDateOnly(publishedDate)
       || publishedDate <= previousDate
       || dates.has(publishedDate)
@@ -635,7 +638,7 @@ function validateSnapshotIndex(index) {
       hashes.add(revision.contentHash);
       revisions.push(revision);
     }
-    const active = revisions.at(-1);
+    const active = snapshotObservations({ ...snapshot, revisions }).at(-1);
     if (snapshot.activeDataFile !== active.dataFile || snapshot.activeContentHash !== active.contentHash) {
       fail(`snapshot index has an invalid active revision for ${publishedDate}`);
     }

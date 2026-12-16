@@ -685,6 +685,25 @@ test('classifies FX-only anomalies by FX authority instead of Apple confirmation
   assert.ok(warnings.every(({ code }) => code !== 'PRICE_CHANGE_ANOMALY_CONFIRMED'));
 });
 
+test('large FX-only changes fail closed if the particular rate lacks proof', () => {
+  const entry = { marketId: 'example-id', country: 'Example', currency: 'USD', plans: { '50GB': { price: 100 } } };
+  const options = {
+    previousData: { countries: [entry], fx: { rates: { USD: 1, CNY: 4 } } },
+    currentRates: { USD: 1, CNY: 7 },
+    tiers: [{ id: '50GB' }],
+    appleSemanticConfirmed: true
+  };
+  for (const fxSanity of [
+    { status: 'skipped', checks: [] },
+    { status: 'fallback', checks: [] },
+    { status: 'passed', checks: [{ currency: 'EUR', status: 'passed' }] },
+    { status: 'passed', checks: [{ currency: 'USD', status: 'skipped-insufficient-points' }] }
+  ]) {
+    assert.throws(() => validatePriceChangeAnomalies([entry], { ...options, fxSanity }),
+      (error) => error.code === 'FX_SANITY_FAILURE' && error.message.includes('USD FX sanity status'));
+  }
+});
+
 test('requires validated FX authority for suspicious Apple currency changes', () => {
   const previousData = {
     countries: [{ marketId: 'example-id', country: 'Example', currency: 'USD', plans: { '50GB': { price: 10 } } }],

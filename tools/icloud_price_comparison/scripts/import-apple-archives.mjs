@@ -20,7 +20,7 @@ import {
 } from './update-prices.mjs';
 import { formatBeijingDate } from './run-context.mjs';
 import { attachMarketIdentity, normalizedNameKey, resolveMarket, validateMarketIdentityContinuity } from './market-registry.mjs';
-import { createSnapshotMarketResolver, evidenceDateAnchors } from './market-evidence.mjs';
+import { createSnapshotMarketResolver, evidenceDateAnchors, snapshotObservations } from './market-evidence.mjs';
 import { validateHistoryPayload, validatePriceHistoryConsistency } from '../data-contract.js';
 import { getOfficialChineseMarketName } from './country-names.mjs';
 
@@ -214,10 +214,10 @@ function rebuildHistoryFromEvidence(index, snapshots, archives, existingHistory,
       kind: previousActive ? 'change' : 'initial',
       changes: previousActive ? buildSnapshotChanges(previousActive, first.countries, first.tiers) : emptyChanges()
     });
-    for (const revision of publication.revisions) {
+    for (const revision of snapshotObservations(publication)) {
       const parsed = asParsed(snapshots.get(revision.dataFile));
-      const observedAt = imported.has(`${publication.publishedDate}:${revision.contentHash}`)
-        ? publication.publishedDate : revision.firstConfirmedDate;
+      const observedAt = revision.observedAt ?? (imported.has(`${publication.publishedDate}:${revision.contentHash}`)
+        ? publication.publishedDate : revision.firstConfirmedDate);
       for (const country of attachMarketIdentity(parsed.countries, { resolve, chineseNames: names })) {
         const plans = Object.fromEntries(Object.entries(country.plans).map(([tier, plan]) => [tier, plan.price]));
         const last = rebuilt.markets[country.marketId]?.events.at(-1);
@@ -228,13 +228,14 @@ function rebuildHistoryFromEvidence(index, snapshots, archives, existingHistory,
           const offset = consumedEvents.get(country.marketId) ?? 0;
           const match = events.findIndex((event, i) => i >= offset
             && event.currency === country.currency && priceKey(event.plans) === priceKey(plans)
-            && anchors.includes(event.observedAt));
+            && anchors.includes(event.observedAt)
+            && (!revision.observedAtUtc || revision.observedAtUtc === event.observedAtUtc));
           if (match >= 0) {
             retained = events[match];
             consumedEvents.set(country.marketId, match + 1);
           }
         }
-        updateHistory(rebuilt, [country], retained?.observedAt ?? observedAt, parsed.tiers, retained?.observedAtUtc ?? null);
+        updateHistory(rebuilt, [country], retained?.observedAt ?? observedAt, parsed.tiers, retained?.observedAtUtc ?? revision.observedAtUtc ?? null);
       }
     }
     previousActive = asParsed(snapshots.get(publication.activeDataFile));
@@ -267,7 +268,7 @@ function migrateSnapshotIndex(index) {
         const { capturedAtUtc, file, htmlSha256, ...rest } = revision;
         return { ...rest, dataFile, firstConfirmedDate };
       }).sort((a, b) => (a.firstConfirmedDate ?? '').localeCompare(b.firstConfirmedDate ?? ''));
-      const active = revisions.at(-1);
+      const active = snapshotObservations({ ...snapshot, revisions }).at(-1);
       const {
         file,
         dataFile,

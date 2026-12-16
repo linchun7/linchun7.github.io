@@ -714,6 +714,59 @@ function validateCurrentMarketOutliers(countries, tiers, currentRates, threshold
   }
 }
 
+function fxDerivedChangeAnomaly(previousCny, currentCny, thresholds) {
+  const cnyDelta = Math.abs(currentCny - previousCny);
+  const percentageDelta = symmetricPercentageChange(currentCny, previousCny);
+  const fxRelative = thresholds.fxRelative ?? PRICE_CHANGE_THRESHOLDS.fxRelative;
+  const cnyThreshold = Math.max(thresholds.cnyMinimum, previousCny * fxRelative);
+  return percentageDelta >= fxRelative && percentageDelta > 0 && cnyDelta >= cnyThreshold && cnyDelta > 0
+    ? { cnyDelta, percentageDelta, cnyThreshold } : null;
+}
+
+function currencySanityStatus(fxSanity, currency) {
+  return fxSanity?.checks?.find((check) => check.currency === currency)?.status ?? null;
+}
+
+function requireFxDerivedChangeEvidence(fxSanity, entry, tier, anomaly) {
+  const status = currencySanityStatus(fxSanity, entry.currency);
+  if (fxSanity?.status === 'passed' && status === 'passed') return;
+  const { cnyDelta, percentageDelta, cnyThreshold } = anomaly;
+  const error = new Error(`Suspicious FX-derived ${tier.id} CNY change for ${entry.country}: `
+    + `${(percentageDelta * 100).toFixed(1)}%, CNY ${cnyDelta.toFixed(2)}/${cnyThreshold.toFixed(2)}; `
+    + `${entry.currency} FX sanity status ${status ?? 'missing'} (overall ${fxSanity?.status ?? 'missing'})`);
+  error.code = 'FX_SANITY_FAILURE';
+  throw error;
+}
+
+// Reject an unproven large FX-only change at source selection, so another FX
+// candidate or the existing last-good fallback can still be used.
+export function validateFxDerivedChangeEvidence(countries, {
+  previousData,
+  currentRates,
+  tiers = TIERS,
+  thresholds = PRICE_CHANGE_THRESHOLDS,
+  fxSanity = null
+} = {}) {
+  const previousByMarket = new Map((previousData?.countries ?? []).map(
+    (entry) => [entry.marketId ?? entry.country, entry]
+  ));
+  for (const entry of countries) {
+    if (fxSanity?.status === 'passed' && currencySanityStatus(fxSanity, entry.currency) === 'passed') continue;
+    const previous = previousByMarket.get(entry.marketId ?? entry.country);
+    if (!previous || previous.currency !== entry.currency) continue;
+    for (const tier of tiers) {
+      const currentPlan = entry.plans[tier.id];
+      const previousPlan = previous.plans[tier.id];
+      if (!currentPlan || !previousPlan || currentPlan.price !== previousPlan.price) continue;
+      const previousCny = planCnyPrice(previousPlan, previous.currency, previousData.fx?.rates);
+      const currentCny = planCnyPrice(currentPlan, entry.currency, currentRates);
+      if (previousCny == null || currentCny == null) continue; // The final value validator owns missing-data errors.
+      const anomaly = fxDerivedChangeAnomaly(previousCny, currentCny, thresholds);
+      if (anomaly) requireFxDerivedChangeEvidence(fxSanity, entry, tier, anomaly);
+    }
+  }
+}
+
 export function validatePriceChangeAnomalies(countries, {
   previousData,
   currentRates,
@@ -738,10 +791,6 @@ export function validatePriceChangeAnomalies(countries, {
       ...(fxSanityStatus ? { currency: entry.currency, fxSanityStatus } : {})
     });
   };
-  const currencySanityStatus = (currency) => (
-    fxSanity?.checks?.find((check) => check.currency === currency)?.status ?? null
-  );
-
   for (const entry of countries) {
     const previous = previousByCountry.get(entry.marketId ?? entry.country);
     if (!previous) continue;
@@ -766,19 +815,14 @@ export function validatePriceChangeAnomalies(countries, {
       }
 
       if (!currencyChanged && currentPlan.price === previousPlan.price) {
-        const cnyDelta = Math.abs(currentCnyAtCurrentRate - previousCnyAtPreviousRate);
-        const percentageDelta = symmetricPercentageChange(currentCnyAtCurrentRate, previousCnyAtPreviousRate);
-        const fxRelative = thresholds.fxRelative ?? PRICE_CHANGE_THRESHOLDS.fxRelative;
-        const cnyThreshold = Math.max(thresholds.cnyMinimum, previousCnyAtPreviousRate * fxRelative);
-        if (percentageDelta >= fxRelative && percentageDelta > 0 && cnyDelta >= cnyThreshold && cnyDelta > 0) {
-          const message = `Suspicious FX-derived ${tier.id} CNY change for ${entry.country}: `
-            + `${(percentageDelta * 100).toFixed(1)}%, CNY ${cnyDelta.toFixed(2)}/${cnyThreshold.toFixed(2)}`;
-          if (!fxSanity) throw new Error(message);
+        const anomaly = fxDerivedChangeAnomaly(previousCnyAtPreviousRate, currentCnyAtCurrentRate, thresholds);
+        if (anomaly) {
+          requireFxDerivedChangeEvidence(fxSanity, entry, tier, anomaly);
           warningFor('FX_DERIVED_CHANGE_ANOMALY_ACCEPTED', {
             type: 'fx-derived-cny', entry, previous, tier,
             previousValue: previousCnyAtPreviousRate,
             currentValue: currentCnyAtCurrentRate,
-            fxSanityStatus: currencySanityStatus(entry.currency) ?? fxSanity.status
+            fxSanityStatus: 'passed'
           });
         }
         continue;
@@ -801,7 +845,7 @@ export function validatePriceChangeAnomalies(countries, {
           const message = `Suspicious combined ${tier.id} price change for ${entry.country}: `
             + `${previous.currency} to ${entry.currency}, ${(percentageDelta * 100).toFixed(1)}%, `
             + `CNY ${cnyDelta.toFixed(2)}/${Math.max(fixedRateThreshold, marketAdjustedThreshold).toFixed(2)}`;
-          const fxSanityStatus = entry.currency === 'CNY' ? 'not-required-cny' : currencySanityStatus(entry.currency);
+          const fxSanityStatus = entry.currency === 'CNY' ? 'not-required-cny' : currencySanityStatus(fxSanity, entry.currency);
           if (!appleSemanticConfirmed) throw new Error(message);
           if (entry.currency !== 'CNY' && fxSanityStatus !== 'passed') {
             const error = new Error(`CURRENCY_CHANGE_VALUE_REVIEW_REQUIRED: ${message}; FX sanity status ${fxSanityStatus ?? 'missing'}`);
