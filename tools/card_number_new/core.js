@@ -27,12 +27,12 @@
 
         for (const char of normalized) {
             if (/[a-zA-Z0-9*]/.test(char)) {
-                if (symbolCount >= maxLength) {
+                symbolCount++;
+                if (symbolCount > maxLength) {
                     truncated = true;
                     continue;
                 }
                 output += char;
-                symbolCount++;
                 continue;
             }
 

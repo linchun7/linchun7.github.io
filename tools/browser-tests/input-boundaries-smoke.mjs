@@ -68,7 +68,7 @@ try {
             window.__conversionCalls = 0;
             Nzh.cn.toMoney = () => { window.__conversionCalls++; return 'converted'; };
         });
-        for (const input of ['1e1000000000', '1e-1000000000', '9'.repeat(2001)]) {
+        for (const input of ['1e1000000000', '1e-1000000000', '9'.repeat(2001), '1e16', '1e20', '1e100', '-10000000000000000']) {
             await page.fill('#inputmoney', input);
             assert.equal(await page.locator('#result1').evaluate(el => el.classList.contains('error')), true, input.slice(0, 40));
         }

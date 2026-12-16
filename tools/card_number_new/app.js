@@ -85,7 +85,6 @@ function readCurrentRule(announce = true) {
         if (normalized.removedChars.length > 0) {
             notices.push(`计算时忽略不支持字符：${summarizeRemovedChars(normalized.removedChars)}`);
         }
-        if (normalized.truncated) notices.push(`最多使用前 ${MAX_PATTERN_LENGTH} 个有效位计算，原输入保留`);
         if (notices.length > 0) showToast(notices.join('；'));
     }
 
@@ -97,7 +96,7 @@ function updateLengthWarning(normalized = readCurrentRule(false)) {
     ui.validCount.textContent = length;
 
     if (normalized.truncated) {
-        ui.lenWarning.textContent = `仅按前 ${MAX_PATTERN_LENGTH} 个有效位计算，原输入已保留`;
+        ui.lenWarning.textContent = `超过 ${MAX_PATTERN_LENGTH} 个有效位，不计算；请缩短后重试`;
         ui.lenWarning.hidden = false;
     } else if (length > 0 && length < 12) {
         ui.lenWarning.textContent = '少于常见的 12–19 位';
@@ -304,6 +303,12 @@ function startCalculation() {
     currentPattern = normalized.value.replace(/\s/g, '');
     resetCalculationOutput();
 
+    if (normalized.truncated) {
+        rejectOverlengthRule();
+        ui.input.focus();
+        return;
+    }
+
     if (currentPattern.length === 0) {
         ui.resultContent.innerHTML = '<div class="empty-placeholder error-copy">请先输入包含数字、字母或 * 号的卡号规则。</div>';
         ui.input.classList.add('input-error');
@@ -367,6 +372,7 @@ ui.stopBtn.addEventListener('click', () => {
 });
 
 ui.clearBtn.addEventListener('click', () => {
+    ruleWasOverlength = false;
     invalidatePendingCopy();
     if (worker) {
         worker.terminate();
@@ -466,12 +472,29 @@ ui.copyPageBtn.addEventListener('click', async () => {
     if (isCurrent()) showToast(copied ? `成功复制本页 ${currentData.length} 条数据` : '复制失败，请重试');
 });
 
+function rejectOverlengthRule() {
+    invalidatePendingCopy();
+    currentPattern = '';
+    resetCalculationOutput();
+    ui.input.classList.add('input-error');
+    ui.input.setAttribute('aria-invalid', 'true');
+    ui.resultContent.innerHTML = '<div class="empty-placeholder error-copy">请缩短规则后再计算。</div>';
+    setStatus('规则过长，未计算', 'error');
+}
+
 let composing = false;
+let ruleWasOverlength = false;
 function handleRuleInput() {
     ui.input.classList.remove('input-error');
     ui.input.setAttribute('aria-invalid', 'false');
     const normalized = readCurrentRule(true);
     updateLengthWarning(normalized);
+    if (normalized.truncated) rejectOverlengthRule();
+    else if (ruleWasOverlength) {
+        ui.statusBar.hidden = true;
+        ui.resultContent.innerHTML = '<div class="empty-placeholder">请点击「生成卡号」开始计算。</div>';
+    }
+    ruleWasOverlength = normalized.truncated;
 }
 ui.input.addEventListener('compositionstart', () => { composing = true; });
 ui.input.addEventListener('compositionend', () => {
