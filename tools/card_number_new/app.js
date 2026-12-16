@@ -122,7 +122,7 @@ function updateLengthWarning(normalized = readCurrentRule(false)) {
         ui.lenWarning.textContent = `超过 ${MAX_PATTERN_LENGTH} 位，请至少删掉 ${length - MAX_PATTERN_LENGTH} 位。`;
         ui.lenWarning.hidden = false;
     } else if (length > 0 && (length < 12 || length > 19)) {
-        ui.lenWarning.textContent = '卡号通常有 12–19 位，其他长度也能生成。';
+        ui.lenWarning.textContent = '常见卡号为 12–19 位，仍可生成。';
         ui.lenWarning.hidden = false;
     } else {
         ui.lenWarning.textContent = '';
@@ -335,7 +335,7 @@ function startCalculation() {
     if (normalized.truncated || !rule.input) {
         ui.input.setAttribute('aria-invalid', 'true');
         if (!normalized.truncated) {
-            ui.lenWarning.textContent = '请输入数字、星号或英文字母，也可以点「填入示例」。';
+            ui.lenWarning.textContent = '请输入卡号格式，或点「填入示例」。';
             ui.lenWarning.hidden = false;
         }
         setStatus(ui.lenWarning.textContent, 'error');

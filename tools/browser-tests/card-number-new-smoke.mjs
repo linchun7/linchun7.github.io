@@ -76,7 +76,7 @@ try {
     assert.match(help, /12\*\*.*后两位不限.*1206、1222/);
     assert.match(help, /12aa.*后两位相同.*1222、1255/);
     assert.match(help, /不分大小写/);
-    assert.match(help, /无法确认卡号是否真实/);
+    assert.match(help, /通过校验不代表卡号真实存在/);
     await page.click('#toggleAdvBtn');
     assert.equal(await page.isVisible('#advPanel'), true);
     assert.match(await page.innerText('#advPanel'), /选中不想用的数字/);

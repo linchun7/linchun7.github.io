@@ -13,7 +13,7 @@
     <link rel="icon" type="image/png" href="/images/favicon-192x192.png" sizes="192x192">
     <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
     <script data-cfasync="false" src="core.js?v=91a0cab3a1" defer></script>
-    <script data-cfasync="false" src="app.js?v=43f2f4782d" defer></script>
+    <script data-cfasync="false" src="app.js?v=5750f9243b" defer></script>
 </head>
 <body>
     <a class="skip-link" href="#main">跳到主要内容</a>
@@ -86,12 +86,12 @@
                     <button type="button" id="stopBtn" class="danger-button" hidden>停止</button>
                 </div>
                 <div id="helpPanel" hidden>
-                    <p>想保留的数字直接填，其他位置用星号或字母。</p>
-                    <p><code>12<span class="star">**</span></code>　后两位不限，如 1206、1222。</p>
-                    <p><code>12<span class="letter">aa</span></code>　后两位相同，如 1222、1255。</p>
+                    <p>数字直接填，空位用星号或英文字母。</p>
+                    <p><code>12<span class="star">**</span></code> 后两位不限，如 1206、1222</p>
+                    <p><code>12<span class="letter">aa</span></code> 后两位相同，如 1222、1255</p>
                     <p>想让哪几位相同，就填同一个字母。可以隔开写，不分大小写。</p>
-                    <p>最多填 100 位，空格不算。全角也可以。</p>
-                    <p>只显示通过校验的组合，无法确认卡号是否真实存在。</p>
+                    <p>最多 100 位，空格不算，支持全角。</p>
+                    <p>通过校验不代表卡号真实存在。</p>
                 </div>
             </section>
 
@@ -112,7 +112,7 @@
                     </div>
                     <div id="status-bar" role="status" aria-live="polite" hidden></div>
                     <div id="staleNotice" role="status" hidden>
-                        <span>下面还是上次的结果，点「重新生成」更新。<span id="previousRule"></span></span>
+                        <span>内容已修改，下方是上次的结果。<span id="previousRule"></span></span>
                         <button type="button" class="text-button" id="refreshBtn">重新生成</button>
                     </div>
                     <div id="exportStatus" hidden>
@@ -120,7 +120,7 @@
                         <progress id="exportProgress" max="100" value="0"></progress>
                         <button type="button" class="text-button" id="cancelExport">取消导出</button>
                     </div>
-                    <p id="copyHint" hidden>点一行只复制数字，复制整页会保留空格和标签。</p>
+                    <p id="copyHint" hidden>点一行只复制数字，整页保留空格和标签。</p>
                 </div>
                 <nav id="pagination" class="pagination" aria-label="结果分页" hidden>
                     <span id="pageRange"></span>
