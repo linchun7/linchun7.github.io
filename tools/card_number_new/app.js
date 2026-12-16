@@ -38,7 +38,7 @@ const ui = {
     expectedCount: byId('expectedCount'),
     validCount: byId('validCount'),
     lenWarning: byId('lenWarning'),
-    spacingHint: byId('spacingHint'),
+    calcLabel: byId('calcLabel'),
     pagination: byId('pagination'),
     pageInput: byId('pageInput'),
     totalPages: byId('totalPages'),
@@ -67,8 +67,10 @@ const ui = {
     staleNotice: byId('staleNotice'),
     previousRule: byId('previousRule'),
     refreshBtn: byId('refreshBtn'),
-    welcome: byId('welcome'),
-    themeMode: byId('themeMode'),
+    shell: byId('calculator'),
+    resultPanel: byId('resultPanel'),
+    helpBtn: byId('helpBtn'),
+    helpPanel: byId('helpPanel'),
     exportStatus: byId('exportStatus'),
     exportProgress: byId('exportProgress'),
     exportLabel: byId('exportLabel'),
@@ -76,21 +78,6 @@ const ui = {
 };
 const filters = Array.from(ui.advPanel.querySelectorAll('input'));
 const digits = Array.from({ length: 10 }, (_, i) => i);
-const themeQuery = window.matchMedia('(prefers-color-scheme: dark)');
-function applyTheme() {
-    const mode = ui.themeMode.value;
-    document.documentElement.dataset.theme = mode === 'auto' ? (themeQuery.matches ? 'dark' : 'light') : mode;
-}
-try {
-    const preferred = localStorage.getItem('card-rule-theme');
-    if (preferred === 'dark' || preferred === 'light') ui.themeMode.value = preferred;
-} catch {}
-ui.themeMode.addEventListener('change', () => {
-    applyTheme();
-    try { localStorage.setItem('card-rule-theme', ui.themeMode.value); } catch {}
-});
-themeQuery.addEventListener('change', applyTheme);
-applyTheme();
 
 function invalidatePendingCopy() {
     copyRevision += 1;
@@ -107,6 +94,7 @@ function showToast(message) {
 }
 
 function setStatus(message, type = 'success') {
+    ui.resultPanel.hidden = false;
     ui.statusBar.className = `status-pill status-${type}`;
     ui.statusBar.textContent = message;
     ui.statusBar.hidden = false;
@@ -134,10 +122,9 @@ function readCurrentRule(announce = true) {
 function updateLengthWarning(normalized = readCurrentRule(false)) {
     const length = normalized.symbolCount;
     ui.validCount.textContent = length;
-    ui.spacingHint.hidden = length > 0 && (length < 12 || length > 19);
 
     if (normalized.truncated) {
-        ui.lenWarning.textContent = `超过 ${MAX_PATTERN_LENGTH} 个有效位，不计算；请缩短后重试`;
+        ui.lenWarning.textContent = `超过 ${MAX_PATTERN_LENGTH} 个有效位，请缩短后重试`;
         ui.lenWarning.hidden = false;
     } else if (length > 0 && length < 12) {
         ui.lenWarning.textContent = '少于常见的 12–19 位';
@@ -176,7 +163,7 @@ function updateDraft(rule = readRule()) {
     ui.staleNotice.hidden = !changed;
     ui.previousRule.textContent = changed
         ? '上次规则 ' + snapshot.input + (snapshot.hasVariables ? ' · ' + snapshot.summary : '') : '';
-    ui.calcBtn.textContent = changed ? '重新生成' : '生成结果';
+    ui.calcLabel.textContent = changed ? '重新生成' : '生成结果';
     ui.statusBar.hidden = (changed && downloadMode === 'complete') || !ui.statusBar.textContent;
     ui.copyLabel.textContent = changed ? '复制上次结果' : '复制本页';
     updateActions();
@@ -217,10 +204,13 @@ ui.resetFilters.addEventListener('click', () => {
     clearFilters();
     updateDraft();
 });
-ui.toggleAdvBtn.addEventListener('click', () => {
-    ui.advPanel.hidden = !ui.advPanel.hidden;
-    ui.toggleAdvBtn.setAttribute('aria-expanded', String(!ui.advPanel.hidden));
-});
+function setDisclosure(button, panel, open) {
+    panel.hidden = !open;
+    button.setAttribute('aria-expanded', String(open));
+}
+for (const [button, panel] of [[ui.toggleAdvBtn, ui.advPanel], [ui.helpBtn, ui.helpPanel]]) {
+    button.addEventListener('click', () => setDisclosure(button, panel, panel.hidden));
+}
 ui.exampleBtn.addEventListener('click', () => {
     ui.input.value = '0000 1357 **aa bbbb';
     handleRuleInput();
@@ -301,10 +291,11 @@ function resetOutput() {
     ui.resultContent.replaceChildren();
     ui.statusBar.hidden = true;
     ui.statusBar.textContent = '';
-    ui.welcome.hidden = false;
+    ui.resultPanel.hidden = true;
+    ui.shell.dataset.view = 'start';
     ui.staleNotice.hidden = true;
     ui.previousRule.textContent = '';
-    ui.calcBtn.textContent = '生成结果';
+    ui.calcLabel.textContent = '生成结果';
     setRunning(false);
     updatePaginationUI();
 }
@@ -331,6 +322,8 @@ function finishCalculation(reason, message) {
         setStatus(reason === 'stop' ? '已停止' + suffix : '计算失败：' + message + suffix,
             reason === 'stop' ? 'warning' : 'error');
     }
+    // Up to four rows are shorter than the form. Only a longer list needs a second column.
+    ui.shell.dataset.view = results.length > 4 ? 'list' : results.length ? 'summary' : 'start';
     ui.count.textContent = formatIntegerString(availableCount);
     if (results.length) renderPage();
     setRunning(false);
@@ -340,15 +333,19 @@ function finishCalculation(reason, message) {
 
 function startCalculation() {
     if (isRunning || composing) return;
+    const previousView = ui.shell.dataset.view;
     resetOutput();
     const normalized = readCurrentRule();
     const rule = readRule(normalized);
     updateLengthWarning(normalized);
-    ui.welcome.hidden = true;
     ui.input.setAttribute('aria-invalid', 'false');
     if (normalized.truncated || !rule.input) {
         ui.input.setAttribute('aria-invalid', 'true');
-        setStatus(normalized.truncated ? '规则过长，未计算' : '请输入包含数字、字母或星号的规则。', 'error');
+        if (!normalized.truncated) {
+            ui.lenWarning.textContent = '请输入包含数字、字母或星号的规则。';
+            ui.lenWarning.hidden = false;
+        }
+        setStatus(normalized.truncated ? '规则过长，未计算' : ui.lenWarning.textContent, 'error');
         ui.input.focus();
         return;
     }
@@ -357,6 +354,8 @@ function startCalculation() {
         return;
     }
 
+    // Avoid shifting the form twice when recomputing an existing result.
+    ui.shell.dataset.view = previousView;
     snapshot = rule;
     setRunning(true);
     setStatus('正在计算…', 'running');
@@ -401,6 +400,8 @@ ui.clearBtn.addEventListener('click', () => {
     ui.input.value = '';
     ui.input.setAttribute('aria-invalid', 'false');
     clearFilters();
+    setDisclosure(ui.toggleAdvBtn, ui.advPanel, false);
+    setDisclosure(ui.helpBtn, ui.helpPanel, false);
     updateLengthWarning();
     updateDraft();
     ui.input.focus();
@@ -473,7 +474,6 @@ function handleRuleInput() {
     ui.input.setAttribute('aria-invalid', String(normalized.truncated));
     if (normalized.truncated) {
         resetOutput();
-        ui.welcome.hidden = true;
         setStatus('规则过长，未计算', 'error');
     } else if (ruleWasOverlength || (!snapshot && !isRunning && !ui.statusBar.hidden)) {
         resetOutput();
