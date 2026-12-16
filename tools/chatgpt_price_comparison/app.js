@@ -525,9 +525,18 @@
     return td;
   }
 
+  // Exact English aliases avoid substring hits in other market codes or currencies.
+  const marketSearchAliases = new Map([
+    ['uk', 'gb'], ['united kingdom', 'gb'], ['great britain', 'gb'],
+    ['south korea', 'kr'], ['republic of korea', 'kr']
+  ]);
+
   function sortedMarkets() {
-    const query = state.query.normalize('NFKC').trim().toLowerCase();
-    const markets = state.data.markets.filter((m) => !query || `${m.name} ${m.code} ${m.currency || ''}`.normalize('NFKC').toLowerCase().includes(query));
+    const query = state.query.normalize('NFKC').trim().toLowerCase().replace(/\s+/g, ' ');
+    const alias = marketSearchAliases.get(query);
+    const markets = state.data.markets.filter((m) => !query || (alias
+      ? m.code === alias
+      : `${m.name} ${m.code} ${m.currency || ''}`.normalize('NFKC').toLowerCase().includes(query)));
     // Resolve each market once, rather than scanning offers and parsing dates
     // twice for every comparison performed by Array.sort.
     const values = state.sortKey === 'plan'
