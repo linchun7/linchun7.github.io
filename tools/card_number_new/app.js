@@ -48,7 +48,7 @@ const ui = {
     downloadBtn: byId('downloadBtn'),
     downloadLabel: byId('downloadLabel'),
     copyPageBtn: byId('copyPageBtn'),
-    copyLabel: byId('copyLabel'),
+    countLead: byId('countLead'),
     countUnit: byId('countUnit'),
     toggleAdvBtn: byId('toggleAdvBtn'),
     advPanel: byId('advPanel'),
@@ -108,14 +108,9 @@ function summarizeRemovedChars(chars) {
 function readCurrentRule(announce = true) {
     const normalized = normalizeRuleInput(ui.input.value, MAX_PATTERN_LENGTH);
 
-    if (announce) {
-        const notices = [];
-        if (normalized.removedChars.length > 0) {
-            notices.push(`计算时忽略不支持字符：${summarizeRemovedChars(normalized.removedChars)}`);
-        }
-        if (notices.length > 0) showToast(notices.join('；'));
+    if (announce && normalized.removedChars.length) {
+        showToast(`生成时会跳过${summarizeRemovedChars(normalized.removedChars)}。`);
     }
-
     return normalized;
 }
 
@@ -124,13 +119,10 @@ function updateLengthWarning(normalized = readCurrentRule(false)) {
     ui.validCount.textContent = length;
 
     if (normalized.truncated) {
-        ui.lenWarning.textContent = `超过 ${MAX_PATTERN_LENGTH} 个有效位，请缩短后重试`;
+        ui.lenWarning.textContent = `超过 ${MAX_PATTERN_LENGTH} 位，请至少删掉 ${length - MAX_PATTERN_LENGTH} 位。`;
         ui.lenWarning.hidden = false;
-    } else if (length > 0 && length < 12) {
-        ui.lenWarning.textContent = '少于常见的 12–19 位';
-        ui.lenWarning.hidden = false;
-    } else if (length > 19) {
-        ui.lenWarning.textContent = '超出常见的 12–19 位';
+    } else if (length > 0 && (length < 12 || length > 19)) {
+        ui.lenWarning.textContent = '常见卡号为 12–19 位，仍可生成。';
         ui.lenWarning.hidden = false;
     } else {
         ui.lenWarning.textContent = '';
@@ -145,7 +137,7 @@ function readRule(normalized = readCurrentRule(false)) {
         && !(ui.excludeOdd.checked && digit % 2 === 1)
         && !(ui.excludeEven.checked && digit % 2 === 0));
     const excludedDigits = digits.filter(digit => !validDigits.includes(digit));
-    const summary = excludedDigits.length ? '排除 ' + excludedDigits.join('、') : '未排除数字';
+    const summary = excludedDigits.length ? '排除 ' + excludedDigits.join('、') : '不限';
     // Renaming a letter consistently does not change the visible results.
     const names = new Map();
     const key = input.replace(/[a-z]/g, ch => {
@@ -162,10 +154,9 @@ function updateDraft(rule = readRule()) {
     const changed = snapshot !== null && snapshot.signature !== rule.signature && !isRunning;
     ui.staleNotice.hidden = !changed;
     ui.previousRule.textContent = changed
-        ? '上次规则 ' + snapshot.input + (snapshot.hasVariables ? ' · ' + snapshot.summary : '') : '';
+        ? '上次填写 ' + snapshot.input + (snapshot.hasVariables && snapshot.validDigits.length < 10 ? ' · ' + snapshot.summary : '') : '';
     ui.calcLabel.textContent = changed ? '重新生成' : '生成结果';
     ui.statusBar.hidden = (changed && downloadMode === 'complete') || !ui.statusBar.textContent;
-    ui.copyLabel.textContent = changed ? '复制上次结果' : '复制本页';
     updateActions();
 }
 
@@ -176,9 +167,9 @@ function updateActions() {
     ui.downloadBtn.hidden = !hasPage || Boolean(exportWorker);
     ui.exportStatus.hidden = !exportWorker;
     const label = downloadMode === 'partial' ? '导出部分结果'
-        : downloadMode === 'retained' ? '导出前 100 万条' : '导出 CSV';
+        : downloadMode === 'retained' ? '导出前 100 万条' : '导出表格';
     ui.downloadLabel.textContent = !ui.staleNotice.hidden && downloadMode === 'complete' ? '导出上次结果' : label;
-    ui.downloadBtn.title = '导出 ' + formatIntegerString(availableCount) + ' 条 CSV，含分组和特征标签';
+    ui.downloadBtn.title = '导出 ' + formatIntegerString(availableCount) + ' 条到 CSV 表格，保留空格和标签';
 }
 
 function setRunning(running) {
@@ -223,17 +214,18 @@ function showTotal(value) {
     ui.emptyTitle.hidden = !ui.totalStat.hidden;
     ui.expandCount.hidden = !large;
     ui.expandCount.setAttribute('aria-expanded', 'false');
-    ui.expandCount.textContent = '查看精确总数';
+    ui.expandCount.textContent = '查看完整数字';
     ui.exactCount.hidden = true;
     ui.exactCount.textContent = large ? formatIntegerString(value) : '';
-    ui.expectedCount.textContent = large ? value.length + ' 位数' : formatIntegerString(value);
-    ui.countUnit.hidden = large;
+    ui.countLead.textContent = large ? '总数有' : '共';
+    ui.expectedCount.textContent = large ? value.length : formatIntegerString(value);
+    ui.countUnit.textContent = large ? ' 位' : ' 条';
 }
 
 ui.expandCount.addEventListener('click', () => {
     ui.exactCount.hidden = !ui.exactCount.hidden;
     ui.expandCount.setAttribute('aria-expanded', String(!ui.exactCount.hidden));
-    ui.expandCount.textContent = ui.exactCount.hidden ? '查看精确总数' : '收起精确总数';
+    ui.expandCount.textContent = ui.exactCount.hidden ? '查看完整数字' : '收起';
 });
 
 // A text run for fixed digits and one span per colored run within a group.
@@ -262,7 +254,7 @@ function renderRow(number, index, runs) {
         + '" title="' + feature.title + '">' + feature.label + '</span>').join('');
     const label = '复制卡号 ' + formatNumber(number) + (tags ? '，' + getFeatureLabels(features).join('，') : '');
     return '<button type="button" class="result-row" data-clipboard="' + number
-        + '" title="复制纯数字" aria-label="' + label + '"><span class="row-index" aria-hidden="true">'
+        + '" title="只复制数字" aria-label="' + label + '"><span class="row-index" aria-hidden="true">'
         + index + '</span><span class="row-body"><span class="number-part">' + body + '</span>'
         + (tags ? '<span class="tag-part">' + tags + '</span>' : '') + '</span>'
         + '<svg aria-hidden="true"><use href="#icon-copy"/></svg></button>';
@@ -300,7 +292,7 @@ function resetOutput() {
     updatePaginationUI();
 }
 
-function finishCalculation(reason, message) {
+function finishCalculation(reason) {
     if (worker) worker.terminate();
     worker = null;
     if (reason === 'done') {
@@ -308,9 +300,12 @@ function finishCalculation(reason, message) {
         availableCount = total > BigInt(MAX_RESULTS) ? MAX_RESULTS : Number(total);
         downloadMode = total > BigInt(MAX_RESULTS) ? 'retained' : 'complete';
         if (!availableCount) {
-            setStatus('计算完成，没有符合条件的结果。请检查规则或放宽筛选。', 'warning');
+            const hint = !snapshot.hasVariables ? '这个号码没通过校验，请核对数字。'
+                : snapshot.validDigits.length < 10 ? '没找到匹配的号码，试试少排除几个数字。'
+                : '没找到匹配的号码，试试把其中一位改成星号。';
+            setStatus(hint, 'warning');
         } else if (downloadMode === 'retained') {
-            setStatus('结果较多，仅生成前 1,000,000 条供浏览和导出。', 'warning');
+            setStatus('结果较多，只能查看和导出前 100 万条。', 'warning');
         } else {
             setStatus('计算完成');
         }
@@ -318,9 +313,9 @@ function finishCalculation(reason, message) {
         availableCount = results.length;
         downloadMode = availableCount ? 'partial' : 'complete';
         if (!availableCount) snapshot = null;
-        const suffix = availableCount ? '，仅保留已生成的 ' + availableCount + ' 条' : '，请重试';
-        setStatus(reason === 'stop' ? '已停止' + suffix : '计算失败：' + message + suffix,
-            reason === 'stop' ? 'warning' : 'error');
+        const kept = availableCount ? '已保留前 ' + availableCount + ' 条。' : '';
+        if (reason === 'stop') setStatus('已停止生成。' + kept, 'warning');
+        else setStatus('计算失败。' + kept + '请再试一次。', 'error');
     }
     ui.shell.dataset.view = results.length ? 'results' : 'start';
     ui.count.textContent = formatIntegerString(availableCount);
@@ -340,21 +335,21 @@ function startCalculation() {
     if (normalized.truncated || !rule.input) {
         ui.input.setAttribute('aria-invalid', 'true');
         if (!normalized.truncated) {
-            ui.lenWarning.textContent = '请输入包含数字、字母或星号的规则。';
+            ui.lenWarning.textContent = '请输入卡号格式，或点「填入示例」。';
             ui.lenWarning.hidden = false;
         }
-        setStatus(normalized.truncated ? '规则过长，未计算' : ui.lenWarning.textContent, 'error');
+        setStatus(ui.lenWarning.textContent, 'error');
         ui.input.focus();
         return;
     }
     if (rule.hasVariables && !rule.validDigits.length) {
-        setStatus('全部数字都被排除了，请放宽筛选条件。', 'error');
+        setStatus('所有数字都被排除了。请至少留一个，或点「重置筛选」。', 'error');
         return;
     }
 
     snapshot = rule;
     setRunning(true);
-    setStatus('正在计算…', 'running');
+    setStatus('正在生成…', 'running');
     try {
         const instance = new Worker('worker.js?v=' + ASSET_VERSION);
         worker = instance;
@@ -369,20 +364,20 @@ function startCalculation() {
             } else if (data.type === 'done') {
                 finishCalculation('done');
             } else if (data.type === 'error') {
-                finishCalculation('error', data.message || '后台计算异常');
+                finishCalculation('error');
             }
         };
         instance.onerror = event => {
             if (worker !== instance) return;
             event.preventDefault();
-            finishCalculation('error', event.message || '无法启动后台计算');
+            finishCalculation('error');
         };
         instance.onmessageerror = () => {
-            if (worker === instance) finishCalculation('error', '无法读取后台结果');
+            if (worker === instance) finishCalculation('error');
         };
         instance.postMessage({ type: 'start', input: rule.input, validDigits: rule.validDigits, limit: pageSize });
-    } catch (error) {
-        finishCalculation('error', error.message || '无法启动后台计算');
+    } catch {
+        finishCalculation('error');
     }
 }
 
@@ -441,7 +436,7 @@ async function copyResultRow(row) {
     const isCurrent = () => id === copyRevision;
     const text = row.getAttribute('data-clipboard');
     const copied = await copyText(text, isCurrent);
-    if (isCurrent()) showToast(copied ? '复制成功，已复制纯数字' : '复制失败，请手动选择号码');
+    if (isCurrent()) showToast(copied ? '已复制号码，不含空格' : '复制失败，请重试');
 }
 
 ui.resultContent.addEventListener('click', (event) => {
@@ -461,7 +456,7 @@ ui.copyPageBtn.addEventListener('click', async () => {
         return tags.length > 0 ? `${formatted}  [${tags.join(', ')}]` : formatted;
     }).join('\n');
     const copied = await copyText(content, isCurrent);
-    if (isCurrent()) showToast(copied ? `成功复制本页 ${currentData.length} 条数据` : '复制失败，请重试');
+    if (isCurrent()) showToast(copied ? `已复制本页 ${currentData.length} 条` : '复制失败，请重试');
 });
 
 function handleRuleInput() {
@@ -470,7 +465,7 @@ function handleRuleInput() {
     ui.input.setAttribute('aria-invalid', String(normalized.truncated));
     if (normalized.truncated) {
         resetOutput();
-        setStatus('规则过长，未计算', 'error');
+        setStatus(ui.lenWarning.textContent, 'error');
     } else if (ruleWasOverlength || (!snapshot && !isRunning && !ui.statusBar.hidden)) {
         resetOutput();
     }
@@ -591,7 +586,7 @@ ui.cancelExport.addEventListener('click', () => {
 
 function exportFailed() {
     cancelExport();
-    showToast('导出失败，请重试或缩小结果范围。');
+    showToast('导出失败，请重试或用筛选减少结果。');
 }
 
 ui.downloadBtn.addEventListener('click', () => {

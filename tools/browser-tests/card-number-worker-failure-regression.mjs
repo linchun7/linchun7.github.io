@@ -52,6 +52,7 @@ try {
             await page.fill('#inputField', '7992739871*');
             await page.click('#calcBtn');
             await page.waitForFunction(() => document.getElementById('status-bar').textContent.includes('计算失败'));
+            assert.equal(await page.textContent('#status-bar'), '计算失败。请再试一次。');
             assert.equal(await page.locator('#expectedCount').textContent(), mode === 'meta-error' ? '1' : '—');
             assert.equal(await page.locator('#resultCount').textContent(), '0');
             assert.equal(await page.locator('#inputField').isDisabled(), false);
