@@ -68,18 +68,20 @@ try {
         assert.ok(info.formWidth <= 720 && info.formBottom <= height && info.footerAtBottom, 'compact initial form at ' + width);
         assert.equal(await page.isVisible('#resultPanel'), false);
     }
-    assert.match(await page.innerText('#ruleHint'), /任意一个数字[\s\S]*两个相同的数字/);
-    assert.equal((await page.innerText('#helpBtn')).trim(), '怎么填');
+    assert.match(await page.innerText('#ruleHint'), /这一位不限[\s\S]*这两位相同/);
+    assert.equal((await page.innerText('#helpBtn')).trim(), '规则说明');
+    assert.equal(await page.innerText('#toggleAdvLabel'), '高级筛选');
     await page.click('#helpBtn');
     assert.equal(await page.getAttribute('#helpBtn', 'aria-expanded'), 'true');
     const help = await page.innerText('#helpPanel');
     assert.match(help, /12\*\*.*后两位不限.*1206、1222/);
     assert.match(help, /12aa.*后两位相同.*1222、1255/);
+    assert.match(help, /a1A.*首尾相同.*414、919/);
     assert.match(help, /不分大小写/);
     assert.match(help, /通过校验不代表卡号真实存在/);
     await page.click('#toggleAdvBtn');
     assert.equal(await page.isVisible('#advPanel'), true);
-    assert.match(await page.innerText('#advPanel'), /选中不想用的数字/);
+    assert.match(await page.innerText('#advPanel'), /选择要排除的数字/);
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1), true);
     await page.click('#clearBtn');
     assert.equal(await page.isVisible('#advPanel'), false);
@@ -128,6 +130,12 @@ try {
     const shortResult = await page.locator('#resultPanel').boundingBox();
     assert.ok(shortResult.y >= shortForm.y + shortForm.height);
     assert.ok(Math.abs(shortForm.x - shortResult.x) < 1 && Math.abs(shortForm.width - shortResult.width) < 1);
+
+    await page.click('#clearBtn');
+    await page.fill('#inputField', 'a1A');
+    await page.click('#calcBtn');
+    await waitForDone(page);
+    assert.deepEqual(await page.locator('.number-part').allTextContents(), ['414', '919']);
 
     await page.click('#clearBtn');
     await page.fill('#inputField', '12**');

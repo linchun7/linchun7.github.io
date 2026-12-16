@@ -45,18 +45,18 @@
                     <span id="fieldCount" class="counter"><span id="validCount">0</span> 位</span>
                 </label>
                 <div class="rule-hint" id="ruleHint">
-                    <span><b class="star">*</b> 任意一个数字</span>
-                    <span><b class="letter">aa</b> 两个相同的数字</span>
-                    <span class="spacing-hint">空格不算位数</span>
+                    <span><b class="star">*</b> 这一位不限</span>
+                    <span><b class="letter">aa</b> 这两位相同</span>
+                    <span class="spacing-hint">空格只用于分组</span>
                 </div>
                 <p id="lenWarning" class="length-warning" hidden></p>
                 <button type="button" id="toggleAdvBtn" class="filter-button" aria-expanded="false" aria-controls="advPanel">
                     <svg aria-hidden="true"><use href="#icon-filter"/></svg>
-                    <span id="toggleAdvLabel">数字筛选</span>
+                    <span id="toggleAdvLabel">高级筛选</span>
                     <span id="filterSummary">不限</span><span class="chevron" aria-hidden="true"></span>
                 </button>
                 <div id="advPanel" class="advanced-panel" hidden>
-                    <div class="filter-caption"><span>选中不想用的数字</span><button type="button" id="resetFilters" class="text-button">重置筛选</button></div>
+                    <div class="filter-caption"><span>选择要排除的数字</span><button type="button" id="resetFilters" class="text-button">重置筛选</button></div>
                     <div id="numberCheckboxes" class="checkbox-grid" role="group" aria-label="排除指定数字">
                         <label><input type="checkbox" value="0"><span>0</span></label>
                         <label><input type="checkbox" value="1"><span>1</span></label>
@@ -73,11 +73,11 @@
                         <label><input type="checkbox" id="excludeOdd">排除奇数</label>
                         <label><input type="checkbox" id="excludeEven">排除偶数</label>
                     </div>
-                    <p>只影响星号和字母，你填的数字不变。</p>
+                    <p>只筛选星号和字母，已填的数字不变。</p>
                 </div>
                 <div class="form-actions">
                     <button type="button" id="helpBtn" class="text-button" aria-controls="helpPanel" aria-expanded="false">
-                        <svg aria-hidden="true"><use href="#icon-help"/></svg>怎么填
+                        <svg aria-hidden="true"><use href="#icon-help"/></svg>规则说明
                     </button>
                     <button type="button" id="clearBtn">清空</button>
                     <button type="button" id="calcBtn" class="primary-button">
@@ -86,11 +86,13 @@
                     <button type="button" id="stopBtn" class="danger-button" hidden>停止</button>
                 </div>
                 <div id="helpPanel" hidden>
-                    <p>数字直接填，空位用星号或英文字母。</p>
+                    <p>数字原样保留，一个星号占一位。</p>
+                    <p>想让几位相同，就用同一个字母。</p>
                     <p><code>12<span class="star">**</span></code> 后两位不限，如 1206、1222</p>
                     <p><code>12<span class="letter">aa</span></code> 后两位相同，如 1222、1255</p>
-                    <p>想让哪几位相同，就填同一个字母。可以隔开写，不分大小写。</p>
-                    <p>最多 100 位，空格不算，支持全角。</p>
+                    <p><code><span class="letter">a</span>1<span class="letter">A</span></code> 首尾相同，如 414、919</p>
+                    <p>字母不分大小写，空格不占位。</p>
+                    <p>支持全角输入，最多 100 位。</p>
                     <p>通过校验不代表卡号真实存在。</p>
                 </div>
             </section>
@@ -112,7 +114,7 @@
                     </div>
                     <div id="status-bar" role="status" aria-live="polite" hidden></div>
                     <div id="staleNotice" role="status" hidden>
-                        <span>内容已修改，下方是上次的结果。<span id="previousRule"></span></span>
+                        <span>条件已更改，仍显示上次的结果。<span id="previousRule"></span></span>
                         <button type="button" class="text-button" id="refreshBtn">重新生成</button>
                     </div>
                     <div id="exportStatus" hidden>
@@ -120,7 +122,7 @@
                         <progress id="exportProgress" max="100" value="0"></progress>
                         <button type="button" class="text-button" id="cancelExport">取消导出</button>
                     </div>
-                    <p id="copyHint" hidden>点一行只复制数字，整页保留空格和标签。</p>
+                    <p id="copyHint" hidden>点号码只复制数字，整页保留空格和标签。</p>
                 </div>
                 <nav id="pagination" class="pagination" aria-label="结果分页" hidden>
                     <span id="pageRange"></span>
