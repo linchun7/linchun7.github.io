@@ -36,7 +36,7 @@ try {
         const response = await page.goto(baseUrl + '/tools/card_number_new/', { waitUntil: 'load' });
         assert.equal(response.status(), 200);
         await calculate(page, scenario === 'normal-warning' ? '6222****?' : '6222****');
-        if (scenario === 'normal-warning') assert.match(await page.locator('#toast').textContent(), /生成时会跳过“\?”/, 'starting calculation preserves new input-normalization feedback');
+        if (scenario === 'normal-warning') assert.match(await page.locator('#toast').textContent(), /已忽略不支持的字符“\?”/, 'starting calculation preserves new input-normalization feedback');
         assert.equal(await page.locator('.result-row').count(), 200, 'bounded first page ready');
         const selector = mode === 'row' ? '.result-row:first-child' : '#copyPageBtn';
         await page.evaluate(() => {

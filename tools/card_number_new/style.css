@@ -101,7 +101,6 @@ h1 {gap:12px}
 #helpBtn {margin-right:auto;font-size:14px;color:var(--muted);font-weight:500}
 #helpBtn[aria-expanded=true] {color:var(--blue)}
 #helpPanel {margin-top:18px;padding:16px;background:var(--soft);border-radius:10px;line-height:1.7}
-#helpPanel code {font:600 15px var(--mono);color:var(--ink)}
 #helpPanel p + p {margin-top:6px}
 #clearBtn {min-width:84px}
 #calcBtn,#stopBtn {min-width:152px;gap:10px}
