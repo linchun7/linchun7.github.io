@@ -79,12 +79,13 @@ try {
         assert.ok(info.formWidth <= 720 && info.formBottom <= height && info.footerAtBottom, 'compact initial form at ' + width);
         assert.equal(await page.isVisible('#resultPanel'), false);
     }
-    assert.match(await page.innerText('#ruleHint'), /单个数字（0–9）[\s\S]*两位数字相同/);
+    assert.match(await page.innerText('#ruleHint'), /任意数字（0–9）[\s\S]*同字母，同数字/);
     assert.equal((await page.innerText('#helpBtn')).trim(), '规则说明');
     assert.equal(await page.innerText('#toggleAdvLabel'), '高级筛选');
     await page.click('#helpBtn');
     assert.equal(await page.getAttribute('#helpBtn', 'aria-expanded'), 'true');
     const help = await page.innerText('#helpPanel');
+    assert.match(help, /A 和 a/);
     assert.equal(await page.locator('#helpPanel p').count(), 3);
     assert.match(help, /数字固定.*星号独立匹配.*相同字母代表相同数字/);
     assert.match(help, /全角输入.*不分大小写.*100 位.*不含空格/);
