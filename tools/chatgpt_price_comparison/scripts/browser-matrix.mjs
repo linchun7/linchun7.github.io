@@ -715,6 +715,18 @@ try {
   await page.goto(url, { waitUntil: 'domcontentloaded' });
   await page.waitForFunction(() => document.querySelector('#minimumHistoryButton')?.disabled === false);
 
+  // This matrix serves the complete committed page, unlike the compact future-plan fixture.
+  const aliasSearch = page.locator('#searchInput');
+  for (const [query, code] of [['UK', 'gb'], ['South Korea', 'kr'], ['Ｓｏｕｔｈ   Ｋｏｒｅａ', 'kr'], ['GBP', 'gb']]) {
+    await aliasSearch.fill(query);
+    await page.waitForFunction(code => {
+      const rows = document.querySelectorAll('#priceRows tr[data-market-id]');
+      return rows.length === 1 && rows[0].dataset.marketId === code;
+    }, code);
+  }
+  await aliasSearch.fill('');
+  await page.waitForFunction(() => document.querySelectorAll('#priceRows tr[data-market-id]').length > 1);
+
   assert.equal(await page.locator('#overviewTitle').textContent(), '各套餐全球最低价');
   assert.equal(await page.locator('#priceWorkspace .workspace-heading h2').textContent(), '全球 ChatGPT App Store 标价');
 
