@@ -23,7 +23,7 @@ const pageSize = 200;
 const MAX_PATTERN_LENGTH = 100;
 const MAX_RAW_RULE_LENGTH = 8192;
 const MAX_RESULTS = 1_000_000;
-const ASSET_VERSION = '2dfeef84b3';
+const ASSET_VERSION = '882b227868';
 const {
     analyzeCardFeatures, formatIntegerString, formatNumber, getFeatureLabels,
     normalizeRuleInput, calculate, csvRows, CSV_HEADER
