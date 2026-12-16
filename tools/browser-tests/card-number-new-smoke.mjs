@@ -159,8 +159,18 @@ try {
         return !el.dispatchEvent(event);
     }), true, 'oversized paste is blocked before modifying the field');
     assert.equal(await ruleInput.inputValue(), '7992 739871* A');
+    // fill() selects the entire draft before inserting; a rejected insertion
+    // preserves that selection rather than moving the caret.
     await ruleInput.fill(' '.repeat(9000));
-    assert.equal(await ruleInput.inputValue(), '7992 739871* A', 'oversized input fallback restores the entire last draft');
+    assert.equal(await ruleInput.inputValue(), '7992 739871* A', 'oversized insertion retains the entire last draft');
+    // Test fallback separately: composition/autofill can deliver an input
+    // event after an oversized value has already reached the control.
+    await ruleInput.evaluate(el => {
+        el.value = ' '.repeat(9000);
+        el.dispatchEvent(new InputEvent('input', { bubbles: true, inputType: 'insertReplacementText' }));
+    });
+    assert.equal(await ruleInput.inputValue(), '7992 739871* A', 'noncancelable input restores the last draft');
+    assert.equal(await ruleInput.evaluate(el => el.selectionStart), '7992 739871* A'.length);
     await ruleInput.press('Backspace');
     await ruleInput.press('Backspace');
     assert.equal(await ruleInput.inputValue(), '7992 739871*');
