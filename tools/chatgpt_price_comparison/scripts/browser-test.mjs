@@ -389,6 +389,17 @@ try {
   await evaluate(`delete globalThis.__countrySearchHeaders; document.querySelector('#searchInput').value='';document.querySelector('#searchInput').dispatchEvent(new Event('input'));`);
   await settleSearch();
   await clickPlan(defaultPlan);
+  if (fullUi) {
+    for (const [query, code] of [['UK', 'GB'], ['Ｓｏｕｔｈ   Ｋｏｒｅａ', 'KR'], ['GBP', 'GB']]) {
+      if (!expected.markets.some(market => market.code === code)) continue;
+      await evaluate(`{const searchAliasInput = document.querySelector('#searchInput'); searchAliasInput.value = ${JSON.stringify(query)}; searchAliasInput.dispatchEvent(new Event('input'));}`);
+      await settleSearch();
+      const found = await evaluate(`[...document.querySelectorAll('#priceRows tr[data-market-id]')].map(row => row.dataset.marketId)`);
+      assert.deepEqual(found, [code], 'search: ' + query);
+    }
+    await evaluate(`document.querySelector('#searchInput').value='';document.querySelector('#searchInput').dispatchEvent(new Event('input'));`);
+    await settleSearch();
+  }
   await evaluate(`globalThis.__chatgptHeaderNodes = [...document.querySelectorAll('.price-table thead th')]; document.querySelector('#searchInput').focus();`);
   await evaluate(`document.querySelector('#searchInput').value=${JSON.stringify(sampleMarket.name)};document.querySelector('#searchInput').dispatchEvent(new Event('input'))`);
   await settleSearch();
