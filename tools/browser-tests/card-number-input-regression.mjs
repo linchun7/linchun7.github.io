@@ -48,7 +48,7 @@ try {
         await page.keyboard.press('Backspace');
         assert.equal(await page.inputValue('#inputField'), '7992 398 713');
     });
-    await check('raw full-width input and repeated spaces use the normalized calculation', async page => {
+    await check('full-width input and repeated spaces are normalized before calculation', async page => {
         await page.fill('#inputField', '７９９２　　７３９８　７１３');
         assert.equal(await page.inputValue('#inputField'), '７９９２　　７３９８　７１３');
         assert.equal(await page.locator('#validCount').textContent(), '11');
