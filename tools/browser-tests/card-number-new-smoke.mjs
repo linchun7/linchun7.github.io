@@ -58,6 +58,8 @@ try {
     const screens = [[1536, 864], [1366, 900], [961, 768], [960, 768], [768, 1024], [390, 844], [320, 640]];
     for (const [width, height] of screens) {
         await page.setViewportSize({ width, height });
+        assert.equal(await page.isVisible('#helpPanel'), true, 'rules visible on first load at ' + width);
+        await page.click('#helpBtn');
         initial.set(width, await formGeometry(page));
         const info = await page.evaluate(() => {
             const rect = s => document.querySelector(s).getBoundingClientRect();
@@ -78,11 +80,16 @@ try {
         assert.ok(info.centered && info.aligned && info.noOverflow && info.actionsFit, 'form layout at ' + width);
         assert.ok(info.formWidth <= 720 && info.formBottom <= height && info.footerAtBottom, 'compact initial form at ' + width);
         assert.equal(await page.isVisible('#resultPanel'), false);
+        await page.click('#helpBtn');
     }
     assert.match(await page.innerText('#ruleHint'), /任意数字（0–9）[\s\S]*同字母，同数字/);
     assert.equal((await page.innerText('#helpBtn')).trim(), '规则说明');
     assert.equal(await page.innerText('#toggleAdvLabel'), '高级筛选');
-    await page.click('#helpBtn');
+    assert.equal(await page.getAttribute('#helpBtn', 'aria-expanded'), 'true');
+    await page.focus('#helpBtn');
+    await page.keyboard.press('Enter');
+    assert.equal(await page.getAttribute('#helpBtn', 'aria-expanded'), 'false');
+    await page.keyboard.press('Space');
     assert.equal(await page.getAttribute('#helpBtn', 'aria-expanded'), 'true');
     const help = await page.innerText('#helpPanel');
     assert.equal(await page.locator('#helpPanel p').count(), 3);
@@ -100,8 +107,10 @@ try {
     assert.equal(await page.isVisible('#helpPanel'), false);
     assert.equal(await page.innerText('#rule-title'), '卡号规则');
     assert.equal(await page.locator('#exampleBtn').count(), 0);
+    await page.click('#helpBtn');
     await page.fill('#inputField', ' ');
     await page.click('#calcBtn');
+    assert.equal(await page.isVisible('#helpPanel'), true, 'invalid input leaves open rules visible');
     assert.equal(await page.innerText('#lenWarning'), '请至少输入一位数字、星号或字母。');
     assert.equal(await page.getAttribute('#inputField', 'aria-invalid'), 'true');
     await page.fill('#inputField', '0'.repeat(101));
@@ -359,8 +368,14 @@ try {
     await page.click('#clearBtn');
     assert.equal(await page.inputValue('#inputField'), '');
     const beforeExample = await formGeometry(page);
-    await page.click('#calcBtn');
+    await page.click('#helpBtn');
+    await page.locator('#inputField').press('Enter');
     await waitForDone(page);
+    assert.equal(await page.getAttribute('#helpBtn', 'aria-expanded'), 'false');
+    assert.equal(await page.isVisible('#helpPanel'), false);
+    await page.click('#helpBtn');
+    assert.equal(await page.isVisible('#helpPanel'), true, 'rules can be reopened after generating');
+    await page.click('#helpBtn');
     assert.equal(await page.textContent('#expectedCount'), '1,000');
     assert.equal(await page.innerText('#totalStat'), '示例 · 1,000 条');
     assert.equal(await page.inputValue('#inputField'), '', 'example does not enter the editable field');

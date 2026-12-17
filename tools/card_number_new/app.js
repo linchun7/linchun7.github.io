@@ -406,6 +406,7 @@ function startCalculation() {
             if (worker === instance) finishCalculation('error');
         };
         instance.postMessage({ type: 'start', input: rule.input, validDigits: rule.validDigits, limit: pageSize });
+        setDisclosure(ui.helpBtn, ui.helpPanel, false);
     } catch {
         finishCalculation('error');
     }
