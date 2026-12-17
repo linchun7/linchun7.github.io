@@ -103,7 +103,7 @@ h1 {gap:12px}
 .form-actions button {min-height:46px;font-size:15px}
 #helpBtn {margin-right:auto;font-size:14px;color:var(--muted);font-weight:500}
 #helpBtn[aria-expanded=true] {color:var(--blue)}
-#helpPanel {margin-top:18px;padding:16px;background:var(--soft);border-radius:10px;line-height:1.7}
+#helpPanel {margin-top:14px;padding:12px 0 2px;border-top:1px solid var(--row-line);line-height:1.7}
 #helpPanel p + p {margin-top:6px}
 #clearBtn {min-width:84px}
 #calcBtn,#stopBtn {min-width:152px;gap:10px}
@@ -193,7 +193,7 @@ h1 {gap:12px}
     .form-actions {padding-top:14px;gap:8px}
     .form-actions button {min-height:44px;font-size:14px;padding-inline:10px}
     #helpBtn {padding:0;gap:4px}
-    #helpPanel {margin-top:12px;padding:12px}
+    #helpPanel {margin-top:10px;padding-top:9px}
     #clearBtn {min-width:60px}
     #calcBtn,#stopBtn {min-width:116px;gap:6px}
     .result-heading {padding:12px 14px;gap:4px 10px}
