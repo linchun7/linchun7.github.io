@@ -8,12 +8,12 @@
     <meta property="og:title" content="银行卡号规则计算器（新版）">
     <meta property="og:description" content="按指定规则生成通过校验的卡号组合，支持数字筛选、批量复制和 CSV 导出。">
     <title>银行卡号规则计算器（新版）</title>
-    <link rel="stylesheet" href="style.css?v=249b7361bf">
+    <link rel="stylesheet" href="style.css?v=56d874efc0">
     <link rel="shortcut icon" href="/images/favicon.ico">
     <link rel="icon" type="image/png" href="/images/favicon-192x192.png" sizes="192x192">
     <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
     <script data-cfasync="false" src="core.js?v=af7c0e821f" defer></script>
-    <script data-cfasync="false" src="app.js?v=14efea1188" defer></script>
+    <script data-cfasync="false" src="app.js?v=5af99b77db" defer></script>
 </head>
 <body>
     <a class="skip-link" href="#main">跳到主要内容</a>
@@ -51,11 +51,12 @@
                     <span class="spacing-hint" id="spacingHint">空格不计入位数</span>
                 </div>
                 <p id="lenWarning" class="length-warning" aria-live="polite" hidden></p>
-                <button type="button" id="toggleAdvBtn" class="filter-button" aria-expanded="false" aria-controls="advPanel">
+                <button type="button" id="toggleAdvBtn" class="filter-button" aria-describedby="filterWarning" aria-expanded="false" aria-controls="advPanel">
                     <svg aria-hidden="true"><use href="#icon-filter"/></svg>
                     <span id="toggleAdvLabel">高级筛选</span>
                     <span id="filterSummary">不限</span><span class="chevron" aria-hidden="true"></span>
                 </button>
+                <p id="filterWarning" class="length-warning" aria-live="polite" hidden></p>
                 <div id="advPanel" class="advanced-panel" hidden>
                     <div class="filter-caption"><span>排除指定数字</span><button type="button" id="resetFilters" class="text-button">重置筛选</button></div>
                     <div id="numberCheckboxes" class="checkbox-grid" role="group" aria-label="排除指定数字">
@@ -87,8 +88,10 @@
                     <button type="button" id="stopBtn" class="danger-button" hidden>停止</button>
                 </div>
                 <div id="helpPanel">
-                    <p>数字原样保留；* 代表任意一位数字；同一字母代表同一数字。</p>
-                    <p>支持全角输入，字母不分大小写；空格不计位数，最多 100 位。</p>
+                    <ul>
+                        <li>数字原样保留；* 代表任意一位数字；同一字母代表同一数字。</li>
+                        <li>支持全角输入，字母不分大小写；空格不计位数，最多 100 位。</li>
+                    </ul>
                     <p>校验结果不代表卡号真实有效。</p>
                 </div>
             </section>
