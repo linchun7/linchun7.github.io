@@ -7,6 +7,8 @@ let availableCount = 0;
 let snapshot = null;
 let currentPage = 1;
 let worker = null;
+let preparedWorker = null;
+let preparationAttempted = false;
 let exportWorker = null;
 let toastTimeout = null;
 let isRunning = false;
@@ -15,11 +17,19 @@ let downloadMode = 'complete';
 let copyRevision = 0;
 let composing = false;
 let ruleWasOverlength = false;
+let lastCleanRule = '';
+let beforeRuleEdit = null;
+let lastRuleSelection = { start: 0, end: 0, direction: 'none' };
+let applyingRuleEdit = false;
+const ruleUndo = [];
+const ruleRedo = [];
+const MAX_RULE_HISTORY = 64;
 
 const pageSize = 200;
 const MAX_PATTERN_LENGTH = 100;
+const MAX_RAW_RULE_LENGTH = 8192;
 const MAX_RESULTS = 1_000_000;
-const ASSET_VERSION = 'fdae4ae2df';
+const ASSET_VERSION = '882b227868';
 const {
     analyzeCardFeatures, formatIntegerString, formatNumber, getFeatureLabels,
     normalizeRuleInput, calculate, csvRows, CSV_HEADER
@@ -48,6 +58,7 @@ const ui = {
     downloadBtn: byId('downloadBtn'),
     downloadLabel: byId('downloadLabel'),
     copyPageBtn: byId('copyPageBtn'),
+    copyLabel: byId('copyLabel'),
     countLead: byId('countLead'),
     countUnit: byId('countUnit'),
     toggleAdvBtn: byId('toggleAdvBtn'),
@@ -145,13 +156,14 @@ function readRule(normalized = readCurrentRule(false)) {
         return names.get(ch);
     });
     const hasVariables = /[a-z*]/.test(input);
-    return { input, validDigits, summary, hasVariables, signature: key + '/' + (hasVariables ? validDigits.join('') : '') };
+    return { input, validDigits, summary, hasVariables, overlength: normalized.truncated,
+        signature: key + '/' + (hasVariables ? validDigits.join('') : '') };
 }
 
 function updateDraft(rule = readRule()) {
     ui.filterSummary.textContent = rule.summary;
     ui.filterSummary.classList.toggle('active', rule.validDigits.length !== 10);
-    const changed = snapshot !== null && snapshot.signature !== rule.signature && !isRunning;
+    const changed = snapshot !== null && (rule.overlength || snapshot.signature !== rule.signature) && !isRunning;
     ui.staleNotice.hidden = !changed;
     ui.previousRule.textContent = changed
         ? '上次规则 ' + snapshot.input + (snapshot.hasVariables && snapshot.validDigits.length < 10 ? ' · ' + snapshot.summary : '') : '';
@@ -162,7 +174,10 @@ function updateDraft(rule = readRule()) {
 
 function updateActions() {
     const hasPage = results.length > 0 && !isRunning;
+    const stale = !ui.staleNotice.hidden;
     ui.copyPageBtn.hidden = !hasPage;
+    ui.copyLabel.textContent = stale ? '复制上次结果' : '复制本页';
+    ui.copyPageBtn.title = stale ? '复制上次结果的当前页，保留分组和标签' : '复制本页，保留分组和标签';
     ui.copyHint.hidden = !hasPage;
     ui.downloadBtn.hidden = !hasPage || Boolean(exportWorker);
     ui.exportStatus.hidden = !exportWorker;
@@ -189,10 +204,12 @@ function clearFilters() {
 ui.advPanel.addEventListener('change', ({ target }) => {
     if (target === ui.excludeOdd && target.checked) ui.excludeEven.checked = false;
     if (target === ui.excludeEven && target.checked) ui.excludeOdd.checked = false;
+    updateLengthWarning();
     updateDraft();
 });
 ui.resetFilters.addEventListener('click', () => {
     clearFilters();
+    updateLengthWarning();
     updateDraft();
 });
 function setDisclosure(button, panel, open) {
@@ -203,6 +220,7 @@ for (const [button, panel] of [[ui.toggleAdvBtn, ui.advPanel], [ui.helpBtn, ui.h
     button.addEventListener('click', () => setDisclosure(button, panel, panel.hidden));
 }
 ui.exampleBtn.addEventListener('click', () => {
+    captureRuleEdit();
     ui.input.value = '6218 1357 **aa bbbb';
     handleRuleInput();
     ui.input.focus();
@@ -325,33 +343,50 @@ function finishCalculation(reason) {
     updateDraft();
 }
 
+function prepareCalculatorWorker() {
+    if (preparationAttempted || worker || isRunning) return;
+    preparationAttempted = true;
+    try {
+        const instance = new Worker('worker.js?v=' + ASSET_VERSION);
+        preparedWorker = instance;
+        instance.onerror = event => {
+            event.preventDefault();
+            if (preparedWorker !== instance) return;
+            instance.terminate();
+            preparedWorker = null;
+        };
+    } catch {
+        // The normal generate action can retry, even if preloading fails.
+    }
+}
+
 function startCalculation() {
     if (isRunning || composing) return;
-    resetOutput();
     const normalized = readCurrentRule();
     const rule = readRule(normalized);
     updateLengthWarning(normalized);
-    ui.input.setAttribute('aria-invalid', 'false');
-    if (normalized.truncated || !rule.input) {
-        ui.input.setAttribute('aria-invalid', 'true');
-        if (!normalized.truncated) {
-            ui.lenWarning.textContent = '请输入卡号格式或填入示例。';
-            ui.lenWarning.hidden = false;
-        }
-        setStatus(ui.lenWarning.textContent, 'error');
-        ui.input.focus();
-        return;
-    }
-    if (rule.hasVariables && !rule.validDigits.length) {
-        setStatus('请至少保留一个可用数字，或重置筛选。', 'error');
+    const invalidInput = normalized.truncated || !rule.input;
+    ui.input.setAttribute('aria-invalid', String(invalidInput));
+    const error = normalized.truncated ? ui.lenWarning.textContent
+        : !rule.input ? '请输入卡号格式或填入示例。'
+        : rule.hasVariables && !rule.validDigits.length ? '请至少保留一个可用数字，或重置筛选。' : '';
+    if (error) {
+        updateDraft(rule);
+        ui.lenWarning.textContent = error;
+        ui.lenWarning.hidden = false;
+        if (!snapshot) setStatus(error, 'error');
+        if (invalidInput) ui.input.focus();
         return;
     }
 
+    resetOutput();
     snapshot = rule;
     setRunning(true);
     setStatus('正在生成…', 'running');
     try {
-        const instance = new Worker('worker.js?v=' + ASSET_VERSION);
+        const instance = preparedWorker ?? new Worker('worker.js?v=' + ASSET_VERSION);
+        preparedWorker = null;
+        preparationAttempted = true;
         worker = instance;
         instance.onmessage = ({ data }) => {
             if (worker !== instance) return;
@@ -389,6 +424,10 @@ ui.clearBtn.addEventListener('click', () => {
     composing = false;
     resetOutput();
     ui.input.value = '';
+    lastCleanRule = '';
+    beforeRuleEdit = null;
+    lastRuleSelection = { start: 0, end: 0, direction: 'none' };
+    ruleUndo.length = ruleRedo.length = 0;
     ui.input.setAttribute('aria-invalid', 'false');
     clearFilters();
     setDisclosure(ui.toggleAdvBtn, ui.advPanel, false);
@@ -450,40 +489,196 @@ ui.copyPageBtn.addEventListener('click', async () => {
     const isCurrent = () => id === copyRevision;
     if (results.length === 0) return;
     const currentData = results;
+    const stale = !ui.staleNotice.hidden;
     const content = currentData.map((result) => {
         const formatted = formatNumber(result);
         const tags = getFeatureLabels(analyzeCardFeatures(result));
         return tags.length > 0 ? `${formatted}  [${tags.join(', ')}]` : formatted;
     }).join('\n');
     const copied = await copyText(content, isCurrent);
-    if (isCurrent()) showToast(copied ? `已复制本页 ${currentData.length} 条` : '复制失败，请重试');
+    if (isCurrent()) showToast(copied ? (stale ? `已复制上次结果 ${currentData.length} 条（本页）` : `已复制本页 ${currentData.length} 条`) : '复制失败，请重试');
 });
 
-function handleRuleInput() {
-    const normalized = readCurrentRule();
+function foldRuleWidth(value) {
+    return value.replace(/[\uFF01-\uFF5E]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0xFEE0));
+}
+
+function cleanVisibleRule(value) {
+    return foldRuleWidth(value).replace(/[^a-zA-Z0-9*\s]/gu, '').replace(/\s+/gu, ' ');
+}
+
+function ruleSelection() {
+    const { selectionStart, selectionEnd, selectionDirection } = ui.input;
+    return { start: selectionStart, end: selectionEnd, direction: selectionDirection };
+}
+
+function captureRuleEdit() {
+    if (ui.input.value === lastCleanRule) beforeRuleEdit = { value: lastCleanRule, ...ruleSelection() };
+}
+
+function pushRuleState(history, state) {
+    history.push(state);
+    if (history.length > MAX_RULE_HISTORY) history.shift();
+}
+
+// Sanitized edits are not undoable through the native stack in every engine.
+function stepRuleHistory(redo) {
+    const source = redo ? ruleRedo : ruleUndo;
+    const destination = redo ? ruleUndo : ruleRedo;
+    const previous = source.pop();
+    beforeRuleEdit = null;
+    // A noncancelable native history event might already have changed the field.
+    if (!previous) {
+        if (ui.input.value !== lastCleanRule) {
+            ui.input.value = lastCleanRule;
+            ui.input.setSelectionRange(lastRuleSelection.start, lastRuleSelection.end, lastRuleSelection.direction);
+        }
+        return;
+    }
+    const currentSelection = ui.input.value === lastCleanRule ? ruleSelection() : lastRuleSelection;
+    pushRuleState(destination, { value: lastCleanRule, ...currentSelection });
+    ui.input.value = previous.value;
+    ui.input.setSelectionRange(previous.start, previous.end, previous.direction);
+    handleRuleInput(false);
+}
+
+function handleRuleInput(recordHistory = true) {
+    const { value, selectionStart, selectionEnd, selectionDirection } = ui.input;
+    if (value.length > MAX_RAW_RULE_LENGTH) {
+        ui.input.value = lastCleanRule;
+        ui.input.setSelectionRange(lastCleanRule.length, lastCleanRule.length);
+        beforeRuleEdit = null;
+        lastRuleSelection = ruleSelection();
+        showToast('输入内容过长，未替换当前规则。');
+        return;
+    }
+    const removed = [...new Set(foldRuleWidth(value).match(/[^a-zA-Z0-9*\s]/gu) ?? [])];
+    const cleaned = cleanVisibleRule(value);
+    if (cleaned !== value) {
+        ui.input.value = cleaned;
+        if (selectionStart !== null && selectionEnd !== null) {
+            ui.input.setSelectionRange(cleanVisibleRule(value.slice(0, selectionStart)).length,
+                cleanVisibleRule(value.slice(0, selectionEnd)).length, selectionDirection);
+        }
+    }
+    if (recordHistory && cleaned !== lastCleanRule) {
+        pushRuleState(ruleUndo, beforeRuleEdit ?? { value: lastCleanRule, ...lastRuleSelection });
+        ruleRedo.length = 0;
+    }
+    beforeRuleEdit = null;
+    lastCleanRule = cleaned;
+    lastRuleSelection = ruleSelection();
+    if (removed.length) showToast(`已忽略不支持的字符${summarizeRemovedChars(removed)}。`);
+    const normalized = readCurrentRule(false);
     updateLengthWarning(normalized);
     ui.input.setAttribute('aria-invalid', String(normalized.truncated));
-    if (normalized.truncated) {
-        resetOutput();
+    if (normalized.truncated && !snapshot) {
         setStatus(ui.lenWarning.textContent, 'error');
-    } else if (ruleWasOverlength || (!snapshot && !isRunning && !ui.statusBar.hidden)) {
+    } else if (!snapshot && (ruleWasOverlength || (!isRunning && !ui.statusBar.hidden))) {
         resetOutput();
     }
     ruleWasOverlength = normalized.truncated;
     updateDraft(readRule(normalized));
 }
 
-ui.input.addEventListener('compositionstart', () => { composing = true; });
+// Normalize at the edit boundary, before the browser records the edit.
+function filterRuleInsertion(event, inserted, isPaste = false) {
+    if (!event.cancelable || composing || event.isComposing
+        || document.activeElement !== ui.input || typeof inserted !== 'string' || !inserted) return;
+    const { value, selectionStart: start, selectionEnd: end } = ui.input;
+    if (start === null || end === null) return;
+    if (value.length - (end - start) + inserted.length > MAX_RAW_RULE_LENGTH) {
+        event.preventDefault();
+        showToast(isPaste ? '粘贴内容过长，未替换当前规则。' : '输入内容过长，未替换当前规则。');
+        return;
+    }
+    captureRuleEdit();
+    const left = value.slice(0, start);
+    const right = value.slice(end);
+    const raw = left + inserted + right;
+    const cleaned = cleanVisibleRule(raw);
+    if (raw === cleaned) return;
+
+    event.preventDefault();
+    const removed = [...new Set(foldRuleWidth(inserted).match(/[^a-zA-Z0-9*\s]/gu) ?? [])];
+    // An entirely rejected insertion must not erase the selected text.
+    if (cleanVisibleRule(inserted) && cleaned !== value) {
+        const caret = cleanVisibleRule(left + inserted).length;
+        // Replace the original selection as one native editing transaction.
+        // The span may grow by one separator if the edit joins two spaces.
+        let from = start;
+        let to = end;
+        while (from > 0 && !cleaned.startsWith(value.slice(0, from))) from--;
+        while (to < value.length && (!cleaned.endsWith(value.slice(to))
+            || from + value.length - to > cleaned.length)) to++;
+        const replacement = cleaned.slice(from, cleaned.length - (value.length - to));
+        ui.input.setSelectionRange(from, to);
+        applyingRuleEdit = true;
+        try {
+            document.execCommand(replacement ? 'insertText' : 'delete', false, replacement);
+        } catch {
+            // Non-supporting engines still get a normalized edit.
+        } finally {
+            applyingRuleEdit = false;
+        }
+        if (ui.input.value !== cleaned) ui.input.value = cleaned;
+        ui.input.setSelectionRange(caret, caret);
+        handleRuleInput();
+    } else {
+        beforeRuleEdit = null;
+    }
+    if (removed.length) showToast(`已忽略不支持的字符${summarizeRemovedChars(removed)}。`);
+}
+
+ui.input.addEventListener('focus', prepareCalculatorWorker);
+ui.input.addEventListener('paste', event => {
+    filterRuleInsertion(event, event.clipboardData?.getData('text/plain'), true);
+});
+ui.input.addEventListener('beforeinput', event => {
+    if (applyingRuleEdit || composing || event.isComposing) return;
+    if (event.inputType === 'historyUndo' || event.inputType === 'historyRedo') {
+        if (event.cancelable) {
+            event.preventDefault();
+            stepRuleHistory(event.inputType === 'historyRedo');
+        }
+        return;
+    }
+    captureRuleEdit();
+    if (event.inputType === 'insertText' || event.inputType === 'insertReplacementText'
+        || event.inputType === 'insertFromDrop') {
+        filterRuleInsertion(event, event.data ?? event.dataTransfer?.getData('text/plain'));
+    }
+});
+ui.input.addEventListener('select', () => {
+    if (ui.input.value === lastCleanRule && !composing && !applyingRuleEdit) lastRuleSelection = ruleSelection();
+});
+
+ui.input.addEventListener('compositionstart', () => {
+    captureRuleEdit();
+    composing = true;
+});
 ui.input.addEventListener('compositionend', () => {
     composing = false;
     handleRuleInput();
 });
 ui.input.addEventListener('input', (event) => {
-    if (!composing && !event.isComposing) handleRuleInput();
+    if (applyingRuleEdit || composing || event.isComposing) return;
+    if (event.inputType === 'historyUndo' || event.inputType === 'historyRedo') {
+        stepRuleHistory(event.inputType === 'historyRedo');
+    } else {
+        handleRuleInput();
+    }
 });
 
 ui.input.addEventListener('keydown', (event) => {
-    if (event.key === 'Enter' && !composing && !event.isComposing && event.keyCode !== 229) startCalculation();
+    if (composing || event.isComposing || event.keyCode === 229) return;
+    const key = event.key.toLowerCase();
+    if (!event.altKey && (event.metaKey || event.ctrlKey) && (key === 'z' || (event.ctrlKey && key === 'y'))) {
+        event.preventDefault();
+        stepRuleHistory(key === 'y' || event.shiftKey);
+        return;
+    }
+    if (event.key === 'Enter') startCalculation();
 });
 ui.calcBtn.addEventListener('click', startCalculation);
 
@@ -636,6 +831,11 @@ ui.downloadBtn.addEventListener('click', () => {
 });
 
 window.addEventListener('pagehide', () => {
+    if (preparedWorker) {
+        preparedWorker.terminate();
+        preparedWorker = null;
+        preparationAttempted = false;
+    }
     cancelExport();
     if (worker) finishCalculation('stop');
 });

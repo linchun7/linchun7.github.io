@@ -27,11 +27,20 @@ function exportCsv({ input, validDigits, limit }) {
 
 self.onmessage = function ({ data }) {
     try {
+        if (!data || (data.type !== 'start' && data.type !== 'export')) return;
+        const maximum = data.type === 'start' ? 200 : 1000000;
+        if (typeof data.input !== 'string' || data.input.length < 1 || data.input.length > 100
+            || !/^[0-9a-z*]+$/.test(data.input)
+            || !Array.isArray(data.validDigits) || data.validDigits.length > 10
+            || !data.validDigits.every(digit => Number.isInteger(digit) && digit >= 0 && digit <= 9)
+            || new Set(data.validDigits).size !== data.validDigits.length
+            || !Number.isInteger(data.limit) || data.limit < 1 || data.limit > maximum) {
+            throw new Error('输入规则或结果上限无效');
+        }
         if (data.type === 'export') {
             exportCsv(data);
             return;
         }
-        if (data.type !== 'start') return;
         const { input, validDigits, limit } = data;
         const result = calculate({
             input, validDigits, limit, chunkSize: limit,
