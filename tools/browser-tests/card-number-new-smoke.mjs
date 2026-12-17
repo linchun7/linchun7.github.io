@@ -561,3 +561,83 @@ try {
 } finally {
     await browser.close();
 }
+
+
+if (process.env.GITHUB_ACTIONS === 'true' || process.env.CARD_WARMUP_BENCH === '1') {
+    const { execFileSync } = await import('node:child_process');
+    const baseline = execFileSync('git', ['show', 'ff2271a3f6dfe0b0b651422e9e8899dc19615a5c:tools/card_number_new/app.js'], { encoding: 'utf8' });
+    const perfBrowser = await browserType.launch({ headless: true });
+    const median = xs => xs.sort((a, b) => a - b)[Math.floor(xs.length / 2)];
+    async function sample(candidate, scenario, wait) {
+        const context = await perfBrowser.newContext({ viewport: { width: 375, height: 812 }, deviceScaleFactor: 2, hasTouch: true });
+        try {
+            const page = await context.newPage();
+            const errors = [];
+            page.on('pageerror', err => errors.push(err.message));
+            await context.route('**/googletagmanager.com/**', route => route.abort());
+            await context.route('**/card_number_new/app.js?*', async route => {
+                const response = await route.fetch();
+                if (candidate) await route.fulfill({ response });
+                else await route.fulfill({ response, body: baseline });
+            });
+            if (scenario === 'weak' && browserName === 'chromium') {
+                const cdp = await context.newCDPSession(page);
+                await cdp.send('Network.enable');
+                await cdp.send('Network.emulateNetworkConditions', { offline: false, latency: 150, downloadThroughput: 180000, uploadThroughput: 75000 });
+                await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
+            }
+            await page.addInitScript(() => {
+                window.perfTest = { started: [], firstRow: null, click: null };
+                const original = window.Worker;
+                window.Worker = class extends original {
+                    constructor(...args) {
+                        super(...args);
+                        window.perfTest.started.push(performance.now());
+                    }
+                };
+                new MutationObserver(() => {
+                    const t = window.perfTest;
+                    if (t.click === null || t.firstRow !== null || !document.querySelector('.result-row')) return;
+                    requestAnimationFrame(() => requestAnimationFrame(() => { t.firstRow ??= performance.now() - t.click; }));
+                }).observe(document, { childList: true, subtree: true });
+            });
+            await page.goto(baseUrl + '/tools/card_number_new/', { waitUntil: 'domcontentloaded' });
+            if (wait) await page.waitForTimeout(wait);
+            await page.evaluate(() => {
+                document.querySelector('#inputField').value = '12**';
+                window.perfTest.click = performance.now();
+                document.querySelector('#calcBtn').click();
+            });
+            await page.waitForFunction(() => window.perfTest.firstRow !== null, null, { timeout: 10000 });
+            const t = await page.evaluate(() => ({
+                firstRow: Math.round(window.perfTest.firstRow),
+                firstPaint: performance.getEntriesByName('first-contentful-paint')[0]?.startTime ?? null,
+                started: window.perfTest.started.length,
+                beforeClick: window.perfTest.started[0] < window.perfTest.click,
+                rows: Array.from(document.querySelectorAll('.result-row'), row => row.getAttribute('data-clipboard'))
+            }));
+            assert.deepEqual(errors, []);
+            assert.equal(t.rows.length, 10);
+            assert.equal(t.started, 1);
+            return t;
+        } finally { await context.close(); }
+    }
+    try {
+        for (const scenario of browserName === 'chromium' ? ['normal', 'weak'] : ['normal']) {
+            for (const wait of [0, 700]) {
+                const pair = { base: [], candidate: [] };
+                for (let i = 0; i < 5; ++i) {
+                    for (const name of i % 2 ? ['candidate', 'base'] : ['base', 'candidate']) {
+                        pair[name].push(await sample(name === 'candidate', scenario, wait));
+                    }
+                    assert.deepEqual(pair.base[i].rows, pair.candidate[i].rows);
+                }
+                const summary = Object.fromEntries(Object.entries(pair).map(([name, xs]) => {
+                    const paints = xs.map(x => x.firstPaint).filter(x => x !== null);
+                    return [name, { firstRowMedian: median(xs.map(x => x.firstRow)), firstRowSamples: xs.map(x => x.firstRow), firstPaintMedian: paints.length ? median(paints) : null, firstPaintSamples: paints, beforeClick: xs.filter(x => x.beforeClick).length }];
+                }));
+                console.log('CARD_WARMUP_AB', JSON.stringify({ browserName, scenario, wait, ...summary }));
+            }
+        }
+    } finally { await perfBrowser.close(); }
+}
