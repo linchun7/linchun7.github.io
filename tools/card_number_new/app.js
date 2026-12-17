@@ -76,7 +76,6 @@ const ui = {
     totalStat: byId('totalStat'),
     expandCount: byId('expandCount'),
     exactCount: byId('exactCount'),
-    copyHint: byId('copyHint'),
     staleNotice: byId('staleNotice'),
     previousRule: byId('previousRule'),
     refreshBtn: byId('refreshBtn'),
@@ -133,14 +132,9 @@ function updateLengthWarning(normalized = readCurrentRule(false)) {
     const hasSpace = ui.input.value.includes(' ');
     ui.spacingHint.classList.toggle('has-space', hasSpace);
     ui.mobileSpacingHint.classList.toggle('has-space', hasSpace);
-    const isLengthAdvice = !normalized.truncated && length > 0 && (length < 12 || length > 19);
-    ui.lenWarning.classList.toggle('length-advice', isLengthAdvice);
 
     if (normalized.truncated) {
         ui.lenWarning.textContent = `超过 ${MAX_PATTERN_LENGTH} 位，请至少删除 ${length - MAX_PATTERN_LENGTH} 位。`;
-        ui.lenWarning.hidden = false;
-    } else if (isLengthAdvice) {
-        ui.lenWarning.textContent = '常见卡号长度为 12–19 位，可继续生成。';
         ui.lenWarning.hidden = false;
     } else {
         ui.lenWarning.textContent = '';
@@ -185,7 +179,6 @@ function updateActions() {
     ui.copyPageBtn.hidden = !hasPage;
     ui.copyLabel.textContent = stale ? '复制上次结果' : '复制本页';
     ui.copyPageBtn.title = stale ? '复制上次结果的当前页，保留分组和标签' : '复制本页，保留分组和标签';
-    ui.copyHint.hidden = !hasPage;
     ui.downloadBtn.hidden = !hasPage || Boolean(exportWorker);
     ui.exportStatus.hidden = !exportWorker;
     const label = downloadMode === 'partial' ? '导出部分结果'
@@ -379,7 +372,6 @@ function startCalculation() {
         : rule.hasVariables && !rule.validDigits.length ? '请至少保留一个可用数字，或重置筛选。' : '';
     if (error) {
         updateDraft(rule);
-        ui.lenWarning.classList.remove('length-advice');
         ui.lenWarning.textContent = error;
         ui.lenWarning.hidden = false;
         if (!snapshot) setStatus(error, 'error');

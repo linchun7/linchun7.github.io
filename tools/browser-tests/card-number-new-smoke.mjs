@@ -85,12 +85,11 @@ try {
     await page.click('#helpBtn');
     assert.equal(await page.getAttribute('#helpBtn', 'aria-expanded'), 'true');
     const help = await page.innerText('#helpPanel');
-    assert.match(help, /A 和 a/);
     assert.equal(await page.locator('#helpPanel p').count(), 3);
-    assert.match(help, /数字固定.*星号独立匹配.*相同字母代表相同数字/);
-    assert.match(help, /全角输入.*不分大小写.*100 位.*不含空格/);
-    assert.match(help, /常见卡号长度为 12–19 位/);
-    assert.match(help, /校验结果不代表卡号真实有效/);
+    assert.match(help, /数字原样保留.*任意一位数字.*同一字母代表同一数字/);
+    assert.match(help, /全角输入.*不分大小写.*空格不计位数.*100 位/);
+    assert.doesNotMatch(help, /12–19|复制/);
+    assert.match(help, /校验通过不代表卡号真实有效/);
     await page.click('#toggleAdvBtn');
     assert.equal(await page.isVisible('#advPanel'), true);
     assert.match(await page.innerText('#advPanel'), /排除指定数字/);
@@ -177,8 +176,8 @@ try {
         assert.equal(await spaceHint.isVisible(), false);
         assert.deepEqual(await formGeometry(page), beforeSpace, 'hiding the hint does not move the form');
         await ruleInput.fill('12　34');
-        assert.equal(await page.locator('#lenWarning').isVisible(), !mobile, 'routine length advice is in help on mobile');
-        if (mobile) assert.deepEqual(await formGeometry(page), beforeSpace, 'short rules do not add mobile layout rows');
+        assert.equal(await page.locator('#lenWarning').isVisible(), false, 'short but valid rules do not show a warning');
+        assert.deepEqual(await formGeometry(page), beforeSpace, 'short valid rules do not add layout rows');
         await ruleInput.fill('1'.repeat(101));
         assert.equal(await page.locator('#lenWarning').isVisible(), true, 'the blocking length error remains visible');
     }
@@ -299,7 +298,7 @@ try {
             'stale actions fit a ' + width + 'px viewport');
         assert.match(await page.innerText('#staleNotice'), /以下为上次结果/);
         assert.equal(await page.locator('#previousRule').isVisible(), false);
-        assert.equal(await page.locator('#copyHint').isVisible(), false);
+        assert.equal(await page.locator('#copyHint').count(), 0);
         assert.equal(await page.locator('#refreshBtn').isVisible(), true);
     }
     await page.setViewportSize({ width: 1366, height: 900 });
@@ -362,7 +361,7 @@ try {
     await waitForDone(page);
     assert.equal(await page.textContent('#expectedCount'), '1,000');
     assert.equal(await page.innerText('#totalStat'), '共 1,000 条');
-    assert.match(await page.innerText('#copyHint'), /仅复制数字.*分组和标签/);
+    assert.equal(await page.locator('#copyHint').count(), 0);
     assert.equal(await page.innerText('#downloadLabel'), '导出 CSV');
     assert.equal(await page.locator('.result-row').count(), 200);
     assert.equal(await page.locator('.hl-star,.hl-letter').count(), 600);
