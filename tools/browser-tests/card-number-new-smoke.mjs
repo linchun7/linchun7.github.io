@@ -128,6 +128,30 @@ try {
     await page.emulateMedia({ colorScheme: 'light' });
 
     const ruleInput = page.locator('#inputField');
+    const spaceHint = page.locator('#spacingHint');
+    for (const [width, height] of [[1366, 900], [390, 844], [320, 640]]) {
+        await page.setViewportSize({ width, height });
+        await ruleInput.fill('123456789012');
+        const beforeSpace = await formGeometry(page);
+        assert.equal(await spaceHint.isVisible(), false);
+        await ruleInput.fill('123456　789012');
+        assert.equal(await ruleInput.inputValue(), '123456 789012');
+        assert.equal(await spaceHint.isVisible(), true);
+        assert.equal(await page.locator('#validCount').textContent(), '12');
+        assert.deepEqual(await formGeometry(page), beforeSpace, 'showing the hint does not move the form');
+        const avoidsFilter = await spaceHint.evaluate(el =>
+            el.getBoundingClientRect().bottom <= document.getElementById('toggleAdvBtn').getBoundingClientRect().top);
+        assert.ok(avoidsFilter, 'the hint stays clear of the filter');
+        await ruleInput.fill('123456789012');
+        assert.equal(await spaceHint.isVisible(), false);
+        assert.deepEqual(await formGeometry(page), beforeSpace, 'hiding the hint does not move the form');
+    }
+    await page.click('#clearBtn');
+    assert.equal(await spaceHint.isVisible(), false);
+    await page.click('#exampleBtn');
+    assert.equal(await spaceHint.isVisible(), true);
+    await page.click('#clearBtn');
+    await page.setViewportSize({ width: 1366, height: 900 });
     await ruleInput.pressSequentially('12?  aa');
     assert.equal(await ruleInput.inputValue(), '12 aa');
     await ruleInput.press('Home');

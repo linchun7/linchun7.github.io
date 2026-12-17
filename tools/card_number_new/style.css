@@ -76,6 +76,8 @@ h1 {gap:12px}
 .letter {color:var(--teal)}
 .rule-hint {margin-bottom:16px;flex-wrap:wrap;gap:8px 24px;color:var(--text);font-size:14px}
 .rule-hint span {gap:7px}
+.spacing-hint {visibility:hidden}
+.spacing-hint.has-space {visibility:visible}
 .rule-hint b {min-width:29px;text-align:center;border-radius:6px;background:var(--blue-soft);font:700 15px/26px var(--mono)}
 .rule-hint .letter {background:var(--teal-soft)}
 .spacing-hint {margin-left:auto;color:var(--muted);font-size:13px}
@@ -182,7 +184,8 @@ h1 {gap:12px}
     .rule-hint {font-size:13px;gap:7px 14px;margin-bottom:14px}
     .rule-hint span {gap:5px}
     .rule-hint b {min-width:25px;line-height:24px;font-size:14px}
-    .rule-hint .spacing-hint {display:none}
+    .rule-hint {position:relative}
+    .rule-hint .spacing-hint {position:absolute;inset-block-start:calc(100% + 1px);inset-inline-end:0;font-size:11px;line-height:12px}
     .filter-button {min-height:48px}
     #filterSummary {font-size:12px}
     .checkbox-grid {grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}

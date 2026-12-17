@@ -47,6 +47,7 @@ const ui = {
     exampleBtn: byId('exampleBtn'),
     expectedCount: byId('expectedCount'),
     validCount: byId('validCount'),
+    spacingHint: byId('spacingHint'),
     lenWarning: byId('lenWarning'),
     calcLabel: byId('calcLabel'),
     pagination: byId('pagination'),
@@ -128,6 +129,7 @@ function readCurrentRule(announce = true) {
 function updateLengthWarning(normalized = readCurrentRule(false)) {
     const length = normalized.symbolCount;
     ui.validCount.textContent = length;
+    ui.spacingHint.classList.toggle('has-space', ui.input.value.includes(' '));
 
     if (normalized.truncated) {
         ui.lenWarning.textContent = `超过 ${MAX_PATTERN_LENGTH} 位，请至少删除 ${length - MAX_PATTERN_LENGTH} 位。`;

@@ -8,12 +8,12 @@
     <meta property="og:title" content="银行卡号规则计算器（新版）">
     <meta property="og:description" content="按指定规则生成通过校验的卡号组合，支持数字筛选、批量复制和 CSV 导出。">
     <title>银行卡号规则计算器（新版）</title>
-    <link rel="stylesheet" href="style.css?v=665f11fb7a">
+    <link rel="stylesheet" href="style.css?v=8a1b8943f1">
     <link rel="shortcut icon" href="/images/favicon.ico">
     <link rel="icon" type="image/png" href="/images/favicon-192x192.png" sizes="192x192">
     <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
     <script data-cfasync="false" src="core.js?v=af7c0e821f" defer></script>
-    <script data-cfasync="false" src="app.js?v=329413b096" defer></script>
+    <script data-cfasync="false" src="app.js?v=21b096679e" defer></script>
 </head>
 <body>
     <a class="skip-link" href="#main">跳到主要内容</a>
@@ -47,7 +47,7 @@
                 <div class="rule-hint" id="ruleHint">
                     <span><b class="star">*</b> 任意数字（0–9）</span>
                     <span><b class="letter">aa</b> 同字母，同数字</span>
-                    <span class="spacing-hint">空格不计入位数</span>
+                    <span class="spacing-hint" id="spacingHint">空格不计入位数</span>
                 </div>
                 <p id="lenWarning" class="length-warning" aria-live="polite" hidden></p>
                 <button type="button" id="toggleAdvBtn" class="filter-button" aria-expanded="false" aria-controls="advPanel">
