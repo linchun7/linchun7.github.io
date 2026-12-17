@@ -167,7 +167,17 @@ assertMatchesOracle('0', []);
 assertMatchesOracle('0aAbB**', [1, 4, 5, 8, 9]);
 assert.throws(() => core.calculate({ input: '*', validDigits: [1], limit: 1, offset: -1 }), /偏移量/);
 assert.equal(core.formatNumber('000012345'), '0000 1234 5');
-assert.equal(core.csvRows(['00112222']), '"0011 2222","4连"\n');
+assert.equal(core.csvRows(['00112222']), '"0011 2222","4A"\n');
+
+const labels = number => Array.from(core.getFeatureLabels(core.analyzeCardFeatures(number)));
+for (const [suffix, expected] of [
+    ['888', []], ['8888', ['4A']], ['788888', ['5A']],
+    ['1234', ['4 顺']], ['76543', ['5 倒顺']], ['7890', []],
+    ['1221', []], ['1122', []], ['1212', []], ['121212', []],
+    ['12121212', []], ['112112', []], ['12341234', ['4 顺']]
+]) assert.deepEqual(labels(suffix), expected, suffix);
+assert.equal(core.csvRows(['1234']), '"1234","4 顺"\n');
+assert.equal(core.csvRows(['12121212']), '"1212 1212","无"\n');
 
 const asset = name => readFile(new URL(name, coreUrl), 'utf8');
 const version = text => createHash('sha256').update(text).digest('hex').slice(0, 10);

@@ -253,6 +253,38 @@ try {
     assert.equal(await page.isVisible('#staleNotice'), true);
     await page.fill('#inputField', '12**');
     assert.equal(await page.isVisible('#staleNotice'), false);
+    // Short synthetic Luhn-valid strings, not real payment identifiers.
+    await page.setViewportSize({ width: 320, height: 800 });
+    for (const [rule, tags] of [
+        ['08888', ['4A']], ['61234', ['4 顺']], ['44321', ['4 倒顺']],
+        ['11122', []], ['21212', []], ['412121212', []]
+    ]) {
+        await page.fill('#inputField', rule);
+        await page.click('#calcBtn');
+        await waitForDone(page);
+        assert.equal(await page.locator('.result-row').count(), 1);
+        assert.deepEqual(await page.locator('.result-row .tag').allTextContents(), tags);
+        assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth));
+        if (rule === '61234') {
+            await page.evaluate(() => {
+                window.__tagCopy = '';
+                Object.defineProperty(navigator, 'clipboard', {
+                    configurable: true,
+                    value: { writeText: async value => { window.__tagCopy = value; } }
+                });
+            });
+            await page.click('#copyPageBtn');
+            await page.waitForFunction(() => window.__tagCopy.includes('[4 顺]'));
+            const expectedDownload = page.waitForEvent('download');
+            await page.click('#downloadBtn');
+            const csv = await expectedDownload;
+            const chunks = [];
+            for await (const chunk of await csv.createReadStream()) chunks.push(chunk);
+            assert.match(Buffer.concat(chunks).toString('utf8'), /"6123 4","4 顺"/);
+        }
+    }
+    await page.setViewportSize({ width: 1366, height: 900 });
+
     await page.click('#clearBtn');
     await page.click('#exampleBtn');
     assert.equal(await page.inputValue('#inputField'), example);
