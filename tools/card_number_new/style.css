@@ -22,6 +22,13 @@
     --shadow:0 2px 5px rgb(24 47 78 / .025),0 12px 32px rgb(24 47 78 / .045);
     --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
     --radius:16px;
+    --space-1:4px;
+    --space-2:8px;
+    --space-3:12px;
+    --space-4:16px;
+    --space-6:24px;
+    --card-gutter:var(--space-6);
+    --touch-size:44px;
     font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
 }
 
@@ -55,27 +62,27 @@ svg {width:17px;height:17px;flex:none;stroke:currentColor;stroke-width:1.8;fill:
 .page-footer {margin-top:auto;text-align:center;color:var(--muted);font-size:13px;padding:12px 0 max(18px,env(safe-area-inset-bottom))}
 .page-footer a {display:inline-flex;align-items:center;min-height:32px;margin-left:2px}
 h1,.section-heading,.filter-caption,.form-actions,.rule-input,.result-actions,.pagination,.page-buttons,.page-jumper,.parity,.parity label,.rule-hint,.rule-hint-items,.rule-hint-items > span {display:flex;align-items:center;gap:10px}
-.app-header {margin-bottom:16px}
+.app-header {margin-bottom:var(--space-4)}
 h1 {gap:12px}
 .brand-mark {display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:12px;background:var(--accent);color:white}
 .brand-mark svg {width:24px;height:24px}
-.page-main {display:grid;grid-template-columns:minmax(0,1fr);align-items:start;gap:18px}
+.page-main {display:grid;grid-template-columns:minmax(0,1fr);align-items:start;gap:var(--space-4)}
 .tool-card,.result-card {min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
-.tool-card {padding:14px 24px 20px}
+.tool-card {padding:var(--space-4) var(--card-gutter) 20px}
 .section-heading,.filter-caption {justify-content:space-between}
-.rule-input {border:1px solid #798da4;border-radius:10px;margin:6px 0 12px;padding:0 16px;cursor:text}
+.rule-input {border:1px solid #798da4;border-radius:10px;margin:var(--space-2) 0 var(--space-3);padding:0 var(--space-4);cursor:text}
 .rule-input:focus-within {border-color:var(--blue);box-shadow:0 0 0 3px #e2eeff}
 #inputField {height:50px;font:19px var(--mono);letter-spacing:.02em;flex:1;border:0;outline:0;padding:0;background:transparent}
 .counter {font-size:13px;white-space:nowrap;color:var(--muted);cursor:text;font-variant-numeric:tabular-nums}
 #inputField:placeholder-shown + .counter {display:none}
-.length-warning {margin:-6px 0 14px;font-size:13px;color:var(--amber)}
+.length-warning {margin:0 0 var(--space-3);font-size:13px;color:var(--amber)}
 #inputField[aria-invalid=true],.tool-card:has([aria-invalid=true]) .length-warning {color:var(--red)}
 .rule-input:has([aria-invalid=true]) {background:var(--red-soft);border-color:var(--red);box-shadow:none}
 .star {color:var(--blue)}
 .letter {color:var(--teal)}
-.rule-hint {margin-bottom:16px;flex-wrap:wrap;gap:8px 24px;color:var(--text);font-size:14px}
+.rule-hint {margin-bottom:var(--space-4);flex-wrap:wrap;gap:var(--space-2) var(--space-6);color:var(--text);font-size:14px}
 .rule-hint-items {min-width:0;flex-wrap:wrap;gap:inherit}
-.rule-hint-items > span {gap:7px}
+.rule-hint-items > span {gap:var(--space-2)}
 .rule-digit-range {font:inherit}
 .spacing-hint {visibility:hidden}
 .spacing-hint.has-space {visibility:visible}
@@ -88,7 +95,8 @@ h1 {gap:12px}
 #filterSummary.active {color:var(--blue);font-weight:600}
 .chevron {width:7px;height:7px;border:solid var(--muted);border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg);margin-left:2px;flex:none}
 .filter-button[aria-expanded=true] .chevron {transform:translateY(2px) rotate(225deg)}
-.advanced-panel {padding:0 0 16px}
+.advanced-panel {padding:0 0 var(--space-4)}
+.filter-caption {margin-bottom:var(--space-2)}
 .filter-caption,.advanced-panel p,#helpPanel {font-size:13px;color:var(--muted)}
 .checkbox-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(44px,1fr));gap:8px}
 .checkbox-grid label {position:relative}
@@ -96,15 +104,15 @@ h1 {gap:12px}
 .checkbox-grid span {display:grid;place-items:center;min-height:44px;font-size:16px;color:var(--text);border:1px solid var(--line);border-radius:8px;font-variant-numeric:tabular-nums}
 .checkbox-grid input:checked + span {border-color:var(--blue);background:var(--blue-soft);color:var(--blue);font-weight:700;text-decoration:line-through;text-decoration-thickness:2px}
 .checkbox-grid input:focus-visible + span {outline:2px solid var(--blue);outline-offset:2px}
-.parity {gap:24px;margin-top:5px}
+.parity {flex-wrap:wrap;gap:0 var(--space-6);margin-top:var(--space-2)}
 .parity label {cursor:pointer;min-height:44px;gap:7px}
 .parity input {width:17px;height:17px;margin:0;accent-color:var(--accent)}
 .form-actions {padding-top:16px;border-top:1px solid var(--row-line);gap:12px}
 .form-actions button {min-height:46px;font-size:15px}
 #helpBtn {margin-right:auto;font-size:14px;color:var(--muted);font-weight:500}
 #helpBtn[aria-expanded=true] {color:var(--blue)}
-#helpPanel {margin-top:18px;padding:16px;background:var(--soft);border-radius:10px;line-height:1.7}
-#helpPanel p + p {margin-top:6px}
+#helpPanel {margin-top:var(--space-3);padding:var(--space-3) 0 var(--space-1);border-top:1px solid var(--row-line);line-height:1.65}
+#helpPanel p + p {margin-top:var(--space-2)}
 #clearBtn {min-width:84px}
 #calcBtn,#stopBtn {min-width:152px;gap:10px}
 #calcBtn svg {width:18px;height:18px}
@@ -115,7 +123,7 @@ h1 {gap:12px}
 [data-view=start] .count-block,[data-view=start] .result-actions {display:none}
 [data-view=start] #status-bar.status-running {text-align:center}
 
-.result-heading {display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 10px;padding:18px 22px 16px}
+.result-heading {display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--space-2) var(--space-3);padding:var(--space-4) var(--card-gutter)}
 .count-block {min-width:0;overflow-wrap:anywhere}
 #result-title {width:fit-content;scroll-margin-top:16px}
 #expectedCount {color:var(--blue);font-size:1.2em;letter-spacing:0;font-variant-numeric:tabular-nums}
@@ -132,7 +140,7 @@ h1 {gap:12px}
 #previousRule {display:block;overflow-wrap:anywhere;font-size:12px}
 #exportStatus {color:var(--blue)}
 #exportProgress {flex:1;min-width:20px;height:8px;accent-color:var(--accent)}
-#result-container:not(:empty) {padding:0 18px 8px;border-top:1px solid var(--line)}
+#result-container:not(:empty) {padding:0 calc(var(--card-gutter) - var(--space-1)) var(--space-2);border-top:1px solid var(--line)}
 .result-row {display:flex;justify-content:flex-start;width:100%;min-height:46px;gap:14px;align-items:center;text-align:left;border:0;border-radius:0;padding:8px 4px;font-weight:400}
 .result-row + .result-row {border-top:1px solid var(--row-line)}
 .result-row:focus-visible {position:relative;outline-offset:-2px}
@@ -170,39 +178,45 @@ h1 {gap:12px}
     .text-button:enabled:hover,.page-footer a:hover,#helpBtn:hover {background:transparent;color:var(--blue);text-decoration:underline;text-underline-offset:3px}
 }
 @media (max-width:680px) {
+    :root {--card-gutter:var(--space-4)}
     .page-shell {width:calc(100% - 24px);padding-top:12px}
     .app-header {margin-bottom:12px}
     h1 {font-size:18px;gap:8px}
     h2 {font-size:17px}
     .brand-mark {width:32px;height:32px;border-radius:9px}
     .brand-mark svg {width:20px;height:20px}
-    .page-main {gap:12px}
-    .tool-card {padding:10px 16px 16px}
+    .page-main {gap:var(--space-3)}
+    .tool-card {padding:var(--space-3) var(--card-gutter) var(--space-4)}
     #helpBtn,#resetFilters {font-size:13px}
-    .rule-input {margin:4px 0 12px;padding:0 11px;gap:6px}
+    .rule-input {margin:var(--space-2) 0 var(--space-3);padding:0 11px;gap:6px}
     #inputField {height:48px;font-size:16px;letter-spacing:0}
     .counter {display:grid;justify-items:end;gap:2px;font-size:12px;line-height:14px;flex:none}
-    .rule-hint {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px 10px;font-size:13px;margin-bottom:14px}
+    .rule-hint {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--space-2) var(--space-3);font-size:13px;margin-bottom:var(--space-3)}
     .rule-hint-items > span {gap:5px}
     .rule-hint-items .rule-digit-range {display:none}
     .rule-hint b {min-width:25px;line-height:24px;font-size:14px}
     .rule-hint .spacing-hint {white-space:nowrap;align-self:start;padding-top:3px;font-size:12px}
     .filter-button {min-height:48px}
     #filterSummary {font-size:12px}
-    .checkbox-grid {grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
-    .form-actions {padding-top:14px;gap:8px}
-    .form-actions button {min-height:44px;font-size:14px;padding-inline:10px}
+    .checkbox-grid {grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--space-2)}
+    #resetFilters {min-height:var(--touch-size)}
+    .form-actions {padding-top:var(--space-3);gap:var(--space-2)}
+    .form-actions button {min-height:var(--touch-size);font-size:14px;padding-inline:10px}
     #helpBtn {padding:0;gap:4px}
-    #helpPanel {margin-top:12px;padding:12px}
+    #helpPanel {margin-top:var(--space-3);padding-top:var(--space-2)}
     #clearBtn {min-width:60px}
     #calcBtn,#stopBtn {min-width:116px;gap:6px}
-    .result-heading {padding:12px 14px;gap:4px 10px}
-    .result-actions {gap:10px}
-    .result-actions button {padding:0 2px;min-height:42px;border:0;color:var(--blue)}
+    .result-heading {padding:var(--space-3) var(--card-gutter);gap:var(--space-1) var(--space-3)}
+    .result-actions {gap:var(--space-3)}
+    .result-actions button {padding:0 2px;min-height:var(--touch-size);border:0;color:var(--blue)}
     .result-actions svg {display:none}
-    #previousRule {display:none}
-    #result-container:not(:empty) {padding:0 12px 6px}
-    .result-row {gap:6px;min-height:48px;padding:8px 1px}
+    #staleNotice {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 var(--space-2);padding-block:0 var(--space-2)}
+    #staleNotice .stale-text {display:contents}
+    #staleLabel {grid-area:1 / 1;min-width:0}
+    #previousRule {grid-area:2 / 1 / 3 / -1;min-width:0}
+    #refreshBtn {grid-area:1 / 2;min-height:var(--touch-size);white-space:nowrap}
+    #result-container:not(:empty) {padding:0 var(--card-gutter) var(--space-2)}
+    .result-row {gap:var(--space-2);min-height:48px;padding:var(--space-2) 0}
     .row-index {display:none}
     .row-body {gap:4px 10px}
     .number-part {min-inline-size:min(21ch,100%);font-size:16px}
@@ -210,24 +224,23 @@ h1 {gap:12px}
     .tag {padding:2px 7px;font-size:11.5px}
     .pagination {padding:4px 5px;gap:1px;justify-content:center}
     .page-buttons {flex:1;justify-content:space-evenly;gap:2px}
-    .pagination button {min-height:44px;min-width:34px;padding:0 6px}
+    .pagination button {min-height:var(--touch-size);min-width:var(--touch-size);padding:0 6px}
     #pageRange {display:none}
-    #pageInput {min-height:40px;width:53px}
+    #pageInput {min-height:var(--touch-size);width:52px}
     #firstPageBtn,#lastPageBtn {display:none}
     .bottom-pagination {justify-content:space-evenly}
-    .bottom-pagination button {min-width:30px;padding:0 2px;font-size:12px}
+    .bottom-pagination button {padding:0 var(--space-1);font-size:12px}
     #bottomPage {min-width:0;font-size:12px}
 }
 @media (max-width:370px) {
     h1 {font-size:17px}
     #inputField::placeholder {font-size:15px}
     #calcBtn svg {display:none}
-    .rule-hint {column-gap:10px;font-size:12px}
+    .rule-hint {font-size:12px}
     #clearBtn {min-width:50px}
     #calcBtn,#stopBtn {min-width:96px}
     .form-actions {gap:6px}
     .number-part {font-size:15px;min-inline-size:0}
-    .result-actions {gap:15px}
 }
 @media (max-height:440px) {
     #pagination {position:static}
