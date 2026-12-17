@@ -191,20 +191,6 @@
         return sum % 10 === 0;
     }
 
-    function hasDifferentDigits(value) {
-        for (let index = 1; index < value.length; index++) {
-            if (value[index] !== value[0]) return true;
-        }
-        return false;
-    }
-
-    function isPalindrome(value) {
-        for (let left = 0, right = value.length - 1; left < right; left++, right--) {
-            if (value[left] !== value[right]) return false;
-        }
-        return true;
-    }
-
     function analyzeCardFeatures(cardNumber) {
         const features = [];
         const length = cardNumber.length;
@@ -214,7 +200,7 @@
             repeatLength++;
         }
         if (repeatLength >= 4) {
-            features.push({ type: 'repeat', label: `${repeatLength}连`, title: `末尾 ${repeatLength} 位数字相同` });
+            features.push({ type: 'repeat', label: `${repeatLength}A`, title: `末尾 ${repeatLength} 位数字相同` });
         }
 
         if (length >= 4) {
@@ -231,47 +217,10 @@
                     const ascending = direction === 1;
                     features.push({
                         type: ascending ? 'sequence-up' : 'sequence-down',
-                        label: `${sequenceLength}${ascending ? '顺' : '倒顺'}`,
+                        label: `${sequenceLength} ${ascending ? '顺' : '倒顺'}`,
                         title: `末尾 ${sequenceLength} 位数字${ascending ? '连续递增' : '连续递减'}`
                     });
                 }
-            }
-        }
-
-        let palindromeLength = 0;
-        for (let size = Math.min(8, length); size >= 4; size--) {
-            const tail = cardNumber.slice(-size);
-            if (hasDifferentDigits(tail) && isPalindrome(tail)) {
-                palindromeLength = size;
-                features.push({ type: 'palindrome', label: `${size}位回文`, title: `末尾 ${size} 位正读与反读相同` });
-                break;
-            }
-        }
-
-        let cycleType = '';
-        if (length >= 8) {
-            const tail8 = cardNumber.slice(-8);
-            if (tail8.slice(0, 4) === tail8.slice(4) && hasDifferentDigits(tail8.slice(0, 4))) {
-                cycleType = 'ABCDABCD';
-            }
-        }
-        if (!cycleType && length >= 6) {
-            const tail6 = cardNumber.slice(-6);
-            if (tail6.slice(0, 3) === tail6.slice(3) && hasDifferentDigits(tail6.slice(0, 3))) {
-                cycleType = 'ABCABC';
-            }
-        }
-        if (cycleType) {
-            features.push({ type: 'cycle', label: cycleType, title: '末尾数字按相同组合循环' });
-        }
-
-        if (!palindromeLength && !cycleType && length >= 4) {
-            const tail4 = cardNumber.slice(-4);
-            const [a, b, c, d] = tail4;
-            if (a === b && c === d && a !== c) {
-                features.push({ type: 'aabb', label: 'AABB', title: '末尾为两组不同的重复数字' });
-            } else if (a === c && b === d && a !== b) {
-                features.push({ type: 'abab', label: 'ABAB', title: '末尾为两组交替数字' });
             }
         }
 

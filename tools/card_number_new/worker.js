@@ -1,6 +1,6 @@
 'use strict';
 
-importScripts('core.js?v=91a0cab3a1');
+importScripts('core.js?v=af7c0e821f');
 
 const { calculate, csvRows, CSV_HEADER } = self.CardNumberCore;
 
