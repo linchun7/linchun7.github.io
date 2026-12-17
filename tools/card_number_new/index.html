@@ -8,12 +8,12 @@
     <meta property="og:title" content="银行卡号规则计算器（新版）">
     <meta property="og:description" content="按指定规则生成通过校验的卡号组合，支持数字筛选、批量复制和 CSV 导出。">
     <title>银行卡号规则计算器（新版）</title>
-    <link rel="stylesheet" href="style.css?v=d790c33337">
+    <link rel="stylesheet" href="style.css?v=5483e8b2c1">
     <link rel="shortcut icon" href="/images/favicon.ico">
     <link rel="icon" type="image/png" href="/images/favicon-192x192.png" sizes="192x192">
     <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
     <script data-cfasync="false" src="core.js?v=af7c0e821f" defer></script>
-    <script data-cfasync="false" src="app.js?v=44ab085bea" defer></script>
+    <script data-cfasync="false" src="app.js?v=17248560d6" defer></script>
 </head>
 <body>
     <a class="skip-link" href="#main">跳到主要内容</a>
@@ -37,11 +37,10 @@
         <main id="main" class="page-main">
             <section class="tool-card" aria-labelledby="rule-title">
                 <div class="section-heading">
-                    <h2 id="rule-title"><label for="inputField">生成规则</label></h2>
-                    <button type="button" id="exampleBtn" class="text-button">填入示例</button>
+                    <h2 id="rule-title"><label for="inputField">卡号规则</label></h2>
                 </div>
                 <label class="rule-input" for="inputField">
-                    <input type="text" id="inputField" placeholder="例如 6218 1357 **aa bbbb" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-labelledby="rule-title" aria-describedby="ruleHint fieldCount lenWarning">
+                    <input type="text" id="inputField" placeholder="示例：6218 1357 **aa bbbb" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-labelledby="rule-title" aria-describedby="ruleHint fieldCount lenWarning">
                     <span id="fieldCount" class="counter"><span><span id="validCount">0</span> 位</span><span id="mobileSpacingHint" class="counter-space-note spacing-hint">不计空格</span></span>
                 </label>
                 <div class="rule-hint" id="ruleHint">

@@ -51,7 +51,7 @@ try {
     assert.equal(await page.getAttribute('footer a', 'href'), 'https://www.linchun.com.cn/');
     assert.equal(await page.locator('footer').evaluate(el => getComputedStyle(el).position), 'static');
     const example = '6218 1357 **aa bbbb';
-    assert.equal(await page.getAttribute('#inputField', 'placeholder'), '例如 ' + example);
+    assert.equal(await page.getAttribute('#inputField', 'placeholder'), '示例：' + example);
     assert.equal(await page.locator('.tool-card').evaluate(el => getComputedStyle(el).backgroundColor), 'rgb(255, 255, 255)');
     assert.equal(await page.evaluate(() => window.calculatorWorkers.length), 0, 'initial render does not start a Worker');
     const initial = new Map();
@@ -98,9 +98,11 @@ try {
     assert.equal(await page.evaluate(() => window.calculatorWorkers.length), 1, 'input focus prepares one Worker');
     assert.equal(await page.isVisible('#advPanel'), false);
     assert.equal(await page.isVisible('#helpPanel'), false);
+    assert.equal(await page.innerText('#rule-title'), '卡号规则');
+    assert.equal(await page.locator('#exampleBtn').count(), 0);
+    await page.fill('#inputField', ' ');
     await page.click('#calcBtn');
-    assert.equal(await page.innerText('#rule-title'), '生成规则');
-    assert.equal(await page.innerText('#lenWarning'), '请先输入，或填入示例。');
+    assert.equal(await page.innerText('#lenWarning'), '请至少输入一位数字、星号或字母。');
     assert.equal(await page.getAttribute('#inputField', 'aria-invalid'), 'true');
     await page.fill('#inputField', '0'.repeat(101));
     assert.match(await page.innerText('#lenWarning'), /超过 100/);
@@ -184,7 +186,7 @@ try {
     }
     await page.click('#clearBtn');
     assert.equal(await mobileSpaceHint.isVisible(), false);
-    await page.click('#exampleBtn');
+    await ruleInput.fill(example);
     assert.equal(await mobileSpaceHint.isVisible(), false);
     await page.setViewportSize({ width: 390, height: 844 });
     assert.equal(await mobileSpaceHint.isVisible(), true);
@@ -355,13 +357,14 @@ try {
     await page.setViewportSize({ width: 1366, height: 900 });
 
     await page.click('#clearBtn');
-    await page.click('#exampleBtn');
-    assert.equal(await page.inputValue('#inputField'), example);
+    assert.equal(await page.inputValue('#inputField'), '');
     const beforeExample = await formGeometry(page);
     await page.click('#calcBtn');
     await waitForDone(page);
     assert.equal(await page.textContent('#expectedCount'), '1,000');
-    assert.equal(await page.innerText('#totalStat'), '共 1,000 条');
+    assert.equal(await page.innerText('#totalStat'), '示例 · 1,000 条');
+    assert.equal(await page.inputValue('#inputField'), '', 'example does not enter the editable field');
+    assert.equal(await page.isVisible('#staleNotice'), false, 'the default result matches an empty draft');
     assert.equal(await page.locator('#copyHint').count(), 0);
     assert.equal(await page.innerText('#downloadLabel'), '导出 CSV');
     assert.equal(await page.locator('.result-row').count(), 200);
@@ -403,6 +406,9 @@ try {
     await page.click('#prevBtn');
     assert.equal(await page.inputValue('#pageInput'), '1');
     await page.fill('#inputField', '*'.repeat(100));
+    assert.equal(await page.inputValue('#inputField'), '*'.repeat(100));
+    assert.equal(await page.locator('#inputField').evaluate(el => el.matches(':placeholder-shown')), false);
+    assert.equal(await page.isVisible('#staleNotice'), true, 'custom input marks the old example stale');
     await page.click('#calcBtn');
     await waitForDone(page);
     assert.equal(await page.textContent('#totalPages'), '5,000');

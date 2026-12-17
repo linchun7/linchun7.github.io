@@ -63,7 +63,6 @@ h1 {gap:12px}
 .tool-card,.result-card {min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
 .tool-card {padding:14px 24px 20px}
 .section-heading,.filter-caption {justify-content:space-between}
-#exampleBtn {min-height:44px}
 .rule-input {border:1px solid #798da4;border-radius:10px;margin:6px 0 12px;padding:0 16px;cursor:text}
 .rule-input:focus-within {border-color:var(--blue);box-shadow:0 0 0 3px #e2eeff}
 #inputField {height:50px;font:19px var(--mono);letter-spacing:.02em;flex:1;border:0;outline:0;padding:0;background:transparent}
@@ -178,7 +177,7 @@ h1 {gap:12px}
     .brand-mark svg {width:20px;height:20px}
     .page-main {gap:12px}
     .tool-card {padding:10px 16px 16px}
-    #exampleBtn,#helpBtn,#resetFilters {font-size:13px}
+    #helpBtn,#resetFilters {font-size:13px}
     .rule-input {margin:4px 0 12px;padding:0 11px;gap:6px}
     #inputField {height:48px;font-size:16px;letter-spacing:0}
     .counter {display:grid;justify-items:end;gap:2px;font-size:12px;line-height:14px;flex:none}
