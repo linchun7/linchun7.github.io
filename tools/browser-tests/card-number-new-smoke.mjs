@@ -62,11 +62,20 @@ try {
         const helpGeometry = await page.locator('#helpPanel').evaluate(el => {
             const style = getComputedStyle(el), r = el.getBoundingClientRect();
             const field = document.querySelector('.rule-input').getBoundingClientRect();
-            return { transparent: style.backgroundColor === 'rgba(0, 0, 0, 0)', line: style.borderTopWidth,
+            const group = el.closest('.rule-explainer');
+            const title = group.querySelector('.rule-explainer-title');
+            const button = title.querySelector('button');
+            return {
+                transparent: style.backgroundColor === 'rgba(0, 0, 0, 0)',
+                grouped: group.getAttribute('aria-labelledby') === button.id
+                    && button.getAttribute('aria-controls') === el.id && title.nextElementSibling === el,
+                dividerAboveTitle: getComputedStyle(group).borderTopWidth === '1px' && style.borderTopWidth === '0px',
+                closeToTitle: Math.abs(r.top - title.getBoundingClientRect().bottom) <= 4,
                 readable: parseFloat(style.lineHeight) / parseFloat(style.fontSize) >= 1.5,
-                aligned: Math.abs(r.left - field.left) <= 1 && Math.abs(r.right - field.right) <= 1 };
+                aligned: Math.abs(r.left - field.left) <= 1 && Math.abs(r.right - field.right) <= 1
+            };
         });
-        assert.deepEqual(helpGeometry, { transparent: true, line: '1px', readable: true, aligned: true });
+        assert.deepEqual(helpGeometry, { transparent: true, grouped: true, dividerAboveTitle: true, closeToTitle: true, readable: true, aligned: true });
         await page.click('#helpBtn');
         initial.set(width, await formGeometry(page));
         const info = await page.evaluate(() => {

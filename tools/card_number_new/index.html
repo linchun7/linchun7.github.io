@@ -8,7 +8,7 @@
     <meta property="og:title" content="银行卡号规则计算器（新版）">
     <meta property="og:description" content="按指定规则生成通过校验的卡号组合，支持数字筛选、批量复制和 CSV 导出。">
     <title>银行卡号规则计算器（新版）</title>
-    <link rel="stylesheet" href="style.css?v=b382ef9a4f">
+    <link rel="stylesheet" href="style.css?v=f1f4d5c797">
     <link rel="shortcut icon" href="/images/favicon.ico">
     <link rel="icon" type="image/png" href="/images/favicon-192x192.png" sizes="192x192">
     <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
@@ -78,22 +78,27 @@
                     <p>筛选仅适用于星号和字母。</p>
                 </div>
                 <div class="form-actions">
-                    <button type="button" id="helpBtn" class="text-button" aria-controls="helpPanel" aria-expanded="true">
-                        <svg aria-hidden="true"><use href="#icon-help"/></svg>规则说明
-                    </button>
                     <button type="button" id="clearBtn">清空</button>
                     <button type="button" id="calcBtn" class="primary-button">
                         <span id="calcLabel">生成结果</span><svg aria-hidden="true"><use href="#icon-arrow"/></svg>
                     </button>
                     <button type="button" id="stopBtn" class="danger-button" hidden>停止</button>
                 </div>
-                <div id="helpPanel">
-                    <ul>
-                        <li>输入的数字原样保留。每个 <code>*</code> 各占一位，彼此独立，例如 <code>12**</code> 可得到 <code>1206</code>、<code>1214</code> 等；相同字母对应同一个数字，例如 <code>12aa</code> 可得到 <code>1222</code>、<code>1255</code> 等。</li>
-                        <li>支持全角输入，字母不区分大小写。空格不计入位数，最多输入 100 位。</li>
-                    </ul>
-                    <p>注：通过校验不代表卡号真实有效。</p>
-                </div>
+                <section class="rule-explainer" aria-labelledby="helpBtn">
+                    <h3 class="rule-explainer-title">
+                        <button type="button" id="helpBtn" aria-controls="helpPanel" aria-expanded="true">
+                            <svg aria-hidden="true"><use href="#icon-help"/></svg>
+                            <span>规则说明</span><span class="chevron" aria-hidden="true"></span>
+                        </button>
+                    </h3>
+                    <div id="helpPanel">
+                        <ul>
+                            <li>输入的数字原样保留。每个 <code>*</code> 各占一位，彼此独立，例如 <code>12**</code> 可得到 <code>1206</code>、<code>1214</code> 等；相同字母对应同一个数字，例如 <code>12aa</code> 可得到 <code>1222</code>、<code>1255</code> 等。</li>
+                            <li>支持全角输入，字母不区分大小写。空格不计入位数，最多输入 100 位。</li>
+                        </ul>
+                        <p>注：通过校验不代表卡号真实有效。</p>
+                    </div>
+                </section>
             </section>
 
             <section class="result-card" id="resultPanel" aria-labelledby="result-title" hidden>
