@@ -220,6 +220,7 @@ h1 {gap:12px}
     #bottomPage {min-width:0;font-size:12px}
 }
 @media (max-width:370px) {
+    .counter-space-note {display:none}
     h1 {font-size:17px}
     #inputField::placeholder {font-size:15px}
     #calcBtn svg {display:none}

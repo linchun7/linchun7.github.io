@@ -134,6 +134,7 @@ try {
     for (const [width, height] of [[1366, 900], [390, 844], [320, 640]]) {
         await page.setViewportSize({ width, height });
         const mobile = width <= 680;
+        const noteFits = width > 370;
         const spaceHint = mobile ? mobileSpaceHint : desktopSpaceHint;
         const otherHint = mobile ? desktopSpaceHint : mobileSpaceHint;
         await ruleInput.fill('123456789012');
@@ -141,23 +142,36 @@ try {
         assert.equal(await spaceHint.isVisible(), false);
         await ruleInput.fill('123456　789012');
         assert.equal(await ruleInput.inputValue(), '123456 789012');
-        assert.equal(await spaceHint.isVisible(), true);
+        assert.equal(await spaceHint.isVisible(), noteFits);
         assert.equal(await page.locator('#validCount').textContent(), '12');
         assert.deepEqual(await formGeometry(page), beforeSpace, 'showing the hint does not move the form');
-        const avoidsFilter = await spaceHint.evaluate(el =>
-            el.getBoundingClientRect().bottom <= document.getElementById('toggleAdvBtn').getBoundingClientRect().top);
-        assert.ok(avoidsFilter, 'the hint stays clear of the filter');
-        assert.equal(await otherHint.isVisible(), false, 'only one space note is shown');
+        if (noteFits) {
+            const avoidsFilter = await spaceHint.evaluate(el =>
+                el.getBoundingClientRect().bottom <= document.getElementById('toggleAdvBtn').getBoundingClientRect().top);
+            assert.ok(avoidsFilter, 'the hint stays clear of the filter');
+            assert.equal(await otherHint.isVisible(), false, 'only one space note is shown');
+            if (mobile) {
+                const insideCount = await mobileSpaceHint.evaluate(el => {
+                    const input = document.getElementById('inputField').getBoundingClientRect();
+                    const note = el.getBoundingClientRect();
+                    const count = document.getElementById('validCount').getBoundingClientRect();
+                    const box = el.closest('.rule-input').getBoundingClientRect();
+                    return note.top >= count.bottom - 1 && note.bottom < box.bottom && note.left >= input.right;
+                });
+                assert.ok(insideCount, 'narrow screens explain spaces under the digit count, not the rules');
+                assert.equal(await mobileSpaceHint.textContent(), '不计空格');
+            }
+        }
         if (mobile) {
-            const insideCount = await mobileSpaceHint.evaluate(el => {
-                const input = document.getElementById('inputField').getBoundingClientRect();
-                const note = el.getBoundingClientRect();
-                const count = document.getElementById('validCount').getBoundingClientRect();
-                const box = el.closest('.rule-input').getBoundingClientRect();
-                return note.top >= count.bottom - 1 && note.bottom < box.bottom && note.left >= input.right;
+            await ruleInput.fill('1234 5678 9012 3456 789');
+            const room = await ruleInput.evaluate(el => {
+                const style = getComputedStyle(el);
+                const text = document.createElement('canvas').getContext('2d');
+                text.font = style.font;
+                return { width: el.clientWidth, pixels: text.measureText(el.value).width };
             });
-            assert.ok(insideCount, 'narrow screens explain spaces under the digit count, not the rules');
-            assert.equal(await mobileSpaceHint.textContent(), '不计空格');
+            if (noteFits) assert.ok(room.width >= room.pixels, '19 spaced positions fit alongside the mobile note');
+            assert.equal(await mobileSpaceHint.isVisible(), noteFits, 'very narrow screens prioritize the rule text');
         }
         await ruleInput.fill('123456789012');
         assert.equal(await spaceHint.isVisible(), false);
@@ -171,6 +185,8 @@ try {
     await page.click('#clearBtn');
     assert.equal(await mobileSpaceHint.isVisible(), false);
     await page.click('#exampleBtn');
+    assert.equal(await mobileSpaceHint.isVisible(), false);
+    await page.setViewportSize({ width: 390, height: 844 });
     assert.equal(await mobileSpaceHint.isVisible(), true);
     await page.click('#clearBtn');
     await page.setViewportSize({ width: 1366, height: 900 });
