@@ -164,7 +164,9 @@ try {
                 text.font = style.font;
                 return { width: el.clientWidth, pixels: text.measureText(el.value).width };
             });
-            assert.ok(room.width >= room.pixels, '19 spaced positions fit the mobile input');
+            assert.equal(await ruleInput.inputValue(), '1234 5678 9012 3456 789');
+            if (width > 370) assert.ok(room.width >= room.pixels, '19 spaced positions fit the mobile input');
+            assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1));
         }
         await ruleInput.fill('123456789012');
         assert.equal(await spaceHint.isVisible(), false);

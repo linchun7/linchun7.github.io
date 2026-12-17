@@ -81,7 +81,7 @@ h1 {gap:12px}
 .spacing-hint.has-space {visibility:visible}
 .rule-hint b {min-width:29px;text-align:center;border-radius:6px;background:var(--blue-soft);font:700 15px/26px var(--mono)}
 .rule-hint .letter {background:var(--teal-soft)}
-.rule-hint .spacing-hint {margin-left:auto;color:var(--muted);font-size:13px}
+.rule-hint .spacing-hint {margin-left:auto;color:var(--muted);font-size:13px;white-space:nowrap}
 .filter-button {width:100%;padding:8px 5px 8px 0;border:0;border-top:1px solid var(--row-line);border-radius:0;gap:8px;min-height:50px}
 #toggleAdvLabel {white-space:nowrap}
 #filterSummary {margin-left:auto;font-size:13px;font-weight:400;color:var(--muted);overflow-wrap:anywhere;text-align:right}

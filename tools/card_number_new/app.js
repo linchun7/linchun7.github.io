@@ -166,7 +166,7 @@ function updateDraft(rule = readRule()) {
     const changed = snapshot !== null && (rule.overlength || snapshot.isExample !== rule.isExample || snapshot.signature !== rule.signature) && !isRunning;
     ui.staleNotice.hidden = !changed;
     ui.previousRule.textContent = changed
-        ? '上次规则 ' + snapshot.input.replace(/.{4}(?=.)/g, ''上次规则 ' + snapshot.input + ') + (snapshot.hasVariables && snapshot.validDigits.length < 10 ? ' · ' + snapshot.summary : '') : '';
+        ? '上次规则 ' + snapshot.input.replace(/.{4}(?=.)/g, group => group + ' ') + (snapshot.hasVariables && snapshot.validDigits.length < 10 ? ' · ' + snapshot.summary : '') : '';
     ui.calcLabel.textContent = changed ? '重新生成' : '生成结果';
     ui.statusBar.hidden = (changed && downloadMode === 'complete') || !ui.statusBar.textContent;
     updateActions();
