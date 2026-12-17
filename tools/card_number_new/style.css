@@ -107,11 +107,14 @@ h1 {gap:12px}
 .parity {flex-wrap:wrap;gap:0 var(--space-6);margin-top:var(--space-2)}
 .parity label {cursor:pointer;min-height:44px;gap:7px}
 .parity input {width:17px;height:17px;margin:0;accent-color:var(--accent)}
-.form-actions {padding-top:16px;border-top:1px solid var(--row-line);gap:12px}
+.form-actions {justify-content:flex-end;padding-top:var(--space-3);border-top:1px solid var(--row-line);gap:12px}
 .form-actions button {min-height:46px;font-size:15px}
-#helpBtn {margin-right:auto;font-size:14px;color:var(--muted);font-weight:500}
-#helpBtn[aria-expanded=true] {color:var(--blue)}
-#helpPanel {margin-top:var(--space-3);padding:var(--space-3) 0 var(--space-1);border-top:1px solid var(--row-line);line-height:1.65}
+.rule-explainer {margin-top:var(--space-2);border-top:1px solid var(--row-line)}
+.rule-explainer-title {margin:0;font:inherit}
+#helpBtn {width:100%;min-height:var(--touch-size);justify-content:flex-start;gap:8px;padding:0 5px 0 0;border:0;border-radius:0;background:transparent;font-size:14px;color:var(--text);font-weight:600}
+#helpBtn .chevron {margin-left:auto}
+#helpBtn[aria-expanded=true] .chevron {transform:translateY(2px) rotate(225deg)}
+#helpPanel {padding:0 0 var(--space-1);line-height:1.65}
 #helpPanel ul {margin:0;padding-inline-start:1.1em;list-style:disc}
 #helpPanel li + li,#helpPanel ul + p {margin-top:var(--space-2)}
 #clearBtn {min-width:84px}
@@ -177,7 +180,8 @@ h1 {gap:12px}
     button.primary-button:enabled:hover {background:#0757b7;color:white}
     button.danger-button:enabled:hover {background:#982627;color:white}
     .result-row:hover svg {color:var(--blue)}
-    .text-button:enabled:hover,.page-footer a:hover,#helpBtn:hover {background:transparent;color:var(--blue);text-decoration:underline;text-underline-offset:3px}
+    #helpBtn:hover {background:transparent;color:var(--blue)}
+    .text-button:enabled:hover,.page-footer a:hover {background:transparent;color:var(--blue);text-decoration:underline;text-underline-offset:3px}
 }
 @media (max-width:680px) {
     :root {--card-gutter:var(--space-4)}
@@ -204,8 +208,6 @@ h1 {gap:12px}
     #resetFilters {min-height:var(--touch-size)}
     .form-actions {padding-top:var(--space-3);gap:var(--space-2)}
     .form-actions button {min-height:var(--touch-size);font-size:14px;padding-inline:10px}
-    #helpBtn {padding:0;gap:4px}
-    #helpPanel {margin-top:var(--space-3);padding-top:var(--space-2)}
     #clearBtn {min-width:60px}
     #calcBtn,#stopBtn {min-width:116px;gap:6px}
     .result-heading {padding:var(--space-3) var(--card-gutter);gap:var(--space-1) var(--space-3)}
