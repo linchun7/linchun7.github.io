@@ -48,7 +48,6 @@ const ui = {
     expectedCount: byId('expectedCount'),
     validCount: byId('validCount'),
     spacingHint: byId('spacingHint'),
-    mobileSpacingHint: byId('mobileSpacingHint'),
     lenWarning: byId('lenWarning'),
     calcLabel: byId('calcLabel'),
     pagination: byId('pagination'),
@@ -131,7 +130,6 @@ function updateLengthWarning(normalized = readCurrentRule(false)) {
     ui.validCount.textContent = length;
     const hasSpace = ui.input.value.includes(' ');
     ui.spacingHint.classList.toggle('has-space', hasSpace);
-    ui.mobileSpacingHint.classList.toggle('has-space', hasSpace);
 
     if (normalized.truncated) {
         ui.lenWarning.textContent = `超过 ${MAX_PATTERN_LENGTH} 位，请至少删除 ${length - MAX_PATTERN_LENGTH} 位。`;
@@ -168,7 +166,7 @@ function updateDraft(rule = readRule()) {
     const changed = snapshot !== null && (rule.overlength || snapshot.isExample !== rule.isExample || snapshot.signature !== rule.signature) && !isRunning;
     ui.staleNotice.hidden = !changed;
     ui.previousRule.textContent = changed
-        ? '上次规则 ' + snapshot.input + (snapshot.hasVariables && snapshot.validDigits.length < 10 ? ' · ' + snapshot.summary : '') : '';
+        ? '上次规则 ' + snapshot.input.replace(/.{4}(?=.)/g, group => group + ' ') + (snapshot.hasVariables && snapshot.validDigits.length < 10 ? ' · ' + snapshot.summary : '') : '';
     ui.calcLabel.textContent = changed ? '重新生成' : '生成结果';
     ui.statusBar.hidden = (changed && downloadMode === 'complete') || !ui.statusBar.textContent;
     updateActions();
@@ -406,6 +404,7 @@ function startCalculation() {
             if (worker === instance) finishCalculation('error');
         };
         instance.postMessage({ type: 'start', input: rule.input, validDigits: rule.validDigits, limit: pageSize });
+        setDisclosure(ui.helpBtn, ui.helpPanel, false);
     } catch {
         finishCalculation('error');
     }

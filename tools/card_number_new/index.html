@@ -8,12 +8,12 @@
     <meta property="og:title" content="银行卡号规则计算器（新版）">
     <meta property="og:description" content="按指定规则生成通过校验的卡号组合，支持数字筛选、批量复制和 CSV 导出。">
     <title>银行卡号规则计算器（新版）</title>
-    <link rel="stylesheet" href="style.css?v=5483e8b2c1">
+    <link rel="stylesheet" href="style.css?v=965c5b5902">
     <link rel="shortcut icon" href="/images/favicon.ico">
     <link rel="icon" type="image/png" href="/images/favicon-192x192.png" sizes="192x192">
     <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
     <script data-cfasync="false" src="core.js?v=af7c0e821f" defer></script>
-    <script data-cfasync="false" src="app.js?v=17248560d6" defer></script>
+    <script data-cfasync="false" src="app.js?v=14efea1188" defer></script>
 </head>
 <body>
     <a class="skip-link" href="#main">跳到主要内容</a>
@@ -41,11 +41,13 @@
                 </div>
                 <label class="rule-input" for="inputField">
                     <input type="text" id="inputField" placeholder="示例：6218 1357 **aa bbbb" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-labelledby="rule-title" aria-describedby="ruleHint fieldCount lenWarning">
-                    <span id="fieldCount" class="counter"><span><span id="validCount">0</span> 位</span><span id="mobileSpacingHint" class="counter-space-note spacing-hint">不计空格</span></span>
+                    <span id="fieldCount" class="counter"><span><span id="validCount">0</span> 位</span></span>
                 </label>
                 <div class="rule-hint" id="ruleHint">
-                    <span><b class="star">*</b> 任意数字（0–9）</span>
-                    <span><b class="letter">aa</b> 同字母，同数字</span>
+                    <div class="rule-hint-items">
+                        <span><b class="star">*</b><span>任意数字<small class="rule-digit-range">（0–9）</small></span></span>
+                        <span><b class="letter">aa</b><span>相同字母代表同一数字</span></span>
+                    </div>
                     <span class="spacing-hint" id="spacingHint">空格不计入位数</span>
                 </div>
                 <p id="lenWarning" class="length-warning" aria-live="polite" hidden></p>
@@ -75,7 +77,7 @@
                     <p>筛选仅适用于星号和字母。</p>
                 </div>
                 <div class="form-actions">
-                    <button type="button" id="helpBtn" class="text-button" aria-controls="helpPanel" aria-expanded="false">
+                    <button type="button" id="helpBtn" class="text-button" aria-controls="helpPanel" aria-expanded="true">
                         <svg aria-hidden="true"><use href="#icon-help"/></svg>规则说明
                     </button>
                     <button type="button" id="clearBtn">清空</button>
@@ -84,10 +86,10 @@
                     </button>
                     <button type="button" id="stopBtn" class="danger-button" hidden>停止</button>
                 </div>
-                <div id="helpPanel" hidden>
+                <div id="helpPanel">
                     <p>数字原样保留；* 代表任意一位数字；同一字母代表同一数字。</p>
                     <p>支持全角输入，字母不分大小写；空格不计位数，最多 100 位。</p>
-                    <p>校验通过不代表卡号真实有效。</p>
+                    <p>校验结果不代表卡号真实有效。</p>
                 </div>
             </section>
 
