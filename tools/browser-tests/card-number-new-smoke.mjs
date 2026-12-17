@@ -450,6 +450,15 @@ try {
         assert.deepEqual(await formGeometry(page), initial.get(width), 'stable heading, form and actions at ' + width);
         assert.ok(info.below && info.aligned && info.footerAfterList, 'results and footer follow the form at ' + width);
         assert.ok(info.headingAndFirstRowAlign && info.inputAndResultAlign, 'form and results share an inner edge at ' + width);
+        assert.equal(await page.evaluate(() => {
+            const color = id => getComputedStyle(document.getElementById(id)).color;
+            const rgb = (token) => {
+                const hex = getComputedStyle(document.documentElement).getPropertyValue(token).trim().slice(1);
+                return 'rgb(' + [0, 2, 4].map(i => parseInt(hex.slice(i, i + 2), 16)).join(', ') + ')';
+            };
+            return color('nextBtn') === rgb('--text') && color('bottomNext') === rgb('--text')
+                && color('prevBtn') === rgb('--muted') && color('bottomPrev') === rgb('--muted');
+        }), true, 'top and bottom pagination use neutral text but distinguish disabled controls');
         if (width <= 680) assert.ok(info.pageTargets, 'mobile pagination has 44px targets at ' + width);
         if (width === 1366) assert.ok(info.visibleRows >= 7, 'at least seven desktop results above the fold');
         assert.ok(info.pagerBottom < height, 'paging controls above the fold');
