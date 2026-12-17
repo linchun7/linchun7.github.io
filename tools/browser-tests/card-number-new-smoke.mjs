@@ -321,7 +321,15 @@ try {
         assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth),
             'stale actions fit a ' + width + 'px viewport');
         assert.match(await page.innerText('#staleNotice'), /以下为上次结果/);
-        assert.equal(await page.locator('#previousRule').isVisible(), false);
+        assert.equal(await page.locator('#previousRule').isVisible(), true);
+        assert.equal(await page.locator('#previousRule').innerText(), '上次规则 12**');
+        assert.equal(await page.locator('#previousRule').evaluate(el => {
+            const prior = el.getBoundingClientRect();
+            const refresh = document.getElementById('refreshBtn').getBoundingClientRect();
+            const label = document.getElementById('staleLabel').getBoundingClientRect();
+            return prior.top >= refresh.bottom - 1 && prior.top >= label.bottom - 1
+                && Math.abs(prior.left - label.left) <= 1 && refresh.height >= 44;
+        }), true, 'the full-width previous rule sits below the stale status and regenerate button');
         assert.equal(await page.locator('#copyHint').count(), 0);
         assert.equal(await page.locator('#refreshBtn').isVisible(), true);
     }
@@ -454,6 +462,13 @@ try {
     await page.click('#expandCount');
     assert.equal((await page.textContent('#exactCount')).replaceAll(',', ''), '1' + '0'.repeat(99));
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1));
+
+    await page.fill('#inputField', '12**');
+    assert.equal(await page.locator('#previousRule').textContent(), '上次规则 ' + Array(25).fill('****').join(' '));
+    assert.equal(await page.locator('#previousRule').evaluate(el => el.getBoundingClientRect().height > 2 * parseFloat(getComputedStyle(el).lineHeight)
+        && document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1), true, 'a 100-position previous rule wraps on a 320px screen');
+    await page.fill('#inputField', '*'.repeat(100));
+    assert.equal(await page.isVisible('#staleNotice'), false);
 
     // A cancelled or superseded export must never initiate a late download.
     await page.evaluate(() => {
