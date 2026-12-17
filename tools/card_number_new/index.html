@@ -8,12 +8,12 @@
     <meta property="og:title" content="银行卡号规则计算器（新版）">
     <meta property="og:description" content="按指定规则生成通过校验的卡号组合，支持数字筛选、批量复制和 CSV 导出。">
     <title>银行卡号规则计算器（新版）</title>
-    <link rel="stylesheet" href="style.css?v=8a1b8943f1">
+    <link rel="stylesheet" href="style.css?v=527f1506b9">
     <link rel="shortcut icon" href="/images/favicon.ico">
     <link rel="icon" type="image/png" href="/images/favicon-192x192.png" sizes="192x192">
     <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
     <script data-cfasync="false" src="core.js?v=af7c0e821f" defer></script>
-    <script data-cfasync="false" src="app.js?v=21b096679e" defer></script>
+    <script data-cfasync="false" src="app.js?v=de656c0b35" defer></script>
 </head>
 <body>
     <a class="skip-link" href="#main">跳到主要内容</a>
@@ -42,7 +42,7 @@
                 </div>
                 <label class="rule-input" for="inputField">
                     <input type="text" id="inputField" placeholder="例如 6218 1357 **aa bbbb" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-labelledby="rule-title" aria-describedby="ruleHint fieldCount lenWarning">
-                    <span id="fieldCount" class="counter"><span id="validCount">0</span> 位</span>
+                    <span id="fieldCount" class="counter"><span><span id="validCount">0</span> 位</span><span id="mobileSpacingHint" class="counter-space-note spacing-hint">不计空格</span></span>
                 </label>
                 <div class="rule-hint" id="ruleHint">
                     <span><b class="star">*</b> 任意数字（0–9）</span>
@@ -88,6 +88,7 @@
                 <div id="helpPanel" hidden>
                     <p>数字固定，星号独立匹配，相同字母代表相同数字。</p>
                     <p>支持全角输入，字母不分大小写（如 A 和 a），最多 100 位（不含空格）。</p>
+                    <p>常见卡号长度为 12–19 位。</p>
                     <p>校验结果不代表卡号真实有效。</p>
                 </div>
             </section>

@@ -48,6 +48,7 @@ const ui = {
     expectedCount: byId('expectedCount'),
     validCount: byId('validCount'),
     spacingHint: byId('spacingHint'),
+    mobileSpacingHint: byId('mobileSpacingHint'),
     lenWarning: byId('lenWarning'),
     calcLabel: byId('calcLabel'),
     pagination: byId('pagination'),
@@ -129,12 +130,16 @@ function readCurrentRule(announce = true) {
 function updateLengthWarning(normalized = readCurrentRule(false)) {
     const length = normalized.symbolCount;
     ui.validCount.textContent = length;
-    ui.spacingHint.classList.toggle('has-space', ui.input.value.includes(' '));
+    const hasSpace = ui.input.value.includes(' ');
+    ui.spacingHint.classList.toggle('has-space', hasSpace);
+    ui.mobileSpacingHint.classList.toggle('has-space', hasSpace);
+    const isLengthAdvice = !normalized.truncated && length > 0 && (length < 12 || length > 19);
+    ui.lenWarning.classList.toggle('length-advice', isLengthAdvice);
 
     if (normalized.truncated) {
         ui.lenWarning.textContent = `超过 ${MAX_PATTERN_LENGTH} 位，请至少删除 ${length - MAX_PATTERN_LENGTH} 位。`;
         ui.lenWarning.hidden = false;
-    } else if (length > 0 && (length < 12 || length > 19)) {
+    } else if (isLengthAdvice) {
         ui.lenWarning.textContent = '常见卡号长度为 12–19 位，可继续生成。';
         ui.lenWarning.hidden = false;
     } else {
@@ -374,6 +379,7 @@ function startCalculation() {
         : rule.hasVariables && !rule.validDigits.length ? '请至少保留一个可用数字，或重置筛选。' : '';
     if (error) {
         updateDraft(rule);
+        ui.lenWarning.classList.remove('length-advice');
         ui.lenWarning.textContent = error;
         ui.lenWarning.hidden = false;
         if (!snapshot) setStatus(error, 'error');

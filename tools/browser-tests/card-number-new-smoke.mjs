@@ -89,6 +89,7 @@ try {
     assert.equal(await page.locator('#helpPanel p').count(), 3);
     assert.match(help, /数字固定.*星号独立匹配.*相同字母代表相同数字/);
     assert.match(help, /全角输入.*不分大小写.*100 位.*不含空格/);
+    assert.match(help, /常见卡号长度为 12–19 位/);
     assert.match(help, /校验结果不代表卡号真实有效/);
     await page.click('#toggleAdvBtn');
     assert.equal(await page.isVisible('#advPanel'), true);
@@ -128,9 +129,13 @@ try {
     await page.emulateMedia({ colorScheme: 'light' });
 
     const ruleInput = page.locator('#inputField');
-    const spaceHint = page.locator('#spacingHint');
+    const desktopSpaceHint = page.locator('#spacingHint');
+    const mobileSpaceHint = page.locator('#mobileSpacingHint');
     for (const [width, height] of [[1366, 900], [390, 844], [320, 640]]) {
         await page.setViewportSize({ width, height });
+        const mobile = width <= 680;
+        const spaceHint = mobile ? mobileSpaceHint : desktopSpaceHint;
+        const otherHint = mobile ? desktopSpaceHint : mobileSpaceHint;
         await ruleInput.fill('123456789012');
         const beforeSpace = await formGeometry(page);
         assert.equal(await spaceHint.isVisible(), false);
@@ -142,14 +147,31 @@ try {
         const avoidsFilter = await spaceHint.evaluate(el =>
             el.getBoundingClientRect().bottom <= document.getElementById('toggleAdvBtn').getBoundingClientRect().top);
         assert.ok(avoidsFilter, 'the hint stays clear of the filter');
+        assert.equal(await otherHint.isVisible(), false, 'only one space note is shown');
+        if (mobile) {
+            const insideCount = await mobileSpaceHint.evaluate(el => {
+                const input = document.getElementById('inputField').getBoundingClientRect();
+                const note = el.getBoundingClientRect();
+                const count = document.getElementById('validCount').getBoundingClientRect();
+                const box = el.closest('.rule-input').getBoundingClientRect();
+                return note.top >= count.bottom - 1 && note.bottom < box.bottom && note.left >= input.right;
+            });
+            assert.ok(insideCount, 'narrow screens explain spaces under the digit count, not the rules');
+            assert.equal(await mobileSpaceHint.textContent(), '不计空格');
+        }
         await ruleInput.fill('123456789012');
         assert.equal(await spaceHint.isVisible(), false);
         assert.deepEqual(await formGeometry(page), beforeSpace, 'hiding the hint does not move the form');
+        await ruleInput.fill('12　34');
+        assert.equal(await page.locator('#lenWarning').isVisible(), !mobile, 'routine length advice is in help on mobile');
+        if (mobile) assert.deepEqual(await formGeometry(page), beforeSpace, 'short rules do not add mobile layout rows');
+        await ruleInput.fill('1'.repeat(101));
+        assert.equal(await page.locator('#lenWarning').isVisible(), true, 'the blocking length error remains visible');
     }
     await page.click('#clearBtn');
-    assert.equal(await spaceHint.isVisible(), false);
+    assert.equal(await mobileSpaceHint.isVisible(), false);
     await page.click('#exampleBtn');
-    assert.equal(await spaceHint.isVisible(), true);
+    assert.equal(await mobileSpaceHint.isVisible(), true);
     await page.click('#clearBtn');
     await page.setViewportSize({ width: 1366, height: 900 });
     await ruleInput.pressSequentially('12?  aa');
