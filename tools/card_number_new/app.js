@@ -337,6 +337,34 @@ function finishCalculation(reason) {
     updateDraft();
 }
 
+let cancelIdleWarmup = null;
+
+function scheduleCalculatorWarmup() {
+    if (cancelIdleWarmup || document.visibilityState !== 'visible'
+        || preparationAttempted || worker || isRunning) return;
+    let frame = 0;
+    let idle = null;
+    const useIdle = typeof window.requestIdleCallback === 'function'
+        && typeof window.cancelIdleCallback === 'function';
+    cancelIdleWarmup = () => {
+        cancelAnimationFrame(frame);
+        if (idle !== null) {
+            if (useIdle) window.cancelIdleCallback(idle);
+            else clearTimeout(idle);
+        }
+        cancelIdleWarmup = null;
+    };
+    const warm = () => {
+        cancelIdleWarmup = null;
+        if (document.visibilityState === 'visible') prepareCalculatorWorker();
+    };
+    frame = requestAnimationFrame(() => {
+        frame = requestAnimationFrame(() => {
+            idle = useIdle ? window.requestIdleCallback(warm) : setTimeout(warm, 100);
+        });
+    });
+}
+
 function prepareCalculatorWorker() {
     if (preparationAttempted || worker || isRunning) return;
     preparationAttempted = true;
@@ -379,6 +407,7 @@ function startCalculation() {
         return;
     }
 
+    cancelIdleWarmup?.();
     resetOutput();
     snapshot = rule;
     setRunning(true);
@@ -827,7 +856,14 @@ ui.downloadBtn.addEventListener('click', () => {
     }
 });
 
+document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') scheduleCalculatorWarmup();
+    else cancelIdleWarmup?.();
+});
+window.addEventListener('pageshow', scheduleCalculatorWarmup);
+
 window.addEventListener('pagehide', () => {
+    cancelIdleWarmup?.();
     if (preparedWorker) {
         preparedWorker.terminate();
         preparedWorker = null;
