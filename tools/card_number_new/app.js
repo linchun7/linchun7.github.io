@@ -368,7 +368,7 @@ function startCalculation() {
     const invalidInput = normalized.truncated || !rule.input;
     ui.input.setAttribute('aria-invalid', String(invalidInput));
     const error = normalized.truncated ? ui.lenWarning.textContent
-        : !rule.input ? '请输入卡号格式或填入示例。'
+        : !rule.input ? '请先输入，或填入示例。'
         : rule.hasVariables && !rule.validDigits.length ? '请至少保留一个可用数字，或重置筛选。' : '';
     if (error) {
         updateDraft(rule);

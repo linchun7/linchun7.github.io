@@ -99,7 +99,8 @@ try {
     assert.equal(await page.isVisible('#advPanel'), false);
     assert.equal(await page.isVisible('#helpPanel'), false);
     await page.click('#calcBtn');
-    assert.match(await page.innerText('#lenWarning'), /请输入.*填入示例/);
+    assert.equal(await page.innerText('#rule-title'), '生成规则');
+    assert.equal(await page.innerText('#lenWarning'), '请先输入，或填入示例。');
     assert.equal(await page.getAttribute('#inputField', 'aria-invalid'), 'true');
     await page.fill('#inputField', '0'.repeat(101));
     assert.match(await page.innerText('#lenWarning'), /超过 100/);
