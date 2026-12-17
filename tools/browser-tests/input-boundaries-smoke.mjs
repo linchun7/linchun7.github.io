@@ -59,7 +59,7 @@ try {
         assert.equal(await page.inputValue('#inputField'), 'Ａ');
         assert.equal(await page.locator('#inputField').isDisabled(), false);
         await page.evaluate(() => document.getElementById('inputField').dispatchEvent(new CompositionEvent('compositionend', { bubbles: true })));
-        assert.equal(await page.inputValue('#inputField'), 'Ａ');
+        assert.equal(await page.inputValue('#inputField'), 'A', 'fold full-width input only after composition ends');
         assert.equal(await page.locator('#validCount').textContent(), '1');
     });
     await check('RMB limits scientific expansion before calling the converter', 'rmb_converter', async page => {
