@@ -51,7 +51,7 @@ try {
     assert.equal(await page.getAttribute('footer a', 'href'), 'https://www.linchun.com.cn/');
     assert.equal(await page.locator('footer').evaluate(el => getComputedStyle(el).position), 'static');
     const example = '6218 1357 **aa bbbb';
-    assert.equal(await page.getAttribute('#inputField', 'placeholder'), '例如 ' + example);
+    assert.equal(await page.getAttribute('#inputField', 'placeholder'), '示例：' + example);
     assert.equal(await page.locator('.tool-card').evaluate(el => getComputedStyle(el).backgroundColor), 'rgb(255, 255, 255)');
     assert.equal(await page.evaluate(() => window.calculatorWorkers.length), 0, 'initial render does not start a Worker');
     const initial = new Map();
@@ -85,11 +85,11 @@ try {
     await page.click('#helpBtn');
     assert.equal(await page.getAttribute('#helpBtn', 'aria-expanded'), 'true');
     const help = await page.innerText('#helpPanel');
-    assert.match(help, /A 和 a/);
     assert.equal(await page.locator('#helpPanel p').count(), 3);
-    assert.match(help, /数字固定.*星号独立匹配.*相同字母代表相同数字/);
-    assert.match(help, /全角输入.*不分大小写.*100 位.*不含空格/);
-    assert.match(help, /校验结果不代表卡号真实有效/);
+    assert.match(help, /数字原样保留.*任意一位数字.*同一字母代表同一数字/);
+    assert.match(help, /全角输入.*不分大小写.*空格不计位数.*100 位/);
+    assert.doesNotMatch(help, /12–19|复制/);
+    assert.match(help, /校验通过不代表卡号真实有效/);
     await page.click('#toggleAdvBtn');
     assert.equal(await page.isVisible('#advPanel'), true);
     assert.match(await page.innerText('#advPanel'), /排除指定数字/);
@@ -98,8 +98,11 @@ try {
     assert.equal(await page.evaluate(() => window.calculatorWorkers.length), 1, 'input focus prepares one Worker');
     assert.equal(await page.isVisible('#advPanel'), false);
     assert.equal(await page.isVisible('#helpPanel'), false);
+    assert.equal(await page.innerText('#rule-title'), '卡号规则');
+    assert.equal(await page.locator('#exampleBtn').count(), 0);
+    await page.fill('#inputField', ' ');
     await page.click('#calcBtn');
-    assert.match(await page.innerText('#lenWarning'), /请输入.*填入示例/);
+    assert.equal(await page.innerText('#lenWarning'), '请至少输入一位数字、星号或字母。');
     assert.equal(await page.getAttribute('#inputField', 'aria-invalid'), 'true');
     await page.fill('#inputField', '0'.repeat(101));
     assert.match(await page.innerText('#lenWarning'), /超过 100/);
@@ -128,28 +131,65 @@ try {
     await page.emulateMedia({ colorScheme: 'light' });
 
     const ruleInput = page.locator('#inputField');
-    const spaceHint = page.locator('#spacingHint');
+    const desktopSpaceHint = page.locator('#spacingHint');
+    const mobileSpaceHint = page.locator('#mobileSpacingHint');
     for (const [width, height] of [[1366, 900], [390, 844], [320, 640]]) {
         await page.setViewportSize({ width, height });
+        const mobile = width <= 680;
+        const noteFits = width > 370;
+        const spaceHint = mobile ? mobileSpaceHint : desktopSpaceHint;
+        const otherHint = mobile ? desktopSpaceHint : mobileSpaceHint;
         await ruleInput.fill('123456789012');
         const beforeSpace = await formGeometry(page);
         assert.equal(await spaceHint.isVisible(), false);
         await ruleInput.fill('123456　789012');
         assert.equal(await ruleInput.inputValue(), '123456 789012');
-        assert.equal(await spaceHint.isVisible(), true);
+        assert.equal(await spaceHint.isVisible(), noteFits);
         assert.equal(await page.locator('#validCount').textContent(), '12');
         assert.deepEqual(await formGeometry(page), beforeSpace, 'showing the hint does not move the form');
-        const avoidsFilter = await spaceHint.evaluate(el =>
-            el.getBoundingClientRect().bottom <= document.getElementById('toggleAdvBtn').getBoundingClientRect().top);
-        assert.ok(avoidsFilter, 'the hint stays clear of the filter');
+        if (noteFits) {
+            const avoidsFilter = await spaceHint.evaluate(el =>
+                el.getBoundingClientRect().bottom <= document.getElementById('toggleAdvBtn').getBoundingClientRect().top);
+            assert.ok(avoidsFilter, 'the hint stays clear of the filter');
+            assert.equal(await otherHint.isVisible(), false, 'only one space note is shown');
+            if (mobile) {
+                const insideCount = await mobileSpaceHint.evaluate(el => {
+                    const input = document.getElementById('inputField').getBoundingClientRect();
+                    const note = el.getBoundingClientRect();
+                    const count = document.getElementById('validCount').getBoundingClientRect();
+                    const box = el.closest('.rule-input').getBoundingClientRect();
+                    return note.top >= count.bottom - 1 && note.bottom < box.bottom && note.left >= input.right;
+                });
+                assert.ok(insideCount, 'narrow screens explain spaces under the digit count, not the rules');
+                assert.equal(await mobileSpaceHint.textContent(), '不计空格');
+            }
+        }
+        if (mobile) {
+            await ruleInput.fill('1234 5678 9012 3456 789');
+            const room = await ruleInput.evaluate(el => {
+                const style = getComputedStyle(el);
+                const text = document.createElement('canvas').getContext('2d');
+                text.font = style.font;
+                return { width: el.clientWidth, pixels: text.measureText(el.value).width };
+            });
+            if (noteFits) assert.ok(room.width >= room.pixels, '19 spaced positions fit alongside the mobile note');
+            assert.equal(await mobileSpaceHint.isVisible(), noteFits, 'very narrow screens prioritize the rule text');
+        }
         await ruleInput.fill('123456789012');
         assert.equal(await spaceHint.isVisible(), false);
         assert.deepEqual(await formGeometry(page), beforeSpace, 'hiding the hint does not move the form');
+        await ruleInput.fill('12　34');
+        assert.equal(await page.locator('#lenWarning').isVisible(), false, 'short but valid rules do not show a warning');
+        assert.deepEqual(await formGeometry(page), beforeSpace, 'short valid rules do not add layout rows');
+        await ruleInput.fill('1'.repeat(101));
+        assert.equal(await page.locator('#lenWarning').isVisible(), true, 'the blocking length error remains visible');
     }
     await page.click('#clearBtn');
-    assert.equal(await spaceHint.isVisible(), false);
-    await page.click('#exampleBtn');
-    assert.equal(await spaceHint.isVisible(), true);
+    assert.equal(await mobileSpaceHint.isVisible(), false);
+    await ruleInput.fill(example);
+    assert.equal(await mobileSpaceHint.isVisible(), false);
+    await page.setViewportSize({ width: 390, height: 844 });
+    assert.equal(await mobileSpaceHint.isVisible(), true);
     await page.click('#clearBtn');
     await page.setViewportSize({ width: 1366, height: 900 });
     await ruleInput.pressSequentially('12?  aa');
@@ -254,9 +294,16 @@ try {
     assert.equal(await page.locator('#resultCount').textContent(), '10');
     assert.equal(await page.isVisible('#staleNotice'), true);
     assert.equal(await page.innerText('#copyLabel'), '复制上次结果');
-    await page.setViewportSize({ width: 320, height: 844 });
-    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth),
-        'stale actions fit a 320px viewport');
+    assert.equal(await page.locator('#previousRule').isVisible(), true);
+    for (const width of [320, 390]) {
+        await page.setViewportSize({ width, height: 844 });
+        assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth),
+            'stale actions fit a ' + width + 'px viewport');
+        assert.match(await page.innerText('#staleNotice'), /以下为上次结果/);
+        assert.equal(await page.locator('#previousRule').isVisible(), false);
+        assert.equal(await page.locator('#copyHint').count(), 0);
+        assert.equal(await page.locator('#refreshBtn').isVisible(), true);
+    }
     await page.setViewportSize({ width: 1366, height: 900 });
     assert.match(await page.textContent('#filterSummary'), /排除 0/);
     await page.click('#toggleAdvBtn');
@@ -310,14 +357,15 @@ try {
     await page.setViewportSize({ width: 1366, height: 900 });
 
     await page.click('#clearBtn');
-    await page.click('#exampleBtn');
-    assert.equal(await page.inputValue('#inputField'), example);
+    assert.equal(await page.inputValue('#inputField'), '');
     const beforeExample = await formGeometry(page);
     await page.click('#calcBtn');
     await waitForDone(page);
     assert.equal(await page.textContent('#expectedCount'), '1,000');
-    assert.equal(await page.innerText('#totalStat'), '共 1,000 条');
-    assert.match(await page.innerText('#copyHint'), /仅复制数字.*分组和标签/);
+    assert.equal(await page.innerText('#totalStat'), '示例 · 1,000 条');
+    assert.equal(await page.inputValue('#inputField'), '', 'example does not enter the editable field');
+    assert.equal(await page.isVisible('#staleNotice'), false, 'the default result matches an empty draft');
+    assert.equal(await page.locator('#copyHint').count(), 0);
     assert.equal(await page.innerText('#downloadLabel'), '导出 CSV');
     assert.equal(await page.locator('.result-row').count(), 200);
     assert.equal(await page.locator('.hl-star,.hl-letter').count(), 600);
@@ -358,6 +406,9 @@ try {
     await page.click('#prevBtn');
     assert.equal(await page.inputValue('#pageInput'), '1');
     await page.fill('#inputField', '*'.repeat(100));
+    assert.equal(await page.inputValue('#inputField'), '*'.repeat(100));
+    assert.equal(await page.locator('#inputField').evaluate(el => el.matches(':placeholder-shown')), false);
+    assert.equal(await page.isVisible('#staleNotice'), true, 'custom input marks the old example stale');
     await page.click('#calcBtn');
     await waitForDone(page);
     assert.equal(await page.textContent('#totalPages'), '5,000');

@@ -27,6 +27,7 @@ const MAX_RULE_HISTORY = 64;
 
 const pageSize = 200;
 const MAX_PATTERN_LENGTH = 100;
+const DEFAULT_EXAMPLE_RULE = '6218 1357 **aa bbbb';
 const MAX_RAW_RULE_LENGTH = 8192;
 const MAX_RESULTS = 1_000_000;
 const ASSET_VERSION = 'b0bc622af0';
@@ -44,10 +45,10 @@ const ui = {
     calcBtn: byId('calcBtn'),
     stopBtn: byId('stopBtn'),
     clearBtn: byId('clearBtn'),
-    exampleBtn: byId('exampleBtn'),
     expectedCount: byId('expectedCount'),
     validCount: byId('validCount'),
     spacingHint: byId('spacingHint'),
+    mobileSpacingHint: byId('mobileSpacingHint'),
     lenWarning: byId('lenWarning'),
     calcLabel: byId('calcLabel'),
     pagination: byId('pagination'),
@@ -75,7 +76,6 @@ const ui = {
     totalStat: byId('totalStat'),
     expandCount: byId('expandCount'),
     exactCount: byId('exactCount'),
-    copyHint: byId('copyHint'),
     staleNotice: byId('staleNotice'),
     previousRule: byId('previousRule'),
     refreshBtn: byId('refreshBtn'),
@@ -129,13 +129,12 @@ function readCurrentRule(announce = true) {
 function updateLengthWarning(normalized = readCurrentRule(false)) {
     const length = normalized.symbolCount;
     ui.validCount.textContent = length;
-    ui.spacingHint.classList.toggle('has-space', ui.input.value.includes(' '));
+    const hasSpace = ui.input.value.includes(' ');
+    ui.spacingHint.classList.toggle('has-space', hasSpace);
+    ui.mobileSpacingHint.classList.toggle('has-space', hasSpace);
 
     if (normalized.truncated) {
         ui.lenWarning.textContent = `超过 ${MAX_PATTERN_LENGTH} 位，请至少删除 ${length - MAX_PATTERN_LENGTH} 位。`;
-        ui.lenWarning.hidden = false;
-    } else if (length > 0 && (length < 12 || length > 19)) {
-        ui.lenWarning.textContent = '常见卡号长度为 12–19 位，可继续生成。';
         ui.lenWarning.hidden = false;
     } else {
         ui.lenWarning.textContent = '';
@@ -144,7 +143,8 @@ function updateLengthWarning(normalized = readCurrentRule(false)) {
 }
 
 function readRule(normalized = readCurrentRule(false)) {
-    const input = normalized.value.replace(/\s/g, '').toLowerCase();
+    const isExample = ui.input.value === '' && !normalized.truncated;
+    const input = (isExample ? DEFAULT_EXAMPLE_RULE : normalized.value).replace(/\s/g, '').toLowerCase();
     const excluded = new Set(Array.from(ui.numberCheckboxes.querySelectorAll(':checked'), box => Number(box.value)));
     const validDigits = digits.filter(digit => !excluded.has(digit)
         && !(ui.excludeOdd.checked && digit % 2 === 1)
@@ -158,14 +158,14 @@ function readRule(normalized = readCurrentRule(false)) {
         return names.get(ch);
     });
     const hasVariables = /[a-z*]/.test(input);
-    return { input, validDigits, summary, hasVariables, overlength: normalized.truncated,
+    return { input, validDigits, summary, hasVariables, isExample, overlength: normalized.truncated,
         signature: key + '/' + (hasVariables ? validDigits.join('') : '') };
 }
 
 function updateDraft(rule = readRule()) {
     ui.filterSummary.textContent = rule.summary;
     ui.filterSummary.classList.toggle('active', rule.validDigits.length !== 10);
-    const changed = snapshot !== null && (rule.overlength || snapshot.signature !== rule.signature) && !isRunning;
+    const changed = snapshot !== null && (rule.overlength || snapshot.isExample !== rule.isExample || snapshot.signature !== rule.signature) && !isRunning;
     ui.staleNotice.hidden = !changed;
     ui.previousRule.textContent = changed
         ? '上次规则 ' + snapshot.input + (snapshot.hasVariables && snapshot.validDigits.length < 10 ? ' · ' + snapshot.summary : '') : '';
@@ -180,7 +180,6 @@ function updateActions() {
     ui.copyPageBtn.hidden = !hasPage;
     ui.copyLabel.textContent = stale ? '复制上次结果' : '复制本页';
     ui.copyPageBtn.title = stale ? '复制上次结果的当前页，保留分组和标签' : '复制本页，保留分组和标签';
-    ui.copyHint.hidden = !hasPage;
     ui.downloadBtn.hidden = !hasPage || Boolean(exportWorker);
     ui.exportStatus.hidden = !exportWorker;
     const label = downloadMode === 'partial' ? '导出部分结果'
@@ -193,7 +192,7 @@ function setRunning(running) {
     isRunning = running;
     ui.calcBtn.hidden = running;
     ui.stopBtn.hidden = !running;
-    for (const control of [ui.input, ui.clearBtn, ui.exampleBtn, ui.toggleAdvBtn, ui.resetFilters, ...filters]) {
+    for (const control of [ui.input, ui.clearBtn, ui.toggleAdvBtn, ui.resetFilters, ...filters]) {
         control.disabled = running;
     }
     ui.resultContent.setAttribute('aria-busy', String(running));
@@ -221,12 +220,6 @@ function setDisclosure(button, panel, open) {
 for (const [button, panel] of [[ui.toggleAdvBtn, ui.advPanel], [ui.helpBtn, ui.helpPanel]]) {
     button.addEventListener('click', () => setDisclosure(button, panel, panel.hidden));
 }
-ui.exampleBtn.addEventListener('click', () => {
-    captureRuleEdit();
-    ui.input.value = '6218 1357 **aa bbbb';
-    handleRuleInput();
-    ui.input.focus();
-});
 
 function showTotal(value) {
     const large = value !== null && value.length > 12;
@@ -237,7 +230,7 @@ function showTotal(value) {
     ui.expandCount.textContent = '查看精确总数';
     ui.exactCount.hidden = true;
     ui.exactCount.textContent = large ? formatIntegerString(value) : '';
-    ui.countLead.textContent = large ? '总数为' : '共';
+    ui.countLead.textContent = snapshot?.isExample ? '示例 ·' : large ? '总数为' : '共';
     ui.expectedCount.textContent = large ? value.length : formatIntegerString(value);
     ui.countUnit.textContent = large ? ' 位数' : ' 条';
 }
@@ -370,7 +363,7 @@ function startCalculation() {
     const invalidInput = normalized.truncated || !rule.input;
     ui.input.setAttribute('aria-invalid', String(invalidInput));
     const error = normalized.truncated ? ui.lenWarning.textContent
-        : !rule.input ? '请输入卡号格式或填入示例。'
+        : !rule.input ? '请至少输入一位数字、星号或字母。'
         : rule.hasVariables && !rule.validDigits.length ? '请至少保留一个可用数字，或重置筛选。' : '';
     if (error) {
         updateDraft(rule);
@@ -728,7 +721,7 @@ function goToPage(page) {
     currentPage = next;
     renderPage();
     updatePaginationUI();
-    ui.resultTitle.setAttribute('aria-label', '生成结果，第 ' + currentPage + ' 页，共 ' + pageCount() + ' 页');
+    ui.resultTitle.setAttribute('aria-label', (snapshot?.isExample ? '示例结果' : '生成结果') + '，第 ' + currentPage + ' 页，共 ' + pageCount() + ' 页');
     ui.resultTitle.focus({ preventScroll: true });
     ui.resultTitle.scrollIntoView({ block: 'start', behavior: 'auto' });
 }
