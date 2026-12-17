@@ -16,7 +16,6 @@ let expectedCount = null;
 let downloadMode = 'complete';
 let copyRevision = 0;
 let composing = false;
-let ruleWasOverlength = false;
 let lastCleanRule = '';
 let beforeRuleEdit = null;
 let lastRuleSelection = { start: 0, end: 0, direction: 'none' };
@@ -33,7 +32,7 @@ const MAX_RESULTS = 1_000_000;
 const ASSET_VERSION = 'b0bc622af0';
 const {
     analyzeCardFeatures, formatIntegerString, formatNumber, getFeatureLabels,
-    normalizeRuleInput, calculate, csvRows, CSV_HEADER
+    normalizeRuleInput, luhnValid, calculate, csvRows, CSV_HEADER
 } = window.CardNumberCore;
 
 const byId = id => document.getElementById(id);
@@ -49,6 +48,7 @@ const ui = {
     validCount: byId('validCount'),
     spacingHint: byId('spacingHint'),
     lenWarning: byId('lenWarning'),
+    filterWarning: byId('filterWarning'),
     calcLabel: byId('calcLabel'),
     pagination: byId('pagination'),
     pageInput: byId('pageInput'),
@@ -161,6 +161,10 @@ function readRule(normalized = readCurrentRule(false)) {
 }
 
 function updateDraft(rule = readRule()) {
+    if (!rule.hasVariables || rule.validDigits.length) {
+        ui.filterWarning.hidden = true;
+        ui.filterWarning.textContent = '';
+    }
     ui.filterSummary.textContent = rule.summary;
     ui.filterSummary.classList.toggle('active', rule.validDigits.length !== 10);
     const changed = snapshot !== null && (rule.overlength || snapshot.isExample !== rule.isExample || snapshot.signature !== rule.signature) && !isRunning;
@@ -203,12 +207,10 @@ function clearFilters() {
 ui.advPanel.addEventListener('change', ({ target }) => {
     if (target === ui.excludeOdd && target.checked) ui.excludeEven.checked = false;
     if (target === ui.excludeEven && target.checked) ui.excludeOdd.checked = false;
-    updateLengthWarning();
     updateDraft();
 });
 ui.resetFilters.addEventListener('click', () => {
     clearFilters();
-    updateLengthWarning();
     updateDraft();
 });
 function setDisclosure(button, panel, open) {
@@ -311,8 +313,7 @@ function finishCalculation(reason) {
         availableCount = total > BigInt(MAX_RESULTS) ? MAX_RESULTS : Number(total);
         downloadMode = total > BigInt(MAX_RESULTS) ? 'retained' : 'complete';
         if (!availableCount) {
-            const hint = !snapshot.hasVariables ? '号码未通过校验，请核对数字。'
-                : snapshot.validDigits.length < 10 ? '无匹配结果，请调整筛选条件。'
+            const hint = snapshot.validDigits.length < 10 ? '无匹配结果，请调整筛选条件。'
                 : '无匹配结果，请调整卡号规则。';
             setStatus(hint, 'warning');
         } else if (downloadMode === 'retained') {
@@ -358,17 +359,23 @@ function startCalculation() {
     const normalized = readCurrentRule();
     const rule = readRule(normalized);
     updateLengthWarning(normalized);
-    const invalidInput = normalized.truncated || !rule.input;
-    ui.input.setAttribute('aria-invalid', String(invalidInput));
     const error = normalized.truncated ? ui.lenWarning.textContent
         : !rule.input ? '请至少输入一位数字、星号或字母。'
-        : rule.hasVariables && !rule.validDigits.length ? '请至少保留一个可用数字，或重置筛选。' : '';
+        : !rule.hasVariables && !luhnValid(rule.input) ? '号码未通过校验，请核对数字。' : '';
+    ui.input.setAttribute('aria-invalid', String(Boolean(error)));
     if (error) {
         updateDraft(rule);
         ui.lenWarning.textContent = error;
         ui.lenWarning.hidden = false;
-        if (!snapshot) setStatus(error, 'error');
-        if (invalidInput) ui.input.focus();
+        ui.input.focus();
+        return;
+    }
+    if (rule.hasVariables && !rule.validDigits.length) {
+        updateDraft(rule);
+        ui.filterWarning.textContent = '请至少保留一个可用数字，或重置筛选。';
+        ui.filterWarning.hidden = false;
+        setDisclosure(ui.toggleAdvBtn, ui.advPanel, true);
+        ui.toggleAdvBtn.focus();
         return;
     }
 
@@ -414,7 +421,6 @@ ui.stopBtn.addEventListener('click', () => {
     if (worker) finishCalculation('stop');
 });
 ui.clearBtn.addEventListener('click', () => {
-    ruleWasOverlength = false;
     composing = false;
     resetOutput();
     ui.input.value = '';
@@ -566,12 +572,9 @@ function handleRuleInput(recordHistory = true) {
     const normalized = readCurrentRule(false);
     updateLengthWarning(normalized);
     ui.input.setAttribute('aria-invalid', String(normalized.truncated));
-    if (normalized.truncated && !snapshot) {
-        setStatus(ui.lenWarning.textContent, 'error');
-    } else if (!snapshot && (ruleWasOverlength || (!isRunning && !ui.statusBar.hidden))) {
+    if (!snapshot && !isRunning && !ui.statusBar.hidden) {
         resetOutput();
     }
-    ruleWasOverlength = normalized.truncated;
     updateDraft(readRule(normalized));
 }
 

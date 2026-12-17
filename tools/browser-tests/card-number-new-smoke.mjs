@@ -100,16 +100,17 @@ try {
     await page.keyboard.press('Space');
     assert.equal(await page.getAttribute('#helpBtn', 'aria-expanded'), 'true');
     const help = await page.innerText('#helpPanel');
-    assert.equal(await page.locator('#helpPanel p').count(), 3);
+    assert.equal(await page.locator('#helpPanel li').count(), 2);
+    assert.equal(await page.locator('#helpPanel > p').count(), 1);
     assert.match(help, /数字原样保留.*任意一位数字.*同一字母代表同一数字/);
     assert.match(help, /全角输入.*不分大小写.*空格不计位数.*100 位/);
     assert.doesNotMatch(help, /12–19|复制/);
     assert.match(help, /校验结果不代表卡号真实有效/);
-    const spacingOverride = await page.addStyleTag({ content: '#helpPanel p {line-height:1.5!important;letter-spacing:.12em!important;word-spacing:.16em!important;margin-bottom:2em!important}' });
+    const spacingOverride = await page.addStyleTag({ content: '#helpPanel :is(p,li) {line-height:1.5!important;letter-spacing:.12em!important;word-spacing:.16em!important;margin-bottom:2em!important}' });
     assert.equal(await page.locator('#helpPanel').evaluate(el => {
         const box = el.getBoundingClientRect();
         return document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1
-            && [...el.querySelectorAll('p')].every(p => p.scrollWidth <= p.clientWidth + 1
+            && [...el.querySelectorAll('p,li')].every(p => p.scrollWidth <= p.clientWidth + 1
                 && p.getBoundingClientRect().bottom <= box.bottom + 1);
     }), true, '320px help text remains readable with user spacing overrides');
     await spacingOverride.evaluate(el => el.remove());
@@ -131,8 +132,15 @@ try {
     assert.equal(await page.getAttribute('#inputField', 'aria-invalid'), 'true');
     await page.fill('#inputField', '0'.repeat(101));
     assert.match(await page.innerText('#lenWarning'), /超过 100/);
-    assert.equal(await page.locator('#status-bar').evaluate(el => getComputedStyle(el).position), 'absolute');
+    assert.equal(await page.isVisible('#resultPanel'), false, 'overlength is not repeated in results');
     await page.fill('#inputField', '1');
+    await page.click('#calcBtn');
+    assert.match(await page.innerText('#lenWarning'), /请核对数字/);
+    assert.equal(await page.getAttribute('#inputField', 'aria-invalid'), 'true');
+    assert.equal(await page.isVisible('#resultPanel'), false, 'failed number is only explained at the input');
+    assert.equal(await page.isVisible('#helpPanel'), true);
+    await page.fill('#inputField', '0');
+    assert.equal(await page.isVisible('#lenWarning'), false);
     const startedFirst = await page.evaluate(() => performance.now());
     await page.click('#calcBtn');
     await waitForDone(page);
@@ -143,8 +151,7 @@ try {
     }), startedFirst);
     console.log('card-first-generation', JSON.stringify({ browserName, ...warmInfo }));
     assert.equal(warmInfo.workerCount, 1, 'first generation reuses the prepared Worker');
-    assert.match(await page.innerText('#status-bar'), /请核对数字/);
-    assert.equal(await page.isVisible('#result-title'), false);
+    assert.equal(await page.locator('.result-row').count(), 1, 'valid fixed number still reaches results');
     await page.fill('#inputField', '*');
     await page.click('#toggleAdvBtn');
     await page.check('#excludeEven');
@@ -300,16 +307,23 @@ try {
         assert.equal(await page.locator('.result-row').count(), 10, 'invalid submission preserves results');
         assert.equal(await page.innerText('#copyLabel'), '复制上次结果');
     }
+    await ruleInput.fill('1');
+    await page.click('#calcBtn');
+    assert.match(await page.innerText('#lenWarning'), /请核对数字/);
+    assert.equal(await page.locator('.result-row').count(), 10, 'failed number preserves earlier results');
+    assert.equal(await page.isVisible('#status-bar'), false, 'number warning is not repeated beside results');
     await ruleInput.fill('12**');
     await page.click('#toggleAdvBtn');
     for (let digit = 0; digit < 10; digit++) await page.check(`#numberCheckboxes input[value="${digit}"]`);
     await page.click('#helpBtn');
     await page.click('#calcBtn');
-    assert.match(await page.innerText('#lenWarning'), /至少保留一个可用数字/);
+    assert.match(await page.innerText('#filterWarning'), /至少保留一个可用数字/);
+    assert.equal(await page.isVisible('#lenWarning'), false);
     assert.equal(await page.getAttribute('#helpBtn', 'aria-expanded'), 'true');
     await page.click('#helpBtn');
     assert.equal(await page.locator('.result-row').count(), 10, 'excluding every digit preserves results');
     await page.click('#resetFilters');
+    assert.equal(await page.isVisible('#filterWarning'), false);
     await page.check('#numberCheckboxes input[value="0"]');
     assert.equal(await page.locator('#expectedCount').textContent(), '10', 'Changing a filter should not invalidate existing results before recalculation');
     assert.equal(await page.locator('#resultCount').textContent(), '10');
@@ -436,6 +450,15 @@ try {
         assert.deepEqual(await formGeometry(page), initial.get(width), 'stable heading, form and actions at ' + width);
         assert.ok(info.below && info.aligned && info.footerAfterList, 'results and footer follow the form at ' + width);
         assert.ok(info.headingAndFirstRowAlign && info.inputAndResultAlign, 'form and results share an inner edge at ' + width);
+        assert.equal(await page.evaluate(() => {
+            const color = id => getComputedStyle(document.getElementById(id)).color;
+            const rgb = (token) => {
+                const hex = getComputedStyle(document.documentElement).getPropertyValue(token).trim().slice(1);
+                return 'rgb(' + [0, 2, 4].map(i => parseInt(hex.slice(i, i + 2), 16)).join(', ') + ')';
+            };
+            return color('nextBtn') === rgb('--text') && color('bottomNext') === rgb('--text')
+                && color('prevBtn') === rgb('--muted') && color('bottomPrev') === rgb('--muted');
+        }), true, 'top and bottom pagination use neutral text but distinguish disabled controls');
         if (width <= 680) assert.ok(info.pageTargets, 'mobile pagination has 44px targets at ' + width);
         if (width === 1366) assert.ok(info.visibleRows >= 7, 'at least seven desktop results above the fold');
         assert.ok(info.pagerBottom < height, 'paging controls above the fold');

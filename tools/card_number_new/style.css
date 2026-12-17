@@ -76,7 +76,7 @@ h1 {gap:12px}
 .counter {font-size:13px;white-space:nowrap;color:var(--muted);cursor:text;font-variant-numeric:tabular-nums}
 #inputField:placeholder-shown + .counter {display:none}
 .length-warning {margin:0 0 var(--space-3);font-size:13px;color:var(--amber)}
-#inputField[aria-invalid=true],.tool-card:has([aria-invalid=true]) .length-warning {color:var(--red)}
+#inputField[aria-invalid=true],.tool-card:has([aria-invalid=true]) #lenWarning {color:var(--red)}
 .rule-input:has([aria-invalid=true]) {background:var(--red-soft);border-color:var(--red);box-shadow:none}
 .star {color:var(--blue)}
 .letter {color:var(--teal)}
@@ -112,7 +112,8 @@ h1 {gap:12px}
 #helpBtn {margin-right:auto;font-size:14px;color:var(--muted);font-weight:500}
 #helpBtn[aria-expanded=true] {color:var(--blue)}
 #helpPanel {margin-top:var(--space-3);padding:var(--space-3) 0 var(--space-1);border-top:1px solid var(--row-line);line-height:1.65}
-#helpPanel p + p {margin-top:var(--space-2)}
+#helpPanel ul {margin:0;padding-inline-start:1.1em;list-style:disc}
+#helpPanel li + li,#helpPanel ul + p {margin-top:var(--space-2)}
 #clearBtn {min-width:84px}
 #calcBtn,#stopBtn {min-width:152px;gap:10px}
 #calcBtn svg {width:18px;height:18px}
@@ -160,9 +161,10 @@ h1 {gap:12px}
 #pagination {position:sticky;top:0;z-index:2}
 .result-row {scroll-margin-top:64px}
 .page-buttons {gap:4px}
-.pagination button {border:0;background:transparent;color:var(--blue);padding:0 9px;min-width:36px;min-height:38px}
+.pagination button {border:0;background:transparent;color:var(--text);padding:0 9px;min-width:36px;min-height:38px}
 .pagination [aria-label*="第一页"],.pagination [aria-label*="最后一页"] {font-size:20px;font-weight:400}
 .pagination button:disabled {color:var(--muted)}
+.pagination button:enabled:active {background:var(--line)}
 .page-jumper {gap:7px}
 #pageInput {width:58px;text-align:center;padding:0 4px;min-height:36px;font-weight:600;font-size:16px}
 .bottom-pagination {border-radius:0 0 var(--radius) var(--radius);justify-content:center}
@@ -171,7 +173,7 @@ h1 {gap:12px}
 .toast.show {opacity:1}
 @media (hover:hover) {
     button:enabled:hover,.checkbox-grid label:hover span {background:var(--soft);color:var(--blue)}
-    .pagination button:enabled:hover {background:var(--blue-soft)}
+    .pagination button:enabled:hover {background:var(--line);color:var(--text)}
     button.primary-button:enabled:hover {background:#0757b7;color:white}
     button.danger-button:enabled:hover {background:#982627;color:white}
     .result-row:hover svg {color:var(--blue)}
