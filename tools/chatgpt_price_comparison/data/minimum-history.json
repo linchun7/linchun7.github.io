@@ -2,10 +2,10 @@
   "schema": 1,
   "project_since": "2026-09-24",
   "first_observed_at": "2026-09-24T02:13:15Z",
-  "checked_at": "2026-12-16T12:20:21Z",
+  "checked_at": "2026-12-17T01:06:31Z",
   "observations": 83,
-  "excluded_versions": 21,
-  "pending_gap": false,
+  "excluded_versions": 22,
+  "pending_gap": true,
   "gaps": [
     {
       "from": "2026-09-24T09:49:05Z",
