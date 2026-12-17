@@ -107,7 +107,7 @@ h1 {gap:12px}
 .parity {flex-wrap:wrap;gap:0 var(--space-6);margin-top:var(--space-2)}
 .parity label {cursor:pointer;min-height:44px;gap:7px}
 .parity input {width:17px;height:17px;margin:0;accent-color:var(--accent)}
-.form-actions {justify-content:flex-end;padding-top:16px;border-top:1px solid var(--row-line);gap:12px}
+.form-actions {justify-content:flex-end;padding-top:var(--space-3);border-top:1px solid var(--row-line);gap:12px}
 .form-actions button {min-height:46px;font-size:15px}
 .rule-explainer {margin-top:var(--space-2);border-top:1px solid var(--row-line)}
 .rule-explainer-title {margin:0;font:inherit}
