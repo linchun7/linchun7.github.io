@@ -141,8 +141,8 @@ h1 {gap:12px}
 #previousRule {display:block;overflow-wrap:anywhere;font-size:12px}
 #exportStatus {color:var(--blue)}
 #exportProgress {flex:1;min-width:20px;height:8px;accent-color:var(--accent)}
-#result-container:not(:empty) {padding:0 calc(var(--card-gutter) - var(--space-1)) var(--space-2);border-top:1px solid var(--line)}
-.result-row {display:flex;justify-content:flex-start;width:100%;min-height:46px;gap:14px;align-items:center;text-align:left;border:0;border-radius:0;padding:8px 4px;font-weight:400}
+#result-container:not(:empty) {padding:0 0 var(--space-2);border-top:1px solid var(--line)}
+.result-row {display:flex;justify-content:flex-start;width:100%;min-height:46px;gap:14px;align-items:center;text-align:left;border:0;border-radius:0;padding:8px var(--card-gutter);font-weight:400}
 .result-row + .result-row {border-top:1px solid var(--row-line)}
 .result-row:focus-visible {position:relative;outline-offset:-2px}
 .row-index {flex:none;width:6.5ch;text-align:right;color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}
@@ -217,8 +217,7 @@ h1 {gap:12px}
     #staleLabel {grid-area:1 / 1;min-width:0}
     #previousRule {grid-area:2 / 1 / 3 / -1;min-width:0}
     #refreshBtn {grid-area:1 / 2;min-height:var(--touch-size);white-space:nowrap}
-    #result-container:not(:empty) {padding:0 var(--card-gutter) var(--space-2)}
-    .result-row {gap:var(--space-2);min-height:48px;padding:var(--space-2) 0}
+    .result-row {gap:var(--space-2);min-height:48px}
     .row-index {display:none}
     .row-body {gap:4px 10px}
     .number-part {min-inline-size:min(21ch,100%);font-size:16px}

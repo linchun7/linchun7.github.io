@@ -421,6 +421,18 @@ try {
     assert.match(await page.innerText('.result-row:first-child .number-part'), /^6218 1357 \d{2}(\d)\1 (\d)\2{3}$/);
     assert.deepEqual(await formGeometry(page), beforeExample, 'generating a long list must not move the form');
 
+    // Pointer hit testing includes both former gutters; only that row is highlighted.
+    const hoverRow = page.locator('.result-row').first();
+    await hoverRow.scrollIntoViewIfNeeded();
+    const bounds = await page.locator('#result-container').boundingBox();
+    const rowBounds = await hoverRow.boundingBox();
+    for (const x of [bounds.x + 2, bounds.x + bounds.width / 2, bounds.x + bounds.width - 2]) {
+        await page.mouse.move(x, rowBounds.y + rowBounds.height / 2);
+        assert.equal(await hoverRow.evaluate(el => el.matches(':hover')
+            && getComputedStyle(el).backgroundColor !== getComputedStyle(el.nextElementSibling).backgroundColor), true,
+        'hover highlights the entire result row, including the edges');
+    }
+
     for (const [width, height] of screens) {
         await page.setViewportSize({ width, height });
         await page.evaluate(() => window.scrollTo(0, 0));
