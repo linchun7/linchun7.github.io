@@ -292,9 +292,16 @@ try {
     assert.equal(await page.locator('#resultCount').textContent(), '10');
     assert.equal(await page.isVisible('#staleNotice'), true);
     assert.equal(await page.innerText('#copyLabel'), '复制上次结果');
-    await page.setViewportSize({ width: 320, height: 844 });
-    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth),
-        'stale actions fit a 320px viewport');
+    assert.equal(await page.locator('#previousRule').isVisible(), true);
+    for (const width of [320, 390]) {
+        await page.setViewportSize({ width, height: 844 });
+        assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth),
+            'stale actions fit a ' + width + 'px viewport');
+        assert.match(await page.innerText('#staleNotice'), /以下为上次结果/);
+        assert.equal(await page.locator('#previousRule').isVisible(), false);
+        assert.equal(await page.locator('#copyHint').isVisible(), false);
+        assert.equal(await page.locator('#refreshBtn').isVisible(), true);
+    }
     await page.setViewportSize({ width: 1366, height: 900 });
     assert.match(await page.textContent('#filterSummary'), /排除 0/);
     await page.click('#toggleAdvBtn');

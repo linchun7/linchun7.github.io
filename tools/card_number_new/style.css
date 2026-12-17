@@ -81,7 +81,7 @@ h1 {gap:12px}
 .rule-hint b {min-width:29px;text-align:center;border-radius:6px;background:var(--blue-soft);font:700 15px/26px var(--mono)}
 .rule-hint .letter {background:var(--teal-soft)}
 .rule-hint .spacing-hint {margin-left:auto;color:var(--muted);font-size:13px}
-.counter-space-note {display:none}
+.counter-space-note,.mobile-copy-guide {display:none}
 .filter-button {width:100%;padding:8px 5px 8px 0;border:0;border-top:1px solid var(--row-line);border-radius:0;gap:8px;min-height:50px}
 #toggleAdvLabel {white-space:nowrap}
 #filterSummary {margin-left:auto;font-size:13px;font-weight:400;color:var(--muted);overflow-wrap:anywhere;text-align:right}
@@ -201,7 +201,8 @@ h1 {gap:12px}
     .result-actions {gap:10px}
     .result-actions button {padding:0 2px;min-height:42px;border:0;color:var(--blue)}
     .result-actions svg {display:none}
-    #copyHint {font-size:12px}
+    #copyHint,#previousRule {display:none}
+    .mobile-copy-guide {display:block}
     #result-container:not(:empty) {padding:0 12px 6px}
     .result-row {gap:6px;min-height:48px;padding:8px 1px}
     .row-index {display:none}
