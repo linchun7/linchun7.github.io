@@ -18,6 +18,12 @@ let copyRevision = 0;
 let composing = false;
 let ruleWasOverlength = false;
 let lastCleanRule = '';
+let beforeRuleEdit = null;
+let lastRuleSelection = { start: 0, end: 0, direction: 'none' };
+let applyingRuleEdit = false;
+const ruleUndo = [];
+const ruleRedo = [];
+const MAX_RULE_HISTORY = 64;
 
 const pageSize = 200;
 const MAX_PATTERN_LENGTH = 100;
@@ -214,6 +220,7 @@ for (const [button, panel] of [[ui.toggleAdvBtn, ui.advPanel], [ui.helpBtn, ui.h
     button.addEventListener('click', () => setDisclosure(button, panel, panel.hidden));
 }
 ui.exampleBtn.addEventListener('click', () => {
+    captureRuleEdit();
     ui.input.value = '6218 1357 **aa bbbb';
     handleRuleInput();
     ui.input.focus();
@@ -418,6 +425,9 @@ ui.clearBtn.addEventListener('click', () => {
     resetOutput();
     ui.input.value = '';
     lastCleanRule = '';
+    beforeRuleEdit = null;
+    lastRuleSelection = { start: 0, end: 0, direction: 'none' };
+    ruleUndo.length = ruleRedo.length = 0;
     ui.input.setAttribute('aria-invalid', 'false');
     clearFilters();
     setDisclosure(ui.toggleAdvBtn, ui.advPanel, false);
@@ -497,11 +507,48 @@ function cleanVisibleRule(value) {
     return foldRuleWidth(value).replace(/[^a-zA-Z0-9*\s]/gu, '').replace(/\s+/gu, ' ');
 }
 
-function handleRuleInput() {
+function ruleSelection() {
+    const { selectionStart, selectionEnd, selectionDirection } = ui.input;
+    return { start: selectionStart, end: selectionEnd, direction: selectionDirection };
+}
+
+function captureRuleEdit() {
+    if (ui.input.value === lastCleanRule) beforeRuleEdit = { value: lastCleanRule, ...ruleSelection() };
+}
+
+function pushRuleState(history, state) {
+    history.push(state);
+    if (history.length > MAX_RULE_HISTORY) history.shift();
+}
+
+// Sanitized edits are not undoable through the native stack in every engine.
+function stepRuleHistory(redo) {
+    const source = redo ? ruleRedo : ruleUndo;
+    const destination = redo ? ruleUndo : ruleRedo;
+    const previous = source.pop();
+    beforeRuleEdit = null;
+    // A noncancelable native history event might already have changed the field.
+    if (!previous) {
+        if (ui.input.value !== lastCleanRule) {
+            ui.input.value = lastCleanRule;
+            ui.input.setSelectionRange(lastRuleSelection.start, lastRuleSelection.end, lastRuleSelection.direction);
+        }
+        return;
+    }
+    const currentSelection = ui.input.value === lastCleanRule ? ruleSelection() : lastRuleSelection;
+    pushRuleState(destination, { value: lastCleanRule, ...currentSelection });
+    ui.input.value = previous.value;
+    ui.input.setSelectionRange(previous.start, previous.end, previous.direction);
+    handleRuleInput(false);
+}
+
+function handleRuleInput(recordHistory = true) {
     const { value, selectionStart, selectionEnd, selectionDirection } = ui.input;
     if (value.length > MAX_RAW_RULE_LENGTH) {
         ui.input.value = lastCleanRule;
         ui.input.setSelectionRange(lastCleanRule.length, lastCleanRule.length);
+        beforeRuleEdit = null;
+        lastRuleSelection = ruleSelection();
         showToast('输入内容过长，未替换当前规则。');
         return;
     }
@@ -514,7 +561,13 @@ function handleRuleInput() {
                 cleanVisibleRule(value.slice(0, selectionEnd)).length, selectionDirection);
         }
     }
+    if (recordHistory && cleaned !== lastCleanRule) {
+        pushRuleState(ruleUndo, beforeRuleEdit ?? { value: lastCleanRule, ...lastRuleSelection });
+        ruleRedo.length = 0;
+    }
+    beforeRuleEdit = null;
     lastCleanRule = cleaned;
+    lastRuleSelection = ruleSelection();
     if (removed.length) showToast(`已忽略不支持的字符${summarizeRemovedChars(removed)}。`);
     const normalized = readCurrentRule(false);
     updateLengthWarning(normalized);
@@ -539,6 +592,7 @@ function filterRuleInsertion(event, inserted, isPaste = false) {
         showToast(isPaste ? '粘贴内容过长，未替换当前规则。' : '输入内容过长，未替换当前规则。');
         return;
     }
+    captureRuleEdit();
     const left = value.slice(0, start);
     const right = value.slice(end);
     const raw = left + inserted + right;
@@ -559,16 +613,19 @@ function filterRuleInsertion(event, inserted, isPaste = false) {
             || from + value.length - to > cleaned.length)) to++;
         const replacement = cleaned.slice(from, cleaned.length - (value.length - to));
         ui.input.setSelectionRange(from, to);
+        applyingRuleEdit = true;
         try {
             document.execCommand(replacement ? 'insertText' : 'delete', false, replacement);
         } catch {
             // Non-supporting engines still get a normalized edit.
+        } finally {
+            applyingRuleEdit = false;
         }
-        if (ui.input.value !== cleaned) {
-            ui.input.value = cleaned;
-            handleRuleInput();
-        }
+        if (ui.input.value !== cleaned) ui.input.value = cleaned;
         ui.input.setSelectionRange(caret, caret);
+        handleRuleInput();
+    } else {
+        beforeRuleEdit = null;
     }
     if (removed.length) showToast(`已忽略不支持的字符${summarizeRemovedChars(removed)}。`);
 }
@@ -578,23 +635,50 @@ ui.input.addEventListener('paste', event => {
     filterRuleInsertion(event, event.clipboardData?.getData('text/plain'), true);
 });
 ui.input.addEventListener('beforeinput', event => {
+    if (applyingRuleEdit || composing || event.isComposing) return;
+    if (event.inputType === 'historyUndo' || event.inputType === 'historyRedo') {
+        if (event.cancelable) {
+            event.preventDefault();
+            stepRuleHistory(event.inputType === 'historyRedo');
+        }
+        return;
+    }
+    captureRuleEdit();
     if (event.inputType === 'insertText' || event.inputType === 'insertReplacementText'
         || event.inputType === 'insertFromDrop') {
         filterRuleInsertion(event, event.data ?? event.dataTransfer?.getData('text/plain'));
     }
 });
+ui.input.addEventListener('select', () => {
+    if (ui.input.value === lastCleanRule && !composing && !applyingRuleEdit) lastRuleSelection = ruleSelection();
+});
 
-ui.input.addEventListener('compositionstart', () => { composing = true; });
+ui.input.addEventListener('compositionstart', () => {
+    captureRuleEdit();
+    composing = true;
+});
 ui.input.addEventListener('compositionend', () => {
     composing = false;
     handleRuleInput();
 });
 ui.input.addEventListener('input', (event) => {
-    if (!composing && !event.isComposing) handleRuleInput();
+    if (applyingRuleEdit || composing || event.isComposing) return;
+    if (event.inputType === 'historyUndo' || event.inputType === 'historyRedo') {
+        stepRuleHistory(event.inputType === 'historyRedo');
+    } else {
+        handleRuleInput();
+    }
 });
 
 ui.input.addEventListener('keydown', (event) => {
-    if (event.key === 'Enter' && !composing && !event.isComposing && event.keyCode !== 229) startCalculation();
+    if (composing || event.isComposing || event.keyCode === 229) return;
+    const key = event.key.toLowerCase();
+    if (!event.altKey && (event.metaKey || event.ctrlKey) && (key === 'z' || (event.ctrlKey && key === 'y'))) {
+        event.preventDefault();
+        stepRuleHistory(key === 'y' || event.shiftKey);
+        return;
+    }
+    if (event.key === 'Enter') startCalculation();
 });
 ui.calcBtn.addEventListener('click', startCalculation);
 

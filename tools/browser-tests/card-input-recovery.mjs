@@ -144,7 +144,7 @@ export async function checkCardInputRecovery(browser, baseUrl, browserName) {
                 ['unsupported characters', '?🙂', 0, ''],
                 ['whitespace', '  ', 0, ' ']
             ]) {
-                await check(`${name} native undo and redo round-trip three times without duplication`, async () => {
+                await check(`${name} keyboard undo and redo round-trip three times without duplication`, async () => {
                     await page.locator('#inputField').focus();
                     // One native insertion from an empty page gives a defined
                     // transaction without assuming how multiple keypresses coalesce.
@@ -162,7 +162,7 @@ export async function checkCardInputRecovery(browser, baseUrl, browserName) {
                 });
             }
 
-            await check('native selection replacement and deletion undo and redo accurately', async () => {
+            await check('selection replacement and deletion undo and redo accurately', async () => {
                 await page.locator('#inputField').focus();
                 await page.keyboard.insertText('123456');
                 await page.keyboard.press('Home');
@@ -195,9 +195,13 @@ export async function checkCardInputRecovery(browser, baseUrl, browserName) {
                     await page.locator('#inputField').evaluate(input => input.setSelectionRange(3, 5, 'backward'));
                     async function paste(text) {
                         return page.locator('#inputField').evaluate((input, value) => {
-                            const clipboardData = new DataTransfer();
-                            clipboardData.setData('text/plain', value);
-                            return input.dispatchEvent(new ClipboardEvent('paste', { bubbles: true, cancelable: true, clipboardData }));
+                            // Firefox does not consistently expose clipboardData on a
+                            // constructed ClipboardEvent. Model the paste handler boundary.
+                            const event = new Event('paste', { bubbles: true, cancelable: true });
+                            Object.defineProperty(event, 'clipboardData', {
+                                value: { getData: type => type === 'text/plain' ? value : '' }
+                            });
+                            return input.dispatchEvent(event);
                         }, text);
                     }
                     assert.equal(await paste('?🙂'), false);
@@ -210,6 +214,29 @@ export async function checkCardInputRecovery(browser, baseUrl, browserName) {
                         await page.keyboard.press('Control+Shift+z');
                         assert.equal(await page.inputValue('#inputField'), '12 9 56');
                     }
+                });
+            }
+
+            if (!legacy) {
+                await check('rule history combines normalized and plain edits, and a new edit invalidates redo', async () => {
+                    await page.locator('#inputField').focus();
+                    await page.keyboard.insertText('12');
+                    await page.keyboard.insertText('Ａ?');
+                    await page.keyboard.insertText('3');
+                    await assertInput(page, '12A3', 4);
+                    await page.keyboard.press('Meta+z');
+                    await assertInput(page, '12A', 3);
+                    await page.locator('#inputField').evaluate(el => {
+                        el.dispatchEvent(new InputEvent('beforeinput', {
+                            bubbles: true, cancelable: true, inputType: 'historyUndo'
+                        }));
+                    });
+                    await assertInput(page, '12', 2);
+                    await page.keyboard.press('Control+y');
+                    await assertInput(page, '12A', 3);
+                    await page.keyboard.insertText('4');
+                    await page.keyboard.press('Meta+Shift+z');
+                    await assertInput(page, '12A4', 4);
                 });
             }
 
