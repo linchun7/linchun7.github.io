@@ -89,7 +89,7 @@ try {
     assert.match(help, /数字原样保留.*任意一位数字.*同一字母代表同一数字/);
     assert.match(help, /全角输入.*不分大小写.*空格不计位数.*100 位/);
     assert.doesNotMatch(help, /12–19|复制/);
-    assert.match(help, /校验通过不代表卡号真实有效/);
+    assert.match(help, /校验结果不代表卡号真实有效/);
     await page.click('#toggleAdvBtn');
     assert.equal(await page.isVisible('#advPanel'), true);
     assert.match(await page.innerText('#advPanel'), /排除指定数字/);
