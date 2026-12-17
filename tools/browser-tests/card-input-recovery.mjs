@@ -311,7 +311,10 @@ export async function checkCardInputRecovery(browser, baseUrl, browserName) {
                     assert.match(await page.locator('#lenWarning').textContent(), /超过 100/);
                     assert.equal(await page.locator('#inputField').getAttribute('aria-invalid'), 'true');
                     await page.click('#calcBtn');
-                    assert.equal(await page.textContent('#status-bar'), '超过 100 位，请至少删除 1 位。');
+                    assert.equal(await page.locator('#lenWarning').isVisible(), true);
+                    assert.equal(await page.textContent('#lenWarning'), '超过 100 位，请至少删除 1 位。');
+                    assert.equal(await page.textContent('#status-bar'), '', 'overlength is not duplicated in the results');
+                    assert.equal(await page.locator('#resultPanel').isVisible(), false);
                     assert.equal(await page.locator('.result-row').count(), 0);
                     await page.keyboard.press('Home');
                     await page.keyboard.press('Delete');
