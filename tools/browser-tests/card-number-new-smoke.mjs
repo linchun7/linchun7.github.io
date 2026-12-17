@@ -102,10 +102,12 @@ try {
     const help = await page.innerText('#helpPanel');
     assert.equal(await page.locator('#helpPanel li').count(), 2);
     assert.equal(await page.locator('#helpPanel > p').count(), 1);
-    assert.match(help, /数字原样保留.*任意一位数字.*同一字母代表同一数字/);
-    assert.match(help, /全角输入.*不分大小写.*空格不计位数.*100 位/);
+    assert.deepEqual((await page.locator('#helpPanel li').allTextContents()).map(text => text.trim()), [
+        '输入的数字原样保留。每个 * 各占一位，彼此独立，例如 12** 可得到 1206、1214 等；相同字母对应同一个数字，例如 12aa 可得到 1222、1255 等。',
+        '支持全角输入，字母不区分大小写。空格不计入位数，最多输入 100 位。'
+    ]);
     assert.doesNotMatch(help, /12–19|复制/);
-    assert.match(help, /校验结果不代表卡号真实有效/);
+    assert.equal(await page.locator('#helpPanel > p').textContent(), '注：通过校验不代表卡号真实有效。');
     const spacingOverride = await page.addStyleTag({ content: '#helpPanel :is(p,li) {line-height:1.5!important;letter-spacing:.12em!important;word-spacing:.16em!important;margin-bottom:2em!important}' });
     assert.equal(await page.locator('#helpPanel').evaluate(el => {
         const box = el.getBoundingClientRect();
