@@ -59,6 +59,14 @@ try {
     for (const [width, height] of screens) {
         await page.setViewportSize({ width, height });
         assert.equal(await page.isVisible('#helpPanel'), true, 'rules visible on first load at ' + width);
+        const helpGeometry = await page.locator('#helpPanel').evaluate(el => {
+            const style = getComputedStyle(el), r = el.getBoundingClientRect();
+            const field = document.querySelector('.rule-input').getBoundingClientRect();
+            return { transparent: style.backgroundColor === 'rgba(0, 0, 0, 0)', line: style.borderTopWidth,
+                readable: parseFloat(style.lineHeight) / parseFloat(style.fontSize) >= 1.5,
+                aligned: Math.abs(r.left - field.left) <= 1 && Math.abs(r.right - field.right) <= 1 };
+        });
+        assert.deepEqual(helpGeometry, { transparent: true, line: '1px', readable: true, aligned: true });
         await page.click('#helpBtn');
         initial.set(width, await formGeometry(page));
         const info = await page.evaluate(() => {
@@ -97,6 +105,14 @@ try {
     assert.match(help, /全角输入.*不分大小写.*空格不计位数.*100 位/);
     assert.doesNotMatch(help, /12–19|复制/);
     assert.match(help, /校验结果不代表卡号真实有效/);
+    const spacingOverride = await page.addStyleTag({ content: '#helpPanel p {line-height:1.5!important;letter-spacing:.12em!important;word-spacing:.16em!important;margin-bottom:2em!important}' });
+    assert.equal(await page.locator('#helpPanel').evaluate(el => {
+        const box = el.getBoundingClientRect();
+        return document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1
+            && [...el.querySelectorAll('p')].every(p => p.scrollWidth <= p.clientWidth + 1
+                && p.getBoundingClientRect().bottom <= box.bottom + 1);
+    }), true, '320px help text remains readable with user spacing overrides');
+    await spacingOverride.evaluate(el => el.remove());
     await page.click('#toggleAdvBtn');
     assert.equal(await page.isVisible('#advPanel'), true);
     assert.match(await page.innerText('#advPanel'), /排除指定数字/);
@@ -397,13 +413,22 @@ try {
                 firstRow: Math.round(rect('.result-row').top),
                 visibleRows: [...document.querySelectorAll('.result-row')].filter(el => el.getBoundingClientRect().bottom <= innerHeight).length,
                 pagerBottom: rect('#pagination').bottom,
-                inputSize: getComputedStyle(document.querySelector('#inputField')).fontSize
+                inputSize: getComputedStyle(document.querySelector('#inputField')).fontSize,
+                headingAndFirstRowAlign: Math.abs(rect('#result-title').left - rect('.result-row').left
+                    - parseFloat(getComputedStyle(document.querySelector('.result-row')).paddingLeft)) <= 1,
+                inputAndResultAlign: Math.abs(rect('.rule-input').left - rect('#result-title').left) <= 1,
+                pageTargets: ['#prevBtn', '#nextBtn', '#pageInput', '#bottomPrev', '#bottomNext'].every(s => {
+                    const b = rect(s);
+                    return b.width >= 44 && b.height >= 44;
+                })
             };
         });
         console.log('card-layout', JSON.stringify({ browserName, width, ...info }));
         assert.ok(info.scrollWidth <= info.clientWidth + 1, 'no document overflow at ' + width);
         assert.deepEqual(await formGeometry(page), initial.get(width), 'stable heading, form and actions at ' + width);
         assert.ok(info.below && info.aligned && info.footerAfterList, 'results and footer follow the form at ' + width);
+        assert.ok(info.headingAndFirstRowAlign && info.inputAndResultAlign, 'form and results share an inner edge at ' + width);
+        if (width <= 680) assert.ok(info.pageTargets, 'mobile pagination has 44px targets at ' + width);
         if (width === 1366) assert.ok(info.visibleRows >= 7, 'at least seven desktop results above the fold');
         assert.ok(info.pagerBottom < height, 'paging controls above the fold');
         if (width === 390) assert.ok(info.visibleRows >= 6, 'enough space for results on a phone');
