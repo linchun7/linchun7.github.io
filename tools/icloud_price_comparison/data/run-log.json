@@ -1,69 +1,8 @@
 {
   "schemaVersion": 1,
   "retention": 90,
-  "updatedAtUtc": "2026-12-17T00:06:42.928Z",
+  "updatedAtUtc": "2026-12-18T00:06:49.579Z",
   "runs": [
-    {
-      "schemaVersion": 1,
-      "id": "2026-09-30T16:03:35.189Z",
-      "status": "success",
-      "trigger": "manual",
-      "automaticRunDateBeijing": null,
-      "startedAtUtc": "2026-09-30T16:03:34.603Z",
-      "finishedAtUtc": "2026-09-30T16:03:35.189Z",
-      "durationMs": 586,
-      "observedAtBeijing": "2026-10-01",
-      "source": {
-        "appleUrl": "https://support.apple.com/en-us/108047",
-        "applePublishedDate": "September 16, 2026",
-        "appleParser": "cross-checked",
-        "appleParserStatus": "Both DOM association paths agreed",
-        "exchangeRatesFetchedAtUtc": "2026-09-30T00:00:01.000Z",
-        "exchangeRatesStale": false,
-        "exchangeRatesSourceMode": "api-key",
-        "exchangeRatesFallbackUsed": false,
-        "exchangeRatesFallbackReason": null
-      },
-      "counts": {
-        "countries": 157,
-        "pricePoints": 785,
-        "currencies": 44,
-        "tiers": [
-          {
-            "id": "50GB",
-            "label": "50 GB"
-          },
-          {
-            "id": "200GB",
-            "label": "200 GB"
-          },
-          {
-            "id": "2TB",
-            "label": "2 TB"
-          },
-          {
-            "id": "6TB",
-            "label": "6 TB"
-          },
-          {
-            "id": "12TB",
-            "label": "12 TB"
-          }
-        ]
-      },
-      "changes": {
-        "publishedDate": {
-          "changed": false,
-          "from": "September 16, 2026",
-          "to": "September 16, 2026"
-        },
-        "addedTiers": [],
-        "removedTiers": [],
-        "addedCountries": [],
-        "removedCountries": [],
-        "changedCountries": []
-      }
-    },
     {
       "schemaVersion": 1,
       "id": "2026-10-01T00:06:12.144Z",
@@ -5484,6 +5423,67 @@
         "appleParser": "cross-checked",
         "appleParserStatus": "Both DOM association paths agreed; Bulgaria: Apple EUR notice (effective 2026-01-01) https://www.apple.com/legal/currency/Bulgaria-Euro-Adoption.pdf#page=1",
         "exchangeRatesFetchedAtUtc": "2026-12-17T00:00:02.000Z",
+        "exchangeRatesStale": false,
+        "exchangeRatesSourceMode": "api-key",
+        "exchangeRatesFallbackUsed": false,
+        "exchangeRatesFallbackReason": null
+      },
+      "counts": {
+        "countries": 157,
+        "pricePoints": 785,
+        "currencies": 43,
+        "tiers": [
+          {
+            "id": "50GB",
+            "label": "50 GB"
+          },
+          {
+            "id": "200GB",
+            "label": "200 GB"
+          },
+          {
+            "id": "2TB",
+            "label": "2 TB"
+          },
+          {
+            "id": "6TB",
+            "label": "6 TB"
+          },
+          {
+            "id": "12TB",
+            "label": "12 TB"
+          }
+        ]
+      },
+      "changes": {
+        "publishedDate": {
+          "changed": false,
+          "from": "December 14, 2026",
+          "to": "December 14, 2026"
+        },
+        "addedTiers": [],
+        "removedTiers": [],
+        "addedCountries": [],
+        "removedCountries": [],
+        "changedCountries": []
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "2026-12-18T00:06:49.579Z",
+      "status": "success",
+      "trigger": "cloudflare",
+      "automaticRunDateBeijing": "2026-12-18",
+      "startedAtUtc": "2026-12-18T00:06:48.915Z",
+      "finishedAtUtc": "2026-12-18T00:06:49.579Z",
+      "durationMs": 664,
+      "observedAtBeijing": "2026-12-18",
+      "source": {
+        "appleUrl": "https://support.apple.com/en-us/108047",
+        "applePublishedDate": "December 14, 2026",
+        "appleParser": "cross-checked",
+        "appleParserStatus": "Both DOM association paths agreed; Bulgaria: Apple EUR notice (effective 2026-01-01) https://www.apple.com/legal/currency/Bulgaria-Euro-Adoption.pdf#page=1",
+        "exchangeRatesFetchedAtUtc": "2026-12-18T00:00:01.000Z",
         "exchangeRatesStale": false,
         "exchangeRatesSourceMode": "api-key",
         "exchangeRatesFallbackUsed": false,

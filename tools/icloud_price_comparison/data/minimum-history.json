@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "projectSince": "2024-12-08",
   "firstObservedAt": "2026-07-30T01:01:10.212Z",
-  "checkedAt": "2026-12-17T00:06:42.928Z",
-  "observations": 207,
+  "checkedAt": "2026-12-18T00:06:49.579Z",
+  "observations": 208,
   "excludedVersions": 3,
   "pendingGap": false,
   "gaps": [
@@ -505,8 +505,8 @@
     }
   ],
   "checkpoint": {
-    "at": "2026-12-17T00:06:42.928Z",
-    "fingerprint": "a19757577aa4791e2acb3d294c66682a052654bf1bcf9edce747771b613f4031",
+    "at": "2026-12-18T00:06:49.579Z",
+    "fingerprint": "434c5e01405033eccbb234d4e7baa801b9ca293396eaa45ef6a6a5deac8792d5",
     "sourceCommit": null,
     "basis": "stored-ranks",
     "tiers": [
@@ -515,7 +515,7 @@
         "label": "50 GB",
         "scope": "57d1693666316352545a9d3ea144a28d14ed6e05b883fd07f7c64b0eb93b989b",
         "prices": "0365271e274183eda2e0cbdd1e98d8aa5062342b38954ec62f1c1d7e4a4d8ad0",
-        "fx": "bd688529875c9ce31621cf6958072112deb4daaf6fa3f7c594c71721de47cd61",
+        "fx": "7475555f1688d8f125facdae9d1b912f7f1b68a727cfd72b6a58b2da925db1e1",
         "winners": [
           {
             "id": "ru",
@@ -531,7 +531,7 @@
         "label": "200 GB",
         "scope": "57d1693666316352545a9d3ea144a28d14ed6e05b883fd07f7c64b0eb93b989b",
         "prices": "c2b2bc8ca4678363c4e17bf2b732b5848116b5fca2b0e72bb46bbb5cd4072770",
-        "fx": "bd688529875c9ce31621cf6958072112deb4daaf6fa3f7c594c71721de47cd61",
+        "fx": "7475555f1688d8f125facdae9d1b912f7f1b68a727cfd72b6a58b2da925db1e1",
         "winners": [
           {
             "id": "ru",
@@ -547,14 +547,14 @@
         "label": "2 TB",
         "scope": "57d1693666316352545a9d3ea144a28d14ed6e05b883fd07f7c64b0eb93b989b",
         "prices": "00936561e0b1eaea82d84790a7941b693947ebe2c0ae27917d30c1b793b7d62b",
-        "fx": "bd688529875c9ce31621cf6958072112deb4daaf6fa3f7c594c71721de47cd61",
+        "fx": "7475555f1688d8f125facdae9d1b912f7f1b68a727cfd72b6a58b2da925db1e1",
         "winners": [
           {
             "id": "ru",
             "name": "俄罗斯",
             "currency": "RUB",
             "local": 599,
-            "cny": 48.26
+            "cny": 48.25
           }
         ]
       },
@@ -563,14 +563,14 @@
         "label": "6 TB",
         "scope": "57d1693666316352545a9d3ea144a28d14ed6e05b883fd07f7c64b0eb93b989b",
         "prices": "9fcc98edb4ade48a8cdc940f3ba0feda433cd06e88fdca515cd766c4af14a71b",
-        "fx": "bd688529875c9ce31621cf6958072112deb4daaf6fa3f7c594c71721de47cd61",
+        "fx": "7475555f1688d8f125facdae9d1b912f7f1b68a727cfd72b6a58b2da925db1e1",
         "winners": [
           {
             "id": "mx",
             "name": "墨西哥",
             "currency": "MXN",
             "local": 499,
-            "cny": 167.82
+            "cny": 168.25
           }
         ]
       },
@@ -579,14 +579,14 @@
         "label": "12 TB",
         "scope": "57d1693666316352545a9d3ea144a28d14ed6e05b883fd07f7c64b0eb93b989b",
         "prices": "fc9fd01e39d6d8304bf06e6ec3d36393bc08ddacc1e62dbc797ede85d320e5b9",
-        "fx": "bd688529875c9ce31621cf6958072112deb4daaf6fa3f7c594c71721de47cd61",
+        "fx": "7475555f1688d8f125facdae9d1b912f7f1b68a727cfd72b6a58b2da925db1e1",
         "winners": [
           {
             "id": "ng",
             "name": "尼日利亚",
             "currency": "NGN",
             "local": 66900,
-            "cny": 324.28
+            "cny": 323.95
           }
         ]
       }
