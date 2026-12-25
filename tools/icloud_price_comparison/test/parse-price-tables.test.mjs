@@ -222,3 +222,11 @@ test('rejects ambiguous mixed grouping in the current Apple table format', () =>
     assert.equal(parseApplePrices(CURRENT_TABLE_HTML.replace('$3.49', () => text)).countries[0].plans['200GB'].price, 1234.56);
   }
 });
+
+
+test('keeps current price-table data unchanged when an obsolete fallback table is hidden in noscript', () => {
+  const visible = parseApplePrices(CURRENT_TABLE_HTML);
+  const hiddenTable = CURRENT_TABLE_HTML.match(/<table>[\s\S]*?<\/table>/)[0];
+  const withFallback = CURRENT_TABLE_HTML.replace('</body>', `<noscript>${hiddenTable}</noscript></body>`);
+  assert.deepEqual(parseApplePrices(withFallback), visible);
+});

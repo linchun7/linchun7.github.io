@@ -28,7 +28,8 @@
   },
   "dependencies": {
     "jquery": "4.1.0",
-    "jsdom": "28.1.0"
+    "jsdom": "28.1.0",
+    "parse5": "8.1.1"
   },
   "devDependencies": {
     "lucide": "1.94.0",
