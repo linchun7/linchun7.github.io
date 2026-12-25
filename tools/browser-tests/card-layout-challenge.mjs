@@ -26,6 +26,14 @@ try {
                     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1),'overflow: '+[version,name,state]);
                     await page.screenshot({path:join(out,[version,engine,name,state].join('-')+'.png')});
                 };
+                if (version === 'candidate') {
+                    assert.equal(await page.locator('header').innerText(), '银行卡号规则计算器', 'standalone tool title only');
+                    assert.ok(await page.locator('header').evaluate(el => {
+                        const icon=el.querySelector('.brand-mark').getBoundingClientRect();
+                        const title=el.querySelector('h1').getBoundingClientRect();
+                        return Math.abs(icon.top+icon.height/2-title.top-title.height/2)<1;
+                    }), 'header icon and title share a vertical center');
+                }
                 await snap('empty');
                 await page.locator('#inputField').fill('12 aa');
                 await page.locator('#inputField').blur();

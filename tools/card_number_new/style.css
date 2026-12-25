@@ -37,7 +37,6 @@ html {background:var(--page);scrollbar-gutter:stable}
 body {margin:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;color:var(--ink);font-size:.875rem;line-height:1.55}
 h1,h2,p {margin:0}
 h1,h2 {font-size:1.125rem;line-height:1.4;letter-spacing:.01em}
-h1 {font-size:1.4375rem}
 a {color:inherit;text-decoration:none}
 input,button {font:inherit;color:inherit}
 button,a {cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
@@ -61,13 +60,10 @@ svg {width:17px;height:17px;flex:none;stroke:currentColor;stroke-width:1.8;fill:
 .page-shell {width:min(720px,100% - 48px);margin:0 auto;padding:clamp(24px,4svh,48px) 0 24px}
 .page-footer {margin-top:auto;text-align:center;color:var(--muted);font-size:13px;padding:12px 0 max(18px,env(safe-area-inset-bottom))}
 .page-footer a {display:inline-flex;align-items:center;min-height:32px;margin-left:2px}
-h1,.section-heading,.filter-caption,.form-actions,.rule-input,.result-actions,.pagination,.page-buttons,.page-jumper,.parity,.parity label,.rule-hint,.rule-hint-items,.rule-hint-items > span {display:flex;align-items:center;gap:10px}
-.app-header {display:grid;grid-template-columns:auto 1fr;align-items:center;gap:14px;margin-bottom:var(--space-4)}
+.section-heading,.filter-caption,.form-actions,.rule-input,.result-actions,.pagination,.page-buttons,.page-jumper,.parity,.parity label,.rule-hint,.rule-hint-items,.rule-hint-items > span {display:flex;align-items:center;gap:10px}
+.app-header {display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:14px;margin-bottom:var(--space-4)}
 .app-header .brand-mark {grid-row:1}
-.masthead-copy {min-width:0}
-.masthead-copy p {font-size:.75rem;font-weight:600;line-height:1.45;color:var(--muted)}
-.masthead-copy h1 {display:block;font-size:1.625rem;font-weight:720;line-height:1.35;letter-spacing:-.025em}
-h1 {gap:12px}
+.app-header h1 {min-width:0;font-size:1.625rem;font-weight:720;line-height:1.35;letter-spacing:-.025em;overflow-wrap:anywhere}
 .brand-mark {display:grid;place-items:center;flex:none;width:46px;height:46px;border:1px solid #aab9ab;border-radius:8px;color:var(--accent);background:var(--guide)}
 .brand-mark svg {width:24px;height:24px}
 .page-main {display:grid;grid-template-columns:minmax(0,1fr);align-items:start;gap:var(--space-4)}
@@ -202,9 +198,7 @@ h1 {gap:12px}
     :root {--card-gutter:var(--space-4)}
     .page-shell {width:calc(100% - 24px);padding-top:14px}
     .app-header {margin-bottom:12px;gap:10px}
-    .masthead-copy h1 {font-size:1.25rem}
-    .masthead-copy p {font-size:.6875rem}
-    h1 {font-size:1.125rem;gap:var(--space-2);overflow-wrap:anywhere}
+    .app-header h1 {font-size:1.25rem}
     h2 {font-size:1.0625rem}
     .brand-mark {width:36px;height:36px;border-radius:7px}
     .brand-mark svg {width:20px;height:20px}
@@ -260,7 +254,6 @@ h1 {gap:12px}
     #bottomPage {min-width:0;font-size:12px}
 }
 @media (max-width:370px) {
-    h1 {font-size:1.0625rem}
     #inputField::placeholder {font-size:15px}
     #calcBtn svg {display:none}
     .rule-hint {font-size:.75rem}
@@ -270,7 +263,6 @@ h1 {gap:12px}
     .filter-button {padding-inline:5px;gap:4px;font-size:.8125rem}
     .filter-button:not(:has(#filterSummary.active)) svg {display:none}
     .filter-button #filterSummary:not(.active) {white-space:nowrap}
-    .masthead-copy p {display:none}
     .editor-toolbar {gap:var(--space-1)}
     .form-actions {gap:2px}
     .number-part {font-size:15px;min-inline-size:0}
