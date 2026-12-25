@@ -75,10 +75,19 @@ async function measure(p,v){
  });
 }
 try {
-  for(const [w,h] of [[320,640],[390,844],[1366,900]]){
+  for(const [w,h] of [[320,640],[390,844],[768,900],[1024,900],[1366,900]]){
    const p=await pageFor(w,h);
    for(const v of Object.keys(roots)){
      await open(p,v);report.views[v+'-'+w]=await metrics(p);assert.ok(!report.views[v+'-'+w].pageOverflow);
+     if(v==='candidate' && w>=681){
+       const geometry=await p.evaluate(()=>{
+         const table=document.querySelector('.enterprise-table').getBoundingClientRect(), filters=document.querySelector('.filters').getBoundingClientRect();
+         const frame=document.querySelector('.page-main').getBoundingClientRect();
+         return {rowsAfterControls:table.top>=filters.bottom-1, fourMetrics:document.querySelectorAll('thead th[data-metric]').length===4,
+           fullWidth:Math.abs(frame.width-table.width)<=2, noTableOverflow:document.querySelector('.table-scroll').scrollWidth<=document.querySelector('.table-scroll').clientWidth+1};
+       });
+       assert.ok(Object.values(geometry).every(Boolean),'all four metrics fit below the toolbar at '+w+': '+JSON.stringify(geometry));
+     }
      await shot(p,v+'-'+w);
      if(w===320){
        await p.addStyleTag({content:'html{font-size:200%}'});
