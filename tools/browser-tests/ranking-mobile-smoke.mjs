@@ -7,6 +7,29 @@ const base = (process.env.BASE_URL || 'http://127.0.0.1:4173').replace(/\/$/, ''
 const engine = { chromium, firefox, webkit }[process.env.PLAYWRIGHT_BROWSER || 'chromium'];
 execFileSync(process.execPath, ['tools/broker_rank/generate-static.mjs', '--check'], { stdio: 'inherit' });
 const browser = await engine.launch();
+// A native dialog becoming hidden precedes its asynchronous close event. The
+// production close handler restores focus, which can steal the next fill if
+// the test starts typing before that event. Wait for the actual event, never a
+// timer; keep each original close action and following assertion intact.
+async function waitForNativeDialogClose(dialog, page, action) {
+  try {
+    await dialog.evaluate(el => {
+      if (!(el instanceof HTMLDialogElement) || !el.open) throw new Error('expected the currently open native dialog');
+      el.__rankingSmokeCloseComplete = false;
+      el.addEventListener('close', () => queueMicrotask(() => {
+        el.__rankingSmokeCloseComplete = true;
+      }), { once: true });
+    });
+    await action();
+    await page.waitForFunction(el => el.__rankingSmokeCloseComplete === true && !el.open, dialog);
+  } finally {
+    await dialog.dispose();
+  }
+}
+async function clickDialogClose(button) {
+  const dialog = await button.evaluateHandle(el => el.closest('dialog'));
+  await waitForNativeDialogClose(dialog, button.page(), () => button.click());
+}
 const brokerData = JSON.parse(readFileSync(new URL('../broker_rank/_source/rank-data.json', import.meta.url), 'utf8'));
 const inspectBrokerData = read => read(brokerData);
 const brokerDataRequest = /\/tools\/broker_rank\/data\/(?:year-[0-9]{4}|details-[0-9a-f]+)-[0-9a-f]{16}\.json(?:\?|$)/;
@@ -166,11 +189,11 @@ try {
       const openHema = () => retailDetailsPage.locator('#resultRows tr').filter({ hasText: '盒马' }).getByRole('button').click();
       await openHema();
       await retailDetailsPage.locator('#companyDetailBody').getByText(scopeText, { exact: true }).waitFor();
-      await retailDetailsPage.locator('#companyDetail form button').click();
+      await clickDialogClose(retailDetailsPage.locator('#companyDetail form button'));
       await retailDetailsPage.locator('#editions').selectOption('2024');
       await openHema();
       assert.equal(await retailDetailsPage.locator('#companyDetailBody').getByText(scopeText, { exact: true }).count(), 0, slug);
-      await retailDetailsPage.locator('#companyDetail form button').click();
+      await clickDialogClose(retailDetailsPage.locator('#companyDetail form button'));
     }
     await retailDetailsPage.goto(`${base}/tools/chain_rank/`);
     await retailDetailsPage.locator('#editions').selectOption('2021');
@@ -203,7 +226,7 @@ try {
     const history = lineagePage.locator('#historyDialogBody');
     await history.getByText(/获批更名为中山大学孙逸仙纪念医院/).waitFor();
     assert.equal(await history.getByRole('link', { name: '来源：中山大学', exact: true }).count(), 1);
-    await lineagePage.locator('#historyDialogClose').click();
+    await clickDialogClose(lineagePage.locator('#historyDialogClose'));
     await lineagePage.locator('#historyDialog').waitFor({ state: 'hidden' });
     await lineagePage.locator('#hospitalSearch').fill('阜外');
     await lineagePage.locator('.hospital-history-button').filter({ hasText: '中国医学科学院阜外医院' }).click();
@@ -353,7 +376,7 @@ try {
       await rows.getByRole('button', {name:metal, exact:true}).click();
       const facts = privateCityPage.locator('#companyDetailBody dl');
       assert.equal(await facts.getByText('开曼群岛', {exact:true}).count(), 1);
-      await privateCityPage.locator('#companyDetail form button').click();
+      await clickDialogClose(privateCityPage.locator('#companyDetail form button'));
       await city.selectOption('');
       await privateSearch.fill('开曼群岛');
       assert.equal(await rows.getByRole('button', {name:metal, exact:true}).count(), 1);
@@ -372,7 +395,7 @@ try {
     await mining.getByRole('button', {name:'龙佰四川矿冶有限公司', exact:true}).click();
     const priorMiningYear = privateCityPage.locator('#companyDetailBody tr').filter({has:privateCityPage.getByRole('cell',{name:'2020',exact:true})});
     assert.deepEqual(await priorMiningYear.getByRole('cell').allTextContents(), ['2020','79','284,927']);
-    await privateCityPage.locator('#companyDetail form button').click();
+    await clickDialogClose(privateCityPage.locator('#companyDetail form button'));
     for (const [year, name, priorDataYear, priorRank, priorRevenue] of [
       ['2023','四川邦泰投资集团有限责任公司','2021','17','1,716,251'],
       ['2024','四川盛屯锌锗科技有限公司','2022','56','633,818'],
@@ -384,7 +407,7 @@ try {
       await rows.getByRole('button',{name, exact:true}).click();
       const prior = privateCityPage.locator('#companyDetailBody tr').filter({has:privateCityPage.getByRole('cell',{name:priorDataYear,exact:true})});
       assert.deepEqual(await prior.getByRole('cell').allTextContents(), [priorDataYear,priorRank,priorRevenue]);
-      await privateCityPage.locator('#companyDetail form button').click();
+      await clickDialogClose(privateCityPage.locator('#companyDetail form button'));
     }
     await privateSearch.fill('');
     await privateEdition.selectOption('2026');
@@ -400,7 +423,7 @@ try {
       await privateCityPage.locator('#companyDetailBody tr').first().waitFor();
       const historyYears = await privateCityPage.locator('#companyDetailBody tr td:first-child').allTextContents();
       assert.deepEqual(historyYears, priorYears);
-      await privateCityPage.locator('#companyDetail form button').click();
+      await clickDialogClose(privateCityPage.locator('#companyDetail form button'));
     }
     const aliasRow = async (year, term, name, rank) => {
       await privateSearch.fill('');
@@ -532,7 +555,7 @@ try {
       const dialog = privateCityPage.locator('#companyDetail');
       assert.equal(await dialog.locator('#companyDetailTitle').textContent(), name, term);
       assert.deepEqual(await dialog.locator('#companyDetailBody tr td:first-child').allTextContents(), history, term);
-      await dialog.locator('form button').click();
+      await clickDialogClose(dialog.locator('form button'));
       await dialog.waitFor({ state: 'hidden' });
       await privateCityPage.waitForFunction(() => document.activeElement?.matches('#resultRows button'));
     }
@@ -675,7 +698,7 @@ try {
           assert.match(await jointDetail.textContent(),/成都蛟龙投资有限责任公司、成都蛟龙经济开发有限公司联合申报/);
           assert.equal(await jointDetail.getByRole('link',{name:'民企榜原图'}).count(),1);
         } else assert.equal(await jointDetail.getByRole('link',{name:'民企榜原图'}).count(),0);
-        await jointDetail.getByRole('button',{name:'关闭详情'}).click();
+        await clickDialogClose(jointDetail.getByRole('button',{name:'关闭详情'}));
         await jointDetail.waitFor({state:'hidden'});
         await search.fill('');
         if (known) await city.selectOption('');
@@ -724,7 +747,7 @@ try {
       assert.ok(detailAmounts.every(value => /^[\d,]+\.\d{2}$/.test(value)));
       assert.ok(detailAmounts.includes('24,137,998.00'));
       assert.equal(await page.locator('#detailBody .rank-detail-facts dd').last().textContent(), await rows.first().locator('[data-col=revenueWan]').textContent());
-      await page.locator('#companyDetails').getByRole('button', { name: '关闭详情' }).click();
+      await clickDialogClose(page.locator('#companyDetails').getByRole('button', { name: '关闭详情' }));
       await page.locator('#companyDetails').waitFor({ state: 'hidden' });
       await search.fill('成都世纪贸易');
       const jdRow = rows.filter({ has: page.getByRole('button', { name: '成都京东世纪贸易有限公司', exact: true }) });
@@ -733,7 +756,7 @@ try {
       assert.equal(await jdRow.locator('[data-col=delta]').textContent(),'持平');
       await jdRow.getByRole('button',{name:'成都京东世纪贸易有限公司',exact:true}).click();
       assert.match(await page.locator('#detailHistory').textContent(),/2024 年版.*成都世纪贸易有限公司/s);
-      await page.locator('#companyDetails').getByRole('button',{name:'关闭详情'}).click();
+      await clickDialogClose(page.locator('#companyDetails').getByRole('button',{name:'关闭详情'}));
       await page.locator('#companyDetails').waitFor({ state: 'hidden' });
       await search.fill('四川新派餐饮管理有限公司');
       assert.equal(await rows.count(),1);
@@ -741,7 +764,7 @@ try {
       await rows.first().getByRole('button',{name:'四川新派餐饮管理集团有限公司',exact:true}).click();
       assert.match(await page.locator('#detailHistory').textContent(),/2024 年版.*四川新派餐饮管理有限公司/s);
       assert.equal(await page.locator('#companyDetails').getByRole('link',{name:'核对依据'}).getAttribute('href'),'https://www.hkexnews.hk/listedco/listconews/sehk/2026/0424/2026042401135_c.pdf#page=10');
-      await page.locator('#companyDetails').getByRole('button',{name:'关闭详情'}).click();
+      await clickDialogClose(page.locator('#companyDetails').getByRole('button',{name:'关闭详情'}));
       await page.locator('#companyDetails').waitFor({ state: 'hidden' });
       await search.fill('');
       await page.waitForFunction(() => document.querySelector('#resultRows').rows.length === 100);
@@ -842,7 +865,7 @@ try {
       await search.fill('四川长虹电子控股集团');
       await rows.getByRole('button',{name:'四川长虹电子控股集团有限公司',exact:true}).click();
       assert.deepEqual(await page.locator('#detailHistory tr td:first-child').allTextContents(), ['2019 年版']);
-      await page.locator('#companyDetails').getByRole('button',{name:'关闭详情'}).click();
+      await clickDialogClose(page.locator('#companyDetails').getByRole('button',{name:'关闭详情'}));
       await page.goto(sichuanComprehensiveURL + '?year=2020');
       await page.waitForFunction(() => document.querySelector('#resultStatus').textContent.startsWith('2020 年版 · 统计 2019 年'));
       assert.equal(await rows.count(), 100);
@@ -863,7 +886,7 @@ try {
         dialog.dataset.smokeCloseObserved = 'false';
         dialog.addEventListener('close', () => { dialog.dataset.smokeCloseObserved = 'true'; }, { once: true });
       });
-      await companyDialog.getByRole('button',{name:'关闭详情'}).click();
+      await clickDialogClose(companyDialog.getByRole('button',{name:'关闭详情'}));
       await page.waitForFunction(() => document.querySelector('#companyDetails').dataset.smokeCloseObserved === 'true' &&
         document.activeElement?.closest('#resultRows'));
       await search.fill('');
@@ -909,7 +932,7 @@ try {
         const note = detail.locator('.detail-reference-notes li').filter({ hasText: /^2014 年：2014 年审计报告为保留意见；次年报告重列货币资金、可供出售金融资产及相关收益，营业收入、净利润、总资产、净资产未变，仅供查阅，不参与排名。$/ });
         assert.equal(await note.count(), name === '中国民族证券有限责任公司' ? 1 : 0);
         assert.equal((await current.locator('th, td').first().textContent()).slice(0, 4), reference || name === '方正证券股份有限公司' ? '2014' : '2015');
-        await detail.getByRole('button', { name: '关闭详情' }).click();
+        await clickDialogClose(detail.getByRole('button', { name: '关闭详情' }));
         await detail.waitFor({ state: 'hidden' });
       };
       await page.locator('#datasetNotes').getByText(/112 家参与排名、8 家未参与排名/).waitFor();
@@ -954,7 +977,7 @@ try {
         assert.equal((await current.locator('th, td').first().textContent()).slice(0, 4), String(year));
         if (year === 2021) for (const y of [2022, 2023]) assert.equal(await noteItem(y).count(), 1);
         if (year === 2022) assert.equal(await detail.locator('.detail-reference-notes li').filter({ hasText: /^2023 年：/ }).count(), 0);
-        await detail.getByRole('button', { name: '关闭详情' }).click();
+        await clickDialogClose(detail.getByRole('button', { name: '关闭详情' }));
         await detail.waitFor({ state: 'hidden' });
       }
     } finally {
@@ -991,7 +1014,7 @@ try {
           assert.doesNotMatch(await detail.locator('.detail-important-changes').innerText(), /注销/);
         }
         assert.equal((await detail.locator('.detail-active-year').locator('th, td').first().textContent()).slice(0, 4), '2025');
-        await detail.getByRole('button', { name: '关闭详情' }).click();
+        await clickDialogClose(detail.getByRole('button', { name: '关闭详情' }));
         await detail.waitFor({ state: 'hidden' });
       }
     } finally {
@@ -1022,7 +1045,7 @@ try {
         await detail.locator('.detail-financials').waitFor({ state: 'visible' });
       };
       const close = async () => {
-        await detail.getByRole('button', { name: '关闭详情' }).click();
+        await clickDialogClose(detail.getByRole('button', { name: '关闭详情' }));
         await detail.waitFor({ state: 'hidden' });
       };
       for (const [name, rank, date, statement] of [
@@ -1202,7 +1225,7 @@ try {
   await rosterPage.locator('#issuerDetail[open]').waitFor();
   const huahongDetail = rosterPage.locator('#issuerDetail');
   assert.match(await huahongDetail.locator('.detail-reference-notes').innerText(), /2005 年数据取自 2006 年审计报告的公司报表比较数/);
-  await huahongDetail.getByRole('button', { name: '关闭详情' }).click();
+  await clickDialogClose(huahongDetail.getByRole('button', { name: '关闭详情' }));
   await rosterPage.locator('#companySearch').fill('');
   await rosterPage.locator('#regionFilter').selectOption('');
   await rosterPage.locator('#metric').selectOption('revenue');
@@ -1224,7 +1247,7 @@ try {
   await rosterPage.locator('#issuerDetail[open]').waitFor();
   const detail = rosterPage.locator('#issuerDetail');
   assert.match(await detail.innerText(), /2006 年更名为英大证券/);
-  await detail.getByRole('button', { name: '关闭详情' }).click();
+  await clickDialogClose(detail.getByRole('button', { name: '关闭详情' }));
   await rosterPage.locator('#companySearch').fill('');
   await selectBrokerArea(rosterPage, '深圳');
   assert.equal(new URL(rosterPage.url()).searchParams.get('province'), '广东');
@@ -1341,7 +1364,7 @@ try {
     delete el.dataset.testCloseComplete;
     el.addEventListener('close', () => { el.dataset.testCloseComplete = 'true'; }, { once: true });
   });
-  await detail.getByRole('button', { name: '关闭详情' }).click();
+  await clickDialogClose(detail.getByRole('button', { name: '关闭详情' }));
   await rosterPage.locator('#issuerDetail[data-test-close-complete="true"]').waitFor({ state: 'attached' });
   for (const name of ['信泰证券有限责任公司']) {
     const search = rosterPage.locator('#companySearch');
@@ -1381,7 +1404,7 @@ try {
     await lookupManager.getByRole('button').click();
     await rosterPage.locator('#issuerDetail[open]').waitFor();
     assert.match(await detail.locator('.detail-reference-notes').innerText(), expectedNote);
-    await detail.getByRole('button', { name: '关闭详情' }).click();
+    await clickDialogClose(detail.getByRole('button', { name: '关闭详情' }));
   }
   await rosterPage.locator('#companySearch').fill('');
   await selectBrokerYear(rosterPage, '2014');
@@ -1445,7 +1468,7 @@ try {
   for (const [metric, shown] of Object.entries({ revenue: '3.39', profit: '0.92', assets: '10.64', equity: '9.24' })) {
     assert.equal(await activeManagerYear.locator(`td[data-detail-metric="${metric}"]`).textContent(), shown);
   }
-  await historicalDetail.getByRole('button', { name: '关闭详情' }).click();
+  await clickDialogClose(historicalDetail.getByRole('button', { name: '关闭详情' }));
   const aijian2015 = inspectBrokerData(dataModel => {
     const x = dataModel.rows.find(row => row.year === 2015 && row.id === 'issuer-6e362f5bc3846fb1be26aef9');
     return { values: [x.revenue, x.profit, x.assets, x.equity], note: x.sourceNote };
@@ -1472,7 +1495,7 @@ try {
   const oldHaitongClosing = oldHaitongDetail.locator('.detail-important-changes').getByText('吸收合并：国泰君安吸收合并海通证券，双方完成交割。', { exact: true });
   assert.equal(await oldHaitongClosing.evaluate(el => el.previousElementSibling.textContent), '2025-03-14');
   assert.equal(await oldHaitongDetail.locator('.detail-important-changes').getByText('吸收合并后完成工商注销，并交回证券业务许可证。', { exact: true }).count(), 1);
-  await oldHaitongDetail.getByRole('button', { name: '关闭详情' }).click();
+  await clickDialogClose(oldHaitongDetail.getByRole('button', { name: '关闭详情' }));
   await rosterPage.locator('#regionFilter').selectOption('北京');
   assert.equal(await legacyHaitong.count(), 0);
   await rosterPage.locator('#regionFilter').selectOption('');
@@ -1525,7 +1548,7 @@ try {
   const orientalDetail = rosterPage.locator('#issuerDetail');
   assert.match(await orientalDetail.locator('.detail-reference-notes').innerText(), /2024 年：吸收合并改变单体财务范围/);
   assert.match(await orientalDetail.locator('.detail-reference-notes').innerText(), /2025 年：上年仅自 9 月承接东方投行业务/);
-  await orientalDetail.getByRole('button', { name: '关闭详情' }).click();
+  await clickDialogClose(orientalDetail.getByRole('button', { name: '关闭详情' }));
   for (const [year, expected] of [
     ['2023', [['山西证券股份有限公司','↓ 1','持平']]],
     ['2024', [['山西证券股份有限公司','↓ 2','↓ 6'], ['山证（上海）资产管理有限公司','持平','↑ 2'], ['华安证券股份有限公司','↑ 3','持平']]],
@@ -1545,7 +1568,7 @@ try {
     await rowNamed(name).getByRole('button').click();
     await rosterPage.locator('#issuerDetail[open]').waitFor();
     assert.ok((await orientalDetail.locator('.detail-reference-notes').innerText()).includes(note));
-    await orientalDetail.getByRole('button', { name: '关闭详情' }).click();
+    await clickDialogClose(orientalDetail.getByRole('button', { name: '关闭详情' }));
   }
   // Branch transfers include balance-sheet assets; product management moves do not.
   const transferChecks = {
@@ -1585,7 +1608,7 @@ try {
   const oldGuoshengChanges = oldHaitongDetail.locator('.detail-important-changes');
   assert.equal(await oldGuoshengChanges.getByText('注销：被国盛金控吸收合并后，完成注销登记。', { exact: true }).count(), 1);
   assert.equal(await oldGuoshengChanges.getByText('2026-01-30', { exact: true }).count(), 1);
-  await oldHaitongDetail.getByRole('button', { name: '关闭详情' }).click();
+  await clickDialogClose(oldHaitongDetail.getByRole('button', { name: '关闭详情' }));
   await oldHaitongDetail.waitFor({ state: 'hidden' });
   await selectBrokerYear(rosterPage, '2025');
   assert.equal(await rowNamed('国盛证券股份有限公司').count(), 0);
@@ -1606,7 +1629,7 @@ try {
     assert.equal(await dialog.locator('.detail-financials .detail-reference-notes').count(), 1);
     assert.equal(await dialog.getByRole('list', { name: '数据说明' }).count(), 1);
     assert.equal(await dialog.locator('.detail-important-changes').getByText(merger, { exact: false }).count(), 0);
-    await dialog.getByRole('button', { name: '关闭详情' }).click();
+    await clickDialogClose(dialog.getByRole('button', { name: '关闭详情' }));
   }
   await rosterPage.locator('#companySearch').fill('');
   await selectBrokerYear(rosterPage, '2024');
@@ -1710,7 +1733,7 @@ try {
     const dialog = amountPrecisionPage.locator('#issuerDetail[open]');
     await dialog.waitFor();
     assert.equal(await dialog.locator('.detail-active-year td[data-detail-metric=profit]').innerText(), '−0.0047');
-    await dialog.getByRole('button', { name: '关闭详情' }).click();
+    await clickDialogClose(dialog.getByRole('button', { name: '关闭详情' }));
     await selectBrokerYear(amountPrecisionPage, '2024');
     await amountPrecisionPage.locator('#companySearch').fill('金通证券有限责任公司');
     assert.equal(await amountPrecisionPage.locator('#resultRows td[data-metric=profit]').innerText(), '0.0023');
@@ -1798,7 +1821,7 @@ try {
       assert.equal(fields['主要股东'], group);
       assert.equal(fields['控股股东'], direct);
       assert.equal(fields['实际控制人'] ?? null, controller);
-      await detail.getByRole('button', { name: '关闭详情' }).click();
+      await clickDialogClose(detail.getByRole('button', { name: '关闭详情' }));
     }
     await selectBrokerYear(ownershipPage, 2025);
     await openCompany('国都证券股份有限公司');
@@ -1809,38 +1832,38 @@ try {
     const board = entries.findIndex(entry => entry.includes('董事会换届后，浙商证券取得控制权'));
     assert.ok(board >= 0 && entries.findIndex(entry => entry.includes(transfer)) > board);
     assert.equal(entries.filter(entry => entry.includes(transfer)).length, 1);
-    await detail.getByRole('button', { name: '关闭详情' }).click();
+    await clickDialogClose(detail.getByRole('button', { name: '关闭详情' }));
     await selectBrokerYear(ownershipPage, 2014);
     await openCompany('国海证券股份有限公司');
     const profile = detail.locator('.detail-company-profile');
     await profile.getByText('广西投资集团、广西桂东电力、广西荣桂贸易', { exact: true }).waitFor();
     assert.equal(await profile.getByText('实际控制人', { exact: true }).count(), 0);
-    await detail.getByRole('button', { name: '关闭详情' }).click();
+    await clickDialogClose(detail.getByRole('button', { name: '关闭详情' }));
     await openCompany('国信证券股份有限公司');
     await profile.getByText('深圳市国资委', { exact: true }).waitFor();
     assert.equal(await profile.getByText('深圳市投资控股', { exact: true }).count(), 1);
     assert.equal(await profile.getByText('股权数据截至 2014-12-31', { exact: true }).count(), 1);
-    await detail.getByRole('button', { name: '关闭详情' }).click();
+    await clickDialogClose(detail.getByRole('button', { name: '关闭详情' }));
     await selectBrokerYear(ownershipPage, 2015);
     await openCompany('华泰证券股份有限公司');
     await profile.getByText('江苏省国资委', { exact: true }).waitFor();
     assert.equal(await profile.getByText('江苏省国信资产管理集团、江苏交通控股', { exact: true }).count(), 1);
     assert.equal(await profile.getByText('股权数据截至 2015-12-31', { exact: true }).count(), 1);
-    await detail.getByRole('button', { name: '关闭详情' }).click();
+    await clickDialogClose(detail.getByRole('button', { name: '关闭详情' }));
     await selectBrokerYear(ownershipPage, 2025);
     await openCompany('国海证券股份有限公司');
     await profile.locator('.detail-region-note').getByText('最终控制方：广西壮族自治区国资委', { exact: true }).waitFor();
-    await detail.getByRole('button', { name: '关闭详情' }).click();
+    await clickDialogClose(detail.getByRole('button', { name: '关闭详情' }));
     await openCompany('东莞证券股份有限公司');
     const dongguan = detail.locator('.detail-important-changes');
     await dongguan.locator('dt').getByText('2025-06-26', { exact: true }).waitFor();
     assert.deepEqual(await dongguan.locator('dd').allTextContents(), ['东莞金控（后更名为东莞市投控集团）与东莞控股合计受让锦龙股份所持 20% 股份，东莞金控成为第一大股东，实际控制人仍为东莞市国资委。']);
-    await detail.getByRole('button', { name: '关闭详情' }).click();
+    await clickDialogClose(detail.getByRole('button', { name: '关闭详情' }));
     await openCompany('上海证券有限责任公司');
     const shanghai = detail.locator('.detail-important-changes');
     await shanghai.getByText('百联集团通过增资成为控股股东，国泰君安不再控股。', { exact: true }).waitFor();
     assert.equal(await shanghai.locator('dt').getByText('2021-02-07', { exact: true }).count(), 1);
-    await detail.getByRole('button', { name: '关闭详情' }).click();
+    await clickDialogClose(detail.getByRole('button', { name: '关闭详情' }));
     const rename = '2011 年 11 月更名为中国中投证券';
     for (const [year, name] of [[2018, '中国中投证券有限责任公司'], [2019, '中国中金财富证券有限公司']]) {
       await selectBrokerYear(ownershipPage, year);
@@ -1851,7 +1874,7 @@ try {
       assert.equal(await detail.locator('.detail-important-changes dt').getByText('2019-08-13', { exact: true }).count(), 0);
       assert.equal(await origin.innerText(), '2005年9月以承接原南方证券相关证券类资产为基础设立，初名中国建银投资证券；2011 年 11 月更名为中国中投证券；2017年成为中金公司全资子公司。2019 年 8 月 13 日，中国中投证券完成工商更名，改称中国中金财富证券。');
       assert.equal(await detail.locator('.detail-important-changes dd').getByText(rename, { exact: false }).count(), 0);
-      await detail.getByRole('button', { name: '关闭详情' }).click();
+      await clickDialogClose(detail.getByRole('button', { name: '关闭详情' }));
     }
     await openCompany('中国国际金融股份有限公司');
     await detail.locator('.detail-profile-origin').waitFor();
@@ -1868,7 +1891,7 @@ try {
       await controlsPage.locator('#companySearch').fill(name);
       await controlsPage.getByRole('button', { name, exact: true }).click();
     };
-    const close = () => detail.getByRole('button', { name: '关闭详情' }).click();
+    const close = () => clickDialogClose(detail.getByRole('button', { name: '关闭详情' }));
     for (const [year, name, role, primary, direct, controller] of [
       [2014, '西南证券股份有限公司', '主要股东', '重庆渝富资产经营管理集团、重庆市城市建设投资集团', '重庆渝富资产经营管理集团', '重庆市国资委'],
       [2014, '国元证券股份有限公司', '主要股东', '安徽国元控股集团、安徽国元信托、安徽省粮油食品进出口集团', '安徽国元控股（集团）', '安徽省国资委'],
@@ -1904,7 +1927,7 @@ try {
   try {
     await evidencePage.goto(base + '/tools/broker_rank/?year=2012');
     const detail = evidencePage.locator('#issuerDetail[open]');
-    const close = () => detail.getByRole('button', { name: '关闭详情' }).click();
+    const close = () => clickDialogClose(detail.getByRole('button', { name: '关闭详情' }));
     const open = async (year, name) => {
       await selectBrokerYear(evidencePage, year);
       await evidencePage.locator('#companySearch').fill(name);
@@ -2491,7 +2514,7 @@ try {
   assert.equal(await hengtaiSwap.evaluate(node => node.nextElementSibling.textContent),
     '完成与恒泰证券的业务及资产置换，转出证券经纪业务，承接投资银行业务。');
   assert.equal(await hengtaiChanges.getByText('恒泰证券完成全资收购。', { exact: true }).count(), 1);
-  await detail.getByRole('button', { name: '关闭详情' }).click();
+  await clickDialogClose(detail.getByRole('button', { name: '关闭详情' }));
   await detail.waitFor({ state: 'hidden' });
 
   const correctedHistoricalFinancials = inspectBrokerData(dataModel => {
@@ -2563,7 +2586,7 @@ try {
     assert.equal(await eventLabel.count(), 0);
     assert.equal(await detail.locator('.detail-profile-origin').innerText(), '前身为惠州证券公司。2009 年 11 月更名为联讯证券有限责任公司，2014 年完成股份制改造，同年在新三板挂牌。2019 年 12 月 4 日完成工商更名，改称粤开证券股份有限公司。2020 年，注册地由惠州迁至广州。');
     assert.equal(await changes.getByText('完成工商更名，由联讯证券更为粤开证券。', { exact: true }).count(), 0);
-    await detail.getByRole('button', { name: '关闭详情' }).click();
+    await clickDialogClose(detail.getByRole('button', { name: '关闭详情' }));
     await detail.waitFor({ state: 'hidden' });
   }
   // A later company name must open the same legal entity in older annual rows.
@@ -2597,7 +2620,7 @@ try {
           .map(label => label.nextElementSibling.textContent), date);
       assert.equal(statements.filter(value => value.includes(text)).length, 1, name + ': ' + date + ' ' + text);
     }
-    await detail.getByRole('button', { name: '关闭详情' }).click();
+    await clickDialogClose(detail.getByRole('button', { name: '关闭详情' }));
     await detail.waitFor({ state: 'hidden' });
   }
   await rosterPage.locator('#companySearch').fill('');
@@ -2632,7 +2655,7 @@ try {
     const current = detail.locator('.detail-active-year');
     assert.deepEqual(await current.locator('td[data-detail-metric]').allTextContents(), detailValues);
     if (note) assert.match(await detail.locator('.detail-reference-notes').innerText(), note);
-    await detail.getByRole('button', { name: '关闭详情' }).click();
+    await clickDialogClose(detail.getByRole('button', { name: '关闭详情' }));
   }
   await detail.waitFor({ state: 'hidden' });
   const rosterSearch = rosterPage.locator('#companySearch');
@@ -2688,7 +2711,7 @@ try {
       assert.equal(await important.getByText(/名次不与上年比较/).count(), 0);
       assert.equal(await detail.locator('.detail-reference-notes').getByText(/因证券经纪等业务迁出，2023 年名次不与上年比较/).count(), 1);
     }
-    await detail.getByRole('button', { name: '关闭详情' }).click();
+    await clickDialogClose(detail.getByRole('button', { name: '关闭详情' }));
   }
   const expectedShortRoster = [
     [2021, '星展证券（中国）有限公司', '2021-01-14'],
@@ -2755,7 +2778,7 @@ try {
     const shownAmounts = await detail.locator('.detail-active-year td[data-detail-metric]').allTextContents();
     assert.equal(shownAmounts.length, 4);
     assert.ok(shownAmounts.every(x => x !== '—' && x.trim()));
-    await detail.getByRole('button', { name: '关闭详情' }).click();
+    await clickDialogClose(detail.getByRole('button', { name: '关闭详情' }));
   }
   await setBrokerView(2005, '中信证券股份有限公司', '深圳');
   assert.equal(await rowNamed('中信证券股份有限公司').count(), 1);
@@ -2786,7 +2809,7 @@ try {
       const dates = await detail.locator('.detail-important-changes dt').allTextContents();
       assert.equal(dates.filter(date => date === '2020-01-10').length, 1);
     }
-    await detail.getByRole('button', { name: '关闭详情' }).click();
+    await clickDialogClose(detail.getByRole('button', { name: '关闭详情' }));
   }
   await setBrokerView(2014, '齐鲁证券（上海）资产管理');
   const qiluPartial = rowNamed('齐鲁证券（上海）资产管理有限公司');
@@ -2796,7 +2819,7 @@ try {
   await rosterPage.locator('#issuerDetail[open]').waitFor();
   assert.match(await detail.locator('.detail-reference-notes').innerText(), /采用公司 2014 年度经审计单体数据。首年报告期不足全年，不参与排名。/);
   assert.deepEqual(await detail.locator('.detail-active-year td[data-detail-metric]').allTextContents(), ['0.39', '0.0016', '1.41', '1.00']);
-  await detail.getByRole('button', { name: '关闭详情' }).click();
+  await clickDialogClose(detail.getByRole('button', { name: '关闭详情' }));
 
   await setBrokerView(2025, '国盛证券股份有限公司');
   await rowNamed('国盛证券股份有限公司').getByRole('button').click();
@@ -2805,7 +2828,7 @@ try {
   const guoshengController = detail.locator('.detail-important-changes');
   assert.equal(await guoshengController.getByText('2025-12-31', { exact: true }).count(), 1);
   assert.match(await guoshengController.innerText(), /实际控制人由江西省交通运输厅变更为江西省国资委/);
-  await detail.getByRole('button', { name: '关闭详情' }).click();
+  await clickDialogClose(detail.getByRole('button', { name: '关闭详情' }));
 
   await setBrokerView(2025, '国泰海通证券资产管理');
   await rowNamed('上海国泰海通证券资产管理有限公司').getByRole('button').click();
@@ -2813,7 +2836,7 @@ try {
   const dates = await detail.locator('.detail-important-changes dt').allTextContents();
   assert.equal(dates.filter(x => x === '2025-07-25').length, 1);
   assert.equal(dates.filter(x => x === '2026-04-30').length, 1);
-  await detail.getByRole('button', { name: '关闭详情' }).click();
+  await clickDialogClose(detail.getByRole('button', { name: '关闭详情' }));
   await rosterPage.close();
 } catch (error) {
   await browser.close();
@@ -2864,7 +2887,7 @@ try {
       assert.match(scope, /2007 年：.*2007 年比较数据，经立信审计。原披露精确至 100 元/);
       assert.match(scope, /2008 年：.*单列数据，经立信审计。原披露精确至 100 元/);
     }
-    await detail.getByRole('button', { name: '关闭详情' }).click();
+    await clickDialogClose(detail.getByRole('button', { name: '关闭详情' }));
   }
   await ownershipPage.setViewportSize({ width: 390, height: 844 });
   await selectBrokerYear(ownershipPage, '2006');
@@ -2882,7 +2905,7 @@ try {
   assert.equal(await financials.locator('.detail-table-wrap').getAttribute('data-mobile-metric'), 'assets');
   await financials.getByRole('button', { name: '财务年度' }).click();
   assert.equal(await financials.getByRole('columnheader', { name: '财务年度' }).getAttribute('aria-sort'), 'ascending');
-  await mobileProfile.getByRole('button', { name: '关闭详情' }).click();
+  await clickDialogClose(mobileProfile.getByRole('button', { name: '关闭详情' }));
   assert.equal(await profileOpener.evaluate(button => document.activeElement === button), true);
   await ownershipPage.setViewportSize({ width: 1280, height: 720 });
   await selectBrokerYear(ownershipPage, '2025');
@@ -2897,7 +2920,7 @@ try {
   assert.match(await zhongtianDetail.innerText(), /中天金融集团/);
   assert.match(await zhongtianDetail.innerText(), /2025-12-31/);
   assert.doesNotMatch(await zhongtianDetail.innerText(), /实际控制人|94\.92%/);
-  await zhongtianDetail.getByRole('button', { name: '关闭详情' }).click();
+  await clickDialogClose(zhongtianDetail.getByRole('button', { name: '关闭详情' }));
   await ownershipPage.locator('#companySearch').fill('');
   const incompleteOwners = inspectBrokerData(dataModel => {
     const model = dataModel;
@@ -2921,7 +2944,7 @@ try {
     const controllerLabel = dialog.locator('dt').filter({ hasText: /^实际控制人$/ });
     if (control) assert.ok((await dialog.locator('.detail-company-profile').innerText()).includes(control));
     else assert.equal(await controllerLabel.count(), 0);
-    await dialog.getByRole('button', { name: '关闭详情' }).click();
+    await clickDialogClose(dialog.getByRole('button', { name: '关闭详情' }));
     await dialog.waitFor({ state: 'hidden' });
   }
   // Historical ownership is limited to the row's issuer and selected financial year.
@@ -3196,7 +3219,7 @@ try {
       assert.equal(await controllerLabel.count(), 1);
       assert.ok((await profile.innerText()).includes(control));
     } else assert.equal(await controllerLabel.count(), 0);
-    await dialog.getByRole('button', { name: '关闭详情' }).click();
+    await clickDialogClose(dialog.getByRole('button', { name: '关闭详情' }));
     await dialog.waitFor({ state: 'hidden' });
   }
   // Historical direct shareholders and actual controllers remain separate.
@@ -3240,7 +3263,7 @@ try {
     assert.equal(await term('控股股东及实际控制人').count(), 0);
     if (role === '全资股东') assert.equal(await term('控股股东').count(), 0);
     if (role === '主要股东') assert.equal(await term('控股股东').count(), 0);
-    await dialog.getByRole('button', { name: '关闭详情' }).click();
+    await clickDialogClose(dialog.getByRole('button', { name: '关闭详情' }));
     await dialog.waitFor({ state: 'hidden' });
   }
   for (const [year, role, owner, controller, other] of [
@@ -3263,7 +3286,7 @@ try {
     const controllerTerm = ubs.locator('dt').filter({ hasText: /^实际控制人$/ });
     assert.equal(await controllerTerm.count(), controller ? 1 : 0);
     if (controller) assert.equal(await controllerTerm.evaluate(dt => dt.nextElementSibling.textContent), controller);
-    await ownershipPage.locator('#issuerDetail[open]').getByRole('button', { name: '关闭详情' }).click();
+    await clickDialogClose(ownershipPage.locator('#issuerDetail[open]').getByRole('button', { name: '关闭详情' }));
   }
   await ownershipPage.close();
   for (const [slug, yearId, searchId, metric, count] of specs) {
@@ -3292,7 +3315,7 @@ try {
     await mobileName.click();
     const dialog = page.locator('dialog[open]');
     assert.ok(await dialog.isVisible());
-    await page.keyboard.press('Escape');
+    await waitForNativeDialogClose(await dialog.elementHandle(), page, () => page.keyboard.press('Escape'));
     await dialog.waitFor({ state: 'hidden' });
 
     const historicalColumns = slug === 'hospital_rank' ? 3 : count;
@@ -3709,7 +3732,7 @@ try {
         const area = drawer.locator('.detail-company-profile dt').getByText('所在地区', {exact:true});
         await area.waitFor();
         assert.equal(await area.evaluate(e => e.nextElementSibling.textContent), '深圳');
-        await drawer.getByRole('button',{name:'关闭详情'}).click();
+        await clickDialogClose(drawer.getByRole('button',{name:'关闭详情'}));
         await drawer.waitFor({state:'hidden'});
         assert.equal(await region.locator('option[value="广东"]').count(), 1);
         if (year <= 2011) assert.equal(await rows.filter({has: page.locator('.bank-name').getByText('众成证券经纪有限公司', {exact:true})}).locator('.row-region').innerText(), '广东 · 深圳');
@@ -3753,7 +3776,7 @@ try {
         await drawer.getByRole('heading', { name: heading, exact: true }).waitFor({ state: 'visible' });
         const area = drawer.locator('.detail-company-profile dt').getByText('所在地区', { exact: true });
         assert.equal(await area.evaluate(e => e.nextElementSibling.textContent), city);
-        await drawer.getByRole('button', { name: '关闭详情' }).click();
+        await clickDialogClose(drawer.getByRole('button', { name: '关闭详情' }));
         await drawer.waitFor({ state: 'hidden' });
         await search.fill('');
         await selectBrokerArea(page, '深圳');
@@ -3825,7 +3848,7 @@ try {
             await drawer.getByText('2014 年：采用公司 2014 年度经审计单体数据。首年报告期不足全年，不参与排名。', { exact: true }).waitFor();
             assert.deepEqual(await drawer.locator('.detail-active-year td[data-detail-metric]').allTextContents(), ['3.63', '1.90', '7.80', '6.97']);
           }
-          await drawer.getByRole('button', { name: '关闭详情' }).click();
+          await clickDialogClose(drawer.getByRole('button', { name: '关闭详情' }));
           await drawer.waitFor({ state: 'hidden' });
           assert.equal(await region.locator('option[value="广东"]').count(), 1);
           const alternateCity = city === '深圳' ? '广州' : '深圳';
@@ -3880,7 +3903,7 @@ try {
           const drawer = page.locator('#issuerDetail[open]');
           const label = drawer.locator('.detail-company-profile dt').getByText('所在地区', { exact: true });
           assert.equal(await label.evaluate(e => e.nextElementSibling.textContent), changedCity);
-          await drawer.getByRole('button', { name: '关闭详情' }).click();
+          await clickDialogClose(drawer.getByRole('button', { name: '关闭详情' }));
           await drawer.waitFor({ state: 'hidden' });
           await search.fill('');
         }
@@ -3914,7 +3937,7 @@ try {
           const drawer = page.locator('#issuerDetail[open]');
           const area = drawer.locator('.detail-company-profile dt').getByText('所在地区', { exact: true });
           assert.equal(await area.evaluate(e => e.nextElementSibling.textContent), '广州');
-          await drawer.getByRole('button', { name: '关闭详情' }).click();
+          await clickDialogClose(drawer.getByRole('button', { name: '关闭详情' }));
           await drawer.waitFor({ state: 'hidden' });
         } else assert.equal(await company(wlAsset).count(), 0);
       }
@@ -3940,7 +3963,7 @@ try {
           const drawer = page.locator('#issuerDetail[open]');
           const area = drawer.locator('.detail-company-profile dt').getByText('所在地区', { exact: true });
           assert.equal(await area.evaluate(e => e.nextElementSibling.textContent), '珠海');
-          await drawer.getByRole('button', { name: '关闭详情' }).click();
+          await clickDialogClose(drawer.getByRole('button', { name: '关闭详情' }));
           await drawer.waitFor({ state: 'hidden' });
           if (year === 2025) {
             await selectBrokerArea(page, '广州');
@@ -4781,7 +4804,7 @@ try {
         const notes = drawer.locator('.detail-reference-notes li');
         await notes.getByText('2005 年：' + note, { exact: true }).waitFor({ state: 'visible' });
         assert.equal(await notes.getByText('列于当年名册', { exact: false }).count(), 0);
-        await drawer.getByRole('button', { name: '关闭详情' }).click();
+        await clickDialogClose(drawer.getByRole('button', { name: '关闭详情' }));
         await drawer.waitFor({ state: 'hidden' });
       }
       for (const [name, heading, note] of [
@@ -4798,7 +4821,7 @@ try {
         const notes = drawer.locator('.detail-reference-notes li');
         await notes.getByText('2005 年：' + note, { exact: true }).waitFor({ state: 'visible' });
         assert.equal(await notes.filter({ hasText: /^2006 年：/ }).count(), 0);
-        await drawer.getByRole('button', { name: '关闭详情' }).click();
+        await clickDialogClose(drawer.getByRole('button', { name: '关闭详情' }));
         await drawer.waitFor({ state: 'hidden' });
       }
       await page.goto(base + '/tools/broker_rank/?year=2006&metric=revenue&dir=desc');
@@ -4885,7 +4908,7 @@ try {
       assert.equal(await dialog.locator('.detail-company-history').innerText(), historyBefore);
       assert.equal(await dialog.locator('.detail-important-changes').innerText(), eventsBefore);
       assert.deepEqual(await mainState(), state);
-      await dialog.getByRole('button', { name: '关闭详情' }).click();
+      await clickDialogClose(dialog.getByRole('button', { name: '关闭详情' }));
       await dialog.waitFor({ state: 'hidden' });
       assert.equal(await opener.evaluate(el => document.activeElement === el), true);
       assert.deepEqual(await mainState(), state);
@@ -4898,7 +4921,7 @@ try {
       assert.equal(await profile.getByText('上海', { exact: true }).count(), 1);
       assert.equal(await date.innerText(), '股权数据截至 2025-12-31');
       assert.match(await date.evaluate(el => el.previousElementSibling.textContent), /^申能集团（26\.63%）/);
-      await dialog.getByRole('button', { name: '关闭详情' }).click();
+      await clickDialogClose(dialog.getByRole('button', { name: '关闭详情' }));
       await dialog.waitFor({ state: 'hidden' });
 
       await searchDetail.fill('麦高证券');
@@ -4939,7 +4962,7 @@ try {
       await equityButton.click();
       assert.equal(await financial.locator('th[aria-sort="descending"] button').innerText(), '净资产');
       assert.equal(await financial.locator('th[aria-sort]').count(), 1);
-      await dialog.getByRole('button', { name: '关闭详情' }).click();
+      await clickDialogClose(dialog.getByRole('button', { name: '关闭详情' }));
       await dialog.waitFor({ state: 'hidden' });
 
       await searchDetail.fill('国信证券资产管理');
@@ -4947,7 +4970,7 @@ try {
       await dialog.getByRole('heading', { name: '国信证券资产管理有限公司', exact: true }).waitFor();
       assert.equal(await yearSelect.isDisabled(), true);
       assert.deepEqual(await yearSelect.locator('option').evaluateAll(options => options.map(o => o.value)), ['2025']);
-      await dialog.getByRole('button', { name: '关闭详情' }).click();
+      await clickDialogClose(dialog.getByRole('button', { name: '关闭详情' }));
       await dialog.waitFor({ state: 'hidden' });
 
       await searchDetail.fill('高盛（中国）');
@@ -4968,7 +4991,7 @@ try {
         const viewport = button.closest('dialog').getBoundingClientRect();
         return rect.top >= viewport.top && rect.bottom <= viewport.bottom;
       }), 'sticky close button remains reachable at maximum scroll');
-      await closeButton.click();
+      await clickDialogClose(closeButton);
       await dialog.waitFor({ state: 'hidden' });
 
     } finally { await detailYearPage.close(); }
@@ -5026,7 +5049,7 @@ try {
     assert.deepEqual(await getMoneyOrder(), [[2020,'0.01'],[2024,'0.01'],[2025,'0.01'],[2023,'0.01'],[2022,'0.00'],[2021,'0.00'],[2021,'−0.0000000001'],[2019,'—']]);
     await profit.click();
     assert.deepEqual(await getMoneyOrder(), [[2021,'−0.0000000001'],[2022,'0.00'],[2021,'0.00'],[2025,'0.01'],[2023,'0.01'],[2024,'0.01'],[2020,'0.01'],[2019,'—']]);
-    await detail.getByRole('button', { name: '关闭详情' }).click();
+    await clickDialogClose(detail.getByRole('button', { name: '关闭详情' }));
     await detail.waitFor({ state: 'hidden' });
     emptyHistory = true;
     await openEdge();
@@ -5067,7 +5090,7 @@ try {
           const entry = important.getByText(text, { exact: true });
           assert.equal(await entry.evaluate(el => el.previousElementSibling.textContent), dt);
         }
-        await dialog.getByRole('button', { name: '关闭详情' }).click();
+        await clickDialogClose(dialog.getByRole('button', { name: '关闭详情' }));
         await dialog.waitFor({ state: 'hidden' });
       }
     } finally { await copyPage.close(); }
@@ -5113,7 +5136,7 @@ try {
       return row;
     };
     const closeCopy = async () => {
-      await dialog.getByRole('button', { name: '关闭详情' }).click();
+      await clickDialogClose(dialog.getByRole('button', { name: '关闭详情' }));
       await dialog.waitFor({ state: 'hidden' });
     };
     const eventAt = async (date, text) => {
@@ -5206,7 +5229,7 @@ try {
       await dialog.getByRole('heading', { name: heading, exact: true }).waitFor();
     };
     const close = async () => {
-      await dialog.getByRole('button', { name: '关闭详情' }).click();
+      await clickDialogClose(dialog.getByRole('button', { name: '关闭详情' }));
       await dialog.waitFor({ state: 'hidden' });
     };
     try {
@@ -5289,7 +5312,7 @@ try {
         el.removeAttribute('data-test-closed');
         el.addEventListener('close', () => el.setAttribute('data-test-closed', ''), { once: true });
       });
-      await dialog.getByRole('button', { name: '关闭详情' }).click();
+      await clickDialogClose(dialog.getByRole('button', { name: '关闭详情' }));
       await page.locator('#issuerDetail[data-test-closed]').waitFor({ state: 'attached' });
       await dialog.waitFor({ state: 'hidden' });
     };
@@ -5363,7 +5386,7 @@ try {
         el.removeAttribute('data-test-closed');
         el.addEventListener('close', () => el.setAttribute('data-test-closed', ''), { once: true });
       });
-      await dialog.getByRole('button', { name: '关闭详情' }).click();
+      await clickDialogClose(dialog.getByRole('button', { name: '关闭详情' }));
       await page.locator('#issuerDetail[data-test-closed]').waitFor({ state: 'attached' });
       await dialog.waitFor({ state: 'hidden' });
     };
