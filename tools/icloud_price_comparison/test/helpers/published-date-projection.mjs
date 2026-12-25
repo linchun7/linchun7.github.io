@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { load } from 'cheerio';
+import { load } from '../../scripts/html-document.mjs';
 import { publicationDateKey } from '../../data-contract.js';
 
 // Shared by the committed-page test and synthetic updater regression tests.

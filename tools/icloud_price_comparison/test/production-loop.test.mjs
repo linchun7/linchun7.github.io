@@ -5,7 +5,7 @@ import { mkdtemp, mkdir, copyFile, cp, readFile, readdir, writeFile, rm } from '
 import path from 'node:path';
 import { tmpdir } from 'node:os';
 import test from 'node:test';
-import { load } from 'cheerio';
+import { load } from '../scripts/html-document.mjs';
 import { fileURLToPath } from 'node:url';
 import { displayedPublishedDate, publicationDateKey } from '../data-contract.js';
 import { assertPublishedDateProjection } from './helpers/published-date-projection.mjs';

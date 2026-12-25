@@ -1,4 +1,4 @@
-import * as cheerio from 'cheerio';
+import { readHTML } from './html-document.mjs';
 import { canonicalTierDefinition } from '../data-contract.js';
 import { VALID_REGIONS } from '../data-model.js';
 import { MARKET_REGISTRY } from './market-registry.mjs';
@@ -477,7 +477,10 @@ function comparableParseResult(result) {
 }
 
 export function parseApplePrices(html, { allowUnknownCountries = false } = {}) {
-  const $ = cheerio.load(html);
+  return readHTML(html, ($) => parseApplePriceDocument($, allowUnknownCountries));
+}
+
+function parseApplePriceDocument($, allowUnknownCountries) {
   const options = { allowUnknownCountries };
   const tableResult = parseApplePriceTables($, options);
   if (tableResult) {
