@@ -45,7 +45,7 @@
 
 Node 配置使用固定 SHA 的 actions/setup-node v7.1.0，工作流仍显式选择 Node.js 22，pnpm 版本保持不变。
 
-运行环境 Node.js >=22.1.0、pnpm 10.14.0，依赖以 package/lockfile 为准。项目目录内的验证入口：
+运行环境 Node.js >=22.12.0、pnpm 10.14.0，依赖以 package/lockfile 为准。项目目录内的验证入口：
 
 ```sh
 pnpm install --frozen-lockfile --ignore-scripts
@@ -94,6 +94,6 @@ iCloud 更新、ChatGPT 更新及 ChatGPT push 验证统一使用 `.github/scrip
 - 韩国地区的现行 Apple 标价适用于 2024 年 8 月 21 日起的新订阅；这项说明不改变原币金额或全球标价排名。
 - 当日幂等跳过更新后，只有验证器确认 canonical 落后或静态资源版本不一致，且 main 仍是已核验的同一 SHA 时，才允许请求一次 Pages 重建。不得重新抓价、推送数据或恢复未验证工件。
 
-依赖安全：`cheerio-select@2.1.0` 和 `css-select@5.2.2` 的传递依赖 `css-what` 固定为已修复的 8.1.0；Node 22 至少需 22.12，支持 CommonJS 加载此 ESM 依赖。上游依赖声明覆盖修复版本后再评估移除覆盖，保留安全审计门禁。
+依赖安全：Cheerio 1.2.0 所要求的 parse5 7.x、domutils 3.x 已无法在其声明的版本范围内完成安全修复。更新器改用 jsdom 28.1.0（保持 Node 22.12 最低要求）及 jquery 4.1.0 的 Node.js slim 工厂，通过惰性 HTML 文档适配层保留现有两条独立价格解析逻辑。parse5 8.1.1 直接锁定；使用原解析器的 HTML tokenization 语义，排除 noscript 隐藏回退价格后建立惰性文档。不含 domutils，不再需要旧 css-what 覆盖。不得启用外部资源加载或脚本执行；解析完毕关闭文档。直接更新三个新解析依赖需人工复核，现有依赖安全审计、离线夹具及三浏览器门禁不变。
 
 同一 Apple 发布日期内，如果已核验报价恢复为旧版本，系统保留原始快照文件及其首次核验日期，只记录这次重新生效的时间；价格历史保留中间的有效变动。

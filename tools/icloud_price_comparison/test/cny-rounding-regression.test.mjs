@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { readFile } from 'node:fs/promises';
-import { load } from 'cheerio';
+import { load } from '../scripts/html-document.mjs';
 import { validatePricePayload } from '../data-contract.js';
 import { renderStaticFragments } from '../scripts/static-page.mjs';
 import { attachDerivedCnyPrices } from '../scripts/update-prices.mjs';

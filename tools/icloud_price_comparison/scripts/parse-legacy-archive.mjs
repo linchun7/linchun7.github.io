@@ -1,4 +1,4 @@
-import * as cheerio from 'cheerio';
+import { readHTML } from './html-document.mjs';
 import { canonicalTierDefinition } from '../data-contract.js';
 
 const REGIONS = {
@@ -209,7 +209,10 @@ function comparable(value) {
 }
 
 export function parseLegacyAppleArchive(html) {
-  const $ = cheerio.load(html);
+  return readHTML(html, parseLegacyAppleDocument);
+}
+
+function parseLegacyAppleDocument($) {
   const flatDocumentResult = parseByFlatDocumentOrder($);
   const regionMarkerResult = parseByRegionMarkers($);
   if (comparable(flatDocumentResult) !== comparable(regionMarkerResult)) {

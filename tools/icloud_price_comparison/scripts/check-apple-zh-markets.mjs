@@ -1,4 +1,4 @@
-import * as cheerio from 'cheerio';
+import { readHTML } from './html-document.mjs';
 import { appendFile, readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -73,7 +73,7 @@ function rootForExtraction($) {
 // Preserve inline Chinese labels without injecting spaces, but separate price
 // text nodes so replacing list/card wrappers cannot join adjacent tier values.
 function contextText(node) {
-  return node.type === 'text' ? node.data : (node.childNodes ?? []).map(contextText).join(' ');
+  return node.nodeType === 3 ? node.data : Array.from(node.childNodes ?? [], contextText).join(' ');
 }
 
 function priceRecordSize(value) {
@@ -125,25 +125,28 @@ function tableMarketNames($, table) {
 }
 
 export function extractAppleZhMarketNames(html) {
-  const $ = cheerio.load(String(html ?? ''));
+  return readHTML(String(html ?? ''), extractAppleZhDocument);
+}
+
+function extractAppleZhDocument($) {
   const root = rootForExtraction($);
   root.find('script,style,nav,aside,footer,sup,tfoot,[role="note"],[role="doc-footnote"]').remove();
   const markets = new Set();
   let pending = null;
   let activeOwner = null;
   const contains = (parent, node) => {
-    for (let current = node; current; current = current.parent) if (current === parent) return true;
+    for (let current = node; current; current = current.parentNode) if (current === parent) return true;
     return false;
   };
   const commonOwner = (first, second) => {
-    for (let parent = first.parent; parent; parent = parent.parent) if (contains(parent, second)) return parent;
+    for (let parent = first.parentNode; parent; parent = parent.parentNode) if (contains(parent, second)) return parent;
     return null;
   };
   const visit = (node) => {
-    const text = normalizeVisibleText(node.type === 'text' ? node.data : $(node).text());
+    const text = normalizeVisibleText(node.nodeType === 3 ? node.data : $(node).text());
     if (!text) return;
     const size = priceRecordSize(contextText(node));
-    if (node.name === 'table' && !size) {
+    if (node.localName === 'table' && !size) {
       const names = tableMarketNames($, node);
       if (names !== null) {
         for (const name of names) markets.add(name);
