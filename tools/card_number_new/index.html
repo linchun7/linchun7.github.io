@@ -9,7 +9,7 @@
     <meta property="og:description" content="按指定规则生成通过校验的卡号组合，支持数字筛选、批量复制和 CSV 导出。">
     <title>银行卡号规则计算器（新版）</title>
     <link rel="stylesheet" href="../css/tool-layout.css?v=9c257c281a">
-    <link rel="stylesheet" href="style.css?v=5441bf8739">
+    <link rel="stylesheet" href="style.css?v=815c802c15">
     <link rel="shortcut icon" href="/images/favicon.ico">
     <link rel="icon" type="image/png" href="/images/favicon-192x192.png" sizes="192x192">
     <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
@@ -30,10 +30,11 @@
     </svg>
     <div class="page-shell" id="calculator" data-view="start">
         <header class="app-header">
-            <h1>
-                <span class="brand-mark"><svg aria-hidden="true"><use href="#icon-card"/></svg></span>
-                银行卡号规则计算器
-            </h1>
+            <span class="brand-mark" aria-hidden="true"><svg><use href="#icon-card"/></svg></span>
+            <div class="masthead-copy">
+                <p>林春小工具</p>
+                <h1>银行卡号规则计算器</h1>
+            </div>
         </header>
         <main id="main" class="page-main">
             <section class="tool-card" aria-labelledby="rule-title">
@@ -52,38 +53,40 @@
                     <span class="spacing-hint" id="spacingHint">空格不计入位数</span>
                 </div>
                 <p id="lenWarning" class="length-warning" aria-live="polite" hidden></p>
-                <button type="button" id="toggleAdvBtn" class="filter-button" aria-describedby="filterWarning" aria-expanded="false" aria-controls="advPanel">
-                    <svg aria-hidden="true"><use href="#icon-filter"/></svg>
-                    <span id="toggleAdvLabel">高级筛选</span>
-                    <span id="filterSummary">不限</span><span class="chevron" aria-hidden="true"></span>
-                </button>
-                <p id="filterWarning" class="length-warning" aria-live="polite" hidden></p>
-                <div id="advPanel" class="advanced-panel" hidden>
-                    <div class="filter-caption"><span>排除指定数字</span><button type="button" id="resetFilters" class="text-button">重置筛选</button></div>
-                    <div id="numberCheckboxes" class="checkbox-grid" role="group" aria-label="排除指定数字">
-                        <label><input type="checkbox" value="0"><span>0</span></label>
-                        <label><input type="checkbox" value="1"><span>1</span></label>
-                        <label><input type="checkbox" value="2"><span>2</span></label>
-                        <label><input type="checkbox" value="3"><span>3</span></label>
-                        <label><input type="checkbox" value="4"><span>4</span></label>
-                        <label><input type="checkbox" value="5"><span>5</span></label>
-                        <label><input type="checkbox" value="6"><span>6</span></label>
-                        <label><input type="checkbox" value="7"><span>7</span></label>
-                        <label><input type="checkbox" value="8"><span>8</span></label>
-                        <label><input type="checkbox" value="9"><span>9</span></label>
-                    </div>
-                    <div class="parity">
-                        <label><input type="checkbox" id="excludeOdd">排除奇数</label>
-                        <label><input type="checkbox" id="excludeEven">排除偶数</label>
-                    </div>
-                    <p>筛选仅适用于星号和字母。</p>
-                </div>
-                <div class="form-actions">
-                    <button type="button" id="clearBtn">清空</button>
-                    <button type="button" id="calcBtn" class="primary-button">
-                        <span id="calcLabel">生成结果</span><svg aria-hidden="true"><use href="#icon-arrow"/></svg>
+                <div class="editor-toolbar">
+                    <button type="button" id="toggleAdvBtn" class="filter-button" aria-describedby="filterWarning" aria-expanded="false" aria-controls="advPanel">
+                        <svg aria-hidden="true"><use href="#icon-filter"/></svg>
+                        <span id="toggleAdvLabel">高级筛选</span>
+                        <span id="filterSummary">不限</span><span class="chevron" aria-hidden="true"></span>
                     </button>
-                    <button type="button" id="stopBtn" class="danger-button" hidden>停止</button>
+                    <p id="filterWarning" class="length-warning" aria-live="polite" hidden></p>
+                    <div id="advPanel" class="advanced-panel" hidden>
+                        <div class="filter-caption"><span>排除指定数字</span><button type="button" id="resetFilters" class="text-button">重置筛选</button></div>
+                        <div id="numberCheckboxes" class="checkbox-grid" role="group" aria-label="排除指定数字">
+                            <label><input type="checkbox" value="0"><span>0</span></label>
+                            <label><input type="checkbox" value="1"><span>1</span></label>
+                            <label><input type="checkbox" value="2"><span>2</span></label>
+                            <label><input type="checkbox" value="3"><span>3</span></label>
+                            <label><input type="checkbox" value="4"><span>4</span></label>
+                            <label><input type="checkbox" value="5"><span>5</span></label>
+                            <label><input type="checkbox" value="6"><span>6</span></label>
+                            <label><input type="checkbox" value="7"><span>7</span></label>
+                            <label><input type="checkbox" value="8"><span>8</span></label>
+                            <label><input type="checkbox" value="9"><span>9</span></label>
+                        </div>
+                        <div class="parity">
+                            <label><input type="checkbox" id="excludeOdd">排除奇数</label>
+                            <label><input type="checkbox" id="excludeEven">排除偶数</label>
+                        </div>
+                        <p>筛选仅适用于星号和字母。</p>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" id="clearBtn">清空</button>
+                        <button type="button" id="calcBtn" class="primary-button">
+                            <span id="calcLabel">生成结果</span><svg aria-hidden="true"><use href="#icon-arrow"/></svg>
+                        </button>
+                        <button type="button" id="stopBtn" class="danger-button" hidden>停止</button>
+                    </div>
                 </div>
                 <section class="rule-explainer" aria-labelledby="helpBtn">
                     <h3 class="rule-explainer-title">

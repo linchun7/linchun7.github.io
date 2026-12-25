@@ -1,27 +1,27 @@
 :root {
     color-scheme:light;
-    --page:#f4f7fb;
+    --page:#f5f5f0;
     --surface:#fff;
-    --soft:#f6f9fc;
-    --line:#dbe4ee;
-    --row-line:#e7edf3;
-    --ink:#14283d;
-    --text:#31485f;
-    --muted:#56697e;
-    --accent:#1065cc;
-    --blue:#095cba;
-    --blue-soft:#eaf3ff;
-    --teal:#087468;
-    --teal-soft:#e5f7f2;
+    --soft:#f2f5f2;
+    --line:#d0d8d1;
+    --row-line:#e1e6e1;
+    --ink:#172e27;
+    --text:#344840;
+    --muted:#54655a;
+    --accent:#145d47;
+    --blue:#175b85;
+    --blue-soft:#e9f2f7;
+    --teal:#076650;
+    --teal-soft:#e7f3ed;
     --amber:#89500b;
     --amber-soft:#fff4dd;
     --red:#b53535;
     --red-soft:#fff1ef;
     --violet:#594ba2;
     --violet-soft:#f1efff;
-    --shadow:0 2px 5px rgb(24 47 78 / .025),0 12px 32px rgb(24 47 78 / .045);
+    --guide:#f2f5ee;
     --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
-    --radius:16px;
+    --radius:10px;
     --space-1:var(--tool-space-1);
     --space-2:var(--tool-space-2);
     --space-3:var(--tool-space-3);
@@ -62,16 +62,20 @@ svg {width:17px;height:17px;flex:none;stroke:currentColor;stroke-width:1.8;fill:
 .page-footer {margin-top:auto;text-align:center;color:var(--muted);font-size:13px;padding:12px 0 max(18px,env(safe-area-inset-bottom))}
 .page-footer a {display:inline-flex;align-items:center;min-height:32px;margin-left:2px}
 h1,.section-heading,.filter-caption,.form-actions,.rule-input,.result-actions,.pagination,.page-buttons,.page-jumper,.parity,.parity label,.rule-hint,.rule-hint-items,.rule-hint-items > span {display:flex;align-items:center;gap:10px}
-.app-header {margin-bottom:var(--space-4)}
+.app-header {display:grid;grid-template-columns:auto 1fr;align-items:center;gap:14px;margin-bottom:var(--space-4)}
+.app-header .brand-mark {grid-row:1}
+.masthead-copy {min-width:0}
+.masthead-copy p {font-size:.75rem;font-weight:600;line-height:1.45;color:var(--muted)}
+.masthead-copy h1 {display:block;font-size:1.625rem;font-weight:720;line-height:1.35;letter-spacing:-.025em}
 h1 {gap:12px}
-.brand-mark {display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:12px;background:var(--accent);color:white}
+.brand-mark {display:grid;place-items:center;flex:none;width:46px;height:46px;border:1px solid #aab9ab;border-radius:8px;color:var(--accent);background:var(--guide)}
 .brand-mark svg {width:24px;height:24px}
 .page-main {display:grid;grid-template-columns:minmax(0,1fr);align-items:start;gap:var(--space-4)}
-.tool-card,.result-card {min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
-.tool-card {padding:var(--space-4) var(--card-gutter) var(--tool-space-5)}
+.tool-card,.result-card {min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius)}
+.tool-card {container-type:inline-size;padding:var(--space-6) var(--card-gutter) 0;border-top:3px solid var(--accent)}
 .section-heading,.filter-caption {justify-content:space-between}
-.rule-input {border:1px solid #798da4;border-radius:10px;margin:var(--space-2) 0 var(--space-3);padding:0 var(--space-4);cursor:text}
-.rule-input:focus-within {border-color:var(--blue);box-shadow:0 0 0 3px #e2eeff}
+.rule-input {border:1px solid #788c7e;border-radius:6px;background:#fbfcf9;margin:var(--space-2) 0 var(--space-3);padding:0 var(--space-4);cursor:text}
+.rule-input:focus-within {border-color:var(--accent);outline:2px solid var(--accent);outline-offset:1px}
 #inputField {height:50px;font:1.1875rem var(--mono);letter-spacing:.02em;flex:1;border:0;outline:0;padding:0;background:transparent}
 .counter {font-size:.8125rem;white-space:nowrap;color:var(--muted);cursor:text;font-variant-numeric:tabular-nums}
 #inputField:placeholder-shown + .counter {display:none}
@@ -90,13 +94,13 @@ h1 {gap:12px}
 .rule-hint b {flex:none;min-width:29px;text-align:center;border-radius:6px;background:var(--blue-soft);font:700 .9375rem/1.733333 var(--mono)}
 .rule-hint .letter {background:var(--teal-soft)}
 .rule-hint .spacing-hint {margin-left:auto;color:var(--muted);font-size:.8125rem;white-space:nowrap}
-.filter-button {width:100%;padding:8px 5px 8px 0;border:0;border-top:1px solid var(--row-line);border-radius:0;gap:8px;min-height:50px}
+.filter-button {width:100%;justify-content:flex-start;padding:6px 8px;border:1px solid var(--line);border-radius:6px;gap:6px;min-height:44px;background:transparent}
 #toggleAdvLabel {white-space:nowrap}
-#filterSummary {margin-left:auto;font-size:13px;font-weight:400;color:var(--muted);overflow-wrap:anywhere;text-align:right}
+#filterSummary {margin-left:auto;font-size:.8125rem;font-weight:400;color:var(--muted);overflow-wrap:anywhere;text-align:right}
 #filterSummary.active {color:var(--blue);font-weight:600}
 .chevron {width:7px;height:7px;border:solid var(--muted);border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg);margin-left:2px;flex:none}
 .filter-button[aria-expanded=true] .chevron {transform:translateY(2px) rotate(225deg)}
-.advanced-panel {padding:0 0 var(--space-4)}
+.advanced-panel {padding:var(--space-2) 0 var(--space-3)}
 .filter-caption {margin-bottom:var(--space-2)}
 .filter-caption,.advanced-panel p,#helpPanel {font-size:13px;color:var(--muted)}
 .checkbox-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(44px,1fr));gap:8px}
@@ -108,14 +112,24 @@ h1 {gap:12px}
 .parity {flex-wrap:wrap;gap:0 var(--space-6);margin-top:var(--space-2)}
 .parity label {cursor:pointer;min-height:44px;gap:7px}
 .parity input {width:17px;height:17px;margin:0;accent-color:var(--accent)}
-.form-actions {flex-wrap:wrap;justify-content:flex-end;padding-top:var(--space-3);border-top:1px solid var(--row-line);gap:12px}
+.form-actions {flex-wrap:wrap;justify-content:flex-end;gap:8px}
+.editor-toolbar {display:grid;grid-template-columns:minmax(0,1fr);align-items:center;gap:var(--space-2);padding:0 0 var(--space-4)}
+.editor-toolbar > .length-warning {margin:0}
+/* Keep limiting filters and the action in one scan line when space allows. The expanded filter remains before Generate in both DOM and visual order. */
+@container (min-width:16.5rem) {
+    .editor-toolbar:not(:has(#advPanel:not([hidden]), #filterWarning:not([hidden]), #stopBtn:not([hidden]))) {grid-template-columns:minmax(0,1fr) auto;column-gap:var(--space-2)}
+    .editor-toolbar .filter-button {justify-self:start;width:auto;max-width:100%;min-width:0}
+}
+#clearBtn {border-color:transparent;background:transparent;color:var(--muted)}
+.primary-button {border-radius:6px}
 .form-actions button {min-height:46px;font-size:.9375rem;max-width:100%;overflow-wrap:anywhere}
-.rule-explainer {margin-top:var(--space-2);border-top:1px solid var(--row-line)}
+.rule-explainer {margin:0 calc(0px - var(--card-gutter));padding:0 var(--card-gutter);border-top:1px solid var(--line);background:var(--guide);border-radius:0 0 calc(var(--radius) - 1px) calc(var(--radius) - 1px)}
 .rule-explainer-title {margin:0;font:inherit}
 #helpBtn {width:100%;min-height:var(--touch-size);justify-content:flex-start;gap:8px;padding:0 5px 0 0;border:0;border-radius:0;background:transparent;font-size:14px;color:var(--text);font-weight:600}
 #helpBtn .chevron {margin-left:auto}
 #helpBtn[aria-expanded=true] .chevron {transform:translateY(2px) rotate(225deg)}
-#helpPanel {padding:0 0 var(--space-1);font-size:.8125rem;line-height:1.65;overflow-wrap:anywhere}
+#helpPanel {padding:0 0 var(--space-4);font-size:.875rem;line-height:1.65;overflow-wrap:anywhere}
+#helpPanel code {font-family:var(--mono);font-size:.97em;color:var(--ink)}
 #helpPanel ul {margin:0;padding-inline-start:1.1em;list-style:disc}
 #helpPanel li + li,#helpPanel ul + p {margin-top:var(--space-2)}
 #clearBtn {min-width:84px}
@@ -131,7 +145,7 @@ h1 {gap:12px}
 .result-heading {display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--space-2) var(--space-3);padding:var(--space-4) var(--card-gutter)}
 .count-block {min-width:0;overflow-wrap:anywhere}
 #result-title {width:fit-content;scroll-margin-top:16px}
-#expectedCount {color:var(--blue);font-size:1.2em;letter-spacing:0;font-variant-numeric:tabular-nums}
+#expectedCount {color:var(--accent);font-size:1.2em;letter-spacing:0;font-variant-numeric:tabular-nums}
 #exactCount {max-width:44ch;font:14px/1.6 var(--mono);color:var(--muted);user-select:all}
 .result-actions {flex-wrap:wrap;gap:8px}
 .result-actions button {font-size:13px}
@@ -178,7 +192,7 @@ h1 {gap:12px}
 @media (hover:hover) {
     button:enabled:hover,.checkbox-grid label:hover span {background:var(--soft);color:var(--blue)}
     .pagination button:enabled:hover {background:var(--line);color:var(--text)}
-    button.primary-button:enabled:hover {background:#0757b7;color:white}
+    button.primary-button:enabled:hover {background:#0c4735;color:white}
     button.danger-button:enabled:hover {background:#982627;color:white}
     .result-row:hover svg {color:var(--blue)}
     #helpBtn:hover {background:transparent;color:var(--blue)}
@@ -186,15 +200,18 @@ h1 {gap:12px}
 }
 @media (max-width:680px) {
     :root {--card-gutter:var(--space-4)}
-    .page-shell {width:calc(100% - 24px);padding-top:12px}
-    .app-header {margin-bottom:12px}
+    .page-shell {width:calc(100% - 24px);padding-top:14px}
+    .app-header {margin-bottom:12px;gap:10px}
+    .masthead-copy h1 {font-size:1.25rem}
+    .masthead-copy p {font-size:.6875rem}
     h1 {font-size:1.125rem;gap:var(--space-2);overflow-wrap:anywhere}
     h2 {font-size:1.0625rem}
-    .brand-mark {width:32px;height:32px;border-radius:9px}
+    .brand-mark {width:36px;height:36px;border-radius:7px}
     .brand-mark svg {width:20px;height:20px}
     .page-main {gap:var(--space-3)}
-    .tool-card {padding:var(--space-3) var(--card-gutter) var(--space-4)}
-    #helpBtn,#resetFilters {font-size:13px}
+    .tool-card {padding:var(--space-4) var(--card-gutter) 0}
+    #helpBtn,#resetFilters {font-size:.8125rem}
+    #helpPanel {font-size:.8125rem}
     .rule-input {margin:var(--space-2) 0 var(--space-3);padding:0 11px;gap:6px}
     #inputField {height:auto;min-height:48px;font-size:1rem;letter-spacing:0}
     .counter {display:grid;justify-items:end;gap:2px;font-size:.75rem;line-height:1.166667;flex:none}
@@ -206,13 +223,16 @@ h1 {gap:12px}
     .rule-hint-items .rule-digit-range {display:none}
     .rule-hint b {min-width:25px;line-height:1.714286;font-size:.875rem}
     .rule-hint .spacing-hint {white-space:nowrap;align-self:start;padding-top:3px;font-size:.75rem}
-    .filter-button {min-height:48px}
+    .filter-button {min-height:var(--touch-size);padding:4px 8px;gap:5px}
     #filterSummary {font-size:12px}
+    /* Selected exclusions need the whole line; otherwise the summary can collapse into a column of single digits. */
+    .editor-toolbar:has(#filterSummary.active) {grid-template-columns:minmax(0,1fr)}
+    .editor-toolbar:has(#filterSummary.active) .filter-button {justify-self:stretch;width:100%}
     .checkbox-grid {grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--space-2)}
     #resetFilters {min-height:var(--touch-size)}
-    .form-actions {padding-top:var(--space-3);gap:var(--space-2)}
+    .form-actions {gap:var(--space-1)}
     .form-actions button {min-height:var(--touch-size);font-size:.875rem;padding-inline:10px}
-    #clearBtn {min-width:60px}
+    #clearBtn {min-width:44px}
     #calcBtn,#stopBtn {min-width:116px;gap:6px}
     .result-heading {padding:var(--space-3) var(--card-gutter);gap:var(--space-1) var(--space-3)}
     .result-actions {gap:var(--space-3)}
@@ -244,9 +264,15 @@ h1 {gap:12px}
     #inputField::placeholder {font-size:15px}
     #calcBtn svg {display:none}
     .rule-hint {font-size:.75rem}
-    #clearBtn {min-width:50px}
+    #clearBtn {min-width:44px}
     #calcBtn,#stopBtn {min-width:96px}
-    .form-actions {gap:6px}
+    :root {--card-gutter:var(--space-3)}
+    .filter-button {padding-inline:5px;gap:4px;font-size:.8125rem}
+    .filter-button:not(:has(#filterSummary.active)) svg {display:none}
+    .filter-button #filterSummary:not(.active) {white-space:nowrap}
+    .masthead-copy p {display:none}
+    .editor-toolbar {gap:var(--space-1)}
+    .form-actions {gap:2px}
     .number-part {font-size:15px;min-inline-size:0}
 }
 @media (max-height:440px) {
