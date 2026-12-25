@@ -22,28 +22,28 @@
     --shadow:0 2px 5px rgb(24 47 78 / .025),0 12px 32px rgb(24 47 78 / .045);
     --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
     --radius:16px;
-    --space-1:4px;
-    --space-2:8px;
-    --space-3:12px;
-    --space-4:16px;
-    --space-6:24px;
+    --space-1:var(--tool-space-1);
+    --space-2:var(--tool-space-2);
+    --space-3:var(--tool-space-3);
+    --space-4:var(--tool-space-4);
+    --space-6:var(--tool-space-6);
     --card-gutter:var(--space-6);
-    --touch-size:44px;
+    --touch-size:var(--tool-touch-target);
     font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
 }
 
 * {box-sizing:border-box}
 html {background:var(--page);scrollbar-gutter:stable}
-body {margin:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;color:var(--ink);font-size:14px;line-height:1.55}
+body {margin:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;color:var(--ink);font-size:.875rem;line-height:1.55}
 h1,h2,p {margin:0}
-h1,h2 {font-size:18px;line-height:1.4;letter-spacing:.01em}
-h1 {font-size:23px}
+h1,h2 {font-size:1.125rem;line-height:1.4;letter-spacing:.01em}
+h1 {font-size:1.4375rem}
 a {color:inherit;text-decoration:none}
 input,button {font:inherit;color:inherit}
 button,a {cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 button {display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line);border-radius:9px;min-height:40px;background:var(--surface);padding:0 13px;color:var(--text);font-weight:600}
 button:disabled {cursor:default;opacity:.48}
-input[type=text] {width:100%;min-width:0;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:9px;background:var(--surface);font-size:16px}
+input[type=text] {width:100%;min-width:0;min-height:var(--touch-size);padding:0 var(--space-3);border:1px solid var(--line);border-radius:9px;background:var(--surface);font-size:16px}
 input::placeholder {color:#627489;opacity:1}
 input:focus-visible,button:focus-visible,a:focus-visible,#result-title:focus-visible {outline:2px solid var(--blue);outline-offset:2px}
 button.primary-button,button.danger-button {border:0;background:var(--accent);color:white}
@@ -68,27 +68,28 @@ h1 {gap:12px}
 .brand-mark svg {width:24px;height:24px}
 .page-main {display:grid;grid-template-columns:minmax(0,1fr);align-items:start;gap:var(--space-4)}
 .tool-card,.result-card {min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
-.tool-card {padding:var(--space-4) var(--card-gutter) 20px}
+.tool-card {padding:var(--space-4) var(--card-gutter) var(--tool-space-5)}
 .section-heading,.filter-caption {justify-content:space-between}
 .rule-input {border:1px solid #798da4;border-radius:10px;margin:var(--space-2) 0 var(--space-3);padding:0 var(--space-4);cursor:text}
 .rule-input:focus-within {border-color:var(--blue);box-shadow:0 0 0 3px #e2eeff}
-#inputField {height:50px;font:19px var(--mono);letter-spacing:.02em;flex:1;border:0;outline:0;padding:0;background:transparent}
-.counter {font-size:13px;white-space:nowrap;color:var(--muted);cursor:text;font-variant-numeric:tabular-nums}
+#inputField {height:50px;font:1.1875rem var(--mono);letter-spacing:.02em;flex:1;border:0;outline:0;padding:0;background:transparent}
+.counter {font-size:.8125rem;white-space:nowrap;color:var(--muted);cursor:text;font-variant-numeric:tabular-nums}
 #inputField:placeholder-shown + .counter {display:none}
 .length-warning {margin:0 0 var(--space-3);font-size:13px;color:var(--amber)}
 #inputField[aria-invalid=true],.tool-card:has([aria-invalid=true]) #lenWarning {color:var(--red)}
 .rule-input:has([aria-invalid=true]) {background:var(--red-soft);border-color:var(--red);box-shadow:none}
 .star {color:var(--blue)}
 .letter {color:var(--teal)}
-.rule-hint {margin-bottom:var(--space-4);flex-wrap:wrap;gap:var(--space-2) var(--space-6);color:var(--text);font-size:14px}
+.rule-hint {margin-bottom:var(--space-4);flex-wrap:wrap;gap:var(--space-2) var(--space-6);color:var(--text);font-size:.875rem}
 .rule-hint-items {min-width:0;flex-wrap:wrap;gap:inherit}
-.rule-hint-items > span {gap:var(--space-2)}
+.rule-hint-items > span {gap:var(--space-2);min-width:0;max-width:100%}
+.rule-hint-items > span > span {min-width:0;overflow-wrap:anywhere}
 .rule-digit-range {font:inherit}
 .spacing-hint {visibility:hidden}
 .spacing-hint.has-space {visibility:visible}
-.rule-hint b {min-width:29px;text-align:center;border-radius:6px;background:var(--blue-soft);font:700 15px/26px var(--mono)}
+.rule-hint b {flex:none;min-width:29px;text-align:center;border-radius:6px;background:var(--blue-soft);font:700 .9375rem/1.733333 var(--mono)}
 .rule-hint .letter {background:var(--teal-soft)}
-.rule-hint .spacing-hint {margin-left:auto;color:var(--muted);font-size:13px;white-space:nowrap}
+.rule-hint .spacing-hint {margin-left:auto;color:var(--muted);font-size:.8125rem;white-space:nowrap}
 .filter-button {width:100%;padding:8px 5px 8px 0;border:0;border-top:1px solid var(--row-line);border-radius:0;gap:8px;min-height:50px}
 #toggleAdvLabel {white-space:nowrap}
 #filterSummary {margin-left:auto;font-size:13px;font-weight:400;color:var(--muted);overflow-wrap:anywhere;text-align:right}
@@ -101,20 +102,20 @@ h1 {gap:12px}
 .checkbox-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(44px,1fr));gap:8px}
 .checkbox-grid label {position:relative}
 .checkbox-grid input {position:absolute;opacity:0;inset:0;cursor:pointer;margin:0;width:100%;height:100%}
-.checkbox-grid span {display:grid;place-items:center;min-height:44px;font-size:16px;color:var(--text);border:1px solid var(--line);border-radius:8px;font-variant-numeric:tabular-nums}
+.checkbox-grid span {display:grid;place-items:center;min-height:var(--touch-size);font-size:16px;color:var(--text);border:1px solid var(--line);border-radius:8px;font-variant-numeric:tabular-nums}
 .checkbox-grid input:checked + span {border-color:var(--blue);background:var(--blue-soft);color:var(--blue);font-weight:700;text-decoration:line-through;text-decoration-thickness:2px}
 .checkbox-grid input:focus-visible + span {outline:2px solid var(--blue);outline-offset:2px}
 .parity {flex-wrap:wrap;gap:0 var(--space-6);margin-top:var(--space-2)}
 .parity label {cursor:pointer;min-height:44px;gap:7px}
 .parity input {width:17px;height:17px;margin:0;accent-color:var(--accent)}
-.form-actions {justify-content:flex-end;padding-top:var(--space-3);border-top:1px solid var(--row-line);gap:12px}
-.form-actions button {min-height:46px;font-size:15px}
+.form-actions {flex-wrap:wrap;justify-content:flex-end;padding-top:var(--space-3);border-top:1px solid var(--row-line);gap:12px}
+.form-actions button {min-height:46px;font-size:.9375rem;max-width:100%;overflow-wrap:anywhere}
 .rule-explainer {margin-top:var(--space-2);border-top:1px solid var(--row-line)}
 .rule-explainer-title {margin:0;font:inherit}
 #helpBtn {width:100%;min-height:var(--touch-size);justify-content:flex-start;gap:8px;padding:0 5px 0 0;border:0;border-radius:0;background:transparent;font-size:14px;color:var(--text);font-weight:600}
 #helpBtn .chevron {margin-left:auto}
 #helpBtn[aria-expanded=true] .chevron {transform:translateY(2px) rotate(225deg)}
-#helpPanel {padding:0 0 var(--space-1);line-height:1.65}
+#helpPanel {padding:0 0 var(--space-1);font-size:.8125rem;line-height:1.65;overflow-wrap:anywhere}
 #helpPanel ul {margin:0;padding-inline-start:1.1em;list-style:disc}
 #helpPanel li + li,#helpPanel ul + p {margin-top:var(--space-2)}
 #clearBtn {min-width:84px}
@@ -187,27 +188,30 @@ h1 {gap:12px}
     :root {--card-gutter:var(--space-4)}
     .page-shell {width:calc(100% - 24px);padding-top:12px}
     .app-header {margin-bottom:12px}
-    h1 {font-size:18px;gap:8px}
-    h2 {font-size:17px}
+    h1 {font-size:1.125rem;gap:var(--space-2);overflow-wrap:anywhere}
+    h2 {font-size:1.0625rem}
     .brand-mark {width:32px;height:32px;border-radius:9px}
     .brand-mark svg {width:20px;height:20px}
     .page-main {gap:var(--space-3)}
     .tool-card {padding:var(--space-3) var(--card-gutter) var(--space-4)}
     #helpBtn,#resetFilters {font-size:13px}
     .rule-input {margin:var(--space-2) 0 var(--space-3);padding:0 11px;gap:6px}
-    #inputField {height:48px;font-size:16px;letter-spacing:0}
-    .counter {display:grid;justify-items:end;gap:2px;font-size:12px;line-height:14px;flex:none}
-    .rule-hint {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--space-2) var(--space-3);font-size:13px;margin-bottom:var(--space-3)}
+    #inputField {height:auto;min-height:48px;font-size:1rem;letter-spacing:0}
+    .counter {display:grid;justify-items:end;gap:2px;font-size:.75rem;line-height:1.166667;flex:none}
+    .rule-hint {display:flex;flex-wrap:wrap;gap:var(--space-2) var(--space-3);font-size:.8125rem;margin-bottom:var(--space-3)}
+    /* Keep both inline rules legible at large text sizes; the note remains right aligned even if it wraps to its own row. */
+    .rule-hint-items {flex:1 1 12em}
+    .rule-hint .spacing-hint {flex:none}
     .rule-hint-items > span {gap:5px}
     .rule-hint-items .rule-digit-range {display:none}
-    .rule-hint b {min-width:25px;line-height:24px;font-size:14px}
-    .rule-hint .spacing-hint {white-space:nowrap;align-self:start;padding-top:3px;font-size:12px}
+    .rule-hint b {min-width:25px;line-height:1.714286;font-size:.875rem}
+    .rule-hint .spacing-hint {white-space:nowrap;align-self:start;padding-top:3px;font-size:.75rem}
     .filter-button {min-height:48px}
     #filterSummary {font-size:12px}
     .checkbox-grid {grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--space-2)}
     #resetFilters {min-height:var(--touch-size)}
     .form-actions {padding-top:var(--space-3);gap:var(--space-2)}
-    .form-actions button {min-height:var(--touch-size);font-size:14px;padding-inline:10px}
+    .form-actions button {min-height:var(--touch-size);font-size:.875rem;padding-inline:10px}
     #clearBtn {min-width:60px}
     #calcBtn,#stopBtn {min-width:116px;gap:6px}
     .result-heading {padding:var(--space-3) var(--card-gutter);gap:var(--space-1) var(--space-3)}
@@ -236,10 +240,10 @@ h1 {gap:12px}
     #bottomPage {min-width:0;font-size:12px}
 }
 @media (max-width:370px) {
-    h1 {font-size:17px}
+    h1 {font-size:1.0625rem}
     #inputField::placeholder {font-size:15px}
     #calcBtn svg {display:none}
-    .rule-hint {font-size:12px}
+    .rule-hint {font-size:.75rem}
     #clearBtn {min-width:50px}
     #calcBtn,#stopBtn {min-width:96px}
     .form-actions {gap:6px}
