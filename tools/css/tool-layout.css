@@ -1,0 +1,11 @@
+/* Shared layout foundations for opt-in Linchun tools. No global layout or component reset. */
+:root {
+    --tool-space-1: 4px;
+    --tool-space-2: 8px;
+    --tool-space-3: 12px;
+    --tool-space-4: 16px;
+    --tool-space-5: 20px;
+    --tool-space-6: 24px;
+    --tool-space-8: 32px;
+    --tool-touch-target: 44px;
+}

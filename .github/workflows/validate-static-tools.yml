@@ -135,6 +135,7 @@ jobs:
           node tools/browser-tests/card-number-core-test.mjs
           node tools/browser-tests/card-number-old-smoke.mjs
           node tools/browser-tests/card-number-new-smoke.mjs
+          node tools/browser-tests/tool-ui-guidelines-regression.mjs
           node tools/browser-tests/pinyin-smoke.mjs
           node tools/browser-tests/utility-tools-smoke.mjs
           node tools/browser-tests/renovation-rounding-regression.mjs
