@@ -61,7 +61,7 @@ test('fails closed on unsupported table storage units', () => {
 });
 
 test('rejects incomplete regions, non-rectangular cells and changing interior headers', async (t) => {
-  const { load } = await import('cheerio');
+  const { load } = await import('../scripts/html-document.mjs');
   const mutations = {
     'missing entire region table': ($) => $('table').first().remove(),
     'unrecognized region header': ($) => $('table').first().find('th').first().text('Market (Currency)'),
@@ -91,7 +91,7 @@ test('rejects incomplete regions, non-rectangular cells and changing interior he
 });
 
 test('independent row and column decoders preserve prices under wrappers, column permutations, footnotes and added tiers', async () => {
-  const { load } = await import('cheerio');
+  const { load } = await import('../scripts/html-document.mjs');
   const baseline = parseApplePrices(CURRENT_TABLE_HTML);
   for (const order of [[1, 0, 4, 2, 3], [4, 3, 2, 1, 0], [0, 2, 4, 3, 1]]) {
     const $ = load(CURRENT_TABLE_HTML);
@@ -119,7 +119,7 @@ test('independent row and column decoders preserve prices under wrappers, column
 
 
 test('accounts for every table in a pricing region rather than silently dropping an unfamiliar fragment', async (t) => {
-  const { load } = await import('cheerio');
+  const { load } = await import('../scripts/html-document.mjs');
   for (const id of ['nasalac', 'emea', 'ap']) {
     for (const label of ['Market (Currency)', 'Country / Currency', '']) {
       await t.test(`${id}: ${label || 'missing header'}`, () => {
@@ -136,7 +136,7 @@ test('accounts for every table in a pricing region rather than silently dropping
 });
 
 test('ignores unrelated tables outside explicitly bounded pricing sections', async () => {
-  const { load } = await import('cheerio');
+  const { load } = await import('../scripts/html-document.mjs');
   const $ = load(CURRENT_TABLE_HTML);
   $('body').prepend('<h2>About iCloud+</h2><table><tr><td>Storage features</td></tr></table>');
   $('body').append('<h2>Billing information</h2><table><tr><td>Help topics</td></tr></table>');

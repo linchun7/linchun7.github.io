@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
-import { load } from 'cheerio';
+import { load } from '../scripts/html-document.mjs';
 import { assertPublishedDateProjection } from './helpers/published-date-projection.mjs';
 import { assertSeoProjectionMatches, renderSeoProjection } from '../scripts/render-static-page.mjs';
 import {
@@ -63,7 +63,7 @@ test('committed raw HTML is the deterministic projection of validated prices', a
   assert.equal($(`.price-cell[data-tier="${preferredDefaultTier(payload).id}"].is-active-tier.is-sorted`).length, payload.countries.length);
   assert.equal(html.includes('↕'), false);
   for (const sourceName of ['China mainland', 'Japan', 'United States']) {
-    assert.ok($(`.country-name-en:contains("${sourceName}")`).length, `${sourceName} must be visible in raw HTML`);
+    assert.ok($(".country-name-en").toArray().some((node) => $(node).text().includes(sourceName)), `${sourceName} must be visible in raw HTML`);
   }
   assert.ok($('#priceRows .price-local').first().text());
   assert.ok($('#priceRows .price-cny').first().text().includes('¥'));
@@ -138,7 +138,7 @@ test('static and SEO rendering use the first tier consistently when 200GB is abs
   assert.equal($('.minimum-card[aria-pressed]').length, 0);
   assert.equal($('.price-table thead th[aria-sort="ascending"]').attr('data-tier'), defaultTier.id);
   assert.equal($(`.price-cell[data-tier="${defaultTier.id}"].is-active-tier.is-sorted`).length, payload.countries.length);
-  assert.equal($('#priceRows > tr > td:first-child').filter((_, cell) => load(cell).text() === '--').length, 0);
+  assert.equal($('#priceRows > tr > td:first-child').filter((_, cell) => $(cell).text() === '--').length, 0);
   assert.equal($('#resultSummary').text(), `${payload.countries.length} 个地区 · ${defaultTier.label} 从低到高`);
   assert.equal(rendered.includes('200GB 从低到高'), false);
 
