@@ -32,3 +32,4 @@ jobs:
           trap 'kill "$server_pid" 2>/dev/null || true' EXIT
           sleep 1
           node tools/browser-tests/tool-ui-guidelines-regression.mjs
+          node .github/evidence/broker-history-quota-20261226.mjs
