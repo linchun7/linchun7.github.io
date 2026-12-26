@@ -25,6 +25,62 @@ async function minTouch(locator) {
     const box = await locator.boundingBox();
     assert.ok(box && box.width >= 43.9 && box.height >= 43.9, 'touch target: ' + locator);
 }
+// Compare actual border boxes for native search/select controls. Testing the
+// declared CSS height alone missed the iOS select's different native painting.
+async function brokerFilterGeometry(page, mobile, largeText = false) {
+    const stats = await page.locator('.ledger-controls .filters').evaluate(group => {
+        const bounds = group.getBoundingClientRect();
+        return [...group.querySelectorAll('select, input[type=search]')].flatMap(control => {
+            const r = control.getBoundingClientRect();
+            if (!r.width || !r.height) return [];
+            const style = getComputedStyle(control);
+            const chevron = getComputedStyle(control.parentElement, '::before');
+            return [{
+                id: control.id, kind: control.tagName, height: r.height, width: r.width,
+                left: r.left, right: r.right, top: r.top, bottom: r.bottom,
+                groupLeft: bounds.left, groupRight: bounds.right,
+                font: parseFloat(style.fontSize), appearance: style.appearance,
+                arrow: chevron.content !== 'none' && chevron.pointerEvents === 'none'
+            }];
+        });
+    });
+    const search = stats.find(field => field.id === 'companySearch');
+    assert.ok(search && stats.length >= 3, 'expected the search, year and metric filters');
+    for (const field of stats) {
+        assert.ok(Math.abs(field.height - search.height) <= .5, JSON.stringify({field, search}));
+        assert.ok(field.left >= field.groupLeft - 1 && field.right <= field.groupRight + 1,
+            'filter extends outside its group: ' + field.id);
+        if (mobile) {
+            assert.ok(field.height >= 43.9 && field.width >= 43.9, '44px filter target: ' + field.id);
+            assert.ok(field.font >= 16, 'mobile selector text must not trigger focus zoom: ' + field.id);
+            if (field.kind === 'SELECT') {
+                assert.equal(field.appearance, 'none', 'native picker retains its own control with a stable displayed box');
+                assert.ok(field.arrow, 'visible non-intercepting select chevron: ' + field.id);
+            }
+        }
+        if (largeText) assert.ok(field.height >= 59.9, 'filter height grows for twice-sized text: ' + field.id);
+        for (const other of stats) {
+            if (other === field) continue;
+            const overlapX = Math.min(field.right, other.right) - Math.max(field.left, other.left);
+            const overlapY = Math.min(field.bottom, other.bottom) - Math.max(field.top, other.top);
+            assert.ok(overlapX <= .5 || overlapY <= .5, 'overlapping filters: ' + field.id + ' and ' + other.id);
+        }
+    }
+}
+async function brokerRegionFilterGeometry(page, mobile, largeText = false) {
+    await brokerFilterGeometry(page, mobile, largeText);
+    const region = page.locator('#regionFilter');
+    await region.waitFor({state:'visible'});
+    await region.selectOption('广东');
+    const city = page.locator('#regionCityFilter:enabled');
+    await city.waitFor({state:'visible'});
+    await city.selectOption('广州');
+    await brokerFilterGeometry(page, mobile, largeText);
+    await noPageOverflow(page);
+    await region.selectOption('');
+    await city.waitFor({state:'hidden'});
+    await brokerFilterGeometry(page, mobile, largeText);
+}
 async function attachPage(slug, width, height) {
     const mobile = width <= 680;
     const context = await browser.newContext({ viewport: { width, height }, hasTouch: mobile, isMobile: mobile && engineName !== 'firefox' });
@@ -86,6 +142,7 @@ try {
             const search = page.locator('#companySearch');
             await page.locator('#editions:enabled').waitFor();
             const row = page.locator('#resultRows tr').first();
+            await brokerRegionFilterGeometry(page, rank.mobile);
             const original = await row.locator('.bank-name').innerText();
             assert.ok(original);
             if (rank.mobile) {
@@ -152,6 +209,7 @@ try {
             } else {
                 assert.ok(await page.locator('#metric').evaluate(e=>e.getBoundingClientRect().width>=200),
                     'large text must give the metric selector a legible column');
+                await brokerRegionFilterGeometry(page, true, true);
             }
             await shot(page,slug,320,'text200');
             if(slug==='card_number_new'){
