@@ -613,9 +613,54 @@ function restoreView(){
  asc=view==='metric'?dir==='asc':view==='name'?dir!=='desc':dir==='desc';
  refreshRegionChoices(params.get('province')??'',params.get('city')??'',params.get('regionOrder')??'');
 }
+// Keep the latest committed view, rather than retrying a stale full URL.
+// A single bounded retry timer absorbs WebKit History API rate limits.
+const shareAddressKeys=['year','metric','sort','dir','region','province','city','regionOrder'];
+let pendingShareParams=null,shareRetryTimer=0,shareRetryStart=null,shareRetryDelay=250;
+function clearShareAddressSync(){
+ if(shareRetryTimer)clearTimeout(shareRetryTimer);
+ shareRetryTimer=0;shareRetryStart=null;shareRetryDelay=250;pendingShareParams=null;
+ result.removeAttribute('data-share-address-state');
+}
+function shareAddress(params){
+ const url=new URL(location.href);
+ for(const key of shareAddressKeys)url.searchParams.delete(key);
+ for(const [key,value] of params)url.searchParams.append(key,value);
+ return url.href;
+}
+function flushShareAddress(){
+ shareRetryTimer=0;
+ if(!pendingShareParams)return;
+ const address=shareAddress(pendingShareParams);
+ if(address===location.href){clearShareAddressSync();return;}
+ try{
+  history.replaceState(history.state,'',address);
+  clearShareAddressSync();
+ }catch(error){
+  if(!(error instanceof DOMException)||error.name!=='SecurityError'){
+   clearShareAddressSync();throw error;
+  }
+  // The selected data is already rendered. Do not roll it back or add a
+  // history entry. Coalesce newer views until the browser permits a write.
+  const now=performance.now();
+  if(shareRetryStart===null){
+   shareRetryStart=now;shareRetryDelay=250;
+   console.warn('榜单已更新，浏览器暂缓地址同步。',error);
+  }
+  if(now-shareRetryStart>=45000){
+   result.dataset.shareAddressState='failed';
+   shareRetryStart=null;
+   console.warn('榜单地址同步暂未完成；下次筛选操作可重试。');
+   return;
+  }
+  result.dataset.shareAddressState='pending';
+  const delay=shareRetryDelay;
+  shareRetryDelay=Math.min(2000,delay*2);
+  shareRetryTimer=setTimeout(flushShareAddress,delay);
+ }
+}
 function updateShareAddress(){
- const url=new URL(location.href), p=url.searchParams;
- for(const key of ['year','metric','sort','dir','region','province','city','regionOrder'])p.delete(key);
+ const p=new URLSearchParams();
  p.set('year',ed.value);
  if(metric!=='revenue')p.set('metric',metric);
  if(view!=='metric')p.set('sort',view);
@@ -626,13 +671,9 @@ function updateShareAddress(){
   if(area)p.set('province',area);
   if(area&&regionCityFilter.value)p.set('city',regionCityFilter.value);
  }else p.set('regionOrder',area.slice(1));
- if(url.href!==location.href){
-  try{history.replaceState(history.state,'',url.href);}
-  catch(error){
-   // WebKit can temporarily rate-limit address updates; the rendered selection is still valid.
-   if(!(error instanceof DOMException)||error.name!=='SecurityError')throw error;
-  }
- }
+ pendingShareParams=p;
+ if(shareAddress(p)===location.href){clearShareAddressSync();return;}
+ if(!shareRetryTimer)flushShareAddress();
 }
 function renderSharedView(){render();updateShareAddress();}
 const options=[...document.querySelectorAll('[data-sort]')];
@@ -1023,7 +1064,19 @@ ed.addEventListener('change',()=>activateYear(ed.value,false));
 query.addEventListener('input',render);
 regionFilter.addEventListener('change',()=>{refreshCityChoices();renderSharedView();});
 regionCityFilter.addEventListener('change',renderSharedView);
-window.addEventListener('popstate',()=>activateYear(requestedYear(),true));
+// Traversal to another entry supersedes any pending address for the old view.
+window.addEventListener('popstate',()=>{clearShareAddressSync();activateYear(requestedYear(),true);});
+let shareAddressPendingOnHide=false;
+window.addEventListener('pagehide',()=>{
+ shareAddressPendingOnHide=!!pendingShareParams;
+ clearShareAddressSync();
+});
+window.addEventListener('pageshow',event=>{
+ // A cached document may have left while its address was still blocked.
+ // Restore the visited URL rather than writing the old view into that entry.
+ if(event.persisted&&shareAddressPendingOnHide)activateYear(requestedYear(),true);
+ shareAddressPendingOnHide=false;
+});
 const initialYear=requestedYear();
 activateYear(initialYear,true).then(()=>{if(Number(initialYear)===model.initial.year&&yearRequest===1)scheduleAdjacentYears([model.initial.year-1]);});
 })();
