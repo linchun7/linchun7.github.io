@@ -40,6 +40,29 @@ try {
 
     await page.goto(`${baseUrl}/tools/card_number/`, { waitUntil: 'domcontentloaded' });
 
+    // Classic is a one-field page, not a smaller copy of the advanced tool.
+    // Preserve native text zoom, the whole result list and keyboard affordances.
+    for (const [width, height, textScale] of [[320, 640, 100], [390, 844, 100], [1366, 900, 100], [320, 640, 200]]) {
+        await page.setViewportSize({ width, height });
+        await page.evaluate(scale => document.documentElement.style.fontSize = scale + '%', textScale);
+        const input = page.locator('#inputField');
+        const clear = page.locator('#generateButton');
+        const inputBox = await input.boundingBox();
+        const clearBox = await clear.boundingBox();
+        assert.ok(inputBox && clearBox && inputBox.height >= 44 && clearBox.height >= 44 && clearBox.width >= 44);
+        assert.ok(inputBox.x + inputBox.width <= clearBox.x + 1, 'rule and clear remain distinct controls');
+        await input.focus();
+        await page.keyboard.press('Tab');
+        assert.ok(await clear.evaluate(el => document.activeElement === el && el.matches(':focus-visible') &&
+            getComputedStyle(el).outlineStyle !== 'none' && parseFloat(getComputedStyle(el).outlineWidth) >= 2));
+        await page.keyboard.press('Enter');
+        assert.ok(await input.evaluate(el => document.activeElement === el));
+        assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1),
+            `horizontal overflow at ${width}px and ${textScale}% text`);
+    }
+    await page.evaluate(() => document.documentElement.style.removeProperty('font-size'));
+    await page.setViewportSize({ width: 390, height: 844 });
+
     await fillAndWait(page, '7992739871*', 1);
     assert.match(await page.locator('#result').textContent(), /7992 7398 713/);
 
@@ -64,6 +87,7 @@ try {
         .map((line) => line.replace(/\s/g, ''))
         .filter(Boolean);
     assert.equal(independentStarResults.length, 10);
+    assert.ok(await page.locator('#result').evaluate(el => el.scrollHeight <= el.clientHeight + 1), 'whole result list is visible without an inner scroll box');
     assert.ok(independentStarResults.some((result) => result[2] !== result[3]), 'Independent * positions unexpectedly behave like one shared variable');
     assert.ok(independentStarResults.every(luhnValid), 'Old generator emitted a non-Luhn result');
 

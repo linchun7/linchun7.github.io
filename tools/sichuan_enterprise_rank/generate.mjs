@@ -43,6 +43,7 @@ const page = `<!doctype html>
 <link rel="stylesheet" href="../annual_rankings/mobile-table.css?v=2">
 <link rel="stylesheet" href="../annual_rankings/sichuan-scroll.css?v=1">
 <link rel="stylesheet" href="./query.css?v=10">
+<link rel="stylesheet" href="../annual_rankings/report-reading.css?v=1">
 <style>
 #archiveBoot { display:none }
 html.archive-pending #archiveBoot, html.archive-failed #archiveBoot { display:block; position:absolute; inset:0; z-index:1 }

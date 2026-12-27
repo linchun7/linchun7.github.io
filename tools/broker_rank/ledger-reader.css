@@ -86,7 +86,25 @@
   .broker-rank .bank-table td:first-child { font-size: .8125rem; }
   .broker-rank .enterprise-table .bank-history-button { min-height: 44px; padding-block: .1875rem; }
   .broker-rank #results:not(:has(#rank-full-table:checked)) .enterprise-table td[data-metric] { padding-inline-end: .5rem; }
-  .broker-rank[data-rank-header] .ledger-controls .filters .field-control :is(input,select) { font-size: 1rem; height: auto; min-height: 44px; }
+  /* iOS paints native menulists differently from search fields. Keep the actual
+     select (and its native picker) but use the same scalable border box. */
+  .broker-rank[data-rank-header] .ledger-controls .filters .field-control :is(input,select) {
+    box-sizing: border-box; display: block; font-size: 1rem; line-height: 1.5;
+    height: max(var(--tool-touch-target), calc(1.5em + 12px)); min-height: var(--tool-touch-target);
+    padding-block: 0;
+  }
+  .broker-rank[data-rank-header] .ledger-controls .filters .field-control select {
+    -webkit-appearance: none; appearance: none; padding-inline: 12px 30px;
+  }
+  .broker-rank .ledger-controls .filters .field-control:has(> select)::before {
+    content: ""; position: absolute; inset-inline-end: 12px; top: 50%;
+    width: 7px; height: 7px; border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor; color: var(--muted);
+    transform: translateY(-75%) rotate(45deg); pointer-events: none;
+  }
+  .broker-rank .ledger-controls .filters .search-field .field-control svg {
+    top: 50%; transform: translateY(-50%);
+  }
   .broker-rank #results:not(:has(#rank-full-table:checked)) .enterprise-table td.is-metric { font-size: .9375rem; }
 }
 @media (min-width: 681px) and (max-width: 1040px) {
