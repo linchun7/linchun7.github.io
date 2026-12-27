@@ -12,7 +12,7 @@ import { advanceMinimumHistory, assertMinimumHistoryMatches, buildMinimumSnapsho
 const production = JSON.parse(await readFile(new URL('../data/prices.json', import.meta.url), 'utf8'));
 const existing = JSON.parse(await readFile(new URL('../data/minimum-history.json', import.meta.url), 'utf8'));
 const T = Date.parse(production.generatedAt);
-function fixture({ day = 0, values = [100,100,100], rates = [10,5,2.5], fingerprint = true } = {}) {
+function fixture({ day = 0, at = new Date(T + day * 86400000).toISOString(), values = [100,100,100], rates = [10,5,2.5], fingerprint = true } = {}) {
   const d = structuredClone(production);
   d.tiers = d.tiers.filter((t) => t.id === '6TB');
   d.countries = ['mx','ca','tw'].map((id, i) => {
@@ -20,7 +20,6 @@ function fixture({ day = 0, values = [100,100,100], rates = [10,5,2.5], fingerpr
     c.plans = { '6TB': { price: values[i], formattedPrice: String(values[i]) } };
     return c;
   });
-  const at = new Date(T + day * 86400000).toISOString();
   d.generatedAt = at;
   Object.assign(d.run, { startedAtUtc: at, finishedAtUtc: at, observedAtUtc: at,
     observedAtBeijing: new Intl.DateTimeFormat('en-CA', {timeZone:'Asia/Shanghai',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(at)),
@@ -85,12 +84,30 @@ test('scope and capacity changes are not mislabelled Apple repricing', () => {
   b.countries[0].plans['6TB'].cnyRank=1; b.countries[1].plans['6TB'].cnyRank=2;
   b.run.countries=2; b.run.pricePoints=2;
   assert.equal(changed(a,b).cause,'scope');
-  const c = fixture({day:2});
+  const c = fixture({day:1});
   c.tiers = [{id:'12TB',label:'12 TB',capacityGb:12288}];
   c.countries.forEach(c=> {c.plans['12TB']=c.plans['6TB'];delete c.plans['6TB'];});
   const h = advanceMinimumHistory(first(a),c);
   assert.equal(h.events.find(e=>e.kind==='change').cause,'scope');
   assert.deepEqual(h.events.find(e=>e.kind==='change').to,[]);
+});
+
+test('only a missing Beijing calendar day breaks consecutive fresh observations', () => {
+  const rates = [2,5,2.5];
+  // Two observations just over 24h apart can skip a day, or be consecutive.
+  const before = fixture({at:'2026-12-20T15:59:00.000Z'});
+  const after = fixture({at:'2026-12-21T16:01:00.000Z',rates});
+  const ledger = advanceMinimumHistory(first(before), after);
+  assert.deepEqual(ledger.gaps, [{from:before.generatedAt, to:after.generatedAt}]);
+  assert.equal(ledger.events.at(-1).cause, 'unknown');
+  assert.equal(ledger.events.at(-1).evidence.gap, true);
+  assert.deepEqual(advanceMinimumHistory(ledger, after), ledger);
+  const consecutive = fixture({at:'2026-12-20T16:00:00.000Z'});
+  assert.equal(changed(consecutive, after).cause, 'fx');
+  const unchanged = advanceMinimumHistory(first(), fixture({day:2}));
+  assert.equal(unchanged.gaps.length, 1);
+  assert.equal(unchanged.events.length, 1);
+  assert.equal(advanceMinimumHistory(unchanged, fixture({day:3,rates})).events.at(-1).cause, 'fx');
 });
 
 test('stale observations are gaps rather than synthetic winner changes, and recovery is conservative', () => {
@@ -196,11 +213,12 @@ test('backfill is reproducible in a self-contained Git fixture and rejects shall
     git(['clone','--depth=1',pathToFileURL(repo).href,shallow]);
     await assert.rejects(backfillMinimumHistory({projectDir:path.join(shallow,'tools/icloud_price_comparison')}),/shallow checkout/);
     await assert.rejects(backfillMinimumHistory({projectDir,ref:'--all'}),/Invalid Git ref/);
-    for (const failure of ['deleted', 'malformed']) {
+    for (const failure of ['deleted', 'malformed', 'invalid timestamp']) {
       git(['checkout', '--detach', secondSha]);
       if (failure === 'deleted') git(['rm', pricePath]);
       else {
-        await writeFile(path.join(repo, pricePath), '{invalid json');
+        await writeFile(path.join(repo, pricePath), failure === 'malformed'
+          ? '{invalid json' : JSON.stringify({...b,generatedAt:'2026-02-30T00:00:00.000Z'}));
         git(['add', pricePath]);
       }
       git(['-c','user.name=Fixture','-c','user.email=fixture@example.invalid',

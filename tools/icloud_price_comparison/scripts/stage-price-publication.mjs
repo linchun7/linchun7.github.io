@@ -3,7 +3,10 @@ import {mkdtemp, mkdir, readFile, readdir, writeFile, rm} from 'node:fs/promises
 import path from 'node:path';
 import {tmpdir} from 'node:os';
 import {fileURLToPath} from 'node:url';
-import {validateExtractedDataArtifact} from './validate-data-artifact.mjs';
+import {isDeepStrictEqual} from 'node:util';
+import {parseJsonStrictBytes, validateExtractedDataArtifact} from './validate-data-artifact.mjs';
+import {advanceMinimumHistory, assertMinimumHistoryMatches} from './minimum-history.mjs';
+import {snapshotObservations} from './market-evidence.mjs';
 import {assertSafeStaticPageUpdate} from './validate-static-page-projection.mjs';
 
 const DATA = 'tools/icloud_price_comparison/data';
@@ -19,9 +22,43 @@ async function files(directory, prefix = '') {
   return out.sort();
 }
 
+// The candidate can be internally consistent even after losing earlier evidence.
+// Replay one daily update from the checked-out publication, using only Git blobs.
+function assertPublicationContinuity(git, base, tree, prices) {
+  const read = (ref, file) => parseJsonStrictBytes(git('cat-file','blob',ref+':'+DATA+'/'+file), file);
+  const previous = read(base, 'prices.json');
+  const ledger = read(base, 'minimum-history.json');
+  assertMinimumHistoryMatches(ledger, previous);
+  if (!isDeepStrictEqual(read(tree, 'minimum-history.json'), advanceMinimumHistory(ledger, prices))) {
+    throw new Error('MINIMUM_HISTORY_DISCONTINUITY');
+  }
+
+  const oldLog = read(base, 'run-log.json');
+  const log = read(tree, 'run-log.json');
+  const expectedRuns = previous.generatedAt === prices.generatedAt
+    ? oldLog.runs
+    : [...oldLog.runs, log.runs.at(-1)].slice(-oldLog.retention);
+  if (log.retention !== oldLog.retention || !isDeepStrictEqual(log.runs, expectedRuns)) {
+    throw new Error('RUN_LOG_DISCONTINUITY');
+  }
+
+  // Preserve revision hashes and activation order, including A → B → A.
+  // validateExtractedDataArtifact has already matched every hash to its file.
+  const index = 'apple-snapshots/index.json';
+  const snapshots = read(tree, index).snapshots;
+  for (const [i, publication] of read(base, index).snapshots.entries()) {
+    const prior = snapshotObservations(publication);
+    if (snapshots[i]?.publishedDate !== publication.publishedDate
+      || !isDeepStrictEqual(snapshotObservations(snapshots[i]).slice(0, prior.length), prior)) {
+      throw new Error('APPLE_SNAPSHOT_DISCONTINUITY: '+publication.publishedDate);
+    }
+  }
+}
+
 export async function stagePricePublication({repoRoot, validatedData, validatedIndex, baseIndex}) {
   await validateExtractedDataArtifact(validatedData);
   const git = (...args) => execFileSync('git', args, {cwd:repoRoot, maxBuffer:64*1024*1024});
+  const baseTree = git('rev-parse','HEAD^{tree}').toString().trim();
   // A repository ignore rule must not omit a validated new snapshot.
   git('add', '--all', '--force', '--', DATA, INDEX);
   const changed = git('diff','--cached','--name-only','-z').toString().split('\0').filter(Boolean);
@@ -47,6 +84,7 @@ export async function stagePricePublication({repoRoot, validatedData, validatedI
     await validateExtractedDataArtifact(stagedData);
     const prices = JSON.parse(await readFile(path.join(stagedData,'prices.json'),'utf8'));
     const history = JSON.parse(await readFile(path.join(stagedData,'history.json'),'utf8'));
+    assertPublicationContinuity(git, baseTree, tree, prices);
     assertSafeStaticPageUpdate(base, actualIndex.toString('utf8'), prices, history);
     return {tree, files:expectedFiles.length};
   } finally {await rm(directory,{recursive:true,force:true});}

@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { fork, execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { once } from 'node:events';
 import { mkdtemp, mkdir, copyFile, cp, readFile, readdir, writeFile, rm } from 'node:fs/promises';
 import path from 'node:path';
@@ -14,7 +15,7 @@ import { parseApplePrices } from '../scripts/parse-prices.mjs';
 import { createPublishedMarketResolver, resolveMarket } from '../scripts/market-registry.mjs';
 import { main, createNetworkBudget, validateAppleMarketRenameReview, buildAppleSnapshotIndex, getExchangeRates, fetchResource } from '../scripts/update-prices.mjs';
 import { validateExtractedDataArtifact } from '../scripts/validate-data-artifact.mjs';
-import { emptyMinimumHistory, writeMinimumHistory, updateMinimumHistory } from '../scripts/minimum-history.mjs';
+import { advanceMinimumHistory, emptyMinimumHistory, writeMinimumHistory, updateMinimumHistory } from '../scripts/minimum-history.mjs';
 import { importAppleArchives } from '../scripts/import-apple-archives.mjs';
 import { assertStaticPageMatches, renderStaticFragments, replaceStaticFragments } from '../scripts/static-page.mjs';
 import { assertSeoProjectionMatches, renderSeoProjection } from '../scripts/render-static-page.mjs';
@@ -512,6 +513,30 @@ test('publication stages the exact tested bytes despite repository Git rules', a
       const result = await operation();
       assert.equal(git('ls-files',relative),relative);
       assert.match(result.tree,/^[a-f0-9]{40}$/);
+
+      // A damaged candidate can still pass every within-artifact check. Match
+      // the working copy to it so only the comparison against HEAD can catch it.
+      const log = JSON.parse(await readFile(paths.runLogPath));
+      const archive = JSON.parse(await readFile(paths.snapshotIndexPath));
+      const old = archive.snapshots[0].revisions[0];
+      const blob = (await readFile(path.join(paths.snapshotsDir,old.dataFile),'utf8')) + '\n';
+      old.dataSha256 = createHash('sha256').update(blob).digest('hex');
+      for (const [error, changes] of [
+        [/MINIMUM_HISTORY_DISCONTINUITY/, {'minimum-history.json': JSON.stringify(advanceMinimumHistory(null,candidate.prices))}],
+        [/RUN_LOG_DISCONTINUITY/, {'run-log.json': JSON.stringify({...log,runs:log.runs.slice(-1)})}],
+        [/APPLE_SNAPSHOT_DISCONTINUITY/, {
+          ['apple-snapshots/'+old.dataFile]:blob, 'apple-snapshots/index.json':JSON.stringify(archive)
+        }]
+      ]) {
+        for (const [file, bytes] of Object.entries(changes)) {
+          await writeFile(path.join(project,'data',file),bytes);
+        }
+        await assert.rejects(stagePricePublication({
+          repoRoot,validatedData:path.join(project,'data'),validatedIndex,baseIndex
+        }),error);
+        await cp(dataDir,path.join(project,'data'),{recursive:true});
+      }
+      assert.equal((await operation()).tree,result.tree);
     }
     assert.equal(git('rev-parse','HEAD'),before,'verification never commits or pushes by itself');
   }

@@ -3,7 +3,8 @@ import { execFileSync } from 'node:child_process';
 import { readFile, writeFile, rename, unlink } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { minimumChangeCause, validateMinimumHistoryPayload, validatePricePayload } from '../data-contract.js';
+import { isValidIsoTimestamp, minimumChangeCause, validateMinimumHistoryPayload, validatePricePayload } from '../data-contract.js';
+import { formatBeijingDate } from './run-context.mjs';
 import { publicPayloadFingerprint } from './static-page.mjs';
 import { createPublishedMarketResolver, resolveMarket } from './market-registry.mjs';
 
@@ -134,7 +135,11 @@ export function advanceMinimumHistory(previous, data, options = {}) {
     result.checkedAt = current.at;
     return validateMinimumHistoryPayload(result);
   }
-  if (last && result.pendingGap) result.gaps.push({ from: last.at, to: current.at });
+  // A failed daily run may leave no snapshot at all. Compare calendar dates
+  // so a later run on the following Beijing day is still consecutive.
+  const gap = result.pendingGap || Boolean(last &&
+    Date.parse(formatBeijingDate(current.at)) - Date.parse(formatBeijingDate(last.at)) > 86400000);
+  if (last && gap) result.gaps.push({ from: last.at, to: current.at });
   const before = new Map((last?.tiers ?? []).map((t) => [t.id, t]));
   const after = new Map(current.tiers.map((t) => [t.id, t]));
   const seen = new Set(result.events.map((e) => e.tier));
@@ -147,7 +152,7 @@ export function advanceMinimumHistory(previous, data, options = {}) {
       pricesChanged: Boolean(a && b && a.prices !== b.prices),
       scopeChanged: !a || !b || a.scope !== b.scope,
       fxChanged: a?.fx && b?.fx ? a.fx !== b.fx : null,
-      gap: result.pendingGap,
+      gap,
       basisChanged: Boolean(last && last.basis !== current.basis)
     };
     const event = {
@@ -219,7 +224,8 @@ export async function backfillMinimumHistory({ ref = 'HEAD', projectDir = ROOT }
     catch (error) {
       throw new Error(`Backfill cannot read price evidence at ${sha}: ${error.message}`);
     }
-    if (!Number.isFinite(Date.parse(data.generatedAt)) || Date.parse(data.generatedAt) > Date.parse(current.generatedAt)) { excluded += 1; continue; }
+    if (!isValidIsoTimestamp(data?.generatedAt)) throw new Error(`Backfill cannot read price evidence at ${sha}: invalid generatedAt`);
+    if (Date.parse(data.generatedAt) > Date.parse(current.generatedAt)) { excluded += 1; continue; }
     const group = groups.get(data.generatedAt) ?? [];
     group.push({ data, sha }); groups.set(data.generatedAt, group);
   }

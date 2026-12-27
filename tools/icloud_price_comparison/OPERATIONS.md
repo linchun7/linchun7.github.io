@@ -88,6 +88,10 @@ Pages 构建可能排队超过 5 分钟。发布后最多检查 180 次、每次
 
 ### 最低价历史同期比较
 
+日更暂存检查从当前检出的 HEAD 读取旧数据，用候选价格重算一次最低价账本。运行日志只允许按原保留窗口追加本次成功记录，重复验证同一版不得重复追加。Apple 历次快照的文件哈希、来源及启用顺序必须完整保留，允许新增修订或重新启用旧修订。出现 `MINIMUM_HISTORY_DISCONTINUITY`、`RUN_LOG_DISCONTINUITY` 或 `APPLE_SNAPSHOT_DISCONTINUITY` 时，保留线上版本，从最新主线重新生成并核查差异。归档导入和回填走单独审查流程。
+
+按北京时间自然日判断漏更。两次有效观察之间缺少一整天，即使没有写入失败记录，也要保留缺口。恢复时保留实际赢家变化，原因记为未确定。回填遇到缺失或无效的生成时间会停止，按报错中的提交 SHA 核查原始价格证据。
+
 事件的原始 from/to、previousAt、原因与赢家集合永久保留。展示层使用新增可选 comparison：at 必须等于事件时间，fingerprint 绑定当时完整 prices.json，sourceCommit 与事件一致；basis、fxFetchedAt、同期 from/to 和缺失名单共同保留证据。旧赢家现价只从该次快照按永久 ID 提取；地区或容量消失时标注同期价缺失，旧事件没有 comparison 时标注同期价未记录，不回退到旧价格，也不使用今天的汇率。
 
 新事件由生成器自动附加同期证据。补充旧事件时，读取 event.sourceCommit 的原始 prices.json，核对 generatedAt、有效汇率窗口、赢家身份及新赢家报价；用 enrichMinimumEvent(event, data, { sourceCommit }) 生成，校验后确认剥离 comparison 的账本与原件完全一致。无可靠源证据则保留缺失，不改历史。完整回填仍需完整 Git 历史并遵守缺失对象即停止的规则。
