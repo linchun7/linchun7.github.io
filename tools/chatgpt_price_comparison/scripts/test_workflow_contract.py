@@ -45,6 +45,12 @@ class WorkflowContractTests(unittest.TestCase):
         self.assertIn("git fetch --unshallow origin main", self.text)
         self.assertNotIn("fetch-depth: 0", self.text)
 
+    def test_artifact_replay_has_the_same_history_recovery_step(self):
+        generate, publish = self.text.split('\n  publish:', 1)
+        self.assertIn('run: &ensure-minimum-history |', generate)
+        self.assertLess(publish.index('run: *ensure-minimum-history'), publish.index('pipeline.py --check'))
+        self.assertLess(publish.index('pipeline.py --check'), publish.index('id: push_data'))
+
     def test_daily_guard_requires_successful_production_proof(self):
         self.assertIn("daily_run_guard.py", self.text)
         self.assertIn("production_success_today", self.text)

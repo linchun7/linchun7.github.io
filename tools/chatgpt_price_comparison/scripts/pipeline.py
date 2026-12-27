@@ -11,7 +11,7 @@ import concurrent.futures
 import copy
 import hashlib
 import html
-from http.client import IncompleteRead
+from http.client import HTTPException, IncompleteRead
 from html.parser import HTMLParser
 import json
 import os
@@ -363,7 +363,7 @@ def parse_store(text: str, code: str) -> dict:
     # Cross-check visible price pairs, never search review/description prose for prices.
     visible = []
     for node in nodes:
-        if node.tag == 'div' and 'text-pair' in node.attrs.get('class', '').split():
+        if node.tag == 'div' and 'text-pair' in (node.attrs.get('class') or '').split():
             spans = [x for x in node.children if isinstance(x, Element) and x.tag == 'span']
             if len(spans) == 2:
                 visible.append([clean(x.text()) for x in spans])
@@ -458,6 +458,10 @@ def fetch(url: str, *, confirm=False, deadline=float('inf')) -> str:
         except urllib.error.HTTPError as exc:
             if exc.code not in (408, 429, 500, 502, 503, 504) or attempt == 2:
                 raise
+        except HTTPException as exc:
+            # Header/status parsing can fail before a response body exists.
+            if attempt == 2:
+                raise urllib.error.URLError('invalid source HTTP response') from exc
         except (urllib.error.URLError, TimeoutError, OSError):
             if attempt == 2:
                 raise
@@ -564,7 +568,7 @@ def collect_fx(now: float, old: dict | None, getter=fetch, required_currencies=(
             fx_sanity.confirm(now, selected, suspicious, getter)
             print('FX_SANITY independently confirmed:', ','.join(sorted(suspicious)), flush=True)
         return {'source_url': FX_URL, 'updated_at': stamp(updated), 'rates': selected, 'fallback': False}
-    except (ValueError, KeyError, TypeError, InvalidOperation, urllib.error.URLError, TimeoutError, OSError) as exc:
+    except (ValueError, KeyError, TypeError, RecursionError, InvalidOperation, urllib.error.URLError, TimeoutError, OSError) as exc:
         print('FX_RETAINED', clean(str(exc))[:180], flush=True)
         if old and -300 <= now - epoch(old['updated_at']):
             old_rates = old.get('rates', {})
@@ -1088,6 +1092,82 @@ def retained_batch(old: dict | None, observed: list[dict], configured_codes: set
     return markets
 
 
+def validate_country_transition(baseline: dict, candidate: dict, config: list) -> set[str]:
+    """Replay accepted changes from the checkout, never from incoming baselines."""
+    configured = [item['code'] for item in config]
+    expected_codes = set(configured)
+    if len(expected_codes) != len(configured):
+        raise ValueError('duplicate configured storefront')
+    by_code = {market['code']: market for market in candidate['markets']}
+    if set(by_code) != expected_codes:
+        raise ValueError('candidate markets do not match configured storefronts')
+
+    previous, prior_changes = scope_previous(baseline, expected_codes)
+    for code, market in by_code.items():
+        before = previous.get(code)
+        if market['status'] == 'verified':
+            if market['last_verified_at'] != candidate['generated_at']:
+                raise ValueError('verification time does not match candidate generation')
+        elif market['status'] == 'unavailable':
+            if market['offers'] or (before and before['offers']):
+                raise ValueError('unavailable market cannot replace accepted prices: ' + code)
+        elif (not before or not before['offers']
+              or market['last_verified_at'] != before['last_verified_at']
+              or market['source_sha256'] != before['source_sha256']
+              or semantic(market) != semantic(before)):
+            # Recalculated CNY values may change. Local price evidence must not.
+            raise ValueError('retained market evidence changed: ' + code)
+
+    changes = copy.deepcopy(prior_changes)
+    # Incoming baselines are evidence to check, never input to the replay.
+    # Production appends changes in config order; array presentation order is free.
+    markets = copy.deepcopy([by_code[code] for code in configured])
+    for market in markets:
+        market.pop('history_baseline', None)
+        before = previous.get(market['code'])
+        if should_record_history_change(before, market):
+            changes.append({
+                'at': candidate['generated_at'], 'code': market['code'],
+                'before': semantic(before), 'after': semantic(market),
+            })
+    expected_changes = update_country_history(previous, markets, changes)
+    if candidate['changes'] != expected_changes:
+        raise ValueError('candidate changes do not match exact retained history transition')
+    for expected_market in markets:
+        actual_market = by_code[expected_market['code']]
+        if actual_market.get('history_baseline') != expected_market.get('history_baseline'):
+            raise ValueError('candidate baseline does not match exact history transition: ' + actual_market['code'])
+
+    return expected_codes - set(previous)
+
+
+def minimum_baseline(old: dict | None) -> dict:
+    minimum_path = ROOT / 'data/minimum-history.json'
+    try:
+        baseline = json.loads(minimum_path.read_text(encoding='utf-8'))
+        minimum_history.validate_history(baseline)
+        if old:
+            minimum_history.assert_matches(baseline, old)
+    except (OSError, ValueError, KeyError, TypeError, json.JSONDecodeError):
+        # Recover from the immutable prices.json Git history; never silently reset
+        # an auditable ledger. Both CI jobs fetch full history only for this path.
+        baseline, _ = minimum_history.backfill_history(project_dir=ROOT)
+        if old:
+            minimum_history.assert_matches(baseline, old)
+    return baseline
+
+
+def check_transition(data: dict, minimum: dict) -> None:
+    """Require the exact next ledger even when pending_gap hides the checkpoint."""
+    config = json.loads((ROOT / 'markets.json').read_text(encoding='utf-8'))
+    old = json.loads((ROOT / 'data/prices.json').read_text(encoding='utf-8'))
+    validate(old)
+    validate_country_transition(old, data, config)
+    expected = minimum_history.advance_history(minimum_baseline(old), data)
+    if canonical(minimum) != canonical(expected):
+        raise ValueError('candidate does not match exact minimum history transition')
+
+
 def run(output: Path, now: float | None = None) -> dict:
     now = time.time() if now is None else now
     config = json.loads((ROOT / 'markets.json').read_text(encoding='utf-8'))
@@ -1150,18 +1230,7 @@ def run(output: Path, now: float | None = None) -> dict:
             'generated_at': stamp(now), 'markets': markets, 'fx': fx, 'changes': changes}
     data['revision'] = digest(data)
     validate(data, now)
-    minimum_path = ROOT / 'data/minimum-history.json'
-    try:
-        baseline = json.loads(minimum_path.read_text(encoding='utf-8'))
-        minimum_history.validate_history(baseline)
-        if old:
-            minimum_history.assert_matches(baseline, old)
-    except (OSError, ValueError, KeyError, TypeError, json.JSONDecodeError):
-        # Recover from the immutable prices.json Git history; never silently reset
-        # an auditable ledger. Production checkout is intentionally full-depth.
-        baseline, _ = minimum_history.backfill_history(project_dir=ROOT)
-        if old:
-            minimum_history.assert_matches(baseline, old)
+    baseline = minimum_baseline(old)
     minimum = minimum_history.advance_history(
         baseline,
         data,
@@ -1222,7 +1291,8 @@ def main():
         minimum_history.assert_matches(minimum, data)
         if contents['index.html'] != render(data, (ROOT / 'index.template.html').read_text(encoding='utf-8')):
             raise ValueError('HTML is not the validated data projection')
-        print('Data contract, minimum history and static projection passed.')
+        check_transition(data, minimum)
+        print('Data contract, country and minimum history transitions and static projection passed.')
     elif args.output:
         run(args.output)
     else:

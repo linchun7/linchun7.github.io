@@ -31,6 +31,10 @@
 
 上游改版、信任根变化或全部套餐消失时保留旧数据并人工核验；公开页没有稳定产品 ID，未知更名/拆分/合并无法完全自动还原。
 
+## 发布前的历史复验
+
+在生成和发布阶段，`pipeline.py --check` 都以检出的同一主线版本为基准。候选目录必须独立于基准目录。复验时按市场配置和原有记录重建国家价格变更、起始记录及最低价账本，逐项核对候选结果。待复核或沿用的市场可随汇率更新人民币值，不能改变已接受的本币报价、来源摘要或核验时间。即使本次不产生可靠的最低价观察，也须保留已有事件、检查点和缺口。基准账本损坏时，两阶段均需完整 Git 历史才能恢复。
+
 ## 维护与排障
 
 入口：`scripts/pipeline.py` 采集/汇率/校验/生成，`scripts/change_policy.py` 变更确认，`scripts/minimum_history.py` 账本与 Git 恢复，`scripts/daily_run_guard.py` 每日幂等，`scripts/verify-production.mjs` 线上验收。页面源为 `index.template.html`、`app.js`、`style.css`；`data/prices.json`、`data/minimum-history.json`、`index.html` 是整组生成产物，不手工改价；修改模板后重新生成 HTML。
