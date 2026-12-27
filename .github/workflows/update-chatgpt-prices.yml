@@ -109,7 +109,7 @@ jobs:
           }
       - name: Fetch full Git evidence only when minimum history needs recovery
         shell: bash
-        run: |
+        run: &ensure-minimum-history |
           set -euo pipefail
           if python3 - <<'PY'
           import json, sys
@@ -181,6 +181,9 @@ jobs:
         with:
           name: chatgpt-candidate-${{ github.run_id }}
           path: ${{ runner.temp }}/chatgpt-candidate
+      - name: Resolve the same pinned history evidence for independent replay
+        shell: bash
+        run: *ensure-minimum-history
       - name: Independently validate exact artifact
         id: artifact_check
         run: python3 tools/chatgpt_price_comparison/scripts/pipeline.py --check "$RUNNER_TEMP/chatgpt-candidate"

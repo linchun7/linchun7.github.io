@@ -1,13 +1,13 @@
 """Interrupted HTTP bodies must retry whole responses, never accept partial bytes."""
 import copy
 import io
-from http.client import IncompleteRead
+from http.client import BadStatusLine, IncompleteRead, LineTooLong
 import unittest
 from unittest.mock import MagicMock, Mock, call, patch
 from urllib.error import URLError
 
 import pipeline as p
-from test_pipeline import NOW, data_fixture, good_market
+from test_pipeline import NOW, data_fixture, fixture, good_market
 
 
 def response(payload=b'complete', error=None):
@@ -20,6 +20,29 @@ def response(payload=b'complete', error=None):
 
 
 class InterruptedFetchTests(unittest.TestCase):
+    def test_invalid_status_or_headers_do_not_abort_other_markets(self):
+        old = good_market()
+        for error in (BadStatusLine('invalid'), LineTooLong('header')):
+            opener = Mock()
+            opener.open.side_effect = error
+            with self.subTest(error=error), patch.object(p.urllib.request, 'build_opener', return_value=opener), patch.object(p.time, 'sleep'):
+                result = p.observe({'code': 'us', 'name': '美国'}, old, NOW + 60, getter=p.fetch)
+                self.assertEqual(result['status'], 'retained')
+                self.assertEqual(result['offers'], old['offers'])
+                self.assertEqual(result['last_verified_at'], old['last_verified_at'])
+                self.assertEqual(opener.open.call_count, 3)
+
+    def test_unrelated_empty_class_attribute_does_not_break_price_parsing(self):
+        expected = p.parse_store(fixture(), 'us')
+        actual = p.parse_store(fixture() + '<div class></div>', 'us')
+        self.assertEqual(actual['fingerprint'], expected['fingerprint'])
+
+    def test_deeply_nested_fx_response_preserves_last_verified_rates(self):
+        old = data_fixture()['fx']
+        result = p.collect_fx(NOW + 60, old, getter=Mock(side_effect=RecursionError('nested JSON')),
+                              required_currencies=('JPY',))
+        self.assertEqual(result, dict(old, fallback=True))
+
     def test_interrupted_body_retries_from_scratch_then_succeeds(self):
         broken = response(error=IncompleteRead(b'partial bytes', 100))
         complete = response(b'complete response')

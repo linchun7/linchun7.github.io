@@ -34,8 +34,19 @@ class PublicationBudgetTests(unittest.TestCase):
         data = data_fixture()
         if chinese_name:
             data['markets'][0]['name'] = '国' * 80
-            revise(data)
+        p.update_country_history({}, data['markets'], data['changes'])
+        revise(data)
         ledger = h.advance_history(h.empty_history(), data)
+        # Give the CLI an independent pinned checkout with this fixture's scope.
+        root = directory.parent
+        (root / 'data').mkdir(exist_ok=True)
+        (root / 'data/prices.json').write_bytes(serialized(data))
+        (root / 'data/minimum-history.json').write_bytes(serialized(ledger))
+        (root / 'markets.json').write_bytes(serialized([{'code': m['code'], 'name': m['name']} for m in data['markets']]))
+        for name in ('app.js', 'style.css', 'index.template.html', 'vendor/lucide-subset.js'):
+            if root != p.ROOT:
+                (root / name).parent.mkdir(parents=True, exist_ok=True)
+                (root / name).write_bytes((p.ROOT / name).read_bytes())
         p.validate(data, NOW)
         h.assert_matches(ledger, data)
         files = {
@@ -49,7 +60,7 @@ class PublicationBudgetTests(unittest.TestCase):
         return files
 
     def check(self, directory):
-        with patch('sys.argv', ['pipeline.py', '--check', str(directory)]), \
+        with patch.object(p, 'ROOT', directory.parent), patch('sys.argv', ['pipeline.py', '--check', str(directory)]), \
              patch.object(p, 'fetch', side_effect=AssertionError('offline check must not fetch')), \
              contextlib.redirect_stdout(io.StringIO()):
             p.main()
