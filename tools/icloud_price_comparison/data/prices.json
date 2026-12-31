@@ -1,6 +1,6 @@
 {
   "schemaVersion": 4,
-  "generatedAt": "2026-12-30T00:06:10.892Z",
+  "generatedAt": "2026-12-31T00:06:37.381Z",
   "source": {
     "name": "Apple Support",
     "url": "https://support.apple.com/en-us/108047",
@@ -9,21 +9,21 @@
     "parserStatus": "Both DOM association paths agreed; Bulgaria: Apple EUR notice (effective 2026-01-01) https://www.apple.com/legal/currency/Bulgaria-Euro-Adoption.pdf#page=1"
   },
   "run": {
-    "startedAtUtc": "2026-12-30T00:06:09.787Z",
-    "finishedAtUtc": "2026-12-30T00:06:10.892Z",
-    "observedAtBeijing": "2026-12-30",
-    "observedAtUtc": "2026-12-30T00:06:10.892Z",
+    "startedAtUtc": "2026-12-31T00:06:36.031Z",
+    "finishedAtUtc": "2026-12-31T00:06:37.381Z",
+    "observedAtBeijing": "2026-12-31",
+    "observedAtUtc": "2026-12-31T00:06:37.381Z",
     "countries": 157,
     "pricePoints": 785
   },
   "fx": {
-    "comparisonFingerprint": "74d190917d83935f85811bc57108d6b7456e4a262a90a017f9d5376fb4ddd1f6",
+    "comparisonFingerprint": "0ab81855e9e64de91b2d99f3a622679b32759bfa99fd8de5a0e5e08e530f066b",
     "sourceUrl": "https://v6.exchangerate-api.com/v6/latest/USD",
     "sourceMode": "api-key",
     "fallbackUsed": false,
     "fallbackReason": null,
     "base": "USD",
-    "fetchedAt": "2026-12-30T00:00:02.000Z",
+    "fetchedAt": "2026-12-31T00:00:01.000Z",
     "stale": false,
     "derivedCurrency": "CNY"
   },
@@ -63,31 +63,31 @@
         "50GB": {
           "price": 0.99,
           "formattedPrice": "$0.99",
-          "cnyPrice": 6.62,
-          "cnyRank": 20
+          "cnyPrice": 6.61,
+          "cnyRank": 21
         },
         "200GB": {
           "price": 2.99,
           "formattedPrice": "$2.99",
-          "cnyPrice": 19.98,
+          "cnyPrice": 19.96,
           "cnyRank": 12
         },
         "2TB": {
           "price": 9.99,
           "formattedPrice": "$9.99",
-          "cnyPrice": 66.76,
+          "cnyPrice": 66.69,
           "cnyRank": 10
         },
         "6TB": {
           "price": 29.99,
           "formattedPrice": "$29.99",
-          "cnyPrice": 200.4,
+          "cnyPrice": 200.2,
           "cnyRank": 8
         },
         "12TB": {
           "price": 59.99,
           "formattedPrice": "$59.99",
-          "cnyPrice": 400.87,
+          "cnyPrice": 400.46,
           "cnyRank": 9
         }
       },
@@ -102,31 +102,31 @@
         "50GB": {
           "price": 0.99,
           "formattedPrice": "$0.99",
-          "cnyPrice": 6.62,
-          "cnyRank": 20
+          "cnyPrice": 6.61,
+          "cnyRank": 21
         },
         "200GB": {
           "price": 2.99,
           "formattedPrice": "$2.99",
-          "cnyPrice": 19.98,
+          "cnyPrice": 19.96,
           "cnyRank": 12
         },
         "2TB": {
           "price": 9.99,
           "formattedPrice": "$9.99",
-          "cnyPrice": 66.76,
+          "cnyPrice": 66.69,
           "cnyRank": 10
         },
         "6TB": {
           "price": 29.99,
           "formattedPrice": "$29.99",
-          "cnyPrice": 200.4,
+          "cnyPrice": 200.2,
           "cnyRank": 8
         },
         "12TB": {
           "price": 59.99,
           "formattedPrice": "$59.99",
-          "cnyPrice": 400.87,
+          "cnyPrice": 400.46,
           "cnyRank": 9
         }
       },
@@ -141,31 +141,31 @@
         "50GB": {
           "price": 0.99,
           "formattedPrice": "$0.99",
-          "cnyPrice": 6.62,
-          "cnyRank": 20
+          "cnyPrice": 6.61,
+          "cnyRank": 21
         },
         "200GB": {
           "price": 2.99,
           "formattedPrice": "$2.99",
-          "cnyPrice": 19.98,
+          "cnyPrice": 19.96,
           "cnyRank": 12
         },
         "2TB": {
           "price": 9.99,
           "formattedPrice": "$9.99",
-          "cnyPrice": 66.76,
+          "cnyPrice": 66.69,
           "cnyRank": 10
         },
         "6TB": {
           "price": 29.99,
           "formattedPrice": "$29.99",
-          "cnyPrice": 200.4,
+          "cnyPrice": 200.2,
           "cnyRank": 8
         },
         "12TB": {
           "price": 59.99,
           "formattedPrice": "$59.99",
-          "cnyPrice": 400.87,
+          "cnyPrice": 400.46,
           "cnyRank": 9
         }
       },
@@ -180,31 +180,31 @@
         "50GB": {
           "price": 0.99,
           "formattedPrice": "$0.99",
-          "cnyPrice": 6.62,
-          "cnyRank": 20
+          "cnyPrice": 6.61,
+          "cnyRank": 21
         },
         "200GB": {
           "price": 2.99,
           "formattedPrice": "$2.99",
-          "cnyPrice": 19.98,
+          "cnyPrice": 19.96,
           "cnyRank": 12
         },
         "2TB": {
           "price": 10.99,
           "formattedPrice": "$10.99",
-          "cnyPrice": 73.44,
+          "cnyPrice": 73.36,
           "cnyRank": 26
         },
         "6TB": {
           "price": 32.99,
           "formattedPrice": "$32.99",
-          "cnyPrice": 220.45,
-          "cnyRank": 23
+          "cnyPrice": 220.22,
+          "cnyRank": 24
         },
         "12TB": {
           "price": 64.99,
           "formattedPrice": "$64.99",
-          "cnyPrice": 434.28,
+          "cnyPrice": 433.83,
           "cnyRank": 21
         }
       },
@@ -219,32 +219,32 @@
         "50GB": {
           "price": 0.99,
           "formattedPrice": "$0.99",
-          "cnyPrice": 6.62,
-          "cnyRank": 20
+          "cnyPrice": 6.61,
+          "cnyRank": 21
         },
         "200GB": {
           "price": 3.49,
           "formattedPrice": "$3.49",
-          "cnyPrice": 23.32,
+          "cnyPrice": 23.3,
           "cnyRank": 35
         },
         "2TB": {
           "price": 11.99,
           "formattedPrice": "$11.99",
-          "cnyPrice": 80.12,
-          "cnyRank": 36
+          "cnyPrice": 80.04,
+          "cnyRank": 38
         },
         "6TB": {
           "price": 34.99,
           "formattedPrice": "$34.99",
-          "cnyPrice": 233.81,
+          "cnyPrice": 233.57,
           "cnyRank": 34
         },
         "12TB": {
           "price": 69.99,
           "formattedPrice": "$69.99",
-          "cnyPrice": 467.69,
-          "cnyRank": 32
+          "cnyPrice": 467.21,
+          "cnyRank": 33
         }
       },
       "marketId": "bb",
@@ -258,31 +258,31 @@
         "50GB": {
           "price": 0.99,
           "formattedPrice": "$0.99",
-          "cnyPrice": 6.62,
-          "cnyRank": 20
+          "cnyPrice": 6.61,
+          "cnyRank": 21
         },
         "200GB": {
           "price": 2.99,
           "formattedPrice": "$2.99",
-          "cnyPrice": 19.98,
+          "cnyPrice": 19.96,
           "cnyRank": 12
         },
         "2TB": {
           "price": 9.99,
           "formattedPrice": "$9.99",
-          "cnyPrice": 66.76,
+          "cnyPrice": 66.69,
           "cnyRank": 10
         },
         "6TB": {
           "price": 29.99,
           "formattedPrice": "$29.99",
-          "cnyPrice": 200.4,
+          "cnyPrice": 200.2,
           "cnyRank": 8
         },
         "12TB": {
           "price": 59.99,
           "formattedPrice": "$59.99",
-          "cnyPrice": 400.87,
+          "cnyPrice": 400.46,
           "cnyRank": 9
         }
       },
@@ -297,31 +297,31 @@
         "50GB": {
           "price": 0.99,
           "formattedPrice": "$0.99",
-          "cnyPrice": 6.62,
-          "cnyRank": 20
+          "cnyPrice": 6.61,
+          "cnyRank": 21
         },
         "200GB": {
           "price": 2.99,
           "formattedPrice": "$2.99",
-          "cnyPrice": 19.98,
+          "cnyPrice": 19.96,
           "cnyRank": 12
         },
         "2TB": {
           "price": 9.99,
           "formattedPrice": "$9.99",
-          "cnyPrice": 66.76,
+          "cnyPrice": 66.69,
           "cnyRank": 10
         },
         "6TB": {
           "price": 29.99,
           "formattedPrice": "$29.99",
-          "cnyPrice": 200.4,
+          "cnyPrice": 200.2,
           "cnyRank": 8
         },
         "12TB": {
           "price": 59.99,
           "formattedPrice": "$59.99",
-          "cnyPrice": 400.87,
+          "cnyPrice": 400.46,
           "cnyRank": 9
         }
       },
@@ -336,31 +336,31 @@
         "50GB": {
           "price": 0.99,
           "formattedPrice": "$0.99",
-          "cnyPrice": 6.62,
-          "cnyRank": 20
+          "cnyPrice": 6.61,
+          "cnyRank": 21
         },
         "200GB": {
           "price": 2.99,
           "formattedPrice": "$2.99",
-          "cnyPrice": 19.98,
+          "cnyPrice": 19.96,
           "cnyRank": 12
         },
         "2TB": {
           "price": 9.99,
           "formattedPrice": "$9.99",
-          "cnyPrice": 66.76,
+          "cnyPrice": 66.69,
           "cnyRank": 10
         },
         "6TB": {
           "price": 29.99,
           "formattedPrice": "$29.99",
-          "cnyPrice": 200.4,
+          "cnyPrice": 200.2,
           "cnyRank": 8
         },
         "12TB": {
           "price": 59.99,
           "formattedPrice": "$59.99",
-          "cnyPrice": 400.87,
+          "cnyPrice": 400.46,
           "cnyRank": 9
         }
       },
@@ -375,31 +375,31 @@
         "50GB": {
           "price": 5.9,
           "formattedPrice": "R$ 5.90",
-          "cnyPrice": 6.94,
+          "cnyPrice": 6.93,
           "cnyRank": 25
         },
         "200GB": {
           "price": 19.9,
           "formattedPrice": "R$ 19.90",
-          "cnyPrice": 23.41,
+          "cnyPrice": 23.37,
           "cnyRank": 36
         },
         "2TB": {
           "price": 66.9,
           "formattedPrice": "R$ 66.90",
-          "cnyPrice": 78.71,
+          "cnyPrice": 78.55,
           "cnyRank": 35
         },
         "6TB": {
           "price": 199.9,
           "formattedPrice": "R$ 199.90",
-          "cnyPrice": 235.18,
+          "cnyPrice": 234.73,
           "cnyRank": 36
         },
         "12TB": {
           "price": 399.9,
           "formattedPrice": "R$ 399.90",
-          "cnyPrice": 470.48,
+          "cnyPrice": 469.57,
           "cnyRank": 35
         }
       },
@@ -414,31 +414,31 @@
         "50GB": {
           "price": 1.29,
           "formattedPrice": "$1.29",
-          "cnyPrice": 5.99,
+          "cnyPrice": 5.97,
           "cnyRank": 9
         },
         "200GB": {
           "price": 3.99,
           "formattedPrice": "$3.99",
-          "cnyPrice": 18.53,
+          "cnyPrice": 18.47,
           "cnyRank": 5
         },
         "2TB": {
           "price": 12.99,
           "formattedPrice": "$12.99",
-          "cnyPrice": 60.34,
+          "cnyPrice": 60.14,
           "cnyRank": 4
         },
         "6TB": {
           "price": 39.99,
           "formattedPrice": "$39.99",
-          "cnyPrice": 185.75,
+          "cnyPrice": 185.14,
           "cnyRank": 3
         },
         "12TB": {
           "price": 79.99,
           "formattedPrice": "$79.99",
-          "cnyPrice": 371.55,
+          "cnyPrice": 370.32,
           "cnyRank": 4
         }
       },
@@ -453,31 +453,31 @@
         "50GB": {
           "price": 0.99,
           "formattedPrice": "$0.99",
-          "cnyPrice": 6.62,
-          "cnyRank": 20
+          "cnyPrice": 6.61,
+          "cnyRank": 21
         },
         "200GB": {
           "price": 2.99,
           "formattedPrice": "$2.99",
-          "cnyPrice": 19.98,
+          "cnyPrice": 19.96,
           "cnyRank": 12
         },
         "2TB": {
           "price": 9.99,
           "formattedPrice": "$9.99",
-          "cnyPrice": 66.76,
+          "cnyPrice": 66.69,
           "cnyRank": 10
         },
         "6TB": {
           "price": 29.99,
           "formattedPrice": "$29.99",
-          "cnyPrice": 200.4,
+          "cnyPrice": 200.2,
           "cnyRank": 8
         },
         "12TB": {
           "price": 59.99,
           "formattedPrice": "$59.99",
-          "cnyPrice": 400.87,
+          "cnyPrice": 400.46,
           "cnyRank": 9
         }
       },
@@ -492,31 +492,31 @@
         "50GB": {
           "price": 990,
           "formattedPrice": "$990",
-          "cnyPrice": 6.5,
-          "cnyRank": 19
+          "cnyPrice": 6.43,
+          "cnyRank": 17
         },
         "200GB": {
           "price": 3290,
           "formattedPrice": "$3290",
-          "cnyPrice": 21.61,
-          "cnyRank": 22
+          "cnyPrice": 21.38,
+          "cnyRank": 20
         },
         "2TB": {
           "price": 10990,
           "formattedPrice": "$10990",
-          "cnyPrice": 72.19,
-          "cnyRank": 22
+          "cnyPrice": 71.42,
+          "cnyRank": 18
         },
         "6TB": {
           "price": 32990,
           "formattedPrice": "$32990",
-          "cnyPrice": 216.69,
-          "cnyRank": 18
+          "cnyPrice": 214.38,
+          "cnyRank": 17
         },
         "12TB": {
           "price": 64990,
           "formattedPrice": "$64990",
-          "cnyPrice": 426.88,
+          "cnyPrice": 422.33,
           "cnyRank": 13
         }
       },
@@ -537,25 +537,25 @@
         "200GB": {
           "price": 12900,
           "formattedPrice": "$12900",
-          "cnyPrice": 25.22,
+          "cnyPrice": 25.2,
           "cnyRank": 45
         },
         "2TB": {
           "price": 44900,
           "formattedPrice": "$44900",
-          "cnyPrice": 87.78,
+          "cnyPrice": 87.71,
           "cnyRank": 45
         },
         "6TB": {
           "price": 129900,
           "formattedPrice": "$129900",
-          "cnyPrice": 253.97,
+          "cnyPrice": 253.74,
           "cnyRank": 42
         },
         "12TB": {
           "price": 269900,
           "formattedPrice": "$269900",
-          "cnyPrice": 527.68,
+          "cnyPrice": 527.22,
           "cnyRank": 43
         }
       },
@@ -570,31 +570,31 @@
         "50GB": {
           "price": 0.99,
           "formattedPrice": "$0.99",
-          "cnyPrice": 6.62,
-          "cnyRank": 20
+          "cnyPrice": 6.61,
+          "cnyRank": 21
         },
         "200GB": {
           "price": 2.99,
           "formattedPrice": "$2.99",
-          "cnyPrice": 19.98,
+          "cnyPrice": 19.96,
           "cnyRank": 12
         },
         "2TB": {
           "price": 9.99,
           "formattedPrice": "$9.99",
-          "cnyPrice": 66.76,
+          "cnyPrice": 66.69,
           "cnyRank": 10
         },
         "6TB": {
           "price": 29.99,
           "formattedPrice": "$29.99",
-          "cnyPrice": 200.4,
+          "cnyPrice": 200.2,
           "cnyRank": 8
         },
         "12TB": {
           "price": 59.99,
           "formattedPrice": "$59.99",
-          "cnyPrice": 400.87,
+          "cnyPrice": 400.46,
           "cnyRank": 9
         }
       },
@@ -609,31 +609,31 @@
         "50GB": {
           "price": 0.99,
           "formattedPrice": "$0.99",
-          "cnyPrice": 6.62,
-          "cnyRank": 20
+          "cnyPrice": 6.61,
+          "cnyRank": 21
         },
         "200GB": {
           "price": 2.99,
           "formattedPrice": "$2.99",
-          "cnyPrice": 19.98,
+          "cnyPrice": 19.96,
           "cnyRank": 12
         },
         "2TB": {
           "price": 9.99,
           "formattedPrice": "$9.99",
-          "cnyPrice": 66.76,
+          "cnyPrice": 66.69,
           "cnyRank": 10
         },
         "6TB": {
           "price": 29.99,
           "formattedPrice": "$29.99",
-          "cnyPrice": 200.4,
+          "cnyPrice": 200.2,
           "cnyRank": 8
         },
         "12TB": {
           "price": 59.99,
           "formattedPrice": "$59.99",
-          "cnyPrice": 400.87,
+          "cnyPrice": 400.46,
           "cnyRank": 9
         }
       },
@@ -648,31 +648,31 @@
         "50GB": {
           "price": 0.99,
           "formattedPrice": "$0.99",
-          "cnyPrice": 6.62,
-          "cnyRank": 20
+          "cnyPrice": 6.61,
+          "cnyRank": 21
         },
         "200GB": {
           "price": 2.99,
           "formattedPrice": "$2.99",
-          "cnyPrice": 19.98,
+          "cnyPrice": 19.96,
           "cnyRank": 12
         },
         "2TB": {
           "price": 9.99,
           "formattedPrice": "$9.99",
-          "cnyPrice": 66.76,
+          "cnyPrice": 66.69,
           "cnyRank": 10
         },
         "6TB": {
           "price": 29.99,
           "formattedPrice": "$29.99",
-          "cnyPrice": 200.4,
+          "cnyPrice": 200.2,
           "cnyRank": 8
         },
         "12TB": {
           "price": 59.99,
           "formattedPrice": "$59.99",
-          "cnyPrice": 400.87,
+          "cnyPrice": 400.46,
           "cnyRank": 9
         }
       },
@@ -687,31 +687,31 @@
         "50GB": {
           "price": 0.99,
           "formattedPrice": "$0.99",
-          "cnyPrice": 6.62,
-          "cnyRank": 20
+          "cnyPrice": 6.61,
+          "cnyRank": 21
         },
         "200GB": {
           "price": 2.99,
           "formattedPrice": "$2.99",
-          "cnyPrice": 19.98,
+          "cnyPrice": 19.96,
           "cnyRank": 12
         },
         "2TB": {
           "price": 9.99,
           "formattedPrice": "$9.99",
-          "cnyPrice": 66.76,
+          "cnyPrice": 66.69,
           "cnyRank": 10
         },
         "6TB": {
           "price": 29.99,
           "formattedPrice": "$29.99",
-          "cnyPrice": 200.4,
+          "cnyPrice": 200.2,
           "cnyRank": 8
         },
         "12TB": {
           "price": 59.99,
           "formattedPrice": "$59.99",
-          "cnyPrice": 400.87,
+          "cnyPrice": 400.46,
           "cnyRank": 9
         }
       },
@@ -726,31 +726,31 @@
         "50GB": {
           "price": 0.99,
           "formattedPrice": "$0.99",
-          "cnyPrice": 6.62,
-          "cnyRank": 20
+          "cnyPrice": 6.61,
+          "cnyRank": 21
         },
         "200GB": {
           "price": 2.99,
           "formattedPrice": "$2.99",
-          "cnyPrice": 19.98,
+          "cnyPrice": 19.96,
           "cnyRank": 12
         },
         "2TB": {
           "price": 9.99,
           "formattedPrice": "$9.99",
-          "cnyPrice": 66.76,
+          "cnyPrice": 66.69,
           "cnyRank": 10
         },
         "6TB": {
           "price": 29.99,
           "formattedPrice": "$29.99",
-          "cnyPrice": 200.4,
+          "cnyPrice": 200.2,
           "cnyRank": 8
         },
         "12TB": {
           "price": 59.99,
           "formattedPrice": "$59.99",
-          "cnyPrice": 400.87,
+          "cnyPrice": 400.46,
           "cnyRank": 9
         }
       },
@@ -765,31 +765,31 @@
         "50GB": {
           "price": 0.99,
           "formattedPrice": "$0.99",
-          "cnyPrice": 6.62,
-          "cnyRank": 20
+          "cnyPrice": 6.61,
+          "cnyRank": 21
         },
         "200GB": {
           "price": 2.99,
           "formattedPrice": "$2.99",
-          "cnyPrice": 19.98,
+          "cnyPrice": 19.96,
           "cnyRank": 12
         },
         "2TB": {
           "price": 9.99,
           "formattedPrice": "$9.99",
-          "cnyPrice": 66.76,
+          "cnyPrice": 66.69,
           "cnyRank": 10
         },
         "6TB": {
           "price": 29.99,
           "formattedPrice": "$29.99",
-          "cnyPrice": 200.4,
+          "cnyPrice": 200.2,
           "cnyRank": 8
         },
         "12TB": {
           "price": 59.99,
           "formattedPrice": "$59.99",
-          "cnyPrice": 400.87,
+          "cnyPrice": 400.46,
           "cnyRank": 9
         }
       },
@@ -804,31 +804,31 @@
         "50GB": {
           "price": 0.99,
           "formattedPrice": "$0.99",
-          "cnyPrice": 6.62,
-          "cnyRank": 20
+          "cnyPrice": 6.61,
+          "cnyRank": 21
         },
         "200GB": {
           "price": 2.99,
           "formattedPrice": "$2.99",
-          "cnyPrice": 19.98,
+          "cnyPrice": 19.96,
           "cnyRank": 12
         },
         "2TB": {
           "price": 9.99,
           "formattedPrice": "$9.99",
-          "cnyPrice": 66.76,
+          "cnyPrice": 66.69,
           "cnyRank": 10
         },
         "6TB": {
           "price": 29.99,
           "formattedPrice": "$29.99",
-          "cnyPrice": 200.4,
+          "cnyPrice": 200.2,
           "cnyRank": 8
         },
         "12TB": {
           "price": 59.99,
           "formattedPrice": "$59.99",
-          "cnyPrice": 400.87,
+          "cnyPrice": 400.46,
           "cnyRank": 9
         }
       },
@@ -843,31 +843,31 @@
         "50GB": {
           "price": 0.99,
           "formattedPrice": "$0.99",
-          "cnyPrice": 6.62,
-          "cnyRank": 20
+          "cnyPrice": 6.61,
+          "cnyRank": 21
         },
         "200GB": {
           "price": 2.99,
           "formattedPrice": "$2.99",
-          "cnyPrice": 19.98,
+          "cnyPrice": 19.96,
           "cnyRank": 12
         },
         "2TB": {
           "price": 9.99,
           "formattedPrice": "$9.99",
-          "cnyPrice": 66.76,
+          "cnyPrice": 66.69,
           "cnyRank": 10
         },
         "6TB": {
           "price": 29.99,
           "formattedPrice": "$29.99",
-          "cnyPrice": 200.4,
+          "cnyPrice": 200.2,
           "cnyRank": 8
         },
         "12TB": {
           "price": 59.99,
           "formattedPrice": "$59.99",
-          "cnyPrice": 400.87,
+          "cnyPrice": 400.46,
           "cnyRank": 9
         }
       },
@@ -882,31 +882,31 @@
         "50GB": {
           "price": 0.99,
           "formattedPrice": "$0.99",
-          "cnyPrice": 6.62,
-          "cnyRank": 20
+          "cnyPrice": 6.61,
+          "cnyRank": 21
         },
         "200GB": {
           "price": 2.99,
           "formattedPrice": "$2.99",
-          "cnyPrice": 19.98,
+          "cnyPrice": 19.96,
           "cnyRank": 12
         },
         "2TB": {
           "price": 9.99,
           "formattedPrice": "$9.99",
-          "cnyPrice": 66.76,
+          "cnyPrice": 66.69,
           "cnyRank": 10
         },
         "6TB": {
           "price": 29.99,
           "formattedPrice": "$29.99",
-          "cnyPrice": 200.4,
+          "cnyPrice": 200.2,
           "cnyRank": 8
         },
         "12TB": {
           "price": 59.99,
           "formattedPrice": "$59.99",
-          "cnyPrice": 400.87,
+          "cnyPrice": 400.46,
           "cnyRank": 9
         }
       },
@@ -921,31 +921,31 @@
         "50GB": {
           "price": 0.99,
           "formattedPrice": "$0.99",
-          "cnyPrice": 6.62,
-          "cnyRank": 20
+          "cnyPrice": 6.61,
+          "cnyRank": 21
         },
         "200GB": {
           "price": 2.99,
           "formattedPrice": "$2.99",
-          "cnyPrice": 19.98,
+          "cnyPrice": 19.96,
           "cnyRank": 12
         },
         "2TB": {
           "price": 9.99,
           "formattedPrice": "$9.99",
-          "cnyPrice": 66.76,
+          "cnyPrice": 66.69,
           "cnyRank": 10
         },
         "6TB": {
           "price": 29.99,
           "formattedPrice": "$29.99",
-          "cnyPrice": 200.4,
+          "cnyPrice": 200.2,
           "cnyRank": 8
         },
         "12TB": {
           "price": 59.99,
           "formattedPrice": "$59.99",
-          "cnyPrice": 400.87,
+          "cnyPrice": 400.46,
           "cnyRank": 9
         }
       },
@@ -960,31 +960,31 @@
         "50GB": {
           "price": 17,
           "formattedPrice": "$17",
-          "cnyPrice": 5.71,
+          "cnyPrice": 5.68,
           "cnyRank": 7
         },
         "200GB": {
           "price": 49,
           "formattedPrice": "$49",
-          "cnyPrice": 16.45,
+          "cnyPrice": 16.37,
           "cnyRank": 3
         },
         "2TB": {
           "price": 179,
           "formattedPrice": "$179",
-          "cnyPrice": 60.11,
+          "cnyPrice": 59.79,
           "cnyRank": 3
         },
         "6TB": {
           "price": 499,
           "formattedPrice": "$499",
-          "cnyPrice": 167.56,
+          "cnyPrice": 166.67,
           "cnyRank": 1
         },
         "12TB": {
           "price": 999,
           "formattedPrice": "$999",
-          "cnyPrice": 335.46,
+          "cnyPrice": 333.67,
           "cnyRank": 2
         }
       },
@@ -999,31 +999,31 @@
         "50GB": {
           "price": 0.99,
           "formattedPrice": "$0.99",
-          "cnyPrice": 6.62,
-          "cnyRank": 20
+          "cnyPrice": 6.61,
+          "cnyRank": 21
         },
         "200GB": {
           "price": 2.99,
           "formattedPrice": "$2.99",
-          "cnyPrice": 19.98,
+          "cnyPrice": 19.96,
           "cnyRank": 12
         },
         "2TB": {
           "price": 9.99,
           "formattedPrice": "$9.99",
-          "cnyPrice": 66.76,
+          "cnyPrice": 66.69,
           "cnyRank": 10
         },
         "6TB": {
           "price": 29.99,
           "formattedPrice": "$29.99",
-          "cnyPrice": 200.4,
+          "cnyPrice": 200.2,
           "cnyRank": 8
         },
         "12TB": {
           "price": 59.99,
           "formattedPrice": "$59.99",
-          "cnyPrice": 400.87,
+          "cnyPrice": 400.46,
           "cnyRank": 9
         }
       },
@@ -1038,31 +1038,31 @@
         "50GB": {
           "price": 0.99,
           "formattedPrice": "$0.99",
-          "cnyPrice": 6.62,
-          "cnyRank": 20
+          "cnyPrice": 6.61,
+          "cnyRank": 21
         },
         "200GB": {
           "price": 2.99,
           "formattedPrice": "$2.99",
-          "cnyPrice": 19.98,
+          "cnyPrice": 19.96,
           "cnyRank": 12
         },
         "2TB": {
           "price": 9.99,
           "formattedPrice": "$9.99",
-          "cnyPrice": 66.76,
+          "cnyPrice": 66.69,
           "cnyRank": 10
         },
         "6TB": {
           "price": 29.99,
           "formattedPrice": "$29.99",
-          "cnyPrice": 200.4,
+          "cnyPrice": 200.2,
           "cnyRank": 8
         },
         "12TB": {
           "price": 59.99,
           "formattedPrice": "$59.99",
-          "cnyPrice": 400.87,
+          "cnyPrice": 400.46,
           "cnyRank": 9
         }
       },
@@ -1077,31 +1077,31 @@
         "50GB": {
           "price": 0.99,
           "formattedPrice": "$0.99",
-          "cnyPrice": 6.62,
-          "cnyRank": 20
+          "cnyPrice": 6.61,
+          "cnyRank": 21
         },
         "200GB": {
           "price": 2.99,
           "formattedPrice": "$2.99",
-          "cnyPrice": 19.98,
+          "cnyPrice": 19.96,
           "cnyRank": 12
         },
         "2TB": {
           "price": 9.99,
           "formattedPrice": "$9.99",
-          "cnyPrice": 66.76,
+          "cnyPrice": 66.69,
           "cnyRank": 10
         },
         "6TB": {
           "price": 29.99,
           "formattedPrice": "$29.99",
-          "cnyPrice": 200.4,
+          "cnyPrice": 200.2,
           "cnyRank": 8
         },
         "12TB": {
           "price": 59.99,
           "formattedPrice": "$59.99",
-          "cnyPrice": 400.87,
+          "cnyPrice": 400.46,
           "cnyRank": 9
         }
       },
@@ -1116,31 +1116,31 @@
         "50GB": {
           "price": 0.99,
           "formattedPrice": "$0.99",
-          "cnyPrice": 6.62,
-          "cnyRank": 20
+          "cnyPrice": 6.61,
+          "cnyRank": 21
         },
         "200GB": {
           "price": 2.99,
           "formattedPrice": "$2.99",
-          "cnyPrice": 19.98,
+          "cnyPrice": 19.96,
           "cnyRank": 12
         },
         "2TB": {
           "price": 9.99,
           "formattedPrice": "$9.99",
-          "cnyPrice": 66.76,
+          "cnyPrice": 66.69,
           "cnyRank": 10
         },
         "6TB": {
           "price": 29.99,
           "formattedPrice": "$29.99",
-          "cnyPrice": 200.4,
+          "cnyPrice": 200.2,
           "cnyRank": 8
         },
         "12TB": {
           "price": 59.99,
           "formattedPrice": "$59.99",
-          "cnyPrice": 400.87,
+          "cnyPrice": 400.46,
           "cnyRank": 9
         }
       },
@@ -1155,31 +1155,31 @@
         "50GB": {
           "price": 3.9,
           "formattedPrice": "S/.3.90",
-          "cnyPrice": 7.44,
+          "cnyPrice": 7.43,
           "cnyRank": 33
         },
         "200GB": {
           "price": 12.9,
           "formattedPrice": "S/.12.90",
-          "cnyPrice": 24.62,
+          "cnyPrice": 24.58,
           "cnyRank": 41
         },
         "2TB": {
           "price": 42.9,
           "formattedPrice": "S/.42.90",
-          "cnyPrice": 81.86,
+          "cnyPrice": 81.74,
           "cnyRank": 41
         },
         "6TB": {
           "price": 129.9,
           "formattedPrice": "S/.129.90",
-          "cnyPrice": 247.87,
+          "cnyPrice": 247.51,
           "cnyRank": 39
         },
         "12TB": {
           "price": 259.9,
           "formattedPrice": "S/.259.90",
-          "cnyPrice": 495.93,
+          "cnyPrice": 495.2,
           "cnyRank": 39
         }
       },
@@ -1194,31 +1194,31 @@
         "50GB": {
           "price": 0.99,
           "formattedPrice": "$0.99",
-          "cnyPrice": 6.62,
-          "cnyRank": 20
+          "cnyPrice": 6.61,
+          "cnyRank": 21
         },
         "200GB": {
           "price": 2.99,
           "formattedPrice": "$2.99",
-          "cnyPrice": 19.98,
+          "cnyPrice": 19.96,
           "cnyRank": 12
         },
         "2TB": {
           "price": 9.99,
           "formattedPrice": "$9.99",
-          "cnyPrice": 66.76,
+          "cnyPrice": 66.69,
           "cnyRank": 10
         },
         "6TB": {
           "price": 29.99,
           "formattedPrice": "$29.99",
-          "cnyPrice": 200.4,
+          "cnyPrice": 200.2,
           "cnyRank": 8
         },
         "12TB": {
           "price": 59.99,
           "formattedPrice": "$59.99",
-          "cnyPrice": 400.87,
+          "cnyPrice": 400.46,
           "cnyRank": 9
         }
       },
@@ -1233,31 +1233,31 @@
         "50GB": {
           "price": 0.99,
           "formattedPrice": "$0.99",
-          "cnyPrice": 6.62,
-          "cnyRank": 20
+          "cnyPrice": 6.61,
+          "cnyRank": 21
         },
         "200GB": {
           "price": 2.99,
           "formattedPrice": "$2.99",
-          "cnyPrice": 19.98,
+          "cnyPrice": 19.96,
           "cnyRank": 12
         },
         "2TB": {
           "price": 9.99,
           "formattedPrice": "$9.99",
-          "cnyPrice": 66.76,
+          "cnyPrice": 66.69,
           "cnyRank": 10
         },
         "6TB": {
           "price": 29.99,
           "formattedPrice": "$29.99",
-          "cnyPrice": 200.4,
+          "cnyPrice": 200.2,
           "cnyRank": 8
         },
         "12TB": {
           "price": 59.99,
           "formattedPrice": "$59.99",
-          "cnyPrice": 400.87,
+          "cnyPrice": 400.46,
           "cnyRank": 9
         }
       },
@@ -1272,31 +1272,31 @@
         "50GB": {
           "price": 0.99,
           "formattedPrice": "$0.99",
-          "cnyPrice": 6.62,
-          "cnyRank": 20
+          "cnyPrice": 6.61,
+          "cnyRank": 21
         },
         "200GB": {
           "price": 2.99,
           "formattedPrice": "$2.99",
-          "cnyPrice": 19.98,
+          "cnyPrice": 19.96,
           "cnyRank": 12
         },
         "2TB": {
           "price": 9.99,
           "formattedPrice": "$9.99",
-          "cnyPrice": 66.76,
+          "cnyPrice": 66.69,
           "cnyRank": 10
         },
         "6TB": {
           "price": 29.99,
           "formattedPrice": "$29.99",
-          "cnyPrice": 200.4,
+          "cnyPrice": 200.2,
           "cnyRank": 8
         },
         "12TB": {
           "price": 59.99,
           "formattedPrice": "$59.99",
-          "cnyPrice": 400.87,
+          "cnyPrice": 400.46,
           "cnyRank": 9
         }
       },
@@ -1311,32 +1311,32 @@
         "50GB": {
           "price": 0.99,
           "formattedPrice": "$0.99",
-          "cnyPrice": 6.62,
-          "cnyRank": 20
+          "cnyPrice": 6.61,
+          "cnyRank": 21
         },
         "200GB": {
           "price": 3.49,
           "formattedPrice": "$3.49",
-          "cnyPrice": 23.32,
+          "cnyPrice": 23.3,
           "cnyRank": 35
         },
         "2TB": {
           "price": 11.99,
           "formattedPrice": "$11.99",
-          "cnyPrice": 80.12,
-          "cnyRank": 36
+          "cnyPrice": 80.04,
+          "cnyRank": 38
         },
         "6TB": {
           "price": 34.99,
           "formattedPrice": "$34.99",
-          "cnyPrice": 233.81,
+          "cnyPrice": 233.57,
           "cnyRank": 34
         },
         "12TB": {
           "price": 69.99,
           "formattedPrice": "$69.99",
-          "cnyPrice": 467.69,
-          "cnyRank": 32
+          "cnyPrice": 467.21,
+          "cnyRank": 33
         }
       },
       "marketId": "sr",
@@ -1350,31 +1350,31 @@
         "50GB": {
           "price": 0.99,
           "formattedPrice": "$0.99",
-          "cnyPrice": 6.62,
-          "cnyRank": 20
+          "cnyPrice": 6.61,
+          "cnyRank": 21
         },
         "200GB": {
           "price": 2.99,
           "formattedPrice": "$2.99",
-          "cnyPrice": 19.98,
+          "cnyPrice": 19.96,
           "cnyRank": 12
         },
         "2TB": {
           "price": 9.99,
           "formattedPrice": "$9.99",
-          "cnyPrice": 66.76,
+          "cnyPrice": 66.69,
           "cnyRank": 10
         },
         "6TB": {
           "price": 29.99,
           "formattedPrice": "$29.99",
-          "cnyPrice": 200.4,
+          "cnyPrice": 200.2,
           "cnyRank": 8
         },
         "12TB": {
           "price": 59.99,
           "formattedPrice": "$59.99",
-          "cnyPrice": 400.87,
+          "cnyPrice": 400.46,
           "cnyRank": 9
         }
       },
@@ -1389,31 +1389,31 @@
         "50GB": {
           "price": 0.99,
           "formattedPrice": "$0.99",
-          "cnyPrice": 6.62,
-          "cnyRank": 20
+          "cnyPrice": 6.61,
+          "cnyRank": 21
         },
         "200GB": {
           "price": 2.99,
           "formattedPrice": "$2.99",
-          "cnyPrice": 19.98,
+          "cnyPrice": 19.96,
           "cnyRank": 12
         },
         "2TB": {
           "price": 9.99,
           "formattedPrice": "$9.99",
-          "cnyPrice": 66.76,
+          "cnyPrice": 66.69,
           "cnyRank": 10
         },
         "6TB": {
           "price": 29.99,
           "formattedPrice": "$29.99",
-          "cnyPrice": 200.4,
+          "cnyPrice": 200.2,
           "cnyRank": 8
         },
         "12TB": {
           "price": 59.99,
           "formattedPrice": "$59.99",
-          "cnyPrice": 400.87,
+          "cnyPrice": 400.46,
           "cnyRank": 9
         }
       },
@@ -1428,31 +1428,31 @@
         "50GB": {
           "price": 0.99,
           "formattedPrice": "$0.99",
-          "cnyPrice": 6.62,
-          "cnyRank": 20
+          "cnyPrice": 6.61,
+          "cnyRank": 21
         },
         "200GB": {
           "price": 2.99,
           "formattedPrice": "$2.99",
-          "cnyPrice": 19.98,
+          "cnyPrice": 19.96,
           "cnyRank": 12
         },
         "2TB": {
           "price": 9.99,
           "formattedPrice": "$9.99",
-          "cnyPrice": 66.76,
+          "cnyPrice": 66.69,
           "cnyRank": 10
         },
         "6TB": {
           "price": 29.99,
           "formattedPrice": "$29.99",
-          "cnyPrice": 200.4,
+          "cnyPrice": 200.2,
           "cnyRank": 8
         },
         "12TB": {
           "price": 59.99,
           "formattedPrice": "$59.99",
-          "cnyPrice": 400.87,
+          "cnyPrice": 400.46,
           "cnyRank": 9
         }
       },
@@ -1467,31 +1467,31 @@
         "50GB": {
           "price": 0.99,
           "formattedPrice": "$0.99",
-          "cnyPrice": 6.62,
-          "cnyRank": 20
+          "cnyPrice": 6.61,
+          "cnyRank": 21
         },
         "200GB": {
           "price": 2.99,
           "formattedPrice": "$2.99",
-          "cnyPrice": 19.98,
+          "cnyPrice": 19.96,
           "cnyRank": 12
         },
         "2TB": {
           "price": 9.99,
           "formattedPrice": "$9.99",
-          "cnyPrice": 66.76,
+          "cnyPrice": 66.69,
           "cnyRank": 10
         },
         "6TB": {
           "price": 29.99,
           "formattedPrice": "$29.99",
-          "cnyPrice": 200.4,
+          "cnyPrice": 200.2,
           "cnyRank": 8
         },
         "12TB": {
           "price": 59.99,
           "formattedPrice": "$59.99",
-          "cnyPrice": 400.87,
+          "cnyPrice": 400.46,
           "cnyRank": 9
         }
       },
@@ -1506,31 +1506,31 @@
         "50GB": {
           "price": 0.99,
           "formattedPrice": "$0.99",
-          "cnyPrice": 6.62,
-          "cnyRank": 20
+          "cnyPrice": 6.61,
+          "cnyRank": 21
         },
         "200GB": {
           "price": 2.99,
           "formattedPrice": "$2.99",
-          "cnyPrice": 19.98,
+          "cnyPrice": 19.96,
           "cnyRank": 12
         },
         "2TB": {
           "price": 9.99,
           "formattedPrice": "$9.99",
-          "cnyPrice": 66.76,
+          "cnyPrice": 66.69,
           "cnyRank": 10
         },
         "6TB": {
           "price": 29.99,
           "formattedPrice": "$29.99",
-          "cnyPrice": 200.4,
+          "cnyPrice": 200.2,
           "cnyRank": 8
         },
         "12TB": {
           "price": 59.99,
           "formattedPrice": "$59.99",
-          "cnyPrice": 400.87,
+          "cnyPrice": 400.46,
           "cnyRank": 9
         }
       },
@@ -1545,31 +1545,31 @@
         "50GB": {
           "price": 0.99,
           "formattedPrice": "$0.99",
-          "cnyPrice": 6.62,
-          "cnyRank": 20
+          "cnyPrice": 6.61,
+          "cnyRank": 21
         },
         "200GB": {
           "price": 2.99,
           "formattedPrice": "$2.99",
-          "cnyPrice": 19.98,
+          "cnyPrice": 19.96,
           "cnyRank": 12
         },
         "2TB": {
           "price": 9.99,
           "formattedPrice": "$9.99",
-          "cnyPrice": 66.76,
+          "cnyPrice": 66.69,
           "cnyRank": 10
         },
         "6TB": {
           "price": 29.99,
           "formattedPrice": "$29.99",
-          "cnyPrice": 200.4,
+          "cnyPrice": 200.2,
           "cnyRank": 8
         },
         "12TB": {
           "price": 59.99,
           "formattedPrice": "$59.99",
-          "cnyPrice": 400.87,
+          "cnyPrice": 400.46,
           "cnyRank": 9
         }
       },
@@ -1584,31 +1584,31 @@
         "50GB": {
           "price": 0.99,
           "formattedPrice": "$0.99",
-          "cnyPrice": 6.62,
-          "cnyRank": 20
+          "cnyPrice": 6.61,
+          "cnyRank": 21
         },
         "200GB": {
           "price": 2.99,
           "formattedPrice": "$2.99",
-          "cnyPrice": 19.98,
+          "cnyPrice": 19.96,
           "cnyRank": 12
         },
         "2TB": {
           "price": 9.99,
           "formattedPrice": "$9.99",
-          "cnyPrice": 66.76,
+          "cnyPrice": 66.69,
           "cnyRank": 10
         },
         "6TB": {
           "price": 29.99,
           "formattedPrice": "$29.99",
-          "cnyPrice": 200.4,
+          "cnyPrice": 200.2,
           "cnyRank": 8
         },
         "12TB": {
           "price": 59.99,
           "formattedPrice": "$59.99",
-          "cnyPrice": 400.87,
+          "cnyPrice": 400.46,
           "cnyRank": 9
         }
       },
@@ -1623,32 +1623,32 @@
         "50GB": {
           "price": 1.19,
           "formattedPrice": "$1.19",
-          "cnyPrice": 7.95,
+          "cnyPrice": 7.94,
           "cnyRank": 40
         },
         "200GB": {
           "price": 3.59,
           "formattedPrice": "$3.59",
-          "cnyPrice": 23.99,
-          "cnyRank": 39
+          "cnyPrice": 23.96,
+          "cnyRank": 40
         },
         "2TB": {
           "price": 11.99,
           "formattedPrice": "$11.99",
-          "cnyPrice": 80.12,
-          "cnyRank": 36
+          "cnyPrice": 80.04,
+          "cnyRank": 38
         },
         "6TB": {
           "price": 34.99,
           "formattedPrice": "$34.99",
-          "cnyPrice": 233.81,
+          "cnyPrice": 233.57,
           "cnyRank": 34
         },
         "12TB": {
           "price": 69.99,
           "formattedPrice": "$69.99",
-          "cnyPrice": 467.69,
-          "cnyRank": 32
+          "cnyPrice": 467.21,
+          "cnyRank": 33
         }
       },
       "marketId": "al",
@@ -1662,31 +1662,31 @@
         "50GB": {
           "price": 0.99,
           "formattedPrice": "$0.99",
-          "cnyPrice": 6.62,
-          "cnyRank": 20
+          "cnyPrice": 6.61,
+          "cnyRank": 21
         },
         "200GB": {
           "price": 2.99,
           "formattedPrice": "$2.99",
-          "cnyPrice": 19.98,
+          "cnyPrice": 19.96,
           "cnyRank": 12
         },
         "2TB": {
           "price": 9.99,
           "formattedPrice": "$9.99",
-          "cnyPrice": 66.76,
+          "cnyPrice": 66.69,
           "cnyRank": 10
         },
         "6TB": {
           "price": 29.99,
           "formattedPrice": "$29.99",
-          "cnyPrice": 200.4,
+          "cnyPrice": 200.2,
           "cnyRank": 8
         },
         "12TB": {
           "price": 59.99,
           "formattedPrice": "$59.99",
-          "cnyPrice": 400.87,
+          "cnyPrice": 400.46,
           "cnyRank": 9
         }
       },
@@ -1701,31 +1701,31 @@
         "50GB": {
           "price": 0.99,
           "formattedPrice": "$0.99",
-          "cnyPrice": 6.62,
-          "cnyRank": 20
+          "cnyPrice": 6.61,
+          "cnyRank": 21
         },
         "200GB": {
           "price": 2.99,
           "formattedPrice": "$2.99",
-          "cnyPrice": 19.98,
+          "cnyPrice": 19.96,
           "cnyRank": 12
         },
         "2TB": {
           "price": 9.99,
           "formattedPrice": "$9.99",
-          "cnyPrice": 66.76,
+          "cnyPrice": 66.69,
           "cnyRank": 10
         },
         "6TB": {
           "price": 29.99,
           "formattedPrice": "$29.99",
-          "cnyPrice": 200.4,
+          "cnyPrice": 200.2,
           "cnyRank": 8
         },
         "12TB": {
           "price": 59.99,
           "formattedPrice": "$59.99",
-          "cnyPrice": 400.87,
+          "cnyPrice": 400.46,
           "cnyRank": 9
         }
       },
@@ -1740,32 +1740,32 @@
         "50GB": {
           "price": 1.19,
           "formattedPrice": "$1.19",
-          "cnyPrice": 7.95,
+          "cnyPrice": 7.94,
           "cnyRank": 40
         },
         "200GB": {
           "price": 3.49,
           "formattedPrice": "$3.49",
-          "cnyPrice": 23.32,
+          "cnyPrice": 23.3,
           "cnyRank": 35
         },
         "2TB": {
           "price": 11.99,
           "formattedPrice": "$11.99",
-          "cnyPrice": 80.12,
-          "cnyRank": 36
+          "cnyPrice": 80.04,
+          "cnyRank": 38
         },
         "6TB": {
           "price": 34.99,
           "formattedPrice": "$34.99",
-          "cnyPrice": 233.81,
+          "cnyPrice": 233.57,
           "cnyRank": 34
         },
         "12TB": {
           "price": 69.99,
           "formattedPrice": "$69.99",
-          "cnyPrice": 467.69,
-          "cnyRank": 32
+          "cnyPrice": 467.21,
+          "cnyRank": 33
         }
       },
       "marketId": "am",
@@ -1779,32 +1779,32 @@
         "50GB": {
           "price": 0.99,
           "formattedPrice": "$0.99",
-          "cnyPrice": 6.62,
-          "cnyRank": 20
+          "cnyPrice": 6.61,
+          "cnyRank": 21
         },
         "200GB": {
           "price": 3.49,
           "formattedPrice": "$3.49",
-          "cnyPrice": 23.32,
+          "cnyPrice": 23.3,
           "cnyRank": 35
         },
         "2TB": {
           "price": 11.99,
           "formattedPrice": "$11.99",
-          "cnyPrice": 80.12,
-          "cnyRank": 36
+          "cnyPrice": 80.04,
+          "cnyRank": 38
         },
         "6TB": {
           "price": 34.99,
           "formattedPrice": "$34.99",
-          "cnyPrice": 233.81,
+          "cnyPrice": 233.57,
           "cnyRank": 34
         },
         "12TB": {
           "price": 69.99,
           "formattedPrice": "$69.99",
-          "cnyPrice": 467.69,
-          "cnyRank": 32
+          "cnyPrice": 467.21,
+          "cnyRank": 33
         }
       },
       "marketId": "az",
@@ -1818,31 +1818,31 @@
         "50GB": {
           "price": 0.99,
           "formattedPrice": "$0.99",
-          "cnyPrice": 6.62,
-          "cnyRank": 20
+          "cnyPrice": 6.61,
+          "cnyRank": 21
         },
         "200GB": {
           "price": 2.99,
           "formattedPrice": "$2.99",
-          "cnyPrice": 19.98,
+          "cnyPrice": 19.96,
           "cnyRank": 12
         },
         "2TB": {
           "price": 10.99,
           "formattedPrice": "$10.99",
-          "cnyPrice": 73.44,
+          "cnyPrice": 73.36,
           "cnyRank": 26
         },
         "6TB": {
           "price": 32.99,
           "formattedPrice": "$32.99",
-          "cnyPrice": 220.45,
-          "cnyRank": 23
+          "cnyPrice": 220.22,
+          "cnyRank": 24
         },
         "12TB": {
           "price": 64.99,
           "formattedPrice": "$64.99",
-          "cnyPrice": 434.28,
+          "cnyPrice": 433.83,
           "cnyRank": 21
         }
       },
@@ -1857,32 +1857,32 @@
         "50GB": {
           "price": 1.19,
           "formattedPrice": "$1.19",
-          "cnyPrice": 7.95,
+          "cnyPrice": 7.94,
           "cnyRank": 40
         },
         "200GB": {
           "price": 3.49,
           "formattedPrice": "$3.49",
-          "cnyPrice": 23.32,
+          "cnyPrice": 23.3,
           "cnyRank": 35
         },
         "2TB": {
           "price": 11.99,
           "formattedPrice": "$11.99",
-          "cnyPrice": 80.12,
-          "cnyRank": 36
+          "cnyPrice": 80.04,
+          "cnyRank": 38
         },
         "6TB": {
           "price": 34.99,
           "formattedPrice": "$34.99",
-          "cnyPrice": 233.81,
+          "cnyPrice": 233.57,
           "cnyRank": 34
         },
         "12TB": {
           "price": 69.99,
           "formattedPrice": "$69.99",
-          "cnyPrice": 467.69,
-          "cnyRank": 32
+          "cnyPrice": 467.21,
+          "cnyRank": 33
         }
       },
       "marketId": "by",
@@ -1896,32 +1896,32 @@
         "50GB": {
           "price": 0.99,
           "formattedPrice": "$0.99",
-          "cnyPrice": 6.62,
-          "cnyRank": 20
+          "cnyPrice": 6.61,
+          "cnyRank": 21
         },
         "200GB": {
           "price": 3.49,
           "formattedPrice": "$3.49",
-          "cnyPrice": 23.32,
+          "cnyPrice": 23.3,
           "cnyRank": 35
         },
         "2TB": {
           "price": 11.99,
           "formattedPrice": "$11.99",
-          "cnyPrice": 80.12,
-          "cnyRank": 36
+          "cnyPrice": 80.04,
+          "cnyRank": 38
         },
         "6TB": {
           "price": 34.99,
           "formattedPrice": "$34.99",
-          "cnyPrice": 233.81,
+          "cnyPrice": 233.57,
           "cnyRank": 34
         },
         "12TB": {
           "price": 69.99,
           "formattedPrice": "$69.99",
-          "cnyPrice": 467.69,
-          "cnyRank": 32
+          "cnyPrice": 467.21,
+          "cnyRank": 33
         }
       },
       "marketId": "bj",
@@ -1935,31 +1935,31 @@
         "50GB": {
           "price": 0.99,
           "formattedPrice": "$0.99",
-          "cnyPrice": 6.62,
-          "cnyRank": 20
+          "cnyPrice": 6.61,
+          "cnyRank": 21
         },
         "200GB": {
           "price": 2.99,
           "formattedPrice": "$2.99",
-          "cnyPrice": 19.98,
+          "cnyPrice": 19.96,
           "cnyRank": 12
         },
         "2TB": {
           "price": 9.99,
           "formattedPrice": "$9.99",
-          "cnyPrice": 66.76,
+          "cnyPrice": 66.69,
           "cnyRank": 10
         },
         "6TB": {
           "price": 29.99,
           "formattedPrice": "$29.99",
-          "cnyPrice": 200.4,
+          "cnyPrice": 200.2,
           "cnyRank": 8
         },
         "12TB": {
           "price": 59.99,
           "formattedPrice": "$59.99",
-          "cnyPrice": 400.87,
+          "cnyPrice": 400.46,
           "cnyRank": 9
         }
       },
@@ -1974,31 +1974,31 @@
         "50GB": {
           "price": 0.99,
           "formattedPrice": "$0.99",
-          "cnyPrice": 6.62,
-          "cnyRank": 20
+          "cnyPrice": 6.61,
+          "cnyRank": 21
         },
         "200GB": {
           "price": 2.99,
           "formattedPrice": "$2.99",
-          "cnyPrice": 19.98,
+          "cnyPrice": 19.96,
           "cnyRank": 12
         },
         "2TB": {
           "price": 9.99,
           "formattedPrice": "$9.99",
-          "cnyPrice": 66.76,
+          "cnyPrice": 66.69,
           "cnyRank": 10
         },
         "6TB": {
           "price": 29.99,
           "formattedPrice": "$29.99",
-          "cnyPrice": 200.4,
+          "cnyPrice": 200.2,
           "cnyRank": 8
         },
         "12TB": {
           "price": 59.99,
           "formattedPrice": "$59.99",
-          "cnyPrice": 400.87,
+          "cnyPrice": 400.46,
           "cnyRank": 9
         }
       },
@@ -2013,31 +2013,31 @@
         "50GB": {
           "price": 0.99,
           "formattedPrice": "€0.99",
-          "cnyPrice": 7.05,
+          "cnyPrice": 7.01,
           "cnyRank": 26
         },
         "200GB": {
           "price": 2.99,
           "formattedPrice": "€2.99",
-          "cnyPrice": 21.28,
-          "cnyRank": 18
+          "cnyPrice": 21.16,
+          "cnyRank": 17
         },
         "2TB": {
           "price": 9.99,
           "formattedPrice": "€9.99",
-          "cnyPrice": 71.1,
-          "cnyRank": 15
+          "cnyPrice": 70.71,
+          "cnyRank": 14
         },
         "6TB": {
           "price": 29.99,
           "formattedPrice": "€29.99",
-          "cnyPrice": 213.44,
+          "cnyPrice": 212.27,
           "cnyRank": 13
         },
         "12TB": {
           "price": 59.99,
           "formattedPrice": "€59.99",
-          "cnyPrice": 426.95,
+          "cnyPrice": 424.62,
           "cnyRank": 14
         }
       },
@@ -2052,31 +2052,31 @@
         "50GB": {
           "price": 0.99,
           "formattedPrice": "$0.99",
-          "cnyPrice": 6.62,
-          "cnyRank": 20
+          "cnyPrice": 6.61,
+          "cnyRank": 21
         },
         "200GB": {
           "price": 2.99,
           "formattedPrice": "$2.99",
-          "cnyPrice": 19.98,
+          "cnyPrice": 19.96,
           "cnyRank": 12
         },
         "2TB": {
           "price": 9.99,
           "formattedPrice": "$9.99",
-          "cnyPrice": 66.76,
+          "cnyPrice": 66.69,
           "cnyRank": 10
         },
         "6TB": {
           "price": 29.99,
           "formattedPrice": "$29.99",
-          "cnyPrice": 200.4,
+          "cnyPrice": 200.2,
           "cnyRank": 8
         },
         "12TB": {
           "price": 59.99,
           "formattedPrice": "$59.99",
-          "cnyPrice": 400.87,
+          "cnyPrice": 400.46,
           "cnyRank": 9
         }
       },
@@ -2091,32 +2091,32 @@
         "50GB": {
           "price": 0.99,
           "formattedPrice": "$0.99",
-          "cnyPrice": 6.62,
-          "cnyRank": 20
+          "cnyPrice": 6.61,
+          "cnyRank": 21
         },
         "200GB": {
           "price": 3.49,
           "formattedPrice": "$3.49",
-          "cnyPrice": 23.32,
+          "cnyPrice": 23.3,
           "cnyRank": 35
         },
         "2TB": {
           "price": 11.99,
           "formattedPrice": "$11.99",
-          "cnyPrice": 80.12,
-          "cnyRank": 36
+          "cnyPrice": 80.04,
+          "cnyRank": 38
         },
         "6TB": {
           "price": 34.99,
           "formattedPrice": "$34.99",
-          "cnyPrice": 233.81,
+          "cnyPrice": 233.57,
           "cnyRank": 34
         },
         "12TB": {
           "price": 69.99,
           "formattedPrice": "$69.99",
-          "cnyPrice": 467.69,
-          "cnyRank": 32
+          "cnyPrice": 467.21,
+          "cnyRank": 33
         }
       },
       "marketId": "cm",
@@ -2130,31 +2130,31 @@
         "50GB": {
           "price": 0.99,
           "formattedPrice": "$0.99",
-          "cnyPrice": 6.62,
-          "cnyRank": 20
+          "cnyPrice": 6.61,
+          "cnyRank": 21
         },
         "200GB": {
           "price": 2.99,
           "formattedPrice": "$2.99",
-          "cnyPrice": 19.98,
+          "cnyPrice": 19.96,
           "cnyRank": 12
         },
         "2TB": {
           "price": 9.99,
           "formattedPrice": "$9.99",
-          "cnyPrice": 66.76,
+          "cnyPrice": 66.69,
           "cnyRank": 10
         },
         "6TB": {
           "price": 29.99,
           "formattedPrice": "$29.99",
-          "cnyPrice": 200.4,
+          "cnyPrice": 200.2,
           "cnyRank": 8
         },
         "12TB": {
           "price": 59.99,
           "formattedPrice": "$59.99",
-          "cnyPrice": 400.87,
+          "cnyPrice": 400.46,
           "cnyRank": 9
         }
       },
@@ -2169,31 +2169,31 @@
         "50GB": {
           "price": 0.99,
           "formattedPrice": "$0.99",
-          "cnyPrice": 6.62,
-          "cnyRank": 20
+          "cnyPrice": 6.61,
+          "cnyRank": 21
         },
         "200GB": {
           "price": 2.99,
           "formattedPrice": "$2.99",
-          "cnyPrice": 19.98,
+          "cnyPrice": 19.96,
           "cnyRank": 12
         },
         "2TB": {
           "price": 9.99,
           "formattedPrice": "$9.99",
-          "cnyPrice": 66.76,
+          "cnyPrice": 66.69,
           "cnyRank": 10
         },
         "6TB": {
           "price": 29.99,
           "formattedPrice": "$29.99",
-          "cnyPrice": 200.4,
+          "cnyPrice": 200.2,
           "cnyRank": 8
         },
         "12TB": {
           "price": 59.99,
           "formattedPrice": "$59.99",
-          "cnyPrice": 400.87,
+          "cnyPrice": 400.46,
           "cnyRank": 9
         }
       },
@@ -2208,32 +2208,32 @@
         "50GB": {
           "price": 0.99,
           "formattedPrice": "$0.99",
-          "cnyPrice": 6.62,
-          "cnyRank": 20
+          "cnyPrice": 6.61,
+          "cnyRank": 21
         },
         "200GB": {
           "price": 3.49,
           "formattedPrice": "$3.49",
-          "cnyPrice": 23.32,
+          "cnyPrice": 23.3,
           "cnyRank": 35
         },
         "2TB": {
           "price": 11.99,
           "formattedPrice": "$11.99",
-          "cnyPrice": 80.12,
-          "cnyRank": 36
+          "cnyPrice": 80.04,
+          "cnyRank": 38
         },
         "6TB": {
           "price": 34.99,
           "formattedPrice": "$34.99",
-          "cnyPrice": 233.81,
+          "cnyPrice": 233.57,
           "cnyRank": 34
         },
         "12TB": {
           "price": 69.99,
           "formattedPrice": "$69.99",
-          "cnyPrice": 467.69,
-          "cnyRank": 32
+          "cnyPrice": 467.21,
+          "cnyRank": 33
         }
       },
       "marketId": "ci",
@@ -2247,31 +2247,31 @@
         "50GB": {
           "price": 0.99,
           "formattedPrice": "0.99 €",
-          "cnyPrice": 7.05,
+          "cnyPrice": 7.01,
           "cnyRank": 26
         },
         "200GB": {
           "price": 2.99,
           "formattedPrice": "2.99 €",
-          "cnyPrice": 21.28,
-          "cnyRank": 18
+          "cnyPrice": 21.16,
+          "cnyRank": 17
         },
         "2TB": {
           "price": 9.99,
           "formattedPrice": "9.99 €",
-          "cnyPrice": 71.1,
-          "cnyRank": 15
+          "cnyPrice": 70.71,
+          "cnyRank": 14
         },
         "6TB": {
           "price": 29.99,
           "formattedPrice": "29.99 €",
-          "cnyPrice": 213.44,
+          "cnyPrice": 212.27,
           "cnyRank": 13
         },
         "12TB": {
           "price": 59.99,
           "formattedPrice": "59.99 €",
-          "cnyPrice": 426.95,
+          "cnyPrice": 424.62,
           "cnyRank": 14
         }
       },
@@ -2286,31 +2286,31 @@
         "50GB": {
           "price": 25,
           "formattedPrice": "25 Kč",
-          "cnyPrice": 7.25,
+          "cnyPrice": 7.22,
           "cnyRank": 29
         },
         "200GB": {
           "price": 79,
           "formattedPrice": "79 Kč",
-          "cnyPrice": 22.91,
-          "cnyRank": 32
+          "cnyPrice": 22.83,
+          "cnyRank": 31
         },
         "2TB": {
           "price": 249,
           "formattedPrice": "249 Kč",
-          "cnyPrice": 72.22,
+          "cnyPrice": 71.96,
           "cnyRank": 23
         },
         "6TB": {
           "price": 749,
           "formattedPrice": "749 Kč",
-          "cnyPrice": 217.25,
+          "cnyPrice": 216.46,
           "cnyRank": 20
         },
         "12TB": {
           "price": 1490,
           "formattedPrice": "1490 Kč",
-          "cnyPrice": 432.18,
+          "cnyPrice": 430.61,
           "cnyRank": 17
         }
       },
@@ -2325,31 +2325,31 @@
         "50GB": {
           "price": 0.99,
           "formattedPrice": "$0.99",
-          "cnyPrice": 6.62,
-          "cnyRank": 20
+          "cnyPrice": 6.61,
+          "cnyRank": 21
         },
         "200GB": {
           "price": 2.99,
           "formattedPrice": "$2.99",
-          "cnyPrice": 19.98,
+          "cnyPrice": 19.96,
           "cnyRank": 12
         },
         "2TB": {
           "price": 9.99,
           "formattedPrice": "$9.99",
-          "cnyPrice": 66.76,
+          "cnyPrice": 66.69,
           "cnyRank": 10
         },
         "6TB": {
           "price": 29.99,
           "formattedPrice": "$29.99",
-          "cnyPrice": 200.4,
+          "cnyPrice": 200.2,
           "cnyRank": 8
         },
         "12TB": {
           "price": 59.99,
           "formattedPrice": "$59.99",
-          "cnyPrice": 400.87,
+          "cnyPrice": 400.46,
           "cnyRank": 9
         }
       },
@@ -2364,31 +2364,31 @@
         "50GB": {
           "price": 9,
           "formattedPrice": "9 kr",
-          "cnyPrice": 8.58,
+          "cnyPrice": 8.52,
           "cnyRank": 44
         },
         "200GB": {
           "price": 25,
           "formattedPrice": "25 kr",
-          "cnyPrice": 23.83,
+          "cnyPrice": 23.66,
           "cnyRank": 37
         },
         "2TB": {
           "price": 89,
           "formattedPrice": "89 kr",
-          "cnyPrice": 84.84,
+          "cnyPrice": 84.24,
           "cnyRank": 42
         },
         "6TB": {
           "price": 269,
           "formattedPrice": "269 kr",
-          "cnyPrice": 256.41,
+          "cnyPrice": 254.62,
           "cnyRank": 43
         },
         "12TB": {
           "price": 549,
           "formattedPrice": "549 kr",
-          "cnyPrice": 523.31,
+          "cnyPrice": 519.65,
           "cnyRank": 41
         }
       },
@@ -2403,32 +2403,32 @@
         "50GB": {
           "price": 49.99,
           "formattedPrice": "E£49.99",
-          "cnyPrice": 6.21,
+          "cnyPrice": 6.24,
           "cnyRank": 13
         },
         "200GB": {
           "price": 179.99,
           "formattedPrice": "E£179.99",
-          "cnyPrice": 22.35,
-          "cnyRank": 29
+          "cnyPrice": 22.48,
+          "cnyRank": 30
         },
         "2TB": {
           "price": 599.99,
           "formattedPrice": "E£599.99",
-          "cnyPrice": 74.49,
-          "cnyRank": 29
+          "cnyPrice": 74.94,
+          "cnyRank": 30
         },
         "6TB": {
           "price": 1799.99,
           "formattedPrice": "E£1799.99",
-          "cnyPrice": 223.48,
-          "cnyRank": 27
+          "cnyPrice": 224.81,
+          "cnyRank": 28
         },
         "12TB": {
           "price": 3599.99,
           "formattedPrice": "E£3599.99",
-          "cnyPrice": 446.97,
-          "cnyRank": 27
+          "cnyPrice": 449.63,
+          "cnyRank": 28
         }
       },
       "marketId": "eg",
@@ -2442,31 +2442,31 @@
         "50GB": {
           "price": 0.99,
           "formattedPrice": "$0.99",
-          "cnyPrice": 6.62,
-          "cnyRank": 20
+          "cnyPrice": 6.61,
+          "cnyRank": 21
         },
         "200GB": {
           "price": 2.99,
           "formattedPrice": "$2.99",
-          "cnyPrice": 19.98,
+          "cnyPrice": 19.96,
           "cnyRank": 12
         },
         "2TB": {
           "price": 9.99,
           "formattedPrice": "$9.99",
-          "cnyPrice": 66.76,
+          "cnyPrice": 66.69,
           "cnyRank": 10
         },
         "6TB": {
           "price": 29.99,
           "formattedPrice": "$29.99",
-          "cnyPrice": 200.4,
+          "cnyPrice": 200.2,
           "cnyRank": 8
         },
         "12TB": {
           "price": 59.99,
           "formattedPrice": "$59.99",
-          "cnyPrice": 400.87,
+          "cnyPrice": 400.46,
           "cnyRank": 9
         }
       },
@@ -2481,31 +2481,31 @@
         "50GB": {
           "price": 0.99,
           "formattedPrice": "0.99 €",
-          "cnyPrice": 7.05,
+          "cnyPrice": 7.01,
           "cnyRank": 26
         },
         "200GB": {
           "price": 2.99,
           "formattedPrice": "2.99 €",
-          "cnyPrice": 21.28,
-          "cnyRank": 18
+          "cnyPrice": 21.16,
+          "cnyRank": 17
         },
         "2TB": {
           "price": 9.99,
           "formattedPrice": "9.99 €",
-          "cnyPrice": 71.1,
-          "cnyRank": 15
+          "cnyPrice": 70.71,
+          "cnyRank": 14
         },
         "6TB": {
           "price": 29.99,
           "formattedPrice": "29.99 €",
-          "cnyPrice": 213.44,
+          "cnyPrice": 212.27,
           "cnyRank": 13
         },
         "12TB": {
           "price": 59.99,
           "formattedPrice": "59.99 €",
-          "cnyPrice": 426.95,
+          "cnyPrice": 424.62,
           "cnyRank": 14
         }
       },
@@ -2520,31 +2520,31 @@
         "50GB": {
           "price": 0.99,
           "formattedPrice": "$0.99",
-          "cnyPrice": 6.62,
-          "cnyRank": 20
+          "cnyPrice": 6.61,
+          "cnyRank": 21
         },
         "200GB": {
           "price": 2.99,
           "formattedPrice": "$2.99",
-          "cnyPrice": 19.98,
+          "cnyPrice": 19.96,
           "cnyRank": 12
         },
         "2TB": {
           "price": 9.99,
           "formattedPrice": "$9.99",
-          "cnyPrice": 66.76,
+          "cnyPrice": 66.69,
           "cnyRank": 10
         },
         "6TB": {
           "price": 29.99,
           "formattedPrice": "$29.99",
-          "cnyPrice": 200.4,
+          "cnyPrice": 200.2,
           "cnyRank": 8
         },
         "12TB": {
           "price": 59.99,
           "formattedPrice": "$59.99",
-          "cnyPrice": 400.87,
+          "cnyPrice": 400.46,
           "cnyRank": 9
         }
       },
@@ -2559,31 +2559,31 @@
         "50GB": {
           "price": 0.99,
           "formattedPrice": "$0.99",
-          "cnyPrice": 6.62,
-          "cnyRank": 20
+          "cnyPrice": 6.61,
+          "cnyRank": 21
         },
         "200GB": {
           "price": 2.99,
           "formattedPrice": "$2.99",
-          "cnyPrice": 19.98,
+          "cnyPrice": 19.96,
           "cnyRank": 12
         },
         "2TB": {
           "price": 9.99,
           "formattedPrice": "$9.99",
-          "cnyPrice": 66.76,
+          "cnyPrice": 66.69,
           "cnyRank": 10
         },
         "6TB": {
           "price": 29.99,
           "formattedPrice": "$29.99",
-          "cnyPrice": 200.4,
+          "cnyPrice": 200.2,
           "cnyRank": 8
         },
         "12TB": {
           "price": 59.99,
           "formattedPrice": "$59.99",
-          "cnyPrice": 400.87,
+          "cnyPrice": 400.46,
           "cnyRank": 9
         }
       },
@@ -2598,32 +2598,32 @@
         "50GB": {
           "price": 0.99,
           "formattedPrice": "$0.99",
-          "cnyPrice": 6.62,
-          "cnyRank": 20
+          "cnyPrice": 6.61,
+          "cnyRank": 21
         },
         "200GB": {
           "price": 3.49,
           "formattedPrice": "$3.49",
-          "cnyPrice": 23.32,
+          "cnyPrice": 23.3,
           "cnyRank": 35
         },
         "2TB": {
           "price": 11.99,
           "formattedPrice": "$11.99",
-          "cnyPrice": 80.12,
-          "cnyRank": 36
+          "cnyPrice": 80.04,
+          "cnyRank": 38
         },
         "6TB": {
           "price": 34.99,
           "formattedPrice": "$34.99",
-          "cnyPrice": 233.81,
+          "cnyPrice": 233.57,
           "cnyRank": 34
         },
         "12TB": {
           "price": 69.99,
           "formattedPrice": "$69.99",
-          "cnyPrice": 467.69,
-          "cnyRank": 32
+          "cnyPrice": 467.21,
+          "cnyRank": 33
         }
       },
       "marketId": "ge",
@@ -2637,32 +2637,32 @@
         "50GB": {
           "price": 0.99,
           "formattedPrice": "$0.99",
-          "cnyPrice": 6.62,
-          "cnyRank": 20
+          "cnyPrice": 6.61,
+          "cnyRank": 21
         },
         "200GB": {
           "price": 3.49,
           "formattedPrice": "$3.49",
-          "cnyPrice": 23.32,
+          "cnyPrice": 23.3,
           "cnyRank": 35
         },
         "2TB": {
           "price": 11.99,
           "formattedPrice": "$11.99",
-          "cnyPrice": 80.12,
-          "cnyRank": 36
+          "cnyPrice": 80.04,
+          "cnyRank": 38
         },
         "6TB": {
           "price": 34.99,
           "formattedPrice": "$34.99",
-          "cnyPrice": 233.81,
+          "cnyPrice": 233.57,
           "cnyRank": 34
         },
         "12TB": {
           "price": 69.99,
           "formattedPrice": "$69.99",
-          "cnyPrice": 467.69,
-          "cnyRank": 32
+          "cnyPrice": 467.21,
+          "cnyRank": 33
         }
       },
       "marketId": "gh",
@@ -2676,31 +2676,31 @@
         "50GB": {
           "price": 0.99,
           "formattedPrice": "$0.99",
-          "cnyPrice": 6.62,
-          "cnyRank": 20
+          "cnyPrice": 6.61,
+          "cnyRank": 21
         },
         "200GB": {
           "price": 2.99,
           "formattedPrice": "$2.99",
-          "cnyPrice": 19.98,
+          "cnyPrice": 19.96,
           "cnyRank": 12
         },
         "2TB": {
           "price": 9.99,
           "formattedPrice": "$9.99",
-          "cnyPrice": 66.76,
+          "cnyPrice": 66.69,
           "cnyRank": 10
         },
         "6TB": {
           "price": 29.99,
           "formattedPrice": "$29.99",
-          "cnyPrice": 200.4,
+          "cnyPrice": 200.2,
           "cnyRank": 8
         },
         "12TB": {
           "price": 59.99,
           "formattedPrice": "$59.99",
-          "cnyPrice": 400.87,
+          "cnyPrice": 400.46,
           "cnyRank": 9
         }
       },
@@ -2715,31 +2715,31 @@
         "50GB": {
           "price": 399,
           "formattedPrice": "399 Ft",
-          "cnyPrice": 7.77,
+          "cnyPrice": 7.76,
           "cnyRank": 38
         },
         "200GB": {
           "price": 1290,
           "formattedPrice": "1290 Ft",
-          "cnyPrice": 25.13,
+          "cnyPrice": 25.1,
           "cnyRank": 44
         },
         "2TB": {
           "price": 4490,
           "formattedPrice": "4490 Ft",
-          "cnyPrice": 87.48,
+          "cnyPrice": 87.38,
           "cnyRank": 44
         },
         "6TB": {
           "price": 12990,
           "formattedPrice": "12990 Ft",
-          "cnyPrice": 253.08,
+          "cnyPrice": 252.79,
           "cnyRank": 41
         },
         "12TB": {
           "price": 26990,
           "formattedPrice": "26990 Ft",
-          "cnyPrice": 525.85,
+          "cnyPrice": 525.23,
           "cnyRank": 42
         }
       },
@@ -2754,32 +2754,32 @@
         "50GB": {
           "price": 1.19,
           "formattedPrice": "$1.19",
-          "cnyPrice": 7.95,
+          "cnyPrice": 7.94,
           "cnyRank": 40
         },
         "200GB": {
           "price": 3.69,
           "formattedPrice": "$3.69",
-          "cnyPrice": 24.66,
-          "cnyRank": 42
+          "cnyPrice": 24.63,
+          "cnyRank": 43
         },
         "2TB": {
           "price": 11.99,
           "formattedPrice": "$11.99",
-          "cnyPrice": 80.12,
-          "cnyRank": 36
+          "cnyPrice": 80.04,
+          "cnyRank": 38
         },
         "6TB": {
           "price": 34.99,
           "formattedPrice": "$34.99",
-          "cnyPrice": 233.81,
+          "cnyPrice": 233.57,
           "cnyRank": 34
         },
         "12TB": {
           "price": 69.99,
           "formattedPrice": "$69.99",
-          "cnyPrice": 467.69,
-          "cnyRank": 32
+          "cnyPrice": 467.21,
+          "cnyRank": 33
         }
       },
       "marketId": "is",
@@ -2793,31 +2793,31 @@
         "50GB": {
           "price": 0.99,
           "formattedPrice": "$0.99",
-          "cnyPrice": 6.62,
-          "cnyRank": 20
+          "cnyPrice": 6.61,
+          "cnyRank": 21
         },
         "200GB": {
           "price": 2.99,
           "formattedPrice": "$2.99",
-          "cnyPrice": 19.98,
+          "cnyPrice": 19.96,
           "cnyRank": 12
         },
         "2TB": {
           "price": 9.99,
           "formattedPrice": "$9.99",
-          "cnyPrice": 66.76,
+          "cnyPrice": 66.69,
           "cnyRank": 10
         },
         "6TB": {
           "price": 29.99,
           "formattedPrice": "$29.99",
-          "cnyPrice": 200.4,
+          "cnyPrice": 200.2,
           "cnyRank": 8
         },
         "12TB": {
           "price": 59.99,
           "formattedPrice": "$59.99",
-          "cnyPrice": 400.87,
+          "cnyPrice": 400.46,
           "cnyRank": 9
         }
       },
@@ -2832,31 +2832,31 @@
         "50GB": {
           "price": 3.9,
           "formattedPrice": "₪3.90",
-          "cnyPrice": 7.86,
+          "cnyPrice": 7.82,
           "cnyRank": 39
         },
         "200GB": {
           "price": 11.9,
           "formattedPrice": "₪11.90",
-          "cnyPrice": 23.97,
+          "cnyPrice": 23.87,
           "cnyRank": 38
         },
         "2TB": {
           "price": 39.9,
           "formattedPrice": "₪39.90",
-          "cnyPrice": 80.37,
-          "cnyRank": 39
+          "cnyPrice": 80.02,
+          "cnyRank": 37
         },
         "6TB": {
           "price": 119.9,
           "formattedPrice": "₪119.90",
-          "cnyPrice": 241.51,
+          "cnyPrice": 240.46,
           "cnyRank": 38
         },
         "12TB": {
           "price": 239.9,
           "formattedPrice": "₪239.90",
-          "cnyPrice": 483.21,
+          "cnyPrice": 481.11,
           "cnyRank": 38
         }
       },
@@ -2871,31 +2871,31 @@
         "50GB": {
           "price": 0.99,
           "formattedPrice": "$0.99",
-          "cnyPrice": 6.62,
-          "cnyRank": 20
+          "cnyPrice": 6.61,
+          "cnyRank": 21
         },
         "200GB": {
           "price": 2.99,
           "formattedPrice": "$2.99",
-          "cnyPrice": 19.98,
+          "cnyPrice": 19.96,
           "cnyRank": 12
         },
         "2TB": {
           "price": 9.99,
           "formattedPrice": "$9.99",
-          "cnyPrice": 66.76,
+          "cnyPrice": 66.69,
           "cnyRank": 10
         },
         "6TB": {
           "price": 29.99,
           "formattedPrice": "$29.99",
-          "cnyPrice": 200.4,
+          "cnyPrice": 200.2,
           "cnyRank": 8
         },
         "12TB": {
           "price": 59.99,
           "formattedPrice": "$59.99",
-          "cnyPrice": 400.87,
+          "cnyPrice": 400.46,
           "cnyRank": 9
         }
       },
@@ -2910,32 +2910,32 @@
         "50GB": {
           "price": 0.99,
           "formattedPrice": "$0.99",
-          "cnyPrice": 6.62,
-          "cnyRank": 20
+          "cnyPrice": 6.61,
+          "cnyRank": 21
         },
         "200GB": {
           "price": 3.49,
           "formattedPrice": "$3.49",
-          "cnyPrice": 23.32,
+          "cnyPrice": 23.3,
           "cnyRank": 35
         },
         "2TB": {
           "price": 11.99,
           "formattedPrice": "$11.99",
-          "cnyPrice": 80.12,
-          "cnyRank": 36
+          "cnyPrice": 80.04,
+          "cnyRank": 38
         },
         "6TB": {
           "price": 34.99,
           "formattedPrice": "$34.99",
-          "cnyPrice": 233.81,
+          "cnyPrice": 233.57,
           "cnyRank": 34
         },
         "12TB": {
           "price": 69.99,
           "formattedPrice": "$69.99",
-          "cnyPrice": 467.69,
-          "cnyRank": 32
+          "cnyPrice": 467.21,
+          "cnyRank": 33
         }
       },
       "marketId": "ke",
@@ -2949,31 +2949,31 @@
         "50GB": {
           "price": 0.99,
           "formattedPrice": "$0.99",
-          "cnyPrice": 6.62,
-          "cnyRank": 20
+          "cnyPrice": 6.61,
+          "cnyRank": 21
         },
         "200GB": {
           "price": 2.99,
           "formattedPrice": "$2.99",
-          "cnyPrice": 19.98,
+          "cnyPrice": 19.96,
           "cnyRank": 12
         },
         "2TB": {
           "price": 9.99,
           "formattedPrice": "$9.99",
-          "cnyPrice": 66.76,
+          "cnyPrice": 66.69,
           "cnyRank": 10
         },
         "6TB": {
           "price": 29.99,
           "formattedPrice": "$29.99",
-          "cnyPrice": 200.4,
+          "cnyPrice": 200.2,
           "cnyRank": 8
         },
         "12TB": {
           "price": 59.99,
           "formattedPrice": "$59.99",
-          "cnyPrice": 400.87,
+          "cnyPrice": 400.46,
           "cnyRank": 9
         }
       },
@@ -2988,31 +2988,31 @@
         "50GB": {
           "price": 0.99,
           "formattedPrice": "$0.99",
-          "cnyPrice": 6.62,
-          "cnyRank": 20
+          "cnyPrice": 6.61,
+          "cnyRank": 21
         },
         "200GB": {
           "price": 2.99,
           "formattedPrice": "$2.99",
-          "cnyPrice": 19.98,
+          "cnyPrice": 19.96,
           "cnyRank": 12
         },
         "2TB": {
           "price": 9.99,
           "formattedPrice": "$9.99",
-          "cnyPrice": 66.76,
+          "cnyPrice": 66.69,
           "cnyRank": 10
         },
         "6TB": {
           "price": 29.99,
           "formattedPrice": "$29.99",
-          "cnyPrice": 200.4,
+          "cnyPrice": 200.2,
           "cnyRank": 8
         },
         "12TB": {
           "price": 59.99,
           "formattedPrice": "$59.99",
-          "cnyPrice": 400.87,
+          "cnyPrice": 400.46,
           "cnyRank": 9
         }
       },
@@ -3027,31 +3027,31 @@
         "50GB": {
           "price": 0.99,
           "formattedPrice": "$0.99",
-          "cnyPrice": 6.62,
-          "cnyRank": 20
+          "cnyPrice": 6.61,
+          "cnyRank": 21
         },
         "200GB": {
           "price": 2.99,
           "formattedPrice": "$2.99",
-          "cnyPrice": 19.98,
+          "cnyPrice": 19.96,
           "cnyRank": 12
         },
         "2TB": {
           "price": 9.99,
           "formattedPrice": "$9.99",
-          "cnyPrice": 66.76,
+          "cnyPrice": 66.69,
           "cnyRank": 10
         },
         "6TB": {
           "price": 29.99,
           "formattedPrice": "$29.99",
-          "cnyPrice": 200.4,
+          "cnyPrice": 200.2,
           "cnyRank": 8
         },
         "12TB": {
           "price": 59.99,
           "formattedPrice": "$59.99",
-          "cnyPrice": 400.87,
+          "cnyPrice": 400.46,
           "cnyRank": 9
         }
       },
@@ -3066,31 +3066,31 @@
         "50GB": {
           "price": 0.99,
           "formattedPrice": "$0.99",
-          "cnyPrice": 6.62,
-          "cnyRank": 20
+          "cnyPrice": 6.61,
+          "cnyRank": 21
         },
         "200GB": {
           "price": 2.99,
           "formattedPrice": "$2.99",
-          "cnyPrice": 19.98,
+          "cnyPrice": 19.96,
           "cnyRank": 12
         },
         "2TB": {
           "price": 9.99,
           "formattedPrice": "$9.99",
-          "cnyPrice": 66.76,
+          "cnyPrice": 66.69,
           "cnyRank": 10
         },
         "6TB": {
           "price": 29.99,
           "formattedPrice": "$29.99",
-          "cnyPrice": 200.4,
+          "cnyPrice": 200.2,
           "cnyRank": 8
         },
         "12TB": {
           "price": 59.99,
           "formattedPrice": "$59.99",
-          "cnyPrice": 400.87,
+          "cnyPrice": 400.46,
           "cnyRank": 9
         }
       },
@@ -3105,31 +3105,31 @@
         "50GB": {
           "price": 0.99,
           "formattedPrice": "$0.99",
-          "cnyPrice": 6.62,
-          "cnyRank": 20
+          "cnyPrice": 6.61,
+          "cnyRank": 21
         },
         "200GB": {
           "price": 2.99,
           "formattedPrice": "$2.99",
-          "cnyPrice": 19.98,
+          "cnyPrice": 19.96,
           "cnyRank": 12
         },
         "2TB": {
           "price": 9.99,
           "formattedPrice": "$9.99",
-          "cnyPrice": 66.76,
+          "cnyPrice": 66.69,
           "cnyRank": 10
         },
         "6TB": {
           "price": 29.99,
           "formattedPrice": "$29.99",
-          "cnyPrice": 200.4,
+          "cnyPrice": 200.2,
           "cnyRank": 8
         },
         "12TB": {
           "price": 59.99,
           "formattedPrice": "$59.99",
-          "cnyPrice": 400.87,
+          "cnyPrice": 400.46,
           "cnyRank": 9
         }
       },
@@ -3144,31 +3144,31 @@
         "50GB": {
           "price": 0.99,
           "formattedPrice": "$0.99",
-          "cnyPrice": 6.62,
-          "cnyRank": 20
+          "cnyPrice": 6.61,
+          "cnyRank": 21
         },
         "200GB": {
           "price": 2.99,
           "formattedPrice": "$2.99",
-          "cnyPrice": 19.98,
+          "cnyPrice": 19.96,
           "cnyRank": 12
         },
         "2TB": {
           "price": 9.99,
           "formattedPrice": "$9.99",
-          "cnyPrice": 66.76,
+          "cnyPrice": 66.69,
           "cnyRank": 10
         },
         "6TB": {
           "price": 29.99,
           "formattedPrice": "$29.99",
-          "cnyPrice": 200.4,
+          "cnyPrice": 200.2,
           "cnyRank": 8
         },
         "12TB": {
           "price": 59.99,
           "formattedPrice": "$59.99",
-          "cnyPrice": 400.87,
+          "cnyPrice": 400.46,
           "cnyRank": 9
         }
       },
@@ -3183,31 +3183,31 @@
         "50GB": {
           "price": 0.99,
           "formattedPrice": "$0.99",
-          "cnyPrice": 6.62,
-          "cnyRank": 20
+          "cnyPrice": 6.61,
+          "cnyRank": 21
         },
         "200GB": {
           "price": 2.99,
           "formattedPrice": "$2.99",
-          "cnyPrice": 19.98,
+          "cnyPrice": 19.96,
           "cnyRank": 12
         },
         "2TB": {
           "price": 9.99,
           "formattedPrice": "$9.99",
-          "cnyPrice": 66.76,
+          "cnyPrice": 66.69,
           "cnyRank": 10
         },
         "6TB": {
           "price": 29.99,
           "formattedPrice": "$29.99",
-          "cnyPrice": 200.4,
+          "cnyPrice": 200.2,
           "cnyRank": 8
         },
         "12TB": {
           "price": 59.99,
           "formattedPrice": "$59.99",
-          "cnyPrice": 400.87,
+          "cnyPrice": 400.46,
           "cnyRank": 9
         }
       },
@@ -3222,31 +3222,31 @@
         "50GB": {
           "price": 0.99,
           "formattedPrice": "$0.99",
-          "cnyPrice": 6.62,
-          "cnyRank": 20
+          "cnyPrice": 6.61,
+          "cnyRank": 21
         },
         "200GB": {
           "price": 2.99,
           "formattedPrice": "$2.99",
-          "cnyPrice": 19.98,
+          "cnyPrice": 19.96,
           "cnyRank": 12
         },
         "2TB": {
           "price": 9.99,
           "formattedPrice": "$9.99",
-          "cnyPrice": 66.76,
+          "cnyPrice": 66.69,
           "cnyRank": 10
         },
         "6TB": {
           "price": 29.99,
           "formattedPrice": "$29.99",
-          "cnyPrice": 200.4,
+          "cnyPrice": 200.2,
           "cnyRank": 8
         },
         "12TB": {
           "price": 59.99,
           "formattedPrice": "$59.99",
-          "cnyPrice": 400.87,
+          "cnyPrice": 400.46,
           "cnyRank": 9
         }
       },
@@ -3261,31 +3261,31 @@
         "50GB": {
           "price": 0.99,
           "formattedPrice": "$0.99",
-          "cnyPrice": 6.62,
-          "cnyRank": 20
+          "cnyPrice": 6.61,
+          "cnyRank": 21
         },
         "200GB": {
           "price": 2.99,
           "formattedPrice": "$2.99",
-          "cnyPrice": 19.98,
+          "cnyPrice": 19.96,
           "cnyRank": 12
         },
         "2TB": {
           "price": 9.99,
           "formattedPrice": "$9.99",
-          "cnyPrice": 66.76,
+          "cnyPrice": 66.69,
           "cnyRank": 10
         },
         "6TB": {
           "price": 29.99,
           "formattedPrice": "$29.99",
-          "cnyPrice": 200.4,
+          "cnyPrice": 200.2,
           "cnyRank": 8
         },
         "12TB": {
           "price": 59.99,
           "formattedPrice": "$59.99",
-          "cnyPrice": 400.87,
+          "cnyPrice": 400.46,
           "cnyRank": 9
         }
       },
@@ -3300,32 +3300,32 @@
         "50GB": {
           "price": 1.19,
           "formattedPrice": "$1.19",
-          "cnyPrice": 7.95,
+          "cnyPrice": 7.94,
           "cnyRank": 40
         },
         "200GB": {
           "price": 3.49,
           "formattedPrice": "$3.49",
-          "cnyPrice": 23.32,
+          "cnyPrice": 23.3,
           "cnyRank": 35
         },
         "2TB": {
           "price": 11.99,
           "formattedPrice": "$11.99",
-          "cnyPrice": 80.12,
-          "cnyRank": 36
+          "cnyPrice": 80.04,
+          "cnyRank": 38
         },
         "6TB": {
           "price": 34.99,
           "formattedPrice": "$34.99",
-          "cnyPrice": 233.81,
+          "cnyPrice": 233.57,
           "cnyRank": 34
         },
         "12TB": {
           "price": 69.99,
           "formattedPrice": "$69.99",
-          "cnyPrice": 467.69,
-          "cnyRank": 32
+          "cnyPrice": 467.21,
+          "cnyRank": 33
         }
       },
       "marketId": "mu",
@@ -3339,32 +3339,32 @@
         "50GB": {
           "price": 0.99,
           "formattedPrice": "$0.99",
-          "cnyPrice": 6.62,
-          "cnyRank": 20
+          "cnyPrice": 6.61,
+          "cnyRank": 21
         },
         "200GB": {
           "price": 3.49,
           "formattedPrice": "$3.49",
-          "cnyPrice": 23.32,
+          "cnyPrice": 23.3,
           "cnyRank": 35
         },
         "2TB": {
           "price": 11.99,
           "formattedPrice": "$11.99",
-          "cnyPrice": 80.12,
-          "cnyRank": 36
+          "cnyPrice": 80.04,
+          "cnyRank": 38
         },
         "6TB": {
           "price": 34.99,
           "formattedPrice": "$34.99",
-          "cnyPrice": 233.81,
+          "cnyPrice": 233.57,
           "cnyRank": 34
         },
         "12TB": {
           "price": 69.99,
           "formattedPrice": "$69.99",
-          "cnyPrice": 467.69,
-          "cnyRank": 32
+          "cnyPrice": 467.21,
+          "cnyRank": 33
         }
       },
       "marketId": "md",
@@ -3378,31 +3378,31 @@
         "50GB": {
           "price": 0.99,
           "formattedPrice": "$0.99",
-          "cnyPrice": 6.62,
-          "cnyRank": 20
+          "cnyPrice": 6.61,
+          "cnyRank": 21
         },
         "200GB": {
           "price": 2.99,
           "formattedPrice": "$2.99",
-          "cnyPrice": 19.98,
+          "cnyPrice": 19.96,
           "cnyRank": 12
         },
         "2TB": {
           "price": 9.99,
           "formattedPrice": "$9.99",
-          "cnyPrice": 66.76,
+          "cnyPrice": 66.69,
           "cnyRank": 10
         },
         "6TB": {
           "price": 29.99,
           "formattedPrice": "$29.99",
-          "cnyPrice": 200.4,
+          "cnyPrice": 200.2,
           "cnyRank": 8
         },
         "12TB": {
           "price": 59.99,
           "formattedPrice": "$59.99",
-          "cnyPrice": 400.87,
+          "cnyPrice": 400.46,
           "cnyRank": 9
         }
       },
@@ -3417,31 +3417,31 @@
         "50GB": {
           "price": 0.99,
           "formattedPrice": "$0.99",
-          "cnyPrice": 6.62,
-          "cnyRank": 20
+          "cnyPrice": 6.61,
+          "cnyRank": 21
         },
         "200GB": {
           "price": 2.99,
           "formattedPrice": "$2.99",
-          "cnyPrice": 19.98,
+          "cnyPrice": 19.96,
           "cnyRank": 12
         },
         "2TB": {
           "price": 9.99,
           "formattedPrice": "$9.99",
-          "cnyPrice": 66.76,
+          "cnyPrice": 66.69,
           "cnyRank": 10
         },
         "6TB": {
           "price": 29.99,
           "formattedPrice": "$29.99",
-          "cnyPrice": 200.4,
+          "cnyPrice": 200.2,
           "cnyRank": 8
         },
         "12TB": {
           "price": 59.99,
           "formattedPrice": "$59.99",
-          "cnyPrice": 400.87,
+          "cnyPrice": 400.46,
           "cnyRank": 9
         }
       },
@@ -3456,31 +3456,31 @@
         "50GB": {
           "price": 0.99,
           "formattedPrice": "$0.99",
-          "cnyPrice": 6.62,
-          "cnyRank": 20
+          "cnyPrice": 6.61,
+          "cnyRank": 21
         },
         "200GB": {
           "price": 2.99,
           "formattedPrice": "$2.99",
-          "cnyPrice": 19.98,
+          "cnyPrice": 19.96,
           "cnyRank": 12
         },
         "2TB": {
           "price": 9.99,
           "formattedPrice": "$9.99",
-          "cnyPrice": 66.76,
+          "cnyPrice": 66.69,
           "cnyRank": 10
         },
         "6TB": {
           "price": 29.99,
           "formattedPrice": "$29.99",
-          "cnyPrice": 200.4,
+          "cnyPrice": 200.2,
           "cnyRank": 8
         },
         "12TB": {
           "price": 59.99,
           "formattedPrice": "$59.99",
-          "cnyPrice": 400.87,
+          "cnyPrice": 400.46,
           "cnyRank": 9
         }
       },
@@ -3495,31 +3495,31 @@
         "50GB": {
           "price": 0.99,
           "formattedPrice": "$0.99",
-          "cnyPrice": 6.62,
-          "cnyRank": 20
+          "cnyPrice": 6.61,
+          "cnyRank": 21
         },
         "200GB": {
           "price": 2.99,
           "formattedPrice": "$2.99",
-          "cnyPrice": 19.98,
+          "cnyPrice": 19.96,
           "cnyRank": 12
         },
         "2TB": {
           "price": 9.99,
           "formattedPrice": "$9.99",
-          "cnyPrice": 66.76,
+          "cnyPrice": 66.69,
           "cnyRank": 10
         },
         "6TB": {
           "price": 29.99,
           "formattedPrice": "$29.99",
-          "cnyPrice": 200.4,
+          "cnyPrice": 200.2,
           "cnyRank": 8
         },
         "12TB": {
           "price": 59.99,
           "formattedPrice": "$59.99",
-          "cnyPrice": 400.87,
+          "cnyPrice": 400.46,
           "cnyRank": 9
         }
       },
@@ -3534,31 +3534,31 @@
         "50GB": {
           "price": 0.99,
           "formattedPrice": "$0.99",
-          "cnyPrice": 6.62,
-          "cnyRank": 20
+          "cnyPrice": 6.61,
+          "cnyRank": 21
         },
         "200GB": {
           "price": 2.99,
           "formattedPrice": "$2.99",
-          "cnyPrice": 19.98,
+          "cnyPrice": 19.96,
           "cnyRank": 12
         },
         "2TB": {
           "price": 9.99,
           "formattedPrice": "$9.99",
-          "cnyPrice": 66.76,
+          "cnyPrice": 66.69,
           "cnyRank": 10
         },
         "6TB": {
           "price": 29.99,
           "formattedPrice": "$29.99",
-          "cnyPrice": 200.4,
+          "cnyPrice": 200.2,
           "cnyRank": 8
         },
         "12TB": {
           "price": 59.99,
           "formattedPrice": "$59.99",
-          "cnyPrice": 400.87,
+          "cnyPrice": 400.46,
           "cnyRank": 9
         }
       },
@@ -3573,31 +3573,31 @@
         "50GB": {
           "price": 1300,
           "formattedPrice": "₦1300",
-          "cnyPrice": 6.24,
-          "cnyRank": 14
+          "cnyPrice": 6.25,
+          "cnyRank": 15
         },
         "200GB": {
           "price": 4500,
           "formattedPrice": "₦4500",
-          "cnyPrice": 21.58,
-          "cnyRank": 21
+          "cnyPrice": 21.64,
+          "cnyRank": 22
         },
         "2TB": {
           "price": 14900,
           "formattedPrice": "₦14900",
-          "cnyPrice": 71.47,
-          "cnyRank": 17
+          "cnyPrice": 71.66,
+          "cnyRank": 19
         },
         "6TB": {
           "price": 39900,
           "formattedPrice": "₦39900",
-          "cnyPrice": 191.37,
+          "cnyPrice": 191.9,
           "cnyRank": 4
         },
         "12TB": {
           "price": 66900,
           "formattedPrice": "₦66900",
-          "cnyPrice": 320.88,
+          "cnyPrice": 321.75,
           "cnyRank": 1
         }
       },
@@ -3612,31 +3612,31 @@
         "50GB": {
           "price": 0.99,
           "formattedPrice": "$0.99",
-          "cnyPrice": 6.62,
-          "cnyRank": 20
+          "cnyPrice": 6.61,
+          "cnyRank": 21
         },
         "200GB": {
           "price": 2.99,
           "formattedPrice": "$2.99",
-          "cnyPrice": 19.98,
+          "cnyPrice": 19.96,
           "cnyRank": 12
         },
         "2TB": {
           "price": 9.99,
           "formattedPrice": "$9.99",
-          "cnyPrice": 66.76,
+          "cnyPrice": 66.69,
           "cnyRank": 10
         },
         "6TB": {
           "price": 29.99,
           "formattedPrice": "$29.99",
-          "cnyPrice": 200.4,
+          "cnyPrice": 200.2,
           "cnyRank": 8
         },
         "12TB": {
           "price": 59.99,
           "formattedPrice": "$59.99",
-          "cnyPrice": 400.87,
+          "cnyPrice": 400.46,
           "cnyRank": 9
         }
       },
@@ -3651,31 +3651,31 @@
         "50GB": {
           "price": 12,
           "formattedPrice": "12 kr",
-          "cnyPrice": 8.02,
+          "cnyPrice": 8,
           "cnyRank": 42
         },
         "200GB": {
           "price": 39,
           "formattedPrice": "39 kr",
-          "cnyPrice": 26.08,
+          "cnyPrice": 26.01,
           "cnyRank": 47
         },
         "2TB": {
           "price": 129,
           "formattedPrice": "129 kr",
-          "cnyPrice": 86.27,
+          "cnyPrice": 86.02,
           "cnyRank": 43
         },
         "6TB": {
           "price": 399,
           "formattedPrice": "399 kr",
-          "cnyPrice": 266.83,
+          "cnyPrice": 266.07,
           "cnyRank": 44
         },
         "12TB": {
           "price": 799,
           "formattedPrice": "799 kr",
-          "cnyPrice": 534.33,
+          "cnyPrice": 532.81,
           "cnyRank": 44
         }
       },
@@ -3690,31 +3690,31 @@
         "50GB": {
           "price": 0.99,
           "formattedPrice": "$0.99",
-          "cnyPrice": 6.62,
-          "cnyRank": 20
+          "cnyPrice": 6.61,
+          "cnyRank": 21
         },
         "200GB": {
           "price": 2.99,
           "formattedPrice": "$2.99",
-          "cnyPrice": 19.98,
+          "cnyPrice": 19.96,
           "cnyRank": 12
         },
         "2TB": {
           "price": 9.99,
           "formattedPrice": "$9.99",
-          "cnyPrice": 66.76,
+          "cnyPrice": 66.69,
           "cnyRank": 10
         },
         "6TB": {
           "price": 29.99,
           "formattedPrice": "$29.99",
-          "cnyPrice": 200.4,
+          "cnyPrice": 200.2,
           "cnyRank": 8
         },
         "12TB": {
           "price": 59.99,
           "formattedPrice": "$59.99",
-          "cnyPrice": 400.87,
+          "cnyPrice": 400.46,
           "cnyRank": 9
         }
       },
@@ -3729,32 +3729,32 @@
         "50GB": {
           "price": 4.99,
           "formattedPrice": "4.99 zł",
-          "cnyPrice": 8,
+          "cnyPrice": 7.95,
           "cnyRank": 41
         },
         "200GB": {
           "price": 14.99,
           "formattedPrice": "14.99 zł",
-          "cnyPrice": 24.04,
-          "cnyRank": 40
+          "cnyPrice": 23.89,
+          "cnyRank": 39
         },
         "2TB": {
           "price": 49.99,
           "formattedPrice": "49.99 zł",
-          "cnyPrice": 80.18,
-          "cnyRank": 38
+          "cnyPrice": 79.68,
+          "cnyRank": 36
         },
         "6TB": {
           "price": 149.99,
           "formattedPrice": "149.99 zł",
-          "cnyPrice": 240.56,
+          "cnyPrice": 239.06,
           "cnyRank": 37
         },
         "12TB": {
           "price": 299.99,
           "formattedPrice": "299.99 zł",
-          "cnyPrice": 481.14,
-          "cnyRank": 37
+          "cnyPrice": 478.14,
+          "cnyRank": 36
         }
       },
       "marketId": "pl",
@@ -3774,25 +3774,25 @@
         "200GB": {
           "price": 10.99,
           "formattedPrice": "10.99﷼",
-          "cnyPrice": 20.18,
+          "cnyPrice": 20.15,
           "cnyRank": 13
         },
         "2TB": {
           "price": 36.99,
           "formattedPrice": "36.99﷼",
-          "cnyPrice": 67.91,
+          "cnyPrice": 67.84,
           "cnyRank": 11
         },
         "6TB": {
           "price": 109.99,
           "formattedPrice": "109.99﷼",
-          "cnyPrice": 201.92,
+          "cnyPrice": 201.71,
           "cnyRank": 9
         },
         "12TB": {
           "price": 219.99,
           "formattedPrice": "219.99﷼",
-          "cnyPrice": 403.85,
+          "cnyPrice": 403.44,
           "cnyRank": 10
         }
       },
@@ -3807,32 +3807,32 @@
         "50GB": {
           "price": 1.19,
           "formattedPrice": "$1.19",
-          "cnyPrice": 7.95,
+          "cnyPrice": 7.94,
           "cnyRank": 40
         },
         "200GB": {
           "price": 3.49,
           "formattedPrice": "$3.49",
-          "cnyPrice": 23.32,
+          "cnyPrice": 23.3,
           "cnyRank": 35
         },
         "2TB": {
           "price": 11.99,
           "formattedPrice": "$11.99",
-          "cnyPrice": 80.12,
-          "cnyRank": 36
+          "cnyPrice": 80.04,
+          "cnyRank": 38
         },
         "6TB": {
           "price": 34.99,
           "formattedPrice": "$34.99",
-          "cnyPrice": 233.81,
+          "cnyPrice": 233.57,
           "cnyRank": 34
         },
         "12TB": {
           "price": 69.99,
           "formattedPrice": "$69.99",
-          "cnyPrice": 467.69,
-          "cnyRank": 32
+          "cnyPrice": 467.21,
+          "cnyRank": 33
         }
       },
       "marketId": "cg",
@@ -3846,32 +3846,32 @@
         "50GB": {
           "price": 4.99,
           "formattedPrice": "4.99 lei",
-          "cnyPrice": 6.65,
-          "cnyRank": 21
+          "cnyPrice": 6.6,
+          "cnyRank": 20
         },
         "200GB": {
           "price": 14.99,
           "formattedPrice": "14.99 lei",
-          "cnyPrice": 19.96,
+          "cnyPrice": 19.83,
           "cnyRank": 11
         },
         "2TB": {
           "price": 49.99,
           "formattedPrice": "49.99 lei",
-          "cnyPrice": 66.58,
-          "cnyRank": 9
+          "cnyPrice": 66.14,
+          "cnyRank": 8
         },
         "6TB": {
           "price": 149.99,
           "formattedPrice": "149.99 lei",
-          "cnyPrice": 199.77,
+          "cnyPrice": 198.45,
           "cnyRank": 7
         },
         "12TB": {
           "price": 299.99,
           "formattedPrice": "299.99 lei",
-          "cnyPrice": 399.55,
-          "cnyRank": 8
+          "cnyPrice": 396.92,
+          "cnyRank": 6
         }
       },
       "marketId": "ro",
@@ -3885,31 +3885,31 @@
         "50GB": {
           "price": 59,
           "formattedPrice": "59 p.",
-          "cnyPrice": 4.8,
+          "cnyPrice": 4.77,
           "cnyRank": 1
         },
         "200GB": {
           "price": 149,
           "formattedPrice": "149 p.",
-          "cnyPrice": 12.13,
+          "cnyPrice": 12.04,
           "cnyRank": 1
         },
         "2TB": {
           "price": 599,
           "formattedPrice": "599 p.",
-          "cnyPrice": 48.78,
+          "cnyPrice": 48.41,
           "cnyRank": 1
         },
         "6TB": {
           "price": 3490,
           "formattedPrice": "3490 p.",
-          "cnyPrice": 284.2,
+          "cnyPrice": 282.04,
           "cnyRank": 45
         },
         "12TB": {
           "price": 6990,
           "formattedPrice": "6990 p.",
-          "cnyPrice": 569.21,
+          "cnyPrice": 564.89,
           "cnyRank": 45
         }
       },
@@ -3924,31 +3924,31 @@
         "50GB": {
           "price": 0.99,
           "formattedPrice": "$0.99",
-          "cnyPrice": 6.62,
-          "cnyRank": 20
+          "cnyPrice": 6.61,
+          "cnyRank": 21
         },
         "200GB": {
           "price": 2.99,
           "formattedPrice": "$2.99",
-          "cnyPrice": 19.98,
+          "cnyPrice": 19.96,
           "cnyRank": 12
         },
         "2TB": {
           "price": 9.99,
           "formattedPrice": "$9.99",
-          "cnyPrice": 66.76,
+          "cnyPrice": 66.69,
           "cnyRank": 10
         },
         "6TB": {
           "price": 29.99,
           "formattedPrice": "$29.99",
-          "cnyPrice": 200.4,
+          "cnyPrice": 200.2,
           "cnyRank": 8
         },
         "12TB": {
           "price": 59.99,
           "formattedPrice": "$59.99",
-          "cnyPrice": 400.87,
+          "cnyPrice": 400.46,
           "cnyRank": 9
         }
       },
@@ -3963,31 +3963,31 @@
         "50GB": {
           "price": 0.99,
           "formattedPrice": "$0.99",
-          "cnyPrice": 6.62,
-          "cnyRank": 20
+          "cnyPrice": 6.61,
+          "cnyRank": 21
         },
         "200GB": {
           "price": 2.99,
           "formattedPrice": "$2.99",
-          "cnyPrice": 19.98,
+          "cnyPrice": 19.96,
           "cnyRank": 12
         },
         "2TB": {
           "price": 9.99,
           "formattedPrice": "$9.99",
-          "cnyPrice": 66.76,
+          "cnyPrice": 66.69,
           "cnyRank": 10
         },
         "6TB": {
           "price": 29.99,
           "formattedPrice": "$29.99",
-          "cnyPrice": 200.4,
+          "cnyPrice": 200.2,
           "cnyRank": 8
         },
         "12TB": {
           "price": 59.99,
           "formattedPrice": "$59.99",
-          "cnyPrice": 400.87,
+          "cnyPrice": 400.46,
           "cnyRank": 9
         }
       },
@@ -4002,32 +4002,32 @@
         "50GB": {
           "price": 3.99,
           "formattedPrice": "3.99﷼",
-          "cnyPrice": 7.11,
+          "cnyPrice": 7.1,
           "cnyRank": 27
         },
         "200GB": {
           "price": 12.99,
           "formattedPrice": "12.99﷼",
-          "cnyPrice": 23.15,
+          "cnyPrice": 23.12,
           "cnyRank": 34
         },
         "2TB": {
           "price": 44.99,
           "formattedPrice": "44.99﷼",
-          "cnyPrice": 80.17,
-          "cnyRank": 37
+          "cnyPrice": 80.09,
+          "cnyRank": 39
         },
         "6TB": {
           "price": 129.99,
           "formattedPrice": "129.99﷼",
-          "cnyPrice": 231.63,
+          "cnyPrice": 231.4,
           "cnyRank": 33
         },
         "12TB": {
           "price": 269.99,
           "formattedPrice": "269.99﷼",
-          "cnyPrice": 481.1,
-          "cnyRank": 36
+          "cnyPrice": 480.61,
+          "cnyRank": 37
         }
       },
       "marketId": "sa",
@@ -4041,32 +4041,32 @@
         "50GB": {
           "price": 0.99,
           "formattedPrice": "$0.99",
-          "cnyPrice": 6.62,
-          "cnyRank": 20
+          "cnyPrice": 6.61,
+          "cnyRank": 21
         },
         "200GB": {
           "price": 3.49,
           "formattedPrice": "$3.49",
-          "cnyPrice": 23.32,
+          "cnyPrice": 23.3,
           "cnyRank": 35
         },
         "2TB": {
           "price": 11.99,
           "formattedPrice": "$11.99",
-          "cnyPrice": 80.12,
-          "cnyRank": 36
+          "cnyPrice": 80.04,
+          "cnyRank": 38
         },
         "6TB": {
           "price": 34.99,
           "formattedPrice": "$34.99",
-          "cnyPrice": 233.81,
+          "cnyPrice": 233.57,
           "cnyRank": 34
         },
         "12TB": {
           "price": 69.99,
           "formattedPrice": "$69.99",
-          "cnyPrice": 467.69,
-          "cnyRank": 32
+          "cnyPrice": 467.21,
+          "cnyRank": 33
         }
       },
       "marketId": "sn",
@@ -4080,31 +4080,31 @@
         "50GB": {
           "price": 0.99,
           "formattedPrice": "$0.99",
-          "cnyPrice": 6.62,
-          "cnyRank": 20
+          "cnyPrice": 6.61,
+          "cnyRank": 21
         },
         "200GB": {
           "price": 2.99,
           "formattedPrice": "$2.99",
-          "cnyPrice": 19.98,
+          "cnyPrice": 19.96,
           "cnyRank": 12
         },
         "2TB": {
           "price": 9.99,
           "formattedPrice": "$9.99",
-          "cnyPrice": 66.76,
+          "cnyPrice": 66.69,
           "cnyRank": 10
         },
         "6TB": {
           "price": 29.99,
           "formattedPrice": "$29.99",
-          "cnyPrice": 200.4,
+          "cnyPrice": 200.2,
           "cnyRank": 8
         },
         "12TB": {
           "price": 59.99,
           "formattedPrice": "$59.99",
-          "cnyPrice": 400.87,
+          "cnyPrice": 400.46,
           "cnyRank": 9
         }
       },
@@ -4119,31 +4119,31 @@
         "50GB": {
           "price": 0.99,
           "formattedPrice": "$0.99",
-          "cnyPrice": 6.62,
-          "cnyRank": 20
+          "cnyPrice": 6.61,
+          "cnyRank": 21
         },
         "200GB": {
           "price": 2.99,
           "formattedPrice": "$2.99",
-          "cnyPrice": 19.98,
+          "cnyPrice": 19.96,
           "cnyRank": 12
         },
         "2TB": {
           "price": 9.99,
           "formattedPrice": "$9.99",
-          "cnyPrice": 66.76,
+          "cnyPrice": 66.69,
           "cnyRank": 10
         },
         "6TB": {
           "price": 29.99,
           "formattedPrice": "$29.99",
-          "cnyPrice": 200.4,
+          "cnyPrice": 200.2,
           "cnyRank": 8
         },
         "12TB": {
           "price": 59.99,
           "formattedPrice": "$59.99",
-          "cnyPrice": 400.87,
+          "cnyPrice": 400.46,
           "cnyRank": 9
         }
       },
@@ -4158,31 +4158,31 @@
         "50GB": {
           "price": 0.99,
           "formattedPrice": "$0.99",
-          "cnyPrice": 6.62,
-          "cnyRank": 20
+          "cnyPrice": 6.61,
+          "cnyRank": 21
         },
         "200GB": {
           "price": 2.99,
           "formattedPrice": "$2.99",
-          "cnyPrice": 19.98,
+          "cnyPrice": 19.96,
           "cnyRank": 12
         },
         "2TB": {
           "price": 9.99,
           "formattedPrice": "$9.99",
-          "cnyPrice": 66.76,
+          "cnyPrice": 66.69,
           "cnyRank": 10
         },
         "6TB": {
           "price": 29.99,
           "formattedPrice": "$29.99",
-          "cnyPrice": 200.4,
+          "cnyPrice": 200.2,
           "cnyRank": 8
         },
         "12TB": {
           "price": 59.99,
           "formattedPrice": "$59.99",
-          "cnyPrice": 400.87,
+          "cnyPrice": 400.46,
           "cnyRank": 9
         }
       },
@@ -4197,32 +4197,32 @@
         "50GB": {
           "price": 14.99,
           "formattedPrice": "R14.99",
-          "cnyPrice": 5.6,
+          "cnyPrice": 5.57,
           "cnyRank": 6
         },
         "200GB": {
           "price": 59.99,
           "formattedPrice": "R59.99",
-          "cnyPrice": 22.41,
-          "cnyRank": 30
+          "cnyPrice": 22.3,
+          "cnyRank": 29
         },
         "2TB": {
           "price": 199.99,
           "formattedPrice": "R199.99",
-          "cnyPrice": 74.72,
-          "cnyRank": 30
+          "cnyPrice": 74.36,
+          "cnyRank": 29
         },
         "6TB": {
           "price": 599.99,
           "formattedPrice": "R599.99",
-          "cnyPrice": 224.18,
-          "cnyRank": 28
+          "cnyPrice": 223.07,
+          "cnyRank": 27
         },
         "12TB": {
           "price": 1199.99,
           "formattedPrice": "R1199.99",
-          "cnyPrice": 448.36,
-          "cnyRank": 28
+          "cnyPrice": 446.15,
+          "cnyRank": 27
         }
       },
       "marketId": "za",
@@ -4236,31 +4236,31 @@
         "50GB": {
           "price": 12,
           "formattedPrice": "12 kr",
-          "cnyPrice": 7.6,
+          "cnyPrice": 7.57,
           "cnyRank": 34
         },
         "200GB": {
           "price": 39,
           "formattedPrice": "39 kr",
-          "cnyPrice": 24.7,
-          "cnyRank": 43
+          "cnyPrice": 24.59,
+          "cnyRank": 42
         },
         "2TB": {
           "price": 129,
           "formattedPrice": "129 kr",
-          "cnyPrice": 81.71,
+          "cnyPrice": 81.34,
           "cnyRank": 40
         },
         "6TB": {
           "price": 399,
           "formattedPrice": "399 kr",
-          "cnyPrice": 252.73,
+          "cnyPrice": 251.59,
           "cnyRank": 40
         },
         "12TB": {
           "price": 799,
           "formattedPrice": "799 kr",
-          "cnyPrice": 506.1,
+          "cnyPrice": 503.82,
           "cnyRank": 40
         }
       },
@@ -4275,31 +4275,31 @@
         "50GB": {
           "price": 1,
           "formattedPrice": "CHF 1",
-          "cnyPrice": 7.71,
+          "cnyPrice": 7.69,
           "cnyRank": 37
         },
         "200GB": {
           "price": 3,
           "formattedPrice": "CHF 3",
-          "cnyPrice": 23.12,
+          "cnyPrice": 23.06,
           "cnyRank": 33
         },
         "2TB": {
           "price": 10,
           "formattedPrice": "CHF 10",
-          "cnyPrice": 77.07,
-          "cnyRank": 33
+          "cnyPrice": 76.86,
+          "cnyRank": 32
         },
         "6TB": {
           "price": 30,
           "formattedPrice": "CHF 30",
-          "cnyPrice": 231.22,
+          "cnyPrice": 230.58,
           "cnyRank": 31
         },
         "12TB": {
           "price": 60,
           "formattedPrice": "CHF 60",
-          "cnyPrice": 462.44,
+          "cnyPrice": 461.17,
           "cnyRank": 30
         }
       },
@@ -4314,31 +4314,31 @@
         "50GB": {
           "price": 2500,
           "formattedPrice": "2500 TSh",
-          "cnyPrice": 5.96,
+          "cnyPrice": 5.95,
           "cnyRank": 8
         },
         "200GB": {
           "price": 8900,
           "formattedPrice": "8900 TSh",
-          "cnyPrice": 21.23,
-          "cnyRank": 17
+          "cnyPrice": 21.18,
+          "cnyRank": 18
         },
         "2TB": {
           "price": 29900,
           "formattedPrice": "29900 TSh",
-          "cnyPrice": 71.34,
+          "cnyPrice": 71.17,
           "cnyRank": 16
         },
         "6TB": {
           "price": 89900,
           "formattedPrice": "89900 TSh",
-          "cnyPrice": 214.5,
+          "cnyPrice": 213.98,
           "cnyRank": 15
         },
         "12TB": {
           "price": 179900,
           "formattedPrice": "179900 TSh",
-          "cnyPrice": 429.23,
+          "cnyPrice": 428.2,
           "cnyRank": 15
         }
       },
@@ -4353,31 +4353,31 @@
         "50GB": {
           "price": 0.99,
           "formattedPrice": "$0.99",
-          "cnyPrice": 6.62,
-          "cnyRank": 20
+          "cnyPrice": 6.61,
+          "cnyRank": 21
         },
         "200GB": {
           "price": 2.99,
           "formattedPrice": "$2.99",
-          "cnyPrice": 19.98,
+          "cnyPrice": 19.96,
           "cnyRank": 12
         },
         "2TB": {
           "price": 9.99,
           "formattedPrice": "$9.99",
-          "cnyPrice": 66.76,
+          "cnyPrice": 66.69,
           "cnyRank": 10
         },
         "6TB": {
           "price": 29.99,
           "formattedPrice": "$29.99",
-          "cnyPrice": 200.4,
+          "cnyPrice": 200.2,
           "cnyRank": 8
         },
         "12TB": {
           "price": 59.99,
           "formattedPrice": "$59.99",
-          "cnyPrice": 400.87,
+          "cnyPrice": 400.46,
           "cnyRank": 9
         }
       },
@@ -4392,31 +4392,31 @@
         "50GB": {
           "price": 49.99,
           "formattedPrice": "49.99 TL",
-          "cnyPrice": 6.46,
-          "cnyRank": 17
+          "cnyPrice": 6.45,
+          "cnyRank": 19
         },
         "200GB": {
           "price": 169.99,
           "formattedPrice": "169.99 TL",
-          "cnyPrice": 21.96,
+          "cnyPrice": 21.93,
           "cnyRank": 24
         },
         "2TB": {
           "price": 549.99,
           "formattedPrice": "549.99 TL",
-          "cnyPrice": 71.05,
-          "cnyRank": 14
+          "cnyPrice": 70.95,
+          "cnyRank": 15
         },
         "6TB": {
           "price": 1699.99,
           "formattedPrice": "1699.99 TL",
-          "cnyPrice": 219.61,
+          "cnyPrice": 219.31,
           "cnyRank": 22
         },
         "12TB": {
           "price": 3399.99,
           "formattedPrice": "3399.99 TL",
-          "cnyPrice": 439.23,
+          "cnyPrice": 438.63,
           "cnyRank": 24
         }
       },
@@ -4431,32 +4431,32 @@
         "50GB": {
           "price": 0.99,
           "formattedPrice": "$0.99",
-          "cnyPrice": 6.62,
-          "cnyRank": 20
+          "cnyPrice": 6.61,
+          "cnyRank": 21
         },
         "200GB": {
           "price": 3.49,
           "formattedPrice": "$3.49",
-          "cnyPrice": 23.32,
+          "cnyPrice": 23.3,
           "cnyRank": 35
         },
         "2TB": {
           "price": 11.99,
           "formattedPrice": "$11.99",
-          "cnyPrice": 80.12,
-          "cnyRank": 36
+          "cnyPrice": 80.04,
+          "cnyRank": 38
         },
         "6TB": {
           "price": 34.99,
           "formattedPrice": "$34.99",
-          "cnyPrice": 233.81,
+          "cnyPrice": 233.57,
           "cnyRank": 34
         },
         "12TB": {
           "price": 69.99,
           "formattedPrice": "$69.99",
-          "cnyPrice": 467.69,
-          "cnyRank": 32
+          "cnyPrice": 467.21,
+          "cnyRank": 33
         }
       },
       "marketId": "ug",
@@ -4470,31 +4470,31 @@
         "50GB": {
           "price": 0.99,
           "formattedPrice": "$0.99",
-          "cnyPrice": 6.62,
-          "cnyRank": 20
+          "cnyPrice": 6.61,
+          "cnyRank": 21
         },
         "200GB": {
           "price": 2.99,
           "formattedPrice": "$2.99",
-          "cnyPrice": 19.98,
+          "cnyPrice": 19.96,
           "cnyRank": 12
         },
         "2TB": {
           "price": 9.99,
           "formattedPrice": "$9.99",
-          "cnyPrice": 66.76,
+          "cnyPrice": 66.69,
           "cnyRank": 10
         },
         "6TB": {
           "price": 29.99,
           "formattedPrice": "$29.99",
-          "cnyPrice": 200.4,
+          "cnyPrice": 200.2,
           "cnyRank": 8
         },
         "12TB": {
           "price": 59.99,
           "formattedPrice": "$59.99",
-          "cnyPrice": 400.87,
+          "cnyPrice": 400.46,
           "cnyRank": 9
         }
       },
@@ -4509,32 +4509,32 @@
         "50GB": {
           "price": 3.99,
           "formattedPrice": "AED 3.99",
-          "cnyPrice": 7.26,
+          "cnyPrice": 7.25,
           "cnyRank": 30
         },
         "200GB": {
           "price": 11.99,
           "formattedPrice": "AED 11.99",
-          "cnyPrice": 21.82,
+          "cnyPrice": 21.79,
           "cnyRank": 23
         },
         "2TB": {
           "price": 39.99,
           "formattedPrice": "AED 39.99",
-          "cnyPrice": 72.76,
+          "cnyPrice": 72.69,
           "cnyRank": 25
         },
         "6TB": {
           "price": 119.99,
           "formattedPrice": "AED 119.99",
-          "cnyPrice": 218.32,
+          "cnyPrice": 218.1,
           "cnyRank": 21
         },
         "12TB": {
           "price": 239.99,
           "formattedPrice": "AED 239.99",
-          "cnyPrice": 436.67,
-          "cnyRank": 22
+          "cnyPrice": 436.22,
+          "cnyRank": 23
         }
       },
       "marketId": "ae",
@@ -4548,32 +4548,32 @@
         "50GB": {
           "price": 0.99,
           "formattedPrice": "£0.99",
-          "cnyPrice": 8.44,
+          "cnyPrice": 8.4,
           "cnyRank": 43
         },
         "200GB": {
           "price": 2.99,
           "formattedPrice": "£2.99",
-          "cnyPrice": 25.49,
+          "cnyPrice": 25.36,
           "cnyRank": 46
         },
         "2TB": {
           "price": 8.99,
           "formattedPrice": "£8.99",
-          "cnyPrice": 76.65,
+          "cnyPrice": 76.26,
           "cnyRank": 31
         },
         "6TB": {
           "price": 26.99,
           "formattedPrice": "£26.99",
-          "cnyPrice": 230.13,
+          "cnyPrice": 228.96,
           "cnyRank": 30
         },
         "12TB": {
           "price": 54.99,
           "formattedPrice": "£54.99",
-          "cnyPrice": 468.87,
-          "cnyRank": 33
+          "cnyPrice": 466.49,
+          "cnyRank": 32
         }
       },
       "marketId": "gb",
@@ -4587,31 +4587,31 @@
         "50GB": {
           "price": 0.99,
           "formattedPrice": "$0.99",
-          "cnyPrice": 6.62,
-          "cnyRank": 20
+          "cnyPrice": 6.61,
+          "cnyRank": 21
         },
         "200GB": {
           "price": 2.99,
           "formattedPrice": "$2.99",
-          "cnyPrice": 19.98,
+          "cnyPrice": 19.96,
           "cnyRank": 12
         },
         "2TB": {
           "price": 9.99,
           "formattedPrice": "$9.99",
-          "cnyPrice": 66.76,
+          "cnyPrice": 66.69,
           "cnyRank": 10
         },
         "6TB": {
           "price": 29.99,
           "formattedPrice": "$29.99",
-          "cnyPrice": 200.4,
+          "cnyPrice": 200.2,
           "cnyRank": 8
         },
         "12TB": {
           "price": 59.99,
           "formattedPrice": "$59.99",
-          "cnyPrice": 400.87,
+          "cnyPrice": 400.46,
           "cnyRank": 9
         }
       },
@@ -4626,32 +4626,32 @@
         "50GB": {
           "price": 0.99,
           "formattedPrice": "$0.99",
-          "cnyPrice": 6.62,
-          "cnyRank": 20
+          "cnyPrice": 6.61,
+          "cnyRank": 21
         },
         "200GB": {
           "price": 3.49,
           "formattedPrice": "$3.49",
-          "cnyPrice": 23.32,
+          "cnyPrice": 23.3,
           "cnyRank": 35
         },
         "2TB": {
           "price": 11.99,
           "formattedPrice": "$11.99",
-          "cnyPrice": 80.12,
-          "cnyRank": 36
+          "cnyPrice": 80.04,
+          "cnyRank": 38
         },
         "6TB": {
           "price": 34.99,
           "formattedPrice": "$34.99",
-          "cnyPrice": 233.81,
+          "cnyPrice": 233.57,
           "cnyRank": 34
         },
         "12TB": {
           "price": 69.99,
           "formattedPrice": "$69.99",
-          "cnyPrice": 467.69,
-          "cnyRank": 32
+          "cnyPrice": 467.21,
+          "cnyRank": 33
         }
       },
       "marketId": "zm",
@@ -4665,32 +4665,32 @@
         "50GB": {
           "price": 0.99,
           "formattedPrice": "$0.99",
-          "cnyPrice": 6.62,
-          "cnyRank": 20
+          "cnyPrice": 6.61,
+          "cnyRank": 21
         },
         "200GB": {
           "price": 3.49,
           "formattedPrice": "$3.49",
-          "cnyPrice": 23.32,
+          "cnyPrice": 23.3,
           "cnyRank": 35
         },
         "2TB": {
           "price": 11.99,
           "formattedPrice": "$11.99",
-          "cnyPrice": 80.12,
-          "cnyRank": 36
+          "cnyPrice": 80.04,
+          "cnyRank": 38
         },
         "6TB": {
           "price": 34.99,
           "formattedPrice": "$34.99",
-          "cnyPrice": 233.81,
+          "cnyPrice": 233.57,
           "cnyRank": 34
         },
         "12TB": {
           "price": 69.99,
           "formattedPrice": "$69.99",
-          "cnyPrice": 467.69,
-          "cnyRank": 32
+          "cnyPrice": 467.21,
+          "cnyRank": 33
         }
       },
       "marketId": "zw",
@@ -4704,31 +4704,31 @@
         "50GB": {
           "price": 1.49,
           "formattedPrice": "$1.49",
-          "cnyPrice": 6.47,
+          "cnyPrice": 6.44,
           "cnyRank": 18
         },
         "200GB": {
           "price": 4.49,
           "formattedPrice": "$4.49",
-          "cnyPrice": 19.51,
-          "cnyRank": 9
+          "cnyPrice": 19.4,
+          "cnyRank": 8
         },
         "2TB": {
           "price": 14.99,
           "formattedPrice": "$14.99",
-          "cnyPrice": 65.14,
+          "cnyPrice": 64.78,
           "cnyRank": 7
         },
         "6TB": {
           "price": 44.99,
           "formattedPrice": "$44.99",
-          "cnyPrice": 195.51,
+          "cnyPrice": 194.42,
           "cnyRank": 5
         },
         "12TB": {
           "price": 89.99,
           "formattedPrice": "$89.99",
-          "cnyPrice": 391.06,
+          "cnyPrice": 388.89,
           "cnyRank": 5
         }
       },
@@ -4743,31 +4743,31 @@
         "50GB": {
           "price": 0.99,
           "formattedPrice": "$0.99",
-          "cnyPrice": 6.62,
-          "cnyRank": 20
+          "cnyPrice": 6.61,
+          "cnyRank": 21
         },
         "200GB": {
           "price": 2.99,
           "formattedPrice": "$2.99",
-          "cnyPrice": 19.98,
+          "cnyPrice": 19.96,
           "cnyRank": 12
         },
         "2TB": {
           "price": 9.99,
           "formattedPrice": "$9.99",
-          "cnyPrice": 66.76,
+          "cnyPrice": 66.69,
           "cnyRank": 10
         },
         "6TB": {
           "price": 29.99,
           "formattedPrice": "$29.99",
-          "cnyPrice": 200.4,
+          "cnyPrice": 200.2,
           "cnyRank": 8
         },
         "12TB": {
           "price": 59.99,
           "formattedPrice": "$59.99",
-          "cnyPrice": 400.87,
+          "cnyPrice": 400.46,
           "cnyRank": 9
         }
       },
@@ -4782,31 +4782,31 @@
         "50GB": {
           "price": 0.99,
           "formattedPrice": "$0.99",
-          "cnyPrice": 6.62,
-          "cnyRank": 20
+          "cnyPrice": 6.61,
+          "cnyRank": 21
         },
         "200GB": {
           "price": 2.99,
           "formattedPrice": "$2.99",
-          "cnyPrice": 19.98,
+          "cnyPrice": 19.96,
           "cnyRank": 12
         },
         "2TB": {
           "price": 9.99,
           "formattedPrice": "$9.99",
-          "cnyPrice": 66.76,
+          "cnyPrice": 66.69,
           "cnyRank": 10
         },
         "6TB": {
           "price": 29.99,
           "formattedPrice": "$29.99",
-          "cnyPrice": 200.4,
+          "cnyPrice": 200.2,
           "cnyRank": 8
         },
         "12TB": {
           "price": 59.99,
           "formattedPrice": "$59.99",
-          "cnyPrice": 400.87,
+          "cnyPrice": 400.46,
           "cnyRank": 9
         }
       },
@@ -4821,31 +4821,31 @@
         "50GB": {
           "price": 0.99,
           "formattedPrice": "$0.99",
-          "cnyPrice": 6.62,
-          "cnyRank": 20
+          "cnyPrice": 6.61,
+          "cnyRank": 21
         },
         "200GB": {
           "price": 2.99,
           "formattedPrice": "$2.99",
-          "cnyPrice": 19.98,
+          "cnyPrice": 19.96,
           "cnyRank": 12
         },
         "2TB": {
           "price": 10.99,
           "formattedPrice": "$10.99",
-          "cnyPrice": 73.44,
+          "cnyPrice": 73.36,
           "cnyRank": 26
         },
         "6TB": {
           "price": 32.99,
           "formattedPrice": "$32.99",
-          "cnyPrice": 220.45,
-          "cnyRank": 23
+          "cnyPrice": 220.22,
+          "cnyRank": 24
         },
         "12TB": {
           "price": 64.99,
           "formattedPrice": "$64.99",
-          "cnyPrice": 434.28,
+          "cnyPrice": 433.83,
           "cnyRank": 21
         }
       },
@@ -4885,7 +4885,7 @@
           "price": 398,
           "formattedPrice": "¥398",
           "cnyPrice": 398,
-          "cnyRank": 6
+          "cnyRank": 7
         }
       },
       "marketId": "cn",
@@ -4899,31 +4899,31 @@
         "50GB": {
           "price": 0.99,
           "formattedPrice": "$0.99",
-          "cnyPrice": 6.62,
-          "cnyRank": 20
+          "cnyPrice": 6.61,
+          "cnyRank": 21
         },
         "200GB": {
           "price": 2.99,
           "formattedPrice": "$2.99",
-          "cnyPrice": 19.98,
+          "cnyPrice": 19.96,
           "cnyRank": 12
         },
         "2TB": {
           "price": 9.99,
           "formattedPrice": "$9.99",
-          "cnyPrice": 66.76,
+          "cnyPrice": 66.69,
           "cnyRank": 10
         },
         "6TB": {
           "price": 29.99,
           "formattedPrice": "$29.99",
-          "cnyPrice": 200.4,
+          "cnyPrice": 200.2,
           "cnyRank": 8
         },
         "12TB": {
           "price": 59.99,
           "formattedPrice": "$59.99",
-          "cnyPrice": 400.87,
+          "cnyPrice": 400.46,
           "cnyRank": 9
         }
       },
@@ -4938,32 +4938,32 @@
         "50GB": {
           "price": 8,
           "formattedPrice": "HK$ 8",
-          "cnyPrice": 6.82,
+          "cnyPrice": 6.81,
           "cnyRank": 23
         },
         "200GB": {
           "price": 23,
           "formattedPrice": "HK$ 23",
-          "cnyPrice": 19.61,
+          "cnyPrice": 19.58,
           "cnyRank": 10
         },
         "2TB": {
           "price": 78,
           "formattedPrice": "HK$ 78",
-          "cnyPrice": 66.49,
-          "cnyRank": 8
+          "cnyPrice": 66.4,
+          "cnyRank": 9
         },
         "6TB": {
           "price": 238,
           "formattedPrice": "HK$ 238",
-          "cnyPrice": 202.89,
+          "cnyPrice": 202.62,
           "cnyRank": 10
         },
         "12TB": {
           "price": 468,
           "formattedPrice": "HK$ 468",
-          "cnyPrice": 398.96,
-          "cnyRank": 7
+          "cnyPrice": 398.43,
+          "cnyRank": 8
         }
       },
       "marketId": "hk",
@@ -4977,31 +4977,31 @@
         "50GB": {
           "price": 75,
           "formattedPrice": "Rs 75",
-          "cnyPrice": 5.35,
+          "cnyPrice": 5.34,
           "cnyRank": 3
         },
         "200GB": {
           "price": 219,
           "formattedPrice": "Rs 219",
-          "cnyPrice": 15.63,
+          "cnyPrice": 15.59,
           "cnyRank": 2
         },
         "2TB": {
           "price": 749,
           "formattedPrice": "Rs 749",
-          "cnyPrice": 53.45,
+          "cnyPrice": 53.32,
           "cnyRank": 2
         },
         "6TB": {
           "price": 2999,
           "formattedPrice": "Rs 2999",
-          "cnyPrice": 214.03,
+          "cnyPrice": 213.5,
           "cnyRank": 14
         },
         "12TB": {
           "price": 5900,
           "formattedPrice": "Rs 5900",
-          "cnyPrice": 421.07,
+          "cnyPrice": 420.03,
           "cnyRank": 12
         }
       },
@@ -5016,31 +5016,31 @@
         "50GB": {
           "price": 15000,
           "formattedPrice": "Rp 15000",
-          "cnyPrice": 5.43,
+          "cnyPrice": 5.41,
           "cnyRank": 4
         },
         "200GB": {
           "price": 59000,
           "formattedPrice": "Rp 59000",
-          "cnyPrice": 21.34,
+          "cnyPrice": 21.29,
           "cnyRank": 19
         },
         "2TB": {
           "price": 199000,
           "formattedPrice": "Rp 199000",
-          "cnyPrice": 71.99,
-          "cnyRank": 20
+          "cnyPrice": 71.81,
+          "cnyRank": 21
         },
         "6TB": {
           "price": 599000,
           "formattedPrice": "Rp 599000",
-          "cnyPrice": 216.7,
+          "cnyPrice": 216.15,
           "cnyRank": 19
         },
         "12TB": {
           "price": 1199000,
           "formattedPrice": "Rp 1199000",
-          "cnyPrice": 433.77,
+          "cnyPrice": 432.67,
           "cnyRank": 20
         }
       },
@@ -5055,31 +5055,31 @@
         "50GB": {
           "price": 180,
           "formattedPrice": "¥180",
-          "cnyPrice": 7.39,
+          "cnyPrice": 7.4,
           "cnyRank": 32
         },
         "200GB": {
           "price": 540,
           "formattedPrice": "¥540",
-          "cnyPrice": 22.18,
+          "cnyPrice": 22.19,
           "cnyRank": 28
         },
         "2TB": {
           "price": 1800,
           "formattedPrice": "¥1800",
-          "cnyPrice": 73.94,
+          "cnyPrice": 73.96,
           "cnyRank": 28
         },
         "6TB": {
           "price": 5500,
           "formattedPrice": "¥5500",
-          "cnyPrice": 225.92,
+          "cnyPrice": 226,
           "cnyRank": 29
         },
         "12TB": {
           "price": 11000,
           "formattedPrice": "¥11000",
-          "cnyPrice": 451.84,
+          "cnyPrice": 452,
           "cnyRank": 29
         }
       },
@@ -5100,25 +5100,25 @@
         "200GB": {
           "price": 1490,
           "formattedPrice": "₸1490",
-          "cnyPrice": 21.99,
+          "cnyPrice": 21.98,
           "cnyRank": 26
         },
         "2TB": {
           "price": 4990,
           "formattedPrice": "₸4990",
-          "cnyPrice": 73.63,
+          "cnyPrice": 73.61,
           "cnyRank": 27
         },
         "6TB": {
           "price": 14990,
           "formattedPrice": "₸14990",
-          "cnyPrice": 221.18,
+          "cnyPrice": 221.12,
           "cnyRank": 26
         },
         "12TB": {
           "price": 29990,
           "formattedPrice": "₸29990",
-          "cnyPrice": 442.51,
+          "cnyPrice": 442.39,
           "cnyRank": 26
         }
       },
@@ -5133,31 +5133,31 @@
         "50GB": {
           "price": 0.99,
           "formattedPrice": "$0.99",
-          "cnyPrice": 6.62,
-          "cnyRank": 20
+          "cnyPrice": 6.61,
+          "cnyRank": 21
         },
         "200GB": {
           "price": 2.99,
           "formattedPrice": "$2.99",
-          "cnyPrice": 19.98,
+          "cnyPrice": 19.96,
           "cnyRank": 12
         },
         "2TB": {
           "price": 10.99,
           "formattedPrice": "$10.99",
-          "cnyPrice": 73.44,
+          "cnyPrice": 73.36,
           "cnyRank": 26
         },
         "6TB": {
           "price": 32.99,
           "formattedPrice": "$32.99",
-          "cnyPrice": 220.45,
-          "cnyRank": 23
+          "cnyPrice": 220.22,
+          "cnyRank": 24
         },
         "12TB": {
           "price": 64.99,
           "formattedPrice": "$64.99",
-          "cnyPrice": 434.28,
+          "cnyPrice": 433.83,
           "cnyRank": 21
         }
       },
@@ -5172,31 +5172,31 @@
         "50GB": {
           "price": 0.99,
           "formattedPrice": "$0.99",
-          "cnyPrice": 6.62,
-          "cnyRank": 20
+          "cnyPrice": 6.61,
+          "cnyRank": 21
         },
         "200GB": {
           "price": 3.29,
           "formattedPrice": "$3.29",
-          "cnyPrice": 21.98,
+          "cnyPrice": 21.96,
           "cnyRank": 25
         },
         "2TB": {
           "price": 10.99,
           "formattedPrice": "$10.99",
-          "cnyPrice": 73.44,
+          "cnyPrice": 73.36,
           "cnyRank": 26
         },
         "6TB": {
           "price": 32.99,
           "formattedPrice": "$32.99",
-          "cnyPrice": 220.45,
-          "cnyRank": 23
+          "cnyPrice": 220.22,
+          "cnyRank": 24
         },
         "12TB": {
           "price": 64.99,
           "formattedPrice": "$64.99",
-          "cnyPrice": 434.28,
+          "cnyPrice": 433.83,
           "cnyRank": 21
         }
       },
@@ -5211,31 +5211,31 @@
         "50GB": {
           "price": 0.99,
           "formattedPrice": "$0.99",
-          "cnyPrice": 6.62,
-          "cnyRank": 20
+          "cnyPrice": 6.61,
+          "cnyRank": 21
         },
         "200GB": {
           "price": 2.99,
           "formattedPrice": "$2.99",
-          "cnyPrice": 19.98,
+          "cnyPrice": 19.96,
           "cnyRank": 12
         },
         "2TB": {
           "price": 9.99,
           "formattedPrice": "$9.99",
-          "cnyPrice": 66.76,
+          "cnyPrice": 66.69,
           "cnyRank": 10
         },
         "6TB": {
           "price": 29.99,
           "formattedPrice": "$29.99",
-          "cnyPrice": 200.4,
+          "cnyPrice": 200.2,
           "cnyRank": 8
         },
         "12TB": {
           "price": 59.99,
           "formattedPrice": "$59.99",
-          "cnyPrice": 400.87,
+          "cnyPrice": 400.46,
           "cnyRank": 9
         }
       },
@@ -5250,31 +5250,31 @@
         "50GB": {
           "price": 3.9,
           "formattedPrice": "RM3.90",
-          "cnyPrice": 6.27,
-          "cnyRank": 15
+          "cnyPrice": 6.25,
+          "cnyRank": 14
         },
         "200GB": {
           "price": 11.9,
           "formattedPrice": "RM11.90",
-          "cnyPrice": 19.12,
+          "cnyPrice": 19.06,
           "cnyRank": 6
         },
         "2TB": {
           "price": 44.9,
           "formattedPrice": "RM44.90",
-          "cnyPrice": 72.14,
-          "cnyRank": 21
+          "cnyPrice": 71.93,
+          "cnyRank": 22
         },
         "6TB": {
           "price": 129.9,
           "formattedPrice": "RM129.90",
-          "cnyPrice": 208.7,
+          "cnyPrice": 208.1,
           "cnyRank": 12
         },
         "12TB": {
           "price": 269.9,
           "formattedPrice": "RM269.90",
-          "cnyPrice": 433.63,
+          "cnyPrice": 432.37,
           "cnyRank": 19
         }
       },
@@ -5289,31 +5289,31 @@
         "50GB": {
           "price": 0.99,
           "formattedPrice": "$0.99",
-          "cnyPrice": 6.62,
-          "cnyRank": 20
+          "cnyPrice": 6.61,
+          "cnyRank": 21
         },
         "200GB": {
           "price": 2.99,
           "formattedPrice": "$2.99",
-          "cnyPrice": 19.98,
+          "cnyPrice": 19.96,
           "cnyRank": 12
         },
         "2TB": {
           "price": 9.99,
           "formattedPrice": "$9.99",
-          "cnyPrice": 66.76,
+          "cnyPrice": 66.69,
           "cnyRank": 10
         },
         "6TB": {
           "price": 29.99,
           "formattedPrice": "$29.99",
-          "cnyPrice": 200.4,
+          "cnyPrice": 200.2,
           "cnyRank": 8
         },
         "12TB": {
           "price": 59.99,
           "formattedPrice": "$59.99",
-          "cnyPrice": 400.87,
+          "cnyPrice": 400.46,
           "cnyRank": 9
         }
       },
@@ -5328,31 +5328,31 @@
         "50GB": {
           "price": 0.99,
           "formattedPrice": "$0.99",
-          "cnyPrice": 6.62,
-          "cnyRank": 20
+          "cnyPrice": 6.61,
+          "cnyRank": 21
         },
         "200GB": {
           "price": 2.99,
           "formattedPrice": "$2.99",
-          "cnyPrice": 19.98,
+          "cnyPrice": 19.96,
           "cnyRank": 12
         },
         "2TB": {
           "price": 9.99,
           "formattedPrice": "$9.99",
-          "cnyPrice": 66.76,
+          "cnyPrice": 66.69,
           "cnyRank": 10
         },
         "6TB": {
           "price": 29.99,
           "formattedPrice": "$29.99",
-          "cnyPrice": 200.4,
+          "cnyPrice": 200.2,
           "cnyRank": 8
         },
         "12TB": {
           "price": 59.99,
           "formattedPrice": "$59.99",
-          "cnyPrice": 400.87,
+          "cnyPrice": 400.46,
           "cnyRank": 9
         }
       },
@@ -5367,31 +5367,31 @@
         "50GB": {
           "price": 0.99,
           "formattedPrice": "$0.99",
-          "cnyPrice": 6.62,
-          "cnyRank": 20
+          "cnyPrice": 6.61,
+          "cnyRank": 21
         },
         "200GB": {
           "price": 2.99,
           "formattedPrice": "$2.99",
-          "cnyPrice": 19.98,
+          "cnyPrice": 19.96,
           "cnyRank": 12
         },
         "2TB": {
           "price": 9.99,
           "formattedPrice": "$9.99",
-          "cnyPrice": 66.76,
+          "cnyPrice": 66.69,
           "cnyRank": 10
         },
         "6TB": {
           "price": 29.99,
           "formattedPrice": "$29.99",
-          "cnyPrice": 200.4,
+          "cnyPrice": 200.2,
           "cnyRank": 8
         },
         "12TB": {
           "price": 59.99,
           "formattedPrice": "$59.99",
-          "cnyPrice": 400.87,
+          "cnyPrice": 400.46,
           "cnyRank": 9
         }
       },
@@ -5406,31 +5406,31 @@
         "50GB": {
           "price": 0.99,
           "formattedPrice": "$0.99",
-          "cnyPrice": 6.62,
-          "cnyRank": 20
+          "cnyPrice": 6.61,
+          "cnyRank": 21
         },
         "200GB": {
           "price": 2.99,
           "formattedPrice": "$2.99",
-          "cnyPrice": 19.98,
+          "cnyPrice": 19.96,
           "cnyRank": 12
         },
         "2TB": {
           "price": 9.99,
           "formattedPrice": "$9.99",
-          "cnyPrice": 66.76,
+          "cnyPrice": 66.69,
           "cnyRank": 10
         },
         "6TB": {
           "price": 29.99,
           "formattedPrice": "$29.99",
-          "cnyPrice": 200.4,
+          "cnyPrice": 200.2,
           "cnyRank": 8
         },
         "12TB": {
           "price": 59.99,
           "formattedPrice": "$59.99",
-          "cnyPrice": 400.87,
+          "cnyPrice": 400.46,
           "cnyRank": 9
         }
       },
@@ -5445,31 +5445,31 @@
         "50GB": {
           "price": 0.99,
           "formattedPrice": "$0.99",
-          "cnyPrice": 6.62,
-          "cnyRank": 20
+          "cnyPrice": 6.61,
+          "cnyRank": 21
         },
         "200GB": {
           "price": 2.99,
           "formattedPrice": "$2.99",
-          "cnyPrice": 19.98,
+          "cnyPrice": 19.96,
           "cnyRank": 12
         },
         "2TB": {
           "price": 9.99,
           "formattedPrice": "$9.99",
-          "cnyPrice": 66.76,
+          "cnyPrice": 66.69,
           "cnyRank": 10
         },
         "6TB": {
           "price": 29.99,
           "formattedPrice": "$29.99",
-          "cnyPrice": 200.4,
+          "cnyPrice": 200.2,
           "cnyRank": 8
         },
         "12TB": {
           "price": 59.99,
           "formattedPrice": "$59.99",
-          "cnyPrice": 400.87,
+          "cnyPrice": 400.46,
           "cnyRank": 9
         }
       },
@@ -5484,32 +5484,32 @@
         "50GB": {
           "price": 0.99,
           "formattedPrice": "$0.99",
-          "cnyPrice": 6.62,
-          "cnyRank": 20
+          "cnyPrice": 6.61,
+          "cnyRank": 21
         },
         "200GB": {
           "price": 3.49,
           "formattedPrice": "$3.49",
-          "cnyPrice": 23.32,
+          "cnyPrice": 23.3,
           "cnyRank": 35
         },
         "2TB": {
           "price": 11.99,
           "formattedPrice": "$11.99",
-          "cnyPrice": 80.12,
-          "cnyRank": 36
+          "cnyPrice": 80.04,
+          "cnyRank": 38
         },
         "6TB": {
           "price": 34.99,
           "formattedPrice": "$34.99",
-          "cnyPrice": 233.81,
+          "cnyPrice": 233.57,
           "cnyRank": 34
         },
         "12TB": {
           "price": 69.99,
           "formattedPrice": "$69.99",
-          "cnyPrice": 467.69,
-          "cnyRank": 32
+          "cnyPrice": 467.21,
+          "cnyRank": 33
         }
       },
       "marketId": "np",
@@ -5523,31 +5523,31 @@
         "50GB": {
           "price": 1.99,
           "formattedPrice": "$1.99",
-          "cnyPrice": 7.14,
+          "cnyPrice": 7.11,
           "cnyRank": 28
         },
         "200GB": {
           "price": 5.99,
           "formattedPrice": "$5.99",
-          "cnyPrice": 21.48,
-          "cnyRank": 20
+          "cnyPrice": 21.4,
+          "cnyRank": 21
         },
         "2TB": {
           "price": 19.99,
           "formattedPrice": "$19.99",
-          "cnyPrice": 71.68,
-          "cnyRank": 18
+          "cnyPrice": 71.41,
+          "cnyRank": 17
         },
         "6TB": {
           "price": 59.99,
           "formattedPrice": "$59.99",
-          "cnyPrice": 215.1,
-          "cnyRank": 17
+          "cnyPrice": 214.31,
+          "cnyRank": 16
         },
         "12TB": {
           "price": 119.99,
           "formattedPrice": "$119.99",
-          "cnyPrice": 430.24,
+          "cnyPrice": 428.65,
           "cnyRank": 16
         }
       },
@@ -5568,25 +5568,25 @@
         "200GB": {
           "price": 800,
           "formattedPrice": "Rs800",
-          "cnyPrice": 19.34,
+          "cnyPrice": 19.32,
           "cnyRank": 7
         },
         "2TB": {
           "price": 2500,
           "formattedPrice": "Rs2500",
-          "cnyPrice": 60.42,
+          "cnyPrice": 60.36,
           "cnyRank": 5
         },
         "6TB": {
           "price": 8900,
           "formattedPrice": "Rs8900",
-          "cnyPrice": 215.1,
-          "cnyRank": 16
+          "cnyPrice": 214.89,
+          "cnyRank": 18
         },
         "12TB": {
           "price": 17900,
           "formattedPrice": "Rs17900",
-          "cnyPrice": 432.62,
+          "cnyPrice": 432.19,
           "cnyRank": 18
         }
       },
@@ -5601,31 +5601,31 @@
         "50GB": {
           "price": 0.99,
           "formattedPrice": "$0.99",
-          "cnyPrice": 6.62,
-          "cnyRank": 20
+          "cnyPrice": 6.61,
+          "cnyRank": 21
         },
         "200GB": {
           "price": 2.99,
           "formattedPrice": "$2.99",
-          "cnyPrice": 19.98,
+          "cnyPrice": 19.96,
           "cnyRank": 12
         },
         "2TB": {
           "price": 9.99,
           "formattedPrice": "$9.99",
-          "cnyPrice": 66.76,
+          "cnyPrice": 66.69,
           "cnyRank": 10
         },
         "6TB": {
           "price": 29.99,
           "formattedPrice": "$29.99",
-          "cnyPrice": 200.4,
+          "cnyPrice": 200.2,
           "cnyRank": 8
         },
         "12TB": {
           "price": 59.99,
           "formattedPrice": "$59.99",
-          "cnyPrice": 400.87,
+          "cnyPrice": 400.46,
           "cnyRank": 9
         }
       },
@@ -5640,31 +5640,31 @@
         "50GB": {
           "price": 0.99,
           "formattedPrice": "$0.99",
-          "cnyPrice": 6.62,
-          "cnyRank": 20
+          "cnyPrice": 6.61,
+          "cnyRank": 21
         },
         "200GB": {
           "price": 2.99,
           "formattedPrice": "$2.99",
-          "cnyPrice": 19.98,
+          "cnyPrice": 19.96,
           "cnyRank": 12
         },
         "2TB": {
           "price": 9.99,
           "formattedPrice": "$9.99",
-          "cnyPrice": 66.76,
+          "cnyPrice": 66.69,
           "cnyRank": 10
         },
         "6TB": {
           "price": 29.99,
           "formattedPrice": "$29.99",
-          "cnyPrice": 200.4,
+          "cnyPrice": 200.2,
           "cnyRank": 8
         },
         "12TB": {
           "price": 59.99,
           "formattedPrice": "$59.99",
-          "cnyPrice": 400.87,
+          "cnyPrice": 400.46,
           "cnyRank": 9
         }
       },
@@ -5679,31 +5679,31 @@
         "50GB": {
           "price": 59,
           "formattedPrice": "₱59",
-          "cnyPrice": 6.13,
+          "cnyPrice": 6.12,
           "cnyRank": 12
         },
         "200GB": {
           "price": 199,
           "formattedPrice": "₱199",
-          "cnyPrice": 20.67,
+          "cnyPrice": 20.65,
           "cnyRank": 15
         },
         "2TB": {
           "price": 699,
           "formattedPrice": "₱699",
-          "cnyPrice": 72.61,
+          "cnyPrice": 72.55,
           "cnyRank": 24
         },
         "6TB": {
           "price": 1990,
           "formattedPrice": "₱1990",
-          "cnyPrice": 206.71,
+          "cnyPrice": 206.54,
           "cnyRank": 11
         },
         "12TB": {
           "price": 3990,
           "formattedPrice": "₱3990",
-          "cnyPrice": 414.46,
+          "cnyPrice": 414.12,
           "cnyRank": 11
         }
       },
@@ -5718,31 +5718,31 @@
         "50GB": {
           "price": 1100,
           "formattedPrice": "₩1100",
-          "cnyPrice": 5.52,
+          "cnyPrice": 5.5,
           "cnyRank": 5
         },
         "200GB": {
           "price": 4400,
           "formattedPrice": "₩4400",
-          "cnyPrice": 22.08,
+          "cnyPrice": 22.02,
           "cnyRank": 27
         },
         "2TB": {
           "price": 14000,
           "formattedPrice": "₩14000",
-          "cnyPrice": 70.27,
+          "cnyPrice": 70.06,
           "cnyRank": 13
         },
         "6TB": {
           "price": 44000,
           "formattedPrice": "₩44000",
-          "cnyPrice": 220.84,
-          "cnyRank": 24
+          "cnyPrice": 220.2,
+          "cnyRank": 23
         },
         "12TB": {
           "price": 88000,
           "formattedPrice": "₩88000",
-          "cnyPrice": 441.68,
+          "cnyPrice": 440.39,
           "cnyRank": 25
         }
       },
@@ -5757,32 +5757,32 @@
         "50GB": {
           "price": 1.48,
           "formattedPrice": "S$ 1.48",
-          "cnyPrice": 7.61,
+          "cnyPrice": 7.59,
           "cnyRank": 35
         },
         "200GB": {
           "price": 3.98,
           "formattedPrice": "S$ 3.98",
-          "cnyPrice": 20.45,
+          "cnyPrice": 20.4,
           "cnyRank": 14
         },
         "2TB": {
           "price": 13.98,
           "formattedPrice": "S$ 13.98",
-          "cnyPrice": 71.84,
-          "cnyRank": 19
+          "cnyPrice": 71.66,
+          "cnyRank": 20
         },
         "6TB": {
           "price": 42.98,
           "formattedPrice": "S$ 42.98",
-          "cnyPrice": 220.86,
+          "cnyPrice": 220.33,
           "cnyRank": 25
         },
         "12TB": {
           "price": 84.98,
           "formattedPrice": "S$ 84.98",
-          "cnyPrice": 436.68,
-          "cnyRank": 23
+          "cnyPrice": 435.63,
+          "cnyRank": 22
         }
       },
       "marketId": "sg",
@@ -5796,31 +5796,31 @@
         "50GB": {
           "price": 0.99,
           "formattedPrice": "$0.99",
-          "cnyPrice": 6.62,
-          "cnyRank": 20
+          "cnyPrice": 6.61,
+          "cnyRank": 21
         },
         "200GB": {
           "price": 2.99,
           "formattedPrice": "$2.99",
-          "cnyPrice": 19.98,
+          "cnyPrice": 19.96,
           "cnyRank": 12
         },
         "2TB": {
           "price": 9.99,
           "formattedPrice": "$9.99",
-          "cnyPrice": 66.76,
+          "cnyPrice": 66.69,
           "cnyRank": 10
         },
         "6TB": {
           "price": 29.99,
           "formattedPrice": "$29.99",
-          "cnyPrice": 200.4,
+          "cnyPrice": 200.2,
           "cnyRank": 8
         },
         "12TB": {
           "price": 59.99,
           "formattedPrice": "$59.99",
-          "cnyPrice": 400.87,
+          "cnyPrice": 400.46,
           "cnyRank": 9
         }
       },
@@ -5835,31 +5835,31 @@
         "50GB": {
           "price": 0.99,
           "formattedPrice": "$0.99",
-          "cnyPrice": 6.62,
-          "cnyRank": 20
+          "cnyPrice": 6.61,
+          "cnyRank": 21
         },
         "200GB": {
           "price": 2.99,
           "formattedPrice": "$2.99",
-          "cnyPrice": 19.98,
+          "cnyPrice": 19.96,
           "cnyRank": 12
         },
         "2TB": {
           "price": 9.99,
           "formattedPrice": "$9.99",
-          "cnyPrice": 66.76,
+          "cnyPrice": 66.69,
           "cnyRank": 10
         },
         "6TB": {
           "price": 29.99,
           "formattedPrice": "$29.99",
-          "cnyPrice": 200.4,
+          "cnyPrice": 200.2,
           "cnyRank": 8
         },
         "12TB": {
           "price": 59.99,
           "formattedPrice": "$59.99",
-          "cnyPrice": 400.87,
+          "cnyPrice": 400.46,
           "cnyRank": 9
         }
       },
@@ -5874,31 +5874,31 @@
         "50GB": {
           "price": 30,
           "formattedPrice": "NT$ 30",
-          "cnyPrice": 6.07,
+          "cnyPrice": 6.05,
           "cnyRank": 11
         },
         "200GB": {
           "price": 90,
           "formattedPrice": "NT$ 90",
-          "cnyPrice": 18.2,
+          "cnyPrice": 18.14,
           "cnyRank": 4
         },
         "2TB": {
           "price": 300,
           "formattedPrice": "NT$ 300",
-          "cnyPrice": 60.65,
+          "cnyPrice": 60.48,
           "cnyRank": 6
         },
         "6TB": {
           "price": 900,
           "formattedPrice": "NT$ 900",
-          "cnyPrice": 181.95,
+          "cnyPrice": 181.44,
           "cnyRank": 2
         },
         "12TB": {
           "price": 1790,
           "formattedPrice": "NT$ 1790",
-          "cnyPrice": 361.88,
+          "cnyPrice": 360.87,
           "cnyRank": 3
         }
       },
@@ -5913,31 +5913,31 @@
         "50GB": {
           "price": 0.99,
           "formattedPrice": "$0.99",
-          "cnyPrice": 6.62,
-          "cnyRank": 20
+          "cnyPrice": 6.61,
+          "cnyRank": 21
         },
         "200GB": {
           "price": 2.99,
           "formattedPrice": "$2.99",
-          "cnyPrice": 19.98,
+          "cnyPrice": 19.96,
           "cnyRank": 12
         },
         "2TB": {
           "price": 10.99,
           "formattedPrice": "$10.99",
-          "cnyPrice": 73.44,
+          "cnyPrice": 73.36,
           "cnyRank": 26
         },
         "6TB": {
           "price": 32.99,
           "formattedPrice": "$32.99",
-          "cnyPrice": 220.45,
-          "cnyRank": 23
+          "cnyPrice": 220.22,
+          "cnyRank": 24
         },
         "12TB": {
           "price": 64.99,
           "formattedPrice": "$64.99",
-          "cnyPrice": 434.28,
+          "cnyPrice": 433.83,
           "cnyRank": 21
         }
       },
@@ -5952,31 +5952,31 @@
         "50GB": {
           "price": 35,
           "formattedPrice": "฿35",
-          "cnyPrice": 6.88,
+          "cnyPrice": 6.87,
           "cnyRank": 24
         },
         "200GB": {
           "price": 99,
           "formattedPrice": "฿99",
-          "cnyPrice": 19.46,
-          "cnyRank": 8
+          "cnyPrice": 19.44,
+          "cnyRank": 9
         },
         "2TB": {
           "price": 399,
           "formattedPrice": "฿399",
-          "cnyPrice": 78.45,
+          "cnyPrice": 78.36,
           "cnyRank": 34
         },
         "6TB": {
           "price": 1190,
           "formattedPrice": "฿1190",
-          "cnyPrice": 233.97,
+          "cnyPrice": 233.7,
           "cnyRank": 35
         },
         "12TB": {
           "price": 2390,
           "formattedPrice": "฿2390",
-          "cnyPrice": 469.9,
+          "cnyPrice": 469.36,
           "cnyRank": 34
         }
       },
@@ -5991,31 +5991,31 @@
         "50GB": {
           "price": 0.99,
           "formattedPrice": "$0.99",
-          "cnyPrice": 6.62,
-          "cnyRank": 20
+          "cnyPrice": 6.61,
+          "cnyRank": 21
         },
         "200GB": {
           "price": 2.99,
           "formattedPrice": "$2.99",
-          "cnyPrice": 19.98,
+          "cnyPrice": 19.96,
           "cnyRank": 12
         },
         "2TB": {
           "price": 9.99,
           "formattedPrice": "$9.99",
-          "cnyPrice": 66.76,
+          "cnyPrice": 66.69,
           "cnyRank": 10
         },
         "6TB": {
           "price": 29.99,
           "formattedPrice": "$29.99",
-          "cnyPrice": 200.4,
+          "cnyPrice": 200.2,
           "cnyRank": 8
         },
         "12TB": {
           "price": 59.99,
           "formattedPrice": "$59.99",
-          "cnyPrice": 400.87,
+          "cnyPrice": 400.46,
           "cnyRank": 9
         }
       },
@@ -6030,31 +6030,31 @@
         "50GB": {
           "price": 0.99,
           "formattedPrice": "$0.99",
-          "cnyPrice": 6.62,
-          "cnyRank": 20
+          "cnyPrice": 6.61,
+          "cnyRank": 21
         },
         "200GB": {
           "price": 2.99,
           "formattedPrice": "$2.99",
-          "cnyPrice": 19.98,
+          "cnyPrice": 19.96,
           "cnyRank": 12
         },
         "2TB": {
           "price": 9.99,
           "formattedPrice": "$9.99",
-          "cnyPrice": 66.76,
+          "cnyPrice": 66.69,
           "cnyRank": 10
         },
         "6TB": {
           "price": 29.99,
           "formattedPrice": "$29.99",
-          "cnyPrice": 200.4,
+          "cnyPrice": 200.2,
           "cnyRank": 8
         },
         "12TB": {
           "price": 59.99,
           "formattedPrice": "$59.99",
-          "cnyPrice": 400.87,
+          "cnyPrice": 400.46,
           "cnyRank": 9
         }
       },
@@ -6069,31 +6069,31 @@
         "50GB": {
           "price": 0.99,
           "formattedPrice": "$0.99",
-          "cnyPrice": 6.62,
-          "cnyRank": 20
+          "cnyPrice": 6.61,
+          "cnyRank": 21
         },
         "200GB": {
           "price": 2.99,
           "formattedPrice": "$2.99",
-          "cnyPrice": 19.98,
+          "cnyPrice": 19.96,
           "cnyRank": 12
         },
         "2TB": {
           "price": 10.99,
           "formattedPrice": "$10.99",
-          "cnyPrice": 73.44,
+          "cnyPrice": 73.36,
           "cnyRank": 26
         },
         "6TB": {
           "price": 32.99,
           "formattedPrice": "$32.99",
-          "cnyPrice": 220.45,
-          "cnyRank": 23
+          "cnyPrice": 220.22,
+          "cnyRank": 24
         },
         "12TB": {
           "price": 64.99,
           "formattedPrice": "$64.99",
-          "cnyPrice": 434.28,
+          "cnyPrice": 433.83,
           "cnyRank": 21
         }
       },
@@ -6108,31 +6108,31 @@
         "50GB": {
           "price": 0.99,
           "formattedPrice": "$0.99",
-          "cnyPrice": 6.62,
-          "cnyRank": 20
+          "cnyPrice": 6.61,
+          "cnyRank": 21
         },
         "200GB": {
           "price": 2.99,
           "formattedPrice": "$2.99",
-          "cnyPrice": 19.98,
+          "cnyPrice": 19.96,
           "cnyRank": 12
         },
         "2TB": {
           "price": 9.99,
           "formattedPrice": "$9.99",
-          "cnyPrice": 66.76,
+          "cnyPrice": 66.69,
           "cnyRank": 10
         },
         "6TB": {
           "price": 29.99,
           "formattedPrice": "$29.99",
-          "cnyPrice": 200.4,
+          "cnyPrice": 200.2,
           "cnyRank": 8
         },
         "12TB": {
           "price": 59.99,
           "formattedPrice": "$59.99",
-          "cnyPrice": 400.87,
+          "cnyPrice": 400.46,
           "cnyRank": 9
         }
       },
@@ -6147,31 +6147,31 @@
         "50GB": {
           "price": 25000,
           "formattedPrice": "₫25000",
-          "cnyPrice": 6.44,
+          "cnyPrice": 6.43,
           "cnyRank": 16
         },
         "200GB": {
           "price": 89000,
           "formattedPrice": "₫89000",
-          "cnyPrice": 22.91,
-          "cnyRank": 31
+          "cnyPrice": 22.9,
+          "cnyRank": 32
         },
         "2TB": {
           "price": 299000,
           "formattedPrice": "₫299000",
-          "cnyPrice": 76.98,
-          "cnyRank": 32
+          "cnyPrice": 76.92,
+          "cnyRank": 33
         },
         "6TB": {
           "price": 899000,
           "formattedPrice": "₫899000",
-          "cnyPrice": 231.46,
+          "cnyPrice": 231.28,
           "cnyRank": 32
         },
         "12TB": {
           "price": 1799000,
           "formattedPrice": "₫1799000",
-          "cnyPrice": 463.17,
+          "cnyPrice": 462.82,
           "cnyRank": 31
         }
       },
