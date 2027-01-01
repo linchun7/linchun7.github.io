@@ -3,7 +3,7 @@
   "channel": "ios-app-store",
   "billing_period": "not_disclosed",
   "purchase_eligibility": "not_verified",
-  "generated_at": "2027-01-01T01:06:30Z",
+  "generated_at": "2027-01-01T08:10:39Z",
   "markets": [
     {
       "code": "us",
@@ -66,7 +66,7 @@
           ]
         }
       ],
-      "last_checked_at": "2027-01-01T01:06:30Z",
+      "last_checked_at": "2027-01-01T08:10:39Z",
       "currency": "USD",
       "unclassified_labels": [
         "100 Credits",
@@ -74,10 +74,10 @@
         "2500 Credits",
         "500 Credits"
       ],
-      "source_sha256": "d7b79a98d54657a6523aa2d0f8992fb1b2b0c024ba454c8a70a4a7363d0b464d",
+      "source_sha256": "e846cd18583c06e0e54ee9116f8ba6181be7fec6f6c3daf76eba55aa1e6b434f",
       "fingerprint": "e23b43a341fcd1de008d8e849f917a50debc3a1d3cfd4973f6e7b26988cc109f",
       "status": "verified",
-      "last_verified_at": "2027-01-01T01:06:30Z",
+      "last_verified_at": "2027-01-01T08:10:39Z",
       "history_baseline": {
         "at": "2026-09-24T02:13:15Z",
         "snapshot": {
@@ -173,7 +173,7 @@
           ]
         }
       ],
-      "last_checked_at": "2027-01-01T01:06:30Z",
+      "last_checked_at": "2027-01-01T08:10:39Z",
       "currency": "GBP",
       "unclassified_labels": [
         "100 Credits",
@@ -181,10 +181,10 @@
         "1250 Credits",
         "500 Credits"
       ],
-      "source_sha256": "b946cb4bb69429dc49767f52d52c36f6115aa4a2247d117dbe0202ca70ccd2cc",
+      "source_sha256": "36f9dc01c79292e75d43389f4a5d450d530fabb0d442782447ab98e83a642c27",
       "fingerprint": "5e006f799506322c8a283d60971ebeeec0592487bab7c2110394ef7494ea540e",
       "status": "verified",
-      "last_verified_at": "2027-01-01T01:06:30Z",
+      "last_verified_at": "2027-01-01T08:10:39Z",
       "history_baseline": {
         "at": "2026-09-24T02:13:15Z",
         "snapshot": {
@@ -280,7 +280,7 @@
           ]
         }
       ],
-      "last_checked_at": "2027-01-01T01:06:30Z",
+      "last_checked_at": "2027-01-01T08:10:39Z",
       "currency": "CAD",
       "unclassified_labels": [
         "100 Credits",
@@ -393,7 +393,7 @@
           ]
         }
       ],
-      "last_checked_at": "2027-01-01T01:06:30Z",
+      "last_checked_at": "2027-01-01T08:10:39Z",
       "currency": "AUD",
       "unclassified_labels": [
         "100 Credits",
@@ -401,10 +401,10 @@
         "2500 Credits",
         "500 Credits"
       ],
-      "source_sha256": "19682c76c96501fab0f007c85ca225569a8d59b1ac5ddb2048aa99713b0b36c8",
+      "source_sha256": "cf53cce60dc8b7b0aede8834b406a5a163526f0029cb52d5b8e5ccb943661171",
       "fingerprint": "2fd9616bbdcfb03d4bf4ea294c02fe2aff90483fbda55a7674231f007bdf85c1",
       "status": "verified",
-      "last_verified_at": "2027-01-01T01:06:30Z",
+      "last_verified_at": "2027-01-01T08:10:39Z",
       "history_baseline": {
         "at": "2026-09-24T02:13:15Z",
         "snapshot": {
@@ -500,7 +500,7 @@
           ]
         }
       ],
-      "last_checked_at": "2027-01-01T01:06:30Z",
+      "last_checked_at": "2027-01-01T08:10:39Z",
       "currency": "NZD",
       "unclassified_labels": [
         "100 Credits",
@@ -508,10 +508,10 @@
         "1250 Credits",
         "500 Credits"
       ],
-      "source_sha256": "c1a1432730d7fd25f8f08f290d2715288945894198c6c5054bbc5c7a7922721f",
+      "source_sha256": "2824f703b33321345bb9c1a15b87c9b9ef76d46514f098bfb8070b66c5509bfe",
       "fingerprint": "56029c95a94f68ad259b327ebe0d92750b3d5abc90b6ba8381663745aa235e5d",
       "status": "verified",
-      "last_verified_at": "2027-01-01T01:06:30Z",
+      "last_verified_at": "2027-01-01T08:10:39Z",
       "history_baseline": {
         "at": "2026-09-24T02:13:15Z",
         "snapshot": {
@@ -607,13 +607,13 @@
           ]
         }
       ],
-      "last_checked_at": "2027-01-01T01:06:30Z",
+      "last_checked_at": "2027-01-01T08:10:39Z",
       "currency": "JPY",
       "unclassified_labels": [],
-      "source_sha256": "4817c8fe5bd6b59adaafb5ce448b788861052180916f8661e244bef5563ec06c",
+      "source_sha256": "a8495dd4582e6f44a37c719687abcd060bd764bcca0102abd4718d623a323e8b",
       "fingerprint": "5c6f7179031cad0a2c03216bfa6840ca4298c4d855be4862d2640cf5681d9403",
       "status": "verified",
-      "last_verified_at": "2027-01-01T01:06:30Z",
+      "last_verified_at": "2027-01-01T08:10:39Z",
       "history_baseline": {
         "at": "2026-09-24T02:13:15Z",
         "snapshot": {
@@ -709,7 +709,7 @@
           ]
         }
       ],
-      "last_checked_at": "2027-01-01T01:06:30Z",
+      "last_checked_at": "2027-01-01T08:10:39Z",
       "currency": "KRW",
       "unclassified_labels": [
         "100 Credits",
@@ -717,10 +717,10 @@
         "1250 Credits",
         "500 Credits"
       ],
-      "source_sha256": "8f9c78c1e30be7f73ad5c57b7c998ebb0c7bebea6a8342cdf95ef38b5fe0052a",
+      "source_sha256": "c60af0c217310e0c9584705570f3445d22b3e247fe739c7e4526c5e1963f5319",
       "fingerprint": "75d836479cf98578e088580a66714a01f38341951af3fdd2d8dd6f683a0de36c",
       "status": "verified",
-      "last_verified_at": "2027-01-01T01:06:30Z",
+      "last_verified_at": "2027-01-01T08:10:39Z",
       "history_baseline": {
         "at": "2026-09-24T02:13:15Z",
         "snapshot": {
@@ -806,7 +806,7 @@
           ]
         }
       ],
-      "last_checked_at": "2027-01-01T01:06:30Z",
+      "last_checked_at": "2027-01-01T08:10:39Z",
       "currency": "TWD",
       "unclassified_labels": [
         "100 Credits",
@@ -853,10 +853,10 @@
         }
       },
       "pending": {
-        "fingerprint": "b015f4c5afec3477a3c721fdc0c56130b7cdf23ac98d3ad16281a7aa5e9f8cc4",
-        "comparison_fingerprint": "85b184a825875a964a611652f1570e14d046e5301641572b06a85eec7a3bb343",
-        "since": "2027-01-01T01:06:30Z",
-        "reason": "plan_added"
+        "fingerprint": "4ed38e755edef671d92b4933d0908e36558d68769ebf25959e6a3451c8168321",
+        "comparison_fingerprint": "ad9d88365d634cd95cadef737c76193fc6d960ac2fcb88e1306644231f1af014",
+        "since": "2027-01-01T08:10:39Z",
+        "reason": "plan_removed_or_replaced"
       }
     },
     {
@@ -920,7 +920,7 @@
           ]
         }
       ],
-      "last_checked_at": "2027-01-01T01:06:30Z",
+      "last_checked_at": "2027-01-01T08:10:39Z",
       "currency": "SGD",
       "unclassified_labels": [
         "100 Credits",
@@ -928,10 +928,10 @@
         "1250 Credits",
         "500 Credits"
       ],
-      "source_sha256": "2166872a08393569332ed7ab09ce8770ec30e914ffc60601fefe11a11408abee",
+      "source_sha256": "221a03709a170ead84287395c5b38ac7a4528cc71b292821019b360bdb176541",
       "fingerprint": "ce184c3ee89b8834bfeb9b4fc860098dbdc1edb9195daf1c2dc64aec7e62a332",
       "status": "verified",
-      "last_verified_at": "2027-01-01T01:06:30Z",
+      "last_verified_at": "2027-01-01T08:10:39Z",
       "history_baseline": {
         "at": "2026-09-24T02:13:15Z",
         "snapshot": {
@@ -1027,7 +1027,7 @@
           ]
         }
       ],
-      "last_checked_at": "2027-01-01T01:06:30Z",
+      "last_checked_at": "2027-01-01T08:10:39Z",
       "currency": "MYR",
       "unclassified_labels": [
         "100 Credits",
@@ -1035,10 +1035,10 @@
         "1250 Credits",
         "500 Credits"
       ],
-      "source_sha256": "a993f71599334adb1c4f72062d3a8986784331c1e7014ed0a8a9618676f8d80b",
+      "source_sha256": "1dff86b7d3f544bbef2a3c6ac13cab39d56f5f74536bd2414e728a71585aee36",
       "fingerprint": "b65f1a297ce4f053abb17026ab62b3deb06037d57051dd28b50df74d12585fad",
       "status": "verified",
-      "last_verified_at": "2027-01-01T01:06:30Z",
+      "last_verified_at": "2027-01-01T08:10:39Z",
       "history_baseline": {
         "at": "2026-09-24T02:13:15Z",
         "snapshot": {
@@ -1134,18 +1134,18 @@
           ]
         }
       ],
-      "last_checked_at": "2027-01-01T01:06:30Z",
+      "last_checked_at": "2027-01-01T08:10:39Z",
       "currency": "THB",
       "unclassified_labels": [
         "100 Credits",
         "125 Credits",
-        "1250 Credits",
+        "2500 Credits",
         "500 Credits"
       ],
-      "source_sha256": "bcb1bf4f4fc58fe9b66dbcdcd5219c7c46a50f1efaea51aaf6896533a9750e43",
+      "source_sha256": "2b89d43cbdcb3c9e69c68e1d225204cd70e7b8e20ae39c4d9e4ddb88a837d0d3",
       "fingerprint": "03653cd69827bc35f6b23b0ecee458353c2011f630c13b1401a886c63f8b0a48",
       "status": "verified",
-      "last_verified_at": "2027-01-01T01:06:30Z",
+      "last_verified_at": "2027-01-01T08:10:39Z",
       "history_baseline": {
         "at": "2026-09-24T02:13:15Z",
         "snapshot": {
@@ -1241,7 +1241,7 @@
           ]
         }
       ],
-      "last_checked_at": "2027-01-01T01:06:30Z",
+      "last_checked_at": "2027-01-01T08:10:39Z",
       "currency": "VND",
       "unclassified_labels": [
         "100 Credits",
@@ -1249,10 +1249,10 @@
         "1250 Credits",
         "500 Credits"
       ],
-      "source_sha256": "0c9c5f6e19251802a918b3a907a238f331b79cd0981dfe3a0d035b462b14d6fc",
+      "source_sha256": "712530c258d18aa5d8ed9be3777d07ac5da73ddc135797ffddbfc5b6746c9eed",
       "fingerprint": "7fc1029876e80ed72f481ce5db73c8fb608adefa1b4c42bc95d58a172095777f",
       "status": "verified",
-      "last_verified_at": "2027-01-01T01:06:30Z",
+      "last_verified_at": "2027-01-01T08:10:39Z",
       "history_baseline": {
         "at": "2026-09-24T02:13:15Z",
         "snapshot": {
@@ -1348,18 +1348,18 @@
           ]
         }
       ],
-      "last_checked_at": "2027-01-01T01:06:30Z",
+      "last_checked_at": "2027-01-01T08:10:39Z",
       "currency": "IDR",
       "unclassified_labels": [
         "100 Credits",
-        "125 Credits",
-        "2500 Credits",
+        "1000 Credits",
+        "250 Credits, $10",
         "500 Credits"
       ],
-      "source_sha256": "776bdfccb31794a0de07ed09973c8918fea41d0645cb90025ee58e27b1099d9a",
+      "source_sha256": "3f27067e485448626f8e1d5bbf880bd7b824d246df1de4454b7d31b21221ded3",
       "fingerprint": "7707ad58e86fb751ea899b6e2b09749db1dee2764a08e82ee8d5480893e202b8",
-      "status": "pending",
-      "last_verified_at": "2026-12-31T07:56:01Z",
+      "status": "verified",
+      "last_verified_at": "2027-01-01T08:10:39Z",
       "history_baseline": {
         "at": "2026-09-24T02:13:15Z",
         "snapshot": {
@@ -1392,12 +1392,6 @@
             }
           ]
         }
-      },
-      "pending": {
-        "fingerprint": "dda28da8f68808355d79498ea2c18bf1b358d94a45115254edd7677eb137792d",
-        "comparison_fingerprint": "40710466d1842afa872216a7006b58210ab4bcbbdfd50bc744c4c4a562a72fda",
-        "since": "2027-01-01T01:06:30Z",
-        "reason": "plan_removed_or_replaced"
       }
     },
     {
@@ -1461,7 +1455,7 @@
           ]
         }
       ],
-      "last_checked_at": "2027-01-01T01:06:30Z",
+      "last_checked_at": "2027-01-01T08:10:39Z",
       "currency": "PHP",
       "unclassified_labels": [
         "100 Credits",
@@ -1469,10 +1463,10 @@
         "2500 Credits",
         "500 Credits"
       ],
-      "source_sha256": "7d077e3c355ca5028b806035b06217add06e3534ec791f02370d033157e0711f",
+      "source_sha256": "9c5c8b3183192f2285e751cd3119f5406e927b19c2ba84494ad3828f4ee37188",
       "fingerprint": "f1d8bea17d20c637303d6bdb1b94f55a4bf530488c4ccbd6a2934a4ce6064519",
       "status": "verified",
-      "last_verified_at": "2027-01-01T01:06:30Z",
+      "last_verified_at": "2027-01-01T08:10:39Z",
       "history_baseline": {
         "at": "2026-09-24T02:13:15Z",
         "snapshot": {
@@ -1568,7 +1562,7 @@
           ]
         }
       ],
-      "last_checked_at": "2027-01-01T01:06:30Z",
+      "last_checked_at": "2027-01-01T08:10:39Z",
       "currency": "INR",
       "unclassified_labels": [
         "100 Credits",
@@ -1576,10 +1570,10 @@
         "1250 Credits",
         "500 Credits"
       ],
-      "source_sha256": "87f04e913b534635d68a4ee10cda4d73d4ce480ec8574b0273f8d2d9317e6fee",
+      "source_sha256": "c8712b26740b5962044ca9fac2949350f0305d06f74eb0fb72c967c6883fc3b1",
       "fingerprint": "cf1fe72d03fab0a9b659200aff22ce4fb59bc2c79aa531855eac1a4d221d6301",
       "status": "verified",
-      "last_verified_at": "2027-01-01T01:06:30Z",
+      "last_verified_at": "2027-01-01T08:10:39Z",
       "history_baseline": {
         "at": "2026-09-24T02:13:15Z",
         "snapshot": {
@@ -1675,7 +1669,7 @@
           ]
         }
       ],
-      "last_checked_at": "2027-01-01T01:06:30Z",
+      "last_checked_at": "2027-01-01T08:10:39Z",
       "currency": "PKR",
       "unclassified_labels": [
         "100 Credits",
@@ -1683,10 +1677,10 @@
         "1250 Credits",
         "500 Credits"
       ],
-      "source_sha256": "d00f6b97946a5308025688664437df13cfba897b65fee2934d32e5abed1ee558",
+      "source_sha256": "92c8edaa6f92ec7620c9bbdbb7fdf80706e43322b8119de9b23db29d599236c5",
       "fingerprint": "9535c7d69d8d55be17e1729cea21887a14580d3dfe7df6da4f5a5692b7e5a30e",
       "status": "verified",
-      "last_verified_at": "2027-01-01T01:06:30Z",
+      "last_verified_at": "2027-01-01T08:10:39Z",
       "history_baseline": {
         "at": "2026-09-24T02:13:15Z",
         "snapshot": {
@@ -1782,7 +1776,7 @@
           ]
         }
       ],
-      "last_checked_at": "2027-01-01T01:06:30Z",
+      "last_checked_at": "2027-01-01T08:10:39Z",
       "currency": "USD",
       "unclassified_labels": [
         "100 Credits",
@@ -1790,10 +1784,10 @@
         "1250 Credits",
         "500 Credits"
       ],
-      "source_sha256": "0c9b0d9910e76eb8be5ffa83e80d64ecb43229f61c0378c6c6311ce01b8d36d9",
+      "source_sha256": "392e9c334c77830c0fc86c6bb78582611c1c8225bd698810b999ba59fbdf91b1",
       "fingerprint": "37659de9e050d98d5052700f992d4f2a0f152bb1df283bf617a494ec7e788c2d",
       "status": "verified",
-      "last_verified_at": "2027-01-01T01:06:30Z",
+      "last_verified_at": "2027-01-01T08:10:39Z",
       "history_baseline": {
         "at": "2026-09-24T02:13:15Z",
         "snapshot": {
@@ -1879,7 +1873,7 @@
           ]
         }
       ],
-      "last_checked_at": "2027-01-01T01:06:30Z",
+      "last_checked_at": "2027-01-01T08:10:39Z",
       "currency": "USD",
       "unclassified_labels": [
         "100 Credits",
@@ -1888,10 +1882,10 @@
         "2500 Credits",
         "375 Credits"
       ],
-      "source_sha256": "f6510552abbe00750dd240617f59fca34f79e5c7e705d3d036e3a6f647b11ccb",
+      "source_sha256": "cc5be19abed63793887216e335311cd1bb7c734bcc6844f57e60129956b12b2d",
       "fingerprint": "9e1e33ec11a886feae32bc9c6c5bfe94ba7ed306552de7691e4c380df22d5e42",
       "status": "verified",
-      "last_verified_at": "2027-01-01T01:06:30Z",
+      "last_verified_at": "2027-01-01T08:10:39Z",
       "history_baseline": {
         "at": "2026-09-24T02:13:15Z",
         "snapshot": {
@@ -1987,7 +1981,7 @@
           ]
         }
       ],
-      "last_checked_at": "2027-01-01T01:06:30Z",
+      "last_checked_at": "2027-01-01T08:10:39Z",
       "currency": "TRY",
       "unclassified_labels": [
         "100 Credits",
@@ -1995,10 +1989,10 @@
         "2500 Credits",
         "500 Credits"
       ],
-      "source_sha256": "acd13c83860286971f46f48b72a9dfb787dd0b0280e7723dba25d6d5e9f971b1",
+      "source_sha256": "76625173767a19389664b4d3819d0b0e981814b47abb173bf331c8d08d9b721e",
       "fingerprint": "2638e3d43c57eabdfc9ef93a99c509ce00eb9ef435ffadd47c6a7c589a237f5b",
-      "status": "pending",
-      "last_verified_at": "2026-12-31T07:56:01Z",
+      "status": "verified",
+      "last_verified_at": "2027-01-01T08:10:39Z",
       "history_baseline": {
         "at": "2026-09-24T02:13:15Z",
         "snapshot": {
@@ -2031,12 +2025,6 @@
             }
           ]
         }
-      },
-      "pending": {
-        "fingerprint": "5f3ac091df0b3fc60132f58347ea30a2defdaa0bf2858667825fffb8955d64fe",
-        "comparison_fingerprint": "4241bf6587aeedacc85952a0f2c94793a29700e63009928116a3c702b433b301",
-        "since": "2027-01-01T01:06:30Z",
-        "reason": "plan_removed_or_replaced"
       }
     },
     {
@@ -2100,7 +2088,7 @@
           ]
         }
       ],
-      "last_checked_at": "2027-01-01T01:06:30Z",
+      "last_checked_at": "2027-01-01T08:10:39Z",
       "currency": "BRL",
       "unclassified_labels": [
         "100 Credits",
@@ -2108,10 +2096,10 @@
         "1250 Credits",
         "500 Credits"
       ],
-      "source_sha256": "522258e76ae2175911b3fa2e71aeff717f652cb3723d1221504f988c9babbddc",
+      "source_sha256": "901fa10a4c0ce4f01145aa6298a7dd184328b284f940dd4a82ac76a8296fb37b",
       "fingerprint": "8fb8679167d0d4c2f9d4567891745dfd2e556e793cecf727998013289cefe31d",
       "status": "verified",
-      "last_verified_at": "2027-01-01T01:06:30Z",
+      "last_verified_at": "2027-01-01T08:10:39Z",
       "history_baseline": {
         "at": "2026-09-24T02:13:15Z",
         "snapshot": {
@@ -2207,7 +2195,7 @@
           ]
         }
       ],
-      "last_checked_at": "2027-01-01T01:06:30Z",
+      "last_checked_at": "2027-01-01T08:10:39Z",
       "currency": "MXN",
       "unclassified_labels": [
         "100 Credits",
@@ -2215,10 +2203,10 @@
         "2500 Credits",
         "500 Credits"
       ],
-      "source_sha256": "8087e28c7dd0191bfe6db1aa2beba67673e50c3cc91487094186b92f9a6109b0",
+      "source_sha256": "1bed618d4c2ada1ea7ff9b29e1148a89a01007d2dea759fbc280478fb13642d2",
       "fingerprint": "e31344d3154fa582bbd31426bdc92ff4a03107d37d50eb60fa4fa8930a28f0a6",
       "status": "verified",
-      "last_verified_at": "2027-01-01T01:06:30Z",
+      "last_verified_at": "2027-01-01T08:10:39Z",
       "history_baseline": {
         "at": "2026-09-24T02:13:15Z",
         "snapshot": {
@@ -2314,7 +2302,7 @@
           ]
         }
       ],
-      "last_checked_at": "2027-01-01T01:06:30Z",
+      "last_checked_at": "2027-01-01T08:10:39Z",
       "currency": "USD",
       "unclassified_labels": [
         "100 Credits",
@@ -2322,10 +2310,10 @@
         "1250 Credits",
         "500 Credits"
       ],
-      "source_sha256": "3561fa4b0961f4a81b3b3abcb16fe4cdea0b82b42778c9e784d06e57d96cb775",
+      "source_sha256": "37af04341f78c658598522017dadf0d49bfbd2a93e5aa23e1f1ddc97c41a1521",
       "fingerprint": "23af09300c1e5718fcfab3cab7dae274bf44fe3425fbfa4e4412954f6ccf6c04",
       "status": "verified",
-      "last_verified_at": "2027-01-01T01:06:30Z",
+      "last_verified_at": "2027-01-01T08:10:39Z",
       "history_baseline": {
         "at": "2026-09-24T02:13:15Z",
         "snapshot": {
@@ -2421,7 +2409,7 @@
           ]
         }
       ],
-      "last_checked_at": "2027-01-01T01:06:30Z",
+      "last_checked_at": "2027-01-01T08:10:39Z",
       "currency": "CLP",
       "unclassified_labels": [
         "100 Credits",
@@ -2429,10 +2417,10 @@
         "1250 Credits",
         "500 Credits"
       ],
-      "source_sha256": "6db3b1142ba04446556564716bb65260c0898618b4353d471592a12d8fe96e84",
+      "source_sha256": "b9aa269f033c4405b66e9a929999b618e651a361aaeec874c926fce1f41ef71f",
       "fingerprint": "48f2ba35c6ad42058563b97b87a302a5bc0820284c8f33e43d939be84a3d86cb",
       "status": "verified",
-      "last_verified_at": "2027-01-01T01:06:30Z",
+      "last_verified_at": "2027-01-01T08:10:39Z",
       "history_baseline": {
         "at": "2026-09-24T02:13:15Z",
         "snapshot": {
@@ -2528,18 +2516,18 @@
           ]
         }
       ],
-      "last_checked_at": "2027-01-01T01:06:30Z",
+      "last_checked_at": "2027-01-01T08:10:39Z",
       "currency": "COP",
       "unclassified_labels": [
         "100 Credits",
         "125 Credits",
-        "2500 Credits",
+        "1250 Credits",
         "500 Credits"
       ],
-      "source_sha256": "f98354168e591dd7c4bc7a039da1284eacaa48eecb1aebf37b4e8672d8eb59cb",
+      "source_sha256": "91994f0d31e4c51dd4d893b388243d0bb0b979083b5a0d9b0a44581da22677d3",
       "fingerprint": "7763a68e559239ef561a7b2238796936ecd3835ef96a1ee8abe9f2f90eb68681",
       "status": "verified",
-      "last_verified_at": "2027-01-01T01:06:30Z",
+      "last_verified_at": "2027-01-01T08:10:39Z",
       "history_baseline": {
         "at": "2026-09-24T02:13:15Z",
         "snapshot": {
@@ -2635,7 +2623,7 @@
           ]
         }
       ],
-      "last_checked_at": "2027-01-01T01:06:30Z",
+      "last_checked_at": "2027-01-01T08:10:39Z",
       "currency": "PEN",
       "unclassified_labels": [
         "100 Credits",
@@ -2643,10 +2631,10 @@
         "1250 Credits",
         "500 Credits"
       ],
-      "source_sha256": "2398d07a2ffaddbc574a266b80155e3af3e3d216964cd4a9ef5a222bffd875fc",
+      "source_sha256": "c435d80c000e73fd3b4f541b1ac95f1f2696316f24eb4710fb15589125b780e1",
       "fingerprint": "8ceaa1ef3cb6c5b97a8818824c5992f1fea979bba63833da9a0bdbbca12dc6a0",
       "status": "verified",
-      "last_verified_at": "2027-01-01T01:06:30Z",
+      "last_verified_at": "2027-01-01T08:10:39Z",
       "history_baseline": {
         "at": "2026-09-24T02:13:15Z",
         "snapshot": {
@@ -2742,7 +2730,7 @@
           ]
         }
       ],
-      "last_checked_at": "2027-01-01T01:06:30Z",
+      "last_checked_at": "2027-01-01T08:10:39Z",
       "currency": "USD",
       "unclassified_labels": [
         "100 Credits",
@@ -2750,10 +2738,10 @@
         "1250 Credits",
         "500 Credits"
       ],
-      "source_sha256": "61eda65ed8601bfe9b1b5ffc214277a365f7e6ab22bc865ea4920d0a1f8a6b0b",
+      "source_sha256": "3a717a902e69a0d43475e9e91ad5be3d0081d658567334085c74fea327777100",
       "fingerprint": "7c91f5d2692377d79af46a225c22243b3b39f086b58254629cead83c7a4eae51",
       "status": "verified",
-      "last_verified_at": "2027-01-01T01:06:30Z",
+      "last_verified_at": "2027-01-01T08:10:39Z",
       "history_baseline": {
         "at": "2026-09-24T02:13:15Z",
         "snapshot": {
@@ -2849,7 +2837,7 @@
           ]
         }
       ],
-      "last_checked_at": "2027-01-01T01:06:30Z",
+      "last_checked_at": "2027-01-01T08:10:39Z",
       "currency": "ZAR",
       "unclassified_labels": [
         "100 Credits",
@@ -2857,10 +2845,10 @@
         "2500 Credits",
         "500 Credits"
       ],
-      "source_sha256": "ad91496102ee3d12bb818ca832d8e31750e3824b5f46a94cf7861aa1d6aeabbb",
+      "source_sha256": "213ab092ce757157c56e87e3b19b77e349f74bf2d48273f5913e0e665bbc6186",
       "fingerprint": "c64845b2685938b99b6ac0965b9200d19340de54a729364ff2db867c1b838743",
       "status": "verified",
-      "last_verified_at": "2027-01-01T01:06:30Z",
+      "last_verified_at": "2027-01-01T08:10:39Z",
       "history_baseline": {
         "at": "2026-09-24T02:13:15Z",
         "snapshot": {
@@ -2956,7 +2944,7 @@
           ]
         }
       ],
-      "last_checked_at": "2027-01-01T01:06:30Z",
+      "last_checked_at": "2027-01-01T08:10:39Z",
       "currency": "EGP",
       "unclassified_labels": [
         "100 Credits",
@@ -2964,10 +2952,10 @@
         "2500 Credits",
         "500 Credits"
       ],
-      "source_sha256": "ef8a5c46a8f3c1bc79872b99cd92d37456ba725dcdb20c4fb5ea0d66c5c1358e",
+      "source_sha256": "b4bbab68bfdcdad8a59852fc576448c92426893c7bb55589238010d1ce27eb22",
       "fingerprint": "cb65ffa70ac93eb4b52a95adf0b6fb54c46cbdbd99c1e2ff45d8f036c8647ade",
       "status": "verified",
-      "last_verified_at": "2027-01-01T01:06:30Z",
+      "last_verified_at": "2027-01-01T08:10:39Z",
       "history_baseline": {
         "at": "2026-09-24T02:13:15Z",
         "snapshot": {
@@ -3063,7 +3051,7 @@
           ]
         }
       ],
-      "last_checked_at": "2027-01-01T01:06:30Z",
+      "last_checked_at": "2027-01-01T08:10:39Z",
       "currency": "SAR",
       "unclassified_labels": [
         "100 Credits",
@@ -3071,10 +3059,10 @@
         "2500 Credits",
         "500 Credits"
       ],
-      "source_sha256": "3d3a4b97f2ab45d516384da7f28bff47a63597364a5aa1d24c6d4cc89401d8ce",
+      "source_sha256": "accb86e780ade93873b65ad97c89a1a87e5d73a782e8c8585628e524dd8ab09b",
       "fingerprint": "88d73d64d2c288d52d81cfd6f13247d60ef004d429c335eae0b7bb45a003e4f2",
       "status": "verified",
-      "last_verified_at": "2027-01-01T01:06:30Z",
+      "last_verified_at": "2027-01-01T08:10:39Z",
       "history_baseline": {
         "at": "2026-09-24T02:13:15Z",
         "snapshot": {
@@ -3170,7 +3158,7 @@
           ]
         }
       ],
-      "last_checked_at": "2027-01-01T01:06:30Z",
+      "last_checked_at": "2027-01-01T08:10:39Z",
       "currency": "AED",
       "unclassified_labels": [
         "100 Credits",
@@ -3178,10 +3166,10 @@
         "2500 Credits",
         "500 Credits"
       ],
-      "source_sha256": "004c99996011cf0d8297ac4b3ca418112597fdef6f1638eb1aa1d8d2283d3c76",
+      "source_sha256": "d3038597e28bf19055b04470abe3c16ad68d7d2b8c3eec228d2743aeb312314d",
       "fingerprint": "d7c0422085b8323cf96094a421dad4d056aef7bc51f8f4dd47012f7ed1fefdcc",
       "status": "verified",
-      "last_verified_at": "2027-01-01T01:06:30Z",
+      "last_verified_at": "2027-01-01T08:10:39Z",
       "history_baseline": {
         "at": "2026-09-24T02:13:15Z",
         "snapshot": {
@@ -3277,18 +3265,18 @@
           ]
         }
       ],
-      "last_checked_at": "2027-01-01T01:06:30Z",
+      "last_checked_at": "2027-01-01T08:10:39Z",
       "currency": "ILS",
       "unclassified_labels": [
         "100 Credits",
         "125 Credits",
-        "1250 Credits",
+        "2500 Credits",
         "500 Credits"
       ],
-      "source_sha256": "42a5f977589cfb89459661c0bd8c5907b667b20c776ab29504df0567e30c8c99",
+      "source_sha256": "9662b99944a17b4c94c906972d4b98c63508cd6e1dca6f49e295bdc74c862fb1",
       "fingerprint": "ebf69c564d9d5767415ed0635bae2fec63ee5147c12cedc4caf664fbe6fc66e0",
       "status": "verified",
-      "last_verified_at": "2027-01-01T01:06:30Z",
+      "last_verified_at": "2027-01-01T08:10:39Z",
       "history_baseline": {
         "at": "2026-09-24T02:13:15Z",
         "snapshot": {
@@ -3384,7 +3372,7 @@
           ]
         }
       ],
-      "last_checked_at": "2027-01-01T01:06:30Z",
+      "last_checked_at": "2027-01-01T08:10:39Z",
       "currency": "QAR",
       "unclassified_labels": [
         "100 Credits",
@@ -3392,10 +3380,10 @@
         "2500 Credits",
         "500 Credits"
       ],
-      "source_sha256": "039833dd72863aa7d8497d604c873c72af9d6d01b5dce4e36883b177de7dee47",
+      "source_sha256": "d2ac13d1eb87ef5a0602d7d50323f768a78ffe440f65dbf1efaf7cfd8ea15d94",
       "fingerprint": "976e57e73bfb744cd2e6ed42cf09c29620521f9720775d652377724cb11693e2",
       "status": "verified",
-      "last_verified_at": "2027-01-01T01:06:30Z",
+      "last_verified_at": "2027-01-01T08:10:39Z",
       "history_baseline": {
         "at": "2026-09-24T02:13:15Z",
         "snapshot": {
@@ -3491,7 +3479,7 @@
           ]
         }
       ],
-      "last_checked_at": "2027-01-01T01:06:30Z",
+      "last_checked_at": "2027-01-01T08:10:39Z",
       "currency": "USD",
       "unclassified_labels": [
         "100 Credits",
@@ -3499,10 +3487,10 @@
         "2500 Credits",
         "500 Credits"
       ],
-      "source_sha256": "7e09656c11dc611b1d66c5e0cb11c8ad9d3362963e337d007db3b4b157a5d3cb",
+      "source_sha256": "9c5a038485d23d8838f08969692ba7404388aa130975d189484945c7d4683c3f",
       "fingerprint": "ed63a35b37558c3e540c3f0d43630013cb0232367e8d8de5ac3fb041997e45e1",
       "status": "verified",
-      "last_verified_at": "2027-01-01T01:06:30Z",
+      "last_verified_at": "2027-01-01T08:10:39Z",
       "history_baseline": {
         "at": "2026-09-24T02:13:15Z",
         "snapshot": {
@@ -3598,7 +3586,7 @@
           ]
         }
       ],
-      "last_checked_at": "2027-01-01T01:06:30Z",
+      "last_checked_at": "2027-01-01T08:10:39Z",
       "currency": "USD",
       "unclassified_labels": [
         "100 Credits",
@@ -3606,10 +3594,10 @@
         "1250 Credits",
         "500 Credits"
       ],
-      "source_sha256": "7b106627c4ecfc23ec7cece57d9bb249db3d19dee45b0ffcc4958dd427418cfa",
+      "source_sha256": "8e75e19d0febceb9d35052776980d0fd3c11bd3e6b7d30a235c0180d0114b2de",
       "fingerprint": "4e43be5f7e909482a30873be9b67c24e9df1225e4e067de78b56f1731fcc49aa",
       "status": "verified",
-      "last_verified_at": "2027-01-01T01:06:30Z",
+      "last_verified_at": "2027-01-01T08:10:39Z",
       "history_baseline": {
         "at": "2026-09-24T02:13:15Z",
         "snapshot": {
@@ -3705,7 +3693,7 @@
           ]
         }
       ],
-      "last_checked_at": "2027-01-01T01:06:30Z",
+      "last_checked_at": "2027-01-01T08:10:39Z",
       "currency": "USD",
       "unclassified_labels": [
         "100 Credits",
@@ -3713,10 +3701,10 @@
         "1250 Credits",
         "500 Credits"
       ],
-      "source_sha256": "3092f1adcc7c4256c5d5187fba51f45f8f23128987b4610f155271303723ac69",
+      "source_sha256": "6a0e790a9c0b8e8120368780f5a89d64384087ab9dc304dcd40ff7358d631da4",
       "fingerprint": "a7d774fda7b03898867bc4dddeec8ec2ac6ab17df654277e0e3cf75cd576c22f",
       "status": "verified",
-      "last_verified_at": "2027-01-01T01:06:30Z",
+      "last_verified_at": "2027-01-01T08:10:39Z",
       "history_baseline": {
         "at": "2026-09-24T02:13:15Z",
         "snapshot": {
@@ -3802,7 +3790,7 @@
           ]
         }
       ],
-      "last_checked_at": "2027-01-01T01:06:30Z",
+      "last_checked_at": "2027-01-01T08:10:39Z",
       "currency": "EUR",
       "unclassified_labels": [
         "100 Credits",
@@ -3811,10 +3799,10 @@
         "2500 Credits",
         "500 Credits"
       ],
-      "source_sha256": "3f0f78a1804dd9b2f800ac8b25edf28ef8158a587215df2db2fed2f71f18a87a",
+      "source_sha256": "395a7c4056390010c02634c7e91b7350c8b3d8988221352dabc73e2d37ec54ae",
       "fingerprint": "bf071f1f876dc3804fd826eae579325eecdfa427cd614a60d45512c8d85591e3",
       "status": "verified",
-      "last_verified_at": "2027-01-01T01:06:30Z",
+      "last_verified_at": "2027-01-01T08:10:39Z",
       "history_baseline": {
         "at": "2026-09-24T02:13:15Z",
         "snapshot": {
@@ -3900,7 +3888,7 @@
           ]
         }
       ],
-      "last_checked_at": "2027-01-01T01:06:30Z",
+      "last_checked_at": "2027-01-01T08:10:39Z",
       "currency": "EUR",
       "unclassified_labels": [
         "100 Credits",
@@ -3909,10 +3897,10 @@
         "2500 Credits",
         "500 Credits"
       ],
-      "source_sha256": "460c71b085712776e82f3f074b6adc6d63461cddbafbea43015c66f2f97e6e1f",
+      "source_sha256": "e64a43830345c537f1bd676bb12ddcf3ba6f3631a06d15f67de526c1c06c9dfa",
       "fingerprint": "bf071f1f876dc3804fd826eae579325eecdfa427cd614a60d45512c8d85591e3",
       "status": "verified",
-      "last_verified_at": "2027-01-01T01:06:30Z",
+      "last_verified_at": "2027-01-01T08:10:39Z",
       "history_baseline": {
         "at": "2026-09-24T02:13:15Z",
         "snapshot": {
@@ -3998,7 +3986,7 @@
           ]
         }
       ],
-      "last_checked_at": "2027-01-01T01:06:30Z",
+      "last_checked_at": "2027-01-01T08:10:39Z",
       "currency": "EUR",
       "unclassified_labels": [
         "100 Credits",
@@ -4007,10 +3995,10 @@
         "2500 Credits",
         "500 Credits"
       ],
-      "source_sha256": "56b760e9e30c8f3fbe7fbed1dc5cdec107aa60b89b83efb2ed5dbf97bc24a402",
+      "source_sha256": "5c051dd2cebdec8e3953fef708c59031cd902e671e11aff4ef43ae5add0d8fdc",
       "fingerprint": "bf071f1f876dc3804fd826eae579325eecdfa427cd614a60d45512c8d85591e3",
       "status": "verified",
-      "last_verified_at": "2027-01-01T01:06:30Z",
+      "last_verified_at": "2027-01-01T08:10:39Z",
       "history_baseline": {
         "at": "2026-09-24T02:13:15Z",
         "snapshot": {
@@ -4096,7 +4084,7 @@
           ]
         }
       ],
-      "last_checked_at": "2027-01-01T01:06:30Z",
+      "last_checked_at": "2027-01-01T08:10:39Z",
       "currency": "EUR",
       "unclassified_labels": [
         "100 Credits",
@@ -4105,10 +4093,10 @@
         "2500 Credits",
         "500 Credits"
       ],
-      "source_sha256": "5d6578c88cb4bdf39a3fc150de7eeb20d5429c6a5a27f9ace423a1d566e6589c",
+      "source_sha256": "96cb7599dfcf0e36e18acabcda654a0c439f2e76b4562f36e88cd36c16b252a2",
       "fingerprint": "bf071f1f876dc3804fd826eae579325eecdfa427cd614a60d45512c8d85591e3",
       "status": "verified",
-      "last_verified_at": "2027-01-01T01:06:30Z",
+      "last_verified_at": "2027-01-01T08:10:39Z",
       "history_baseline": {
         "at": "2026-09-24T02:13:15Z",
         "snapshot": {
@@ -4204,7 +4192,7 @@
           ]
         }
       ],
-      "last_checked_at": "2027-01-01T01:06:30Z",
+      "last_checked_at": "2027-01-01T08:10:39Z",
       "currency": "EUR",
       "unclassified_labels": [
         "100 Credits",
@@ -4212,10 +4200,10 @@
         "2500 Credits",
         "500 Credits"
       ],
-      "source_sha256": "b54e260b689efd167c0a26ed3ded2f8fb15067cfd75536b16de8343d2d1165e6",
+      "source_sha256": "5ca2b597e00b4c83af3decc42a48fdbfe184befbcc1b94ca52ca0b905be32384",
       "fingerprint": "df90f51a3715524ed96f5e3e7dab146a4a655de5ddc932d5b879818a4fa80c06",
       "status": "verified",
-      "last_verified_at": "2027-01-01T01:06:30Z",
+      "last_verified_at": "2027-01-01T08:10:39Z",
       "history_baseline": {
         "at": "2026-09-24T02:13:15Z",
         "snapshot": {
@@ -4301,7 +4289,7 @@
           ]
         }
       ],
-      "last_checked_at": "2027-01-01T01:06:30Z",
+      "last_checked_at": "2027-01-01T08:10:39Z",
       "currency": "EUR",
       "unclassified_labels": [
         "100 Credits",
@@ -4310,10 +4298,10 @@
         "2500 Credits",
         "500 Credits"
       ],
-      "source_sha256": "d6a7ee83f4f3cf3631e48bb46a98feee03e2043ce44346bd86f7f1140c32790d",
+      "source_sha256": "a3d8c36b692f6d79209473201be2c5935178aaf538ac39a475d5af1770324a8d",
       "fingerprint": "bf071f1f876dc3804fd826eae579325eecdfa427cd614a60d45512c8d85591e3",
       "status": "verified",
-      "last_verified_at": "2027-01-01T01:06:30Z",
+      "last_verified_at": "2027-01-01T08:10:39Z",
       "history_baseline": {
         "at": "2026-09-24T02:13:15Z",
         "snapshot": {
@@ -4399,7 +4387,7 @@
           ]
         }
       ],
-      "last_checked_at": "2027-01-01T01:06:30Z",
+      "last_checked_at": "2027-01-01T08:10:39Z",
       "currency": "EUR",
       "unclassified_labels": [
         "100 Credits",
@@ -4408,10 +4396,10 @@
         "2500 Credits",
         "500 Credits"
       ],
-      "source_sha256": "8d544ed89795d7fe765b9c7937a197a7d7dd403ca0444a4953107771129e48d8",
+      "source_sha256": "a580d2f107490ec4ff1fa1086d371be991b3b4a1aea67669ec6725bd14f7b588",
       "fingerprint": "bf071f1f876dc3804fd826eae579325eecdfa427cd614a60d45512c8d85591e3",
       "status": "verified",
-      "last_verified_at": "2027-01-01T01:06:30Z",
+      "last_verified_at": "2027-01-01T08:10:39Z",
       "history_baseline": {
         "at": "2026-09-24T02:13:15Z",
         "snapshot": {
@@ -4497,7 +4485,7 @@
           ]
         }
       ],
-      "last_checked_at": "2027-01-01T01:06:30Z",
+      "last_checked_at": "2027-01-01T08:10:39Z",
       "currency": "EUR",
       "unclassified_labels": [
         "100 Credits",
@@ -4506,10 +4494,10 @@
         "2500 Credits",
         "500 Credits"
       ],
-      "source_sha256": "3860d9e357ecad1df2bd914aec99ec7e24dee989eb232235adddb3ae7062363a",
+      "source_sha256": "85458856d945a1b286b4b05bcdd1902e5ae111b63d1b62ab20a23dbf7736611c",
       "fingerprint": "bf071f1f876dc3804fd826eae579325eecdfa427cd614a60d45512c8d85591e3",
       "status": "verified",
-      "last_verified_at": "2027-01-01T01:06:30Z",
+      "last_verified_at": "2027-01-01T08:10:39Z",
       "history_baseline": {
         "at": "2026-09-24T02:13:15Z",
         "snapshot": {
@@ -4595,7 +4583,7 @@
           ]
         }
       ],
-      "last_checked_at": "2027-01-01T01:06:30Z",
+      "last_checked_at": "2027-01-01T08:10:39Z",
       "currency": "EUR",
       "unclassified_labels": [
         "100 Credits",
@@ -4699,7 +4687,7 @@
           ]
         }
       ],
-      "last_checked_at": "2027-01-01T01:06:30Z",
+      "last_checked_at": "2027-01-01T08:10:39Z",
       "currency": "EUR",
       "unclassified_labels": [
         "100 Credits",
@@ -4708,10 +4696,10 @@
         "2500 Credits",
         "500 Credits"
       ],
-      "source_sha256": "43b58597cd079c5d1e1cf5a8faece9bfde94c21a45ab4609e7cb56ed29c0252b",
+      "source_sha256": "a75eac70e7f99dbec1dd509da454d2cf2b2d7b8c6dde1742d699393e342bcf29",
       "fingerprint": "bf071f1f876dc3804fd826eae579325eecdfa427cd614a60d45512c8d85591e3",
       "status": "verified",
-      "last_verified_at": "2027-01-01T01:06:30Z",
+      "last_verified_at": "2027-01-01T08:10:39Z",
       "history_baseline": {
         "at": "2026-09-24T02:13:15Z",
         "snapshot": {
@@ -4807,7 +4795,7 @@
           ]
         }
       ],
-      "last_checked_at": "2027-01-01T01:06:30Z",
+      "last_checked_at": "2027-01-01T08:10:39Z",
       "currency": "EUR",
       "unclassified_labels": [
         "100 Credits",
@@ -4920,7 +4908,7 @@
           ]
         }
       ],
-      "last_checked_at": "2027-01-01T01:06:30Z",
+      "last_checked_at": "2027-01-01T08:10:39Z",
       "currency": "CZK",
       "unclassified_labels": [
         "100 Credits",
@@ -4930,7 +4918,7 @@
       ],
       "source_sha256": "0410cc047b87b3ff1f43920c97df4f196b2c0fe1e35556104a8028ed27e06a31",
       "fingerprint": "15abe03a1e91df654c6660559c8e1407aa0f2f20fe3a64caaa781382d1a80263",
-      "status": "verified",
+      "status": "pending",
       "last_verified_at": "2027-01-01T01:06:30Z",
       "history_baseline": {
         "at": "2026-09-24T02:13:15Z",
@@ -4964,6 +4952,12 @@
             }
           ]
         }
+      },
+      "pending": {
+        "fingerprint": "37e1c0b84afe59857107a8c3b703afb461aca4668a2f7d95867d224da96be09a",
+        "comparison_fingerprint": "7d5bac349646576bb187f308ae6de28070b102a9765560d09ade3a4a95d9fecb",
+        "since": "2027-01-01T08:10:39Z",
+        "reason": "plan_removed_or_replaced"
       }
     },
     {
@@ -5017,7 +5011,7 @@
           ]
         }
       ],
-      "last_checked_at": "2027-01-01T01:06:30Z",
+      "last_checked_at": "2027-01-01T08:10:39Z",
       "currency": "PLN",
       "unclassified_labels": [
         "100 Credits",
@@ -5026,10 +5020,10 @@
         "2500 Credits",
         "500 Credits"
       ],
-      "source_sha256": "fb996f790ea72a52d803e69ac098c4354c990c757d23bb256c1b58cfc94f8bd1",
+      "source_sha256": "7767df8a07741f7b198b99d5b314aee449630cc1875737fd3ef6e76fda586324",
       "fingerprint": "bad94c61068e3de3f33bda920558875bb17871cec1b227570a01a07a79926ffa",
-      "status": "pending",
-      "last_verified_at": "2026-12-31T07:56:01Z",
+      "status": "verified",
+      "last_verified_at": "2027-01-01T08:10:39Z",
       "history_baseline": {
         "at": "2026-09-24T02:13:15Z",
         "snapshot": {
@@ -5062,12 +5056,6 @@
             }
           ]
         }
-      },
-      "pending": {
-        "fingerprint": "2b58870d8cfa6ecf8f8cb40830a3eb7ae6f8cb925ce3c0cad7405c37b03e730a",
-        "comparison_fingerprint": "ce72cefa3b6825bceece269fed1631ea696a0a77ca78eaa060169be31ec1c151",
-        "since": "2027-01-01T01:06:30Z",
-        "reason": "variant_set_changed"
       }
     },
     {
@@ -5131,7 +5119,7 @@
           ]
         }
       ],
-      "last_checked_at": "2027-01-01T01:06:30Z",
+      "last_checked_at": "2027-01-01T08:10:39Z",
       "currency": "RON",
       "unclassified_labels": [
         "100 Credits",
@@ -5139,10 +5127,10 @@
         "1250 Credits",
         "500 Credits"
       ],
-      "source_sha256": "e180f572834a6137489165adcaa472eee4554a69961f7989423f3e2480f70667",
+      "source_sha256": "5e2d05eb30c662947ca01b9c438113558bd828cb0ad80644c3d14ca9b4ea5313",
       "fingerprint": "981ca6274eb15df3a78665fda9ee5d2293435a06daa5d77ceacb3675bbadb60f",
       "status": "verified",
-      "last_verified_at": "2027-01-01T01:06:30Z",
+      "last_verified_at": "2027-01-01T08:10:39Z",
       "history_baseline": {
         "at": "2026-09-24T02:13:15Z",
         "snapshot": {
@@ -5238,7 +5226,7 @@
           ]
         }
       ],
-      "last_checked_at": "2027-01-01T01:06:30Z",
+      "last_checked_at": "2027-01-01T08:10:39Z",
       "currency": "HUF",
       "unclassified_labels": [
         "100 Credits",
@@ -5246,10 +5234,10 @@
         "1250 Credits",
         "500 Credits"
       ],
-      "source_sha256": "3964164a0e08e6d231715932f32e3a9e1939dc107f86be2b28db04570e6d9403",
+      "source_sha256": "0e4b9b105e6ac9ea190d6344861c07a7c935650e0c7eb50a3f7a0f7e2a9a5feb",
       "fingerprint": "48819bf4878f0d60ec375915f60b84b60c22a19659c72ed912d37c454da95575",
       "status": "verified",
-      "last_verified_at": "2027-01-01T01:06:30Z",
+      "last_verified_at": "2027-01-01T08:10:39Z",
       "history_baseline": {
         "at": "2026-09-24T02:13:15Z",
         "snapshot": {
@@ -5335,7 +5323,7 @@
           ]
         }
       ],
-      "last_checked_at": "2027-01-01T01:06:30Z",
+      "last_checked_at": "2027-01-01T08:10:39Z",
       "currency": "SEK",
       "unclassified_labels": [
         "100 Credits",
@@ -5346,7 +5334,7 @@
       ],
       "source_sha256": "8ba932f950dd0125948d9219a595554c683413378f132ec9689a90bb5077532e",
       "fingerprint": "3d676740029c4861f6a1fc92e4f370be7849ad68cab3bfd0e53126ee004031dc",
-      "status": "verified",
+      "status": "pending",
       "last_verified_at": "2027-01-01T01:06:30Z",
       "history_baseline": {
         "at": "2026-09-24T02:13:15Z",
@@ -5380,6 +5368,12 @@
             }
           ]
         }
+      },
+      "pending": {
+        "fingerprint": "d9c89fa61cf30ac72c6e0e33ebcb2888057c7e23589bdf6b0ffbf4dc99d6f146",
+        "comparison_fingerprint": "4cf3516ea0d81d610e8afbb1f611dd32297442bef67bb1d4bd5e9ff35ef26e4b",
+        "since": "2027-01-01T08:10:39Z",
+        "reason": "plan_added"
       }
     },
     {
@@ -5433,7 +5427,7 @@
           ]
         }
       ],
-      "last_checked_at": "2027-01-01T01:06:30Z",
+      "last_checked_at": "2027-01-01T08:10:39Z",
       "currency": "NOK",
       "unclassified_labels": [
         "100 Credits",
@@ -5442,10 +5436,10 @@
         "2500 Credits",
         "500 Credits"
       ],
-      "source_sha256": "2708612527dda55ba21fe88058d112e74f04f973cbcc626ebe202533da1527b9",
+      "source_sha256": "0de470743670b98ce7f806e01a88d3ae88b48127a4b679bb9b470911eaee5a60",
       "fingerprint": "348e749fb7186f25c2f1ebe46e94c20b3c68d6c104f5b29d54dc712335ce07fc",
       "status": "verified",
-      "last_verified_at": "2027-01-01T01:06:30Z",
+      "last_verified_at": "2027-01-01T08:10:39Z",
       "history_baseline": {
         "at": "2026-09-24T02:13:15Z",
         "snapshot": {
@@ -5541,7 +5535,7 @@
           ]
         }
       ],
-      "last_checked_at": "2027-01-01T01:06:30Z",
+      "last_checked_at": "2027-01-01T08:10:39Z",
       "currency": "DKK",
       "unclassified_labels": [
         "100 Credits",
@@ -5549,10 +5543,10 @@
         "1250 Credits",
         "500 Credits"
       ],
-      "source_sha256": "e33df307f3e9308f4583a2d19cd75132305ae6edee4552dd193fe5e7c7183b83",
+      "source_sha256": "da06be3e7cdf94c5b746280766b2f597d717a3444cc67a3d409c418c9396a09c",
       "fingerprint": "a85dacb68f294c8007495c977e00b09b5f40b1573921f691834eac491ce83211",
       "status": "verified",
-      "last_verified_at": "2027-01-01T01:06:30Z",
+      "last_verified_at": "2027-01-01T08:10:39Z",
       "history_baseline": {
         "at": "2026-09-24T02:13:15Z",
         "snapshot": {
@@ -5638,7 +5632,7 @@
           ]
         }
       ],
-      "last_checked_at": "2027-01-01T01:06:30Z",
+      "last_checked_at": "2027-01-01T08:10:39Z",
       "currency": "CHF",
       "unclassified_labels": [
         "100 Credits",
@@ -5647,10 +5641,10 @@
         "2500 Credits",
         "500 Credits"
       ],
-      "source_sha256": "7d9864b3ebd0465c89e688ca263d186405e798cf053ff522f5fbe9bff40f89ca",
+      "source_sha256": "96e334fa9b8b3ed7ba58f149c485722eba1fd38fd5cf3cc2f12d84db01c32005",
       "fingerprint": "9e4c89d37f77e4f666224a8b14885ec476543cb95f6553bdeaaf37d66f5ed1a5",
       "status": "verified",
-      "last_verified_at": "2027-01-01T01:06:30Z",
+      "last_verified_at": "2027-01-01T08:10:39Z",
       "history_baseline": {
         "at": "2026-09-24T02:13:15Z",
         "snapshot": {
@@ -5746,7 +5740,7 @@
           ]
         }
       ],
-      "last_checked_at": "2027-01-01T01:06:30Z",
+      "last_checked_at": "2027-01-01T08:10:39Z",
       "currency": "USD",
       "unclassified_labels": [
         "100 Credits",
@@ -5754,10 +5748,10 @@
         "2500 Credits",
         "500 Credits"
       ],
-      "source_sha256": "cbf1415b9c6c12cfd7feb5f4e64e975188b45a3ac020638d9dd86f171a7b9515",
+      "source_sha256": "e26fceea1da0c74659ffdc735e74f5c03bb4de5ccaf665fb7775043cc5bcaa9e",
       "fingerprint": "042a794d4a4736eea87f67e3956175bea799cacd9b4b403160e57c1a98d4fb85",
       "status": "verified",
-      "last_verified_at": "2027-01-01T01:06:30Z",
+      "last_verified_at": "2027-01-01T08:10:39Z",
       "history_baseline": {
         "at": "2026-09-24T02:13:15Z",
         "snapshot": {
@@ -5853,18 +5847,18 @@
           ]
         }
       ],
-      "last_checked_at": "2027-01-01T01:06:30Z",
+      "last_checked_at": "2027-01-01T08:10:39Z",
       "currency": "KZT",
       "unclassified_labels": [
         "100 Credits",
         "125 Credits",
-        "1250 Credits",
+        "2500 Credits",
         "500 Credits"
       ],
-      "source_sha256": "b2e45f8e9de474047ccd109d41ac07c4c0522ac79992d7356e3d067ee3337f8d",
+      "source_sha256": "ca8450ceb8ed25a234f03b5c696cef01d05ebe00991a448ddfcd140ab3f928cd",
       "fingerprint": "825f9a6be43a75a8fa48d2434d9972190bcdfd34c4f535d45e3d63f13e52a197",
       "status": "verified",
-      "last_verified_at": "2027-01-01T01:06:30Z",
+      "last_verified_at": "2027-01-01T08:10:39Z",
       "history_baseline": {
         "at": "2026-09-24T02:13:15Z",
         "snapshot": {
@@ -5960,7 +5954,7 @@
           ]
         }
       ],
-      "last_checked_at": "2027-01-01T01:06:30Z",
+      "last_checked_at": "2027-01-01T08:10:39Z",
       "currency": "NGN",
       "unclassified_labels": [
         "100 Credits",
@@ -5968,10 +5962,10 @@
         "2500 Credits",
         "500 Credits"
       ],
-      "source_sha256": "10c8ede9c71e73dfc13e3f7ee809e6093375f82f7713f1da6800768321f5c510",
+      "source_sha256": "4841bfe97dd4b058465b6e10dcf18bfc86b5217adc0f37626d8b0f13ca9714f9",
       "fingerprint": "264ffa5f433899266cbd5f47282a9abd1777b135ec426004ab6e87f5aa2f23c3",
       "status": "verified",
-      "last_verified_at": "2027-01-01T01:06:30Z",
+      "last_verified_at": "2027-01-01T08:10:39Z",
       "history_baseline": {
         "at": "2026-09-24T02:13:15Z",
         "snapshot": {
@@ -6067,7 +6061,7 @@
           ]
         }
       ],
-      "last_checked_at": "2027-01-01T01:06:30Z",
+      "last_checked_at": "2027-01-01T08:10:39Z",
       "currency": "USD",
       "unclassified_labels": [
         "100 Credits",
@@ -6075,10 +6069,10 @@
         "1250 Credits",
         "500 Credits"
       ],
-      "source_sha256": "e14e937c996d2ea99bbb1eeedf633622114e89a5831d48c88b20d4fd5407e731",
+      "source_sha256": "5b94826b2d1af124f0c1c60ec878b503dbeb208d97f8463857704e8a8b56d72e",
       "fingerprint": "46ebf53dd348d38221028d4b4adffc802dbf9576a5f7e4211f1d152b32fa5c45",
       "status": "verified",
-      "last_verified_at": "2027-01-01T01:06:30Z",
+      "last_verified_at": "2027-01-01T08:10:39Z",
       "history_baseline": {
         "at": "2026-09-24T02:13:15Z",
         "snapshot": {
@@ -6174,7 +6168,7 @@
           ]
         }
       ],
-      "last_checked_at": "2027-01-01T01:06:30Z",
+      "last_checked_at": "2027-01-01T08:10:39Z",
       "currency": "USD",
       "unclassified_labels": [
         "100 Credits",
@@ -6182,10 +6176,10 @@
         "1250 Credits",
         "500 Credits"
       ],
-      "source_sha256": "b2884dc9761dad952a7ce06b107ebb30b6e73f4b662fcf5972c34d81f7772f91",
+      "source_sha256": "75ac0860c985698d202c910adbb6625eaefb3f987dc98af4c413738a51693526",
       "fingerprint": "23af09300c1e5718fcfab3cab7dae274bf44fe3425fbfa4e4412954f6ccf6c04",
       "status": "verified",
-      "last_verified_at": "2027-01-01T01:06:30Z",
+      "last_verified_at": "2027-01-01T08:10:39Z",
       "history_baseline": {
         "at": "2026-09-24T02:13:15Z",
         "snapshot": {
@@ -14128,5 +14122,5 @@
       }
     }
   ],
-  "revision": "4a01732d7c51a19599ff2900aa1f4e25df37fff613baefeac3cbe6b60025756e"
+  "revision": "bbcfa062cba307c0a097d542e6f661bc4b9ecc7fbf1627b514c97068d1ce1fef"
 }
